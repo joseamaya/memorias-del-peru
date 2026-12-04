@@ -32,6 +32,11 @@ const DEATH_SECONDS: float = 1.4
 ## Cubre el peor caso del disparador: 24 m del anillo de aparición más 30 m del
 ## radio de activación, con margen. Si el jugador huye, deja de perseguirlo.
 const ALERT_RADIUS: float = 60.0
+## Margen de persecución desde el punto de aparición. El radio se calcula al
+## nacer con la distancia real al jugador: así una oleada que aparece alrededor
+## del campamento avanza aunque el jugador esté lejos. Pasado ese margen, deja
+## de perseguirlo.
+const ASSAULT_MARGIN: float = 12.0
 
 var player: PlayerFPS = null
 var combat: PlayerCombat = null
@@ -94,6 +99,19 @@ func set_obstacles(tents: Array[CampLayout.Tent], side_hint: int = 0) -> void:
 
 func is_dead() -> bool:
 	return _dead
+
+
+## Radio de alerta de un chanca que nace en `spawn` con el jugador en `player`.
+##
+## La oleada asalta el campamento: el radio base de 60 m se queda corto si el
+## jugador se aleja entre oleadas y el chanca nace en el lado opuesto. El margen
+## se mide desde la aparición, no desde el centro, para cubrir cualquier
+## distancia sin convertirlo en una persecución infinita.
+static func alert_radius_for(spawn_position: Vector3, player_position: Vector3) -> float:
+	var flat: float = (
+		Vector2(spawn_position.x - player_position.x, spawn_position.z - player_position.z).length()
+	)
+	return maxf(ALERT_RADIUS, flat + ASSAULT_MARGIN)
 
 
 func get_health() -> float:

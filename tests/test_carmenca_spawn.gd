@@ -79,10 +79,31 @@ func test_fallback_never_returns_a_point_inside_a_tent() -> bool:
 	return CampAvoidance.is_clear(point, tents, 0.0)
 
 
-func test_chanca_alert_covers_the_whole_trigger() -> bool:
-	# El peor caso: un chanca en el borde del anillo y el jugador en el borde
-	# opuesto del radio de activación. Con menos alerta se quedaría quieto.
-	return ChancaWarrior.ALERT_RADIUS >= CarmencaBattle.TRIGGER_RADIUS + CarmencaSpawn.MAX_RADIUS
+func test_wave_enemies_alert_covers_any_player_distance() -> bool:
+	# La oleada nace alrededor del campamento. Si el jugador se alejó entre
+	# oleadas, el radio base de 60 m no cubre el lado opuesto: el chanca se
+	# queda en IDLE. El radio se calcula con la distancia real de aparición.
+	var tents: Array[CampLayout.Tent] = _tents()
+	var combatant: EnemyCombatant = EnemyCombatant.new()
+	for distance: float in [0.0, 30.0, 50.0, 80.0, 120.0]:
+		for angle_index: int in 8:
+			var angle: float = TAU * float(angle_index) / 8.0
+			var player: Vector3 = (
+				CarmencaBattle.CAMP + Vector3(cos(angle), 0.0, sin(angle)) * distance
+			)
+			for count: int in [2, 4, 6, 8]:
+				for slot: int in count:
+					var point: Vector3 = _slot(slot, count, player, tents)
+					var gap: float = _flat_distance(point, player)
+					combatant.alert_radius = ChancaWarrior.alert_radius_for(point, player)
+					if gap > combatant.alert_radius:
+						combatant.free()
+						return false
+					if combatant.think(0.016, gap, true) == EnemyCombatant.Intent.IDLE:
+						combatant.free()
+						return false
+	combatant.free()
+	return true
 
 
 func _tents() -> Array[CampLayout.Tent]:
