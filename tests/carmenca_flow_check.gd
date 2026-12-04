@@ -19,11 +19,31 @@ const MAX_SECONDS: float = 90.0
 const POST_BATTLE_SECONDS: float = 10.0
 const STILL_SAMPLE_SECONDS: float = 3.0
 const MAX_ALLY_DRIFT: float = 0.35
+## Un temblor en el sitio recorre mucho sin desplazarse: se mide el recorrido
+## por fotograma y los cambios de sentido, no solo la distancia al inicio.
+const MAX_ALLY_PATH: float = 0.30
+const MAX_ALLY_REVERSALS: int = 6
 const MIN_ALLY_GAP: float = 0.9
+## Contacto de dos cápsulas de 0,38 m: por debajo hay solapamiento real.
+const MIN_ALLY_CONTACT: float = AlliedWarrior.BODY_RADIUS * 2.0
+## Un hueco bajo 0,9 m se tolera mientras sea un cruce breve.
+const COMBAT_GAP_GRACE_SECONDS: float = 0.25
+## Posición original del fallo: jugador quieto a 8 m del campamento.
+const CAMP_QUIET_POINT: Vector3 = CAMP + Vector3(8.0, 0.0, 0.0)
 const TENT_MARGIN: float = 0.1
 ## Gracia antes de exigir que la oleada haya roto la formación y avanzado.
 const IDLE_GRACE_SECONDS: float = 1.5
 const WAVE_SIZES: Array[int] = [2, 4, 6]
+
+
+## Resultado de una ventana de quietud.
+class Stillness:
+	var settled: bool = true
+	var separated: bool = true
+	var outside: bool = true
+	var path: float = 0.0
+	var reversals: int = 0
+	var net: float = 0.0
 
 
 func _initialize() -> void:
@@ -97,14 +117,13 @@ func _run() -> void:
 	if combat.character != null:
 		combat.character.max_health = 100000.0
 		combat.character.health = 100000.0
-	# A 4 m al oeste de la tienda 7 y mirando al campamento: la tienda queda a la
-	# espalda y ocupa los seis huecos de formación. Es el caso que hacía temblar
-	# a los aliados. Sigue fuera del radio de victoria (3,5 m).
+	# A 8 m del campamento: la posición original del fallo. El jugador queda
+	# quieto en terreno abierto y la formación de espera cae detrás de él. Sigue
+	# fuera del radio de victoria (3,5 m).
 	var tents: Array[CampLayout.Tent] = CampLayout.tents(CAMP)
-	var tent: CampLayout.Tent = tents[7]
-	var point: Vector3 = tent.center + Vector3(-4.0, 0.0, 0.0)
+	var point: Vector3 = CAMP_QUIET_POINT
 	player.global_position = Vector3(point.x, region.height_at(point.x, point.z) + 0.3, point.z)
-	player.rotation.y = PI * 0.5
+	player.rotation.y = 0.0
 	battle.force_start()
 	steps.check("batalla activa", battle.is_active())
 	steps.check("seis aliados", battle.get_ally_count() == ALLIES)
@@ -119,9 +138,14 @@ func _run() -> void:
 	var seen: Array[int] = [0, 0, 0, 0]
 	var cleared: bool = false
 	var combat_gap: float = INF
-	var combat_separated: bool = true
+	var combat_gap_low: float = 0.0
+	var combat_gap_low_max: float = 0.0
+	var combat_contact: bool = false
+	var quiet_path: float = 0.0
+	var quiet_reversals: int = 0
 	var idle_found: bool = false
 	var wave_since: Dictionary = {}
+	var last_gap_ms: int = Time.get_ticks_msec()
 	var deadline: float = float(Time.get_ticks_msec()) + MAX_SECONDS * 1000.0
 	while float(Time.get_ticks_msec()) < deadline:
 		var wave: int = battle.get_wave()
@@ -135,9 +159,27 @@ func _run() -> void:
 			var wave_elapsed: float = float(Time.get_ticks_msec() - since) / 1000.0
 			if wave_elapsed >= IDLE_GRACE_SECONDS and _idle_enemy_count() > 0:
 				idle_found = true
-		combat_gap = minf(combat_gap, _min_ally_gap())
-		if combat_gap < MIN_ALLY_GAP:
-			combat_separated = false
+		# Solo se mide la separación mientras hay enemigos vivos: entre oleadas
+		# los aliados siguen al jugador y cruzan cerca de las tiendas, y eso no
+		# es apilamiento de combate. La quietud se mide aparte, al final.
+		var gap_now: int = Time.get_ticks_msec()
+		var gap_delta: float = float(gap_now - last_gap_ms) / 1000.0
+		last_gap_ms = gap_now
+		var in_combat: bool = (
+			battle.get_state() == CarmencaBattle.State.WAVE and battle.get_enemy_count() > 0
+		)
+		if in_combat:
+			var gap: float = _min_ally_gap()
+			combat_gap = minf(combat_gap, gap)
+			if gap < MIN_ALLY_GAP:
+				combat_gap_low += gap_delta
+			else:
+				combat_gap_low = 0.0
+			combat_gap_low_max = maxf(combat_gap_low_max, combat_gap_low)
+			if gap < MIN_ALLY_CONTACT - 0.01:
+				combat_contact = true
+		else:
+			combat_gap_low = 0.0
 		if battle.get_state() == CarmencaBattle.State.STANDARD:
 			cleared = true
 			break
@@ -148,38 +190,39 @@ func _run() -> void:
 	steps.check("oleada 2 con cuatro chancas", seen[2] == WAVE_SIZES[1])
 	steps.check("oleada 3 con seis chancas", seen[3] == WAVE_SIZES[2])
 	steps.check("ningún chanca espera fuera de alcance", not idle_found)
-	steps.check("aliados separados en combate", combat_separated)
+	steps.check("aliados separados en combate", combat_gap_low_max <= COMBAT_GAP_GRACE_SECONDS)
+	steps.check("aliados sin solaparse en combate", not combat_contact)
 	if cleared:
 		await create_timer(POST_BATTLE_SECONDS).timeout
-		var before: Array[Vector3] = _ally_positions()
-		var settled: bool = true
-		var separated: bool = true
-		var outside: bool = true
-		var drift: float = 0.0
-		var sample_deadline: float = float(Time.get_ticks_msec()) + STILL_SAMPLE_SECONDS * 1000.0
-		while float(Time.get_ticks_msec()) < sample_deadline:
-			var positions: Array[Vector3] = _ally_positions()
-			if positions.size() != ALLIES:
-				settled = false
-				break
-			for index: int in positions.size():
-				drift = maxf(drift, _flat_distance(before[index], positions[index]))
-			if drift > MAX_ALLY_DRIFT:
-				settled = false
-			if _min_gap(positions) < MIN_ALLY_GAP:
-				separated = false
-			for position: Vector3 in positions:
-				if not CampAvoidance.is_clear(position, tents, TENT_MARGIN):
-					outside = false
-			await create_timer(0.1).timeout
-		steps.check("aliados quietos tras la batalla", settled)
-		steps.check("aliados separados tras la batalla", separated)
-		steps.check("aliados fuera de las tiendas", outside)
+		var camp_stillness: Stillness = await _probe_stillness(STILL_SAMPLE_SECONDS, tents)
+		quiet_path = maxf(quiet_path, camp_stillness.path)
+		quiet_reversals = maxi(quiet_reversals, camp_stillness.reversals)
+		steps.check("aliados quietos a 8 m del campamento", camp_stillness.settled)
+		steps.check("aliados separados a 8 m del campamento", camp_stillness.separated)
+		steps.check("aliados fuera de las tiendas a 8 m", camp_stillness.outside)
+		# Segunda posición del fallo: la tienda 7 a la espalda, con los seis
+		# huecos de formación dentro de su huella.
+		var tent: CampLayout.Tent = tents[7]
+		var tent_point: Vector3 = tent.center + Vector3(-4.0, 0.0, 0.0)
+		player.global_position = Vector3(
+			tent_point.x, region.height_at(tent_point.x, tent_point.z) + 0.3, tent_point.z
+		)
+		player.rotation.y = PI * 0.5
+		await create_timer(POST_BATTLE_SECONDS).timeout
+		var tent_stillness: Stillness = await _probe_stillness(STILL_SAMPLE_SECONDS, tents)
+		quiet_path = maxf(quiet_path, tent_stillness.path)
+		quiet_reversals = maxi(quiet_reversals, tent_stillness.reversals)
+		steps.check("aliados quietos junto a la tienda 7", tent_stillness.settled)
+		steps.check("aliados separados junto a la tienda 7", tent_stillness.separated)
+		steps.check("aliados fuera de las tiendas junto a la tienda 7", tent_stillness.outside)
 	print(
 		"CARMENCA_FLOW cerrada=",
 		cleared,
 		" segundos=%.1f" % elapsed,
 		" hueco_min=%.2f" % combat_gap,
+		" hueco_bajo=%.2fs" % combat_gap_low_max,
+		" recorrido_max=%.2f" % quiet_path,
+		" reversos_max=%d" % quiet_reversals,
 		" oleadas=",
 		seen,
 		" enemigos=",
@@ -196,6 +239,56 @@ func _run() -> void:
 	var ok: bool = steps.is_ok()
 	steps.report("CARMENCA_FLOW")
 	quit(0 if ok else 1)
+
+
+func _probe_stillness(seconds: float, tents: Array[CampLayout.Tent]) -> Stillness:
+	var report: Stillness = Stillness.new()
+	var start: Array[Vector3] = _ally_positions()
+	if start.size() != ALLIES:
+		report.settled = false
+		return report
+	var previous: Array[Vector3] = start.duplicate()
+	var last_step: Array[Vector2] = []
+	var traveled: Array[float] = []
+	var reversals: Array[int] = []
+	for _slot: int in ALLIES:
+		last_step.append(Vector2.ZERO)
+		traveled.append(0.0)
+		reversals.append(0)
+	var sample_deadline: float = float(Time.get_ticks_msec()) + seconds * 1000.0
+	while float(Time.get_ticks_msec()) < sample_deadline:
+		await physics_frame
+		var positions: Array[Vector3] = _ally_positions()
+		if positions.size() != ALLIES:
+			report.settled = false
+			return report
+		for index: int in positions.size():
+			var movement: Vector2 = Vector2(
+				positions[index].x - previous[index].x, positions[index].z - previous[index].z
+			)
+			traveled[index] += movement.length()
+			if (
+				movement.length() > 0.001
+				and last_step[index].length() > 0.001
+				and movement.dot(last_step[index]) < 0.0
+			):
+				reversals[index] += 1
+			last_step[index] = movement
+			previous[index] = positions[index]
+		if _min_gap(positions) < MIN_ALLY_GAP:
+			report.separated = false
+		for position: Vector3 in positions:
+			if not CampAvoidance.is_clear(position, tents, TENT_MARGIN):
+				report.outside = false
+	for index: int in ALLIES:
+		report.path = maxf(report.path, traveled[index])
+		report.reversals = maxi(report.reversals, reversals[index])
+		report.net = maxf(report.net, _flat_distance(start[index], previous[index]))
+	if report.path > MAX_ALLY_PATH or report.reversals > MAX_ALLY_REVERSALS:
+		report.settled = false
+	if report.net > MAX_ALLY_DRIFT:
+		report.settled = false
+	return report
 
 
 func _ally_positions() -> Array[Vector3]:
