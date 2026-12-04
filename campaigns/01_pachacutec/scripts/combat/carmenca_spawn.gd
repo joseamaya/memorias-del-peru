@@ -53,8 +53,9 @@ static func offset(
 
 ## Punto libre más cercano a `preferred`, alrededor de `center`.
 ##
-## Lo usan los aliados, que nacen a 4,5 m del jugador y también pueden caer
-## dentro de una tienda.
+## Lo usaba el nacimiento de los aliados antes de que la formación resolviera
+## los seis puestos. Se conserva como utilidad de respaldo para apariciones
+## puntuales y para las pruebas de limpieza de tiendas.
 static func clear_near(
 	center: Vector3, preferred: Vector3, tents: Array[CampLayout.Tent]
 ) -> Vector3:

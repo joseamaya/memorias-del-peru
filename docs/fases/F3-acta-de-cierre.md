@@ -1,12 +1,12 @@
 # Acta de cierre de F3 — vertical slice
 
-- **Versión:** 0.13 (borrador para firma) — 2026-11-25
+- **Versión:** 0.14 (borrador para firma) — 2026-12-04
 - **Fase:** F3 — vertical slice de mundo abierto
 - **Campaña:** 01 — *Pachacútec. El despertar del Sol*
 - **Firma:** responsable del proyecto (pendiente)
 - **Manda:** criterios de fase en [docs/05](../05_plan_de_implementacion.md) §Fase 3 y criterio de cierre en la [ficha de F3](F3-vertical-slice.md) §16.
 
-**Actualización 0.13:** recuento real de la suite (165 pruebas en 67 archivos, 32 recorridos en CI), correcciones de la revisión de la batalla del 2026-11-25 sobre el PR #62 y medición de la batalla repetida tras el merge del PR #63. La pasada humana y la firma siguen pendientes.
+**Actualización 0.14:** recuento real de la suite (178 pruebas en 67 archivos, 33 recorridos en CI), correcciones de la segunda revisión de aliados del 2026-12-04 (temblor al seguir, separación por modo, nacimiento en los puestos, flanqueo y alerta chanca por aparición) y nueva comprobación de la oleada con el jugador a 50 m. La pasada humana y la firma siguen pendientes.
 
 ## 1. Qué se entrega
 
@@ -66,13 +66,14 @@ Observaciones:
 - Suite completa: **175 métodos `test_` en 67 archivos, 0 fallos** (`tests/run_tests.gd`).
 - Recorridos de integración de la slice en verde: `city_check`, `interiors_check`, `day_night_check`, `city_population_check`, `dialogue_check`, `mission_check`, `mission_stage2_check`, `side_activities_check`, `side_manta_load_check`, `mirador_check`, `defense_works_check`, `combat_check`, `carmenca_check`, `city_save_round_trip`, `region_player_check`, `region_walkthrough_check`, `poi_discovery_check`, `lantern_check`, `region_review_check`, `npc_lod_check`.
 - Salida de cada ejecución sin errores ni advertencias de `res://` (`tools/check_output.py`).
-- `gdlint` y `gdformat --check` limpios en los archivos nuevos; límites de GDScript e inventario de pruebas (**32 recorridos en CI**) OK.
+- `gdlint` y `gdformat --check` limpios en los archivos nuevos; límites de GDScript e inventario de pruebas (**33 recorridos en CI**) OK.
 - Exportación de Linux y Windows y arranque headless del build de Linux: OK. Windows se exporta, pero no se ejecuta en la CI ni en esta pasada.
 - Correcciones de la revisión (PR #54): catálogos remapeados del build, etapa 1 y etapa 2 cargada, Carmenca tras la victoria, NPC en el centro del cuerpo, manta pendiente, descubrimientos sincronizados, HUD y combate, pausa y salto, guardado con respaldo. Evidencia en la [ficha de F3](F3-vertical-slice.md) §18.
 - Correcciones de la revisión jugada del 2026-11-24 (PRs #56–#60): radio y derrota de Carmenca, entrada/pausa/ratón, altura de los NPC en el anillo, respaldo `.bak` ante un principal corrupto, atuendo con pieza nula y pasos etiquetados en las comprobaciones de integración. Evidencia en la [ficha de F3](F3-vertical-slice.md) §19.
 - Correcciones de la revisión de la batalla del 2026-11-25: las tiendas ya no atrapan a chancas ni aliados; el anillo de aparición evita las huellas, los aliados tienen seis huecos y órbita del espacio personal, y `carmenca_flow_check` mide las tres oleadas completas. Evidencia en la [ficha de F3](F3-vertical-slice.md) §21.
 - Verificación posterior al merge del PR #63: `carmenca_flow_check` en `main` cierra las tres oleadas en 46,3 s; `measure_battle` se repitió tres veces por perfil (Medio 70,8 / Bajo 68,6 FPS) y la captura de la oleada 3 quedó en `build/evidencia/batalla_carmenca_oleada3.png`.
 - Correcciones de la revisión de aliados y chancas del 2026-11-25: `AlliedFormation` resuelve los seis puestos contra las tiendas, la separación radial y tangencial evita el apilamiento, los chancas avanzan desde todo el anillo y el respaldo de aparición queda fuera de toda huella. `carmenca_flow_check` cierra las tres oleadas en 33,5–35,5 s con hueco mínimo de 0,98–1,05 m y los aliados quietos, separados y fuera de las tiendas a los 10 s. `measure_battle`: Medio 71,7 FPS y Bajo 67,8, 259–261 draw calls, 183,4/181,2 MB y peor fotograma 25,0 ms. Evidencia en la [ficha de F3](F3-vertical-slice.md) §23.
+- Correcciones de la segunda revisión de aliados del 2026-12-04: separación por modo (1,05/0,95 al seguir; 1,3/1,1 en combate), nacimiento en los seis puestos, flanqueo por hueco, excepción de colisión con las tiendas y alerta chanca calculada con la distancia de aparición. `carmenca_flow_check` mide el temblor por fotograma y recupera CAMP+8: hueco mínimo 1,11 m, 0,00 m de recorrido y 0 reversos; `carmenca_alert_check` cubre al jugador a 50 m. Evidencia en la [ficha de F3](F3-vertical-slice.md) §24.
 
 ## 4. Pasada humana
 

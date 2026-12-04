@@ -135,6 +135,8 @@
 
 **Correcciones de la revisión jugada (2026-11-24):** una segunda pasada encontró fallos de umbral y de estado de entrada que la suite no medía. Se corrigieron en cinco frentes: inicio y derrota de Carmenca (campamento de las tiendas, radio de 30 m, reaparición con los aliados), entrada y pausa (ratón al volver al título, diálogo en pausa, clic con el diario, aviso fantasma, carga y escudo), altura de los NPC en el anillo, respaldo `.bak` ante un principal corrupto y comprobaciones de integración con pasos etiquetados. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §19 y en la [bitácora](bitacora.md).
 
+**Correcciones de la segunda revisión de aliados (2026-12-04):** el temblor al seguir seguía apareciendo con el jugador quieto entre oleadas. La separación de combate (1,3 m) actuaba sobre la formación de espera (1,2 m entre filas) y dejaba al aliado atrapado. Se separa por modo (1,05/0,95 al seguir, 1,3/1,1 en combate), los aliados nacen en sus puestos, flanquean al chanca y pueden salir de una tienda si un empuje los mete dentro. Los chancas de oleada calculan su alerta con la distancia real de aparición. `carmenca_flow_check` mide ahora el temblor por fotograma y recupera CAMP+8; `carmenca_alert_check` cubre al jugador a 50 m. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §24 y en la [bitácora](bitacora.md).
+
 **Objetivo:** demostrar que el mundo se puede **habitar y jugar**, no solo recorrer.
 
 **Contenido mínimo:** la slice demuestra la **ciudad habitable y la defensa** (fases 1 y 2 de la campaña). El detalle, los criterios por tarea y el orden de recorte viven en la [ficha de F3](fases/F3-vertical-slice.md).

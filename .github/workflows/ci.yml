@@ -257,6 +257,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/carmenca_flow_check.gd 2>&1 | tee /tmp/carmenca_flow.log
           python3 tools/check_output.py /tmp/carmenca_flow.log
 
+      - name: Alerta de la oleada de Carmenca
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/carmenca_alert_check.gd 2>&1 | tee /tmp/carmenca_alert.log
+          python3 tools/check_output.py /tmp/carmenca_alert.log
+
       - name: Sectores del oeste
         run: |
           set -o pipefail

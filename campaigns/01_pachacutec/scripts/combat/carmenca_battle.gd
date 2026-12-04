@@ -182,6 +182,9 @@ func _spawn_enemy(slot: int, count: int) -> void:
 	warrior.name = "Chanca_%d_%d" % [_wave, slot]
 	_world.add_child(warrior)
 	warrior.setup(_world.get_player(), _combat(), point)
+	# La oleada asalta el campamento: el radio se ajusta a la distancia real de
+	# aparición para que ningún hueco del lado opuesto se quede en IDLE.
+	warrior.combatant.alert_radius = ChancaWarrior.alert_radius_for(point, origin)
 	warrior.set_obstacles(_tents, slot)
 	warrior.set_director(_director)
 	warrior.tree_exited.connect(_forget_enemy.bind(warrior))
@@ -192,11 +195,12 @@ func _spawn_allies() -> void:
 	var player: PlayerFPS = _world.get_player()
 	if player == null:
 		return
+	var forward: Vector3 = -player.global_transform.basis.z
+	var spots: Array[Vector3] = AlliedFormation.follow_spots(
+		player.global_position, forward, _tents
+	)
 	for slot: int in ALLY_COUNT:
-		var angle: float = TAU * float(slot) / float(ALLY_COUNT)
-		var preferred: Vector3 = player.global_position
-		preferred += Vector3(cos(angle), 0.0, sin(angle)) * 4.5
-		var point: Vector3 = CarmencaSpawn.clear_near(player.global_position, preferred, _tents)
+		var point: Vector3 = spots[slot]
 		point.y = _ground(point.x, point.z) + 0.05
 		var ally: AlliedWarrior = AlliedWarrior.new()
 		ally.name = "Aliado_%d" % slot
