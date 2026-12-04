@@ -200,6 +200,27 @@ func test_separation_keeps_allies_that_are_far_apart() -> bool:
 	return velocity.is_equal_approx(Vector3(2.7, 0.0, 0.0))
 
 
+func test_following_separation_ignores_the_resting_gap() -> bool:
+	# La formación de espera deja 1,2 m entre filas. Con el radio de combate
+	# (1,3 m) esos dos huecos se empujaban y el aliado temblaba; al seguir, el
+	# radio tiene que quedar por debajo.
+	var others: Array[Vector3] = [Vector3(1.2, 0.0, 0.0)]
+	var desired: Vector3 = Vector3(2.7, 0.0, 0.0)
+	var velocity: Vector3 = AlliedFormation.separate_velocity(
+		desired, Vector3.ZERO, others, 0, true
+	)
+	return velocity.is_equal_approx(desired)
+
+
+func test_combat_separation_acts_inside_the_resting_gap() -> bool:
+	# En combate el radio sigue siendo el amplio: a 1,2 m sí cancela el
+	# acercamiento para que no se apilen sobre el mismo chanca.
+	var others: Array[Vector3] = [Vector3(1.2, 0.0, 0.0)]
+	var desired: Vector3 = Vector3(2.7, 0.0, 0.0)
+	var velocity: Vector3 = AlliedFormation.separate_velocity(desired, Vector3.ZERO, others, 0)
+	return velocity.x <= 0.0
+
+
 func test_separation_breaks_a_zero_distance_overlap() -> bool:
 	var first: Array[Vector3] = [Vector3.ZERO]
 	var second: Array[Vector3] = [Vector3.ZERO]
@@ -214,6 +235,99 @@ func test_separation_breaks_a_zero_distance_overlap() -> bool:
 	)
 
 
+func test_following_allies_do_not_jitter_at_camp_plus_eight() -> bool:
+	# La posición original del fallo: el jugador quieto a 8 m del campamento.
+	# Se prueban las ocho orientaciones; ninguna debe recorrer ni revertir.
+	var tents: Array[CampLayout.Tent] = CampLayout.tents(CAMP)
+	for orientation: int in 8:
+		var angle: float = TAU * float(orientation) / 8.0
+		var direction: Vector3 = Vector3(cos(angle), 0.0, sin(angle))
+		var player: Vector3 = CAMP + direction * 8.0
+		var forward: Vector3 = -direction
+		var positions: Array[Vector3] = []
+		for slot: int in AlliedFormation.SLOT_COUNT:
+			var spawn_angle: float = TAU * float(slot) / float(AlliedFormation.SLOT_COUNT)
+			positions.append(player + Vector3(cos(spawn_angle), 0.0, sin(spawn_angle)) * 4.5)
+		for _step: int in 900:
+			_step_follow(positions, player, forward, tents)
+		if not _follow_stays_still(positions, player, forward, tents):
+			return false
+	return true
+
+
+func _follow_stays_still(
+	positions: Array[Vector3],
+	player: Vector3,
+	forward: Vector3,
+	tents: Array[CampLayout.Tent],
+) -> bool:
+	var start: Array[Vector3] = positions.duplicate()
+	var previous: Array[Vector3] = positions.duplicate()
+	var last_step: Array[Vector2] = []
+	var traveled: Array[float] = []
+	var reversals: Array[int] = []
+	for _slot: int in positions.size():
+		last_step.append(Vector2.ZERO)
+		traveled.append(0.0)
+		reversals.append(0)
+	for _step: int in 300:
+		_step_follow(positions, player, forward, tents)
+		for slot: int in positions.size():
+			var movement: Vector2 = Vector2(
+				positions[slot].x - previous[slot].x, positions[slot].z - previous[slot].z
+			)
+			traveled[slot] += movement.length()
+			if (
+				movement.length() > 0.001
+				and last_step[slot].length() > 0.001
+				and movement.dot(last_step[slot]) < 0.0
+			):
+				reversals[slot] += 1
+			last_step[slot] = movement
+			previous[slot] = positions[slot]
+	for slot: int in positions.size():
+		if traveled[slot] > 0.30:
+			return false
+		if reversals[slot] > 6:
+			return false
+		if _flat_distance(start[slot], positions[slot]) > 0.35:
+			return false
+	return _min_gap(positions) >= AlliedFormation.FOLLOW_GAP - 0.05
+
+
+func _step_follow(
+	positions: Array[Vector3],
+	player: Vector3,
+	forward: Vector3,
+	tents: Array[CampLayout.Tent],
+) -> void:
+	for slot: int in positions.size():
+		var velocity: Vector3 = AlliedFormation.follow_velocity(
+			positions[slot], player, forward, slot, tents
+		)
+		var near_tent: bool = _near_tent(positions[slot], tents)
+		if not near_tent:
+			velocity = AlliedFormation.separate_velocity(
+				velocity, positions[slot], _others(positions, slot), slot, true
+			)
+		velocity = CampAvoidance.steer(
+			velocity, positions[slot], tents, AlliedWarrior.BODY_RADIUS, slot
+		)
+		if not near_tent:
+			velocity = AlliedFormation.separate_velocity(
+				velocity, positions[slot], _others(positions, slot), slot, true
+			)
+		positions[slot] += velocity * STEP
+
+
+func _near_tent(position: Vector3, tents: Array[CampLayout.Tent]) -> bool:
+	var margin: float = AlliedWarrior.BODY_RADIUS + AlliedFormation.SPOT_MARGIN
+	for tent: CampLayout.Tent in tents:
+		if _flat_distance(position, tent.center) < tent.radius + margin:
+			return true
+	return false
+
+
 func _advance_allies(
 	positions: Array[Vector3],
 	player: Vector3,
@@ -221,19 +335,21 @@ func _advance_allies(
 	tents: Array[CampLayout.Tent],
 	left_tent: Array[bool],
 ) -> bool:
+	_step_follow(positions, player, forward, tents)
 	for slot: int in positions.size():
-		var velocity: Vector3 = AlliedFormation.follow_velocity(
-			positions[slot], player, forward, slot, tents
-		)
-		velocity = CampAvoidance.steer(
-			velocity, positions[slot], tents, AlliedWarrior.BODY_RADIUS, slot
-		)
-		positions[slot] += velocity * STEP
 		if not CampAvoidance.inside_any(positions[slot], tents, 0.0):
 			left_tent[slot] = true
 		elif left_tent[slot]:
 			return false
 	return true
+
+
+func _others(positions: Array[Vector3], slot: int) -> Array[Vector3]:
+	var others: Array[Vector3] = []
+	for index: int in positions.size():
+		if index != slot:
+			others.append(positions[index])
+	return others
 
 
 func _min_gap(positions: Array[Vector3]) -> float:

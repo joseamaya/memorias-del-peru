@@ -138,6 +138,7 @@ func _add_tent(tent: CampLayout.Tent) -> void:
 func _tent_collision(mesh: CylinderMesh) -> StaticBody3D:
 	var body: StaticBody3D = StaticBody3D.new()
 	body.name = "Collision"
+	body.add_to_group(&"camp_tent")
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	shape.name = "Shape"
 	shape.shape = mesh.create_convex_shape()

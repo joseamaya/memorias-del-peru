@@ -19,12 +19,18 @@ const SLOT_DEPTH: float = 1.2
 ## Si el jugador se le echa encima, el aliado cede el paso en vez de bloquearlo.
 const PERSONAL_SPACE: float = 2.4
 const YIELD_SPEED: float = 3.2
-## Separación mínima entre dos aliados y empuje para recuperarla.
+## Separación mínima entre dos aliados y empuje para recuperarla en combate.
 const ALLY_GAP: float = 1.1
 const SEPARATION_PUSH: float = 1.0
 ## Radio en el que se empieza a rodear a un compañero para no bloquear su puesto.
 const ALLY_AVOID: float = 1.3
 const TANGENT_PUSH: float = 0.8
+## Al seguir, el radio de separación debe quedar por debajo de la distancia entre
+## filas (1,2 m). Con el radio de combate (1,3 m) los dos huecos de una columna
+## se empujaban entre sí y el aliado temblaba sin avanzar. El hueco de 1,05 m
+## sigue por encima del contacto de dos cuerpos (2 × 0,38 m = 0,76 m).
+const FOLLOW_AVOID: float = 1.05
+const FOLLOW_GAP: float = 0.95
 ## Margen libre alrededor de una tienda para un puesto de espera.
 const SPOT_MARGIN: float = 0.5
 ## Separación mínima entre dos puestos de la formación resuelta.
@@ -263,15 +269,22 @@ static func _orbit_velocity(
 	return (tangent * SPEED + radial * radial_speed).limit_length(SPEED)
 
 
-## Evita que dos aliados ocupen el mismo punto durante el combate.
+## Evita que dos aliados ocupen el mismo punto.
 ##
-## Cancela la componente que acerca a otro aliado, añade un empuje radial y
-## rodea al compañero para no quedarse clavado detrás de él. Sin esto, todos van
-## al chanca más cercano y se solapan: `move_and_slide` no ve la capa de los
-## aliados.
+## En combate cancela la componente que acerca a otro aliado, añade un empuje
+## radial y rodea al compañero para no quedarse clavado detrás de él. Al seguir
+## usa un radio menor que la separación entre puestos: si el radio de combate
+## actúa sobre la formación de espera, el aliado que debe cruzar una fila queda
+## atrapado entre sus compañeros y cambia de sentido en cada fotograma.
 static func separate_velocity(
-	desired: Vector3, origin: Vector3, others: Array[Vector3], slot: int
+	desired: Vector3,
+	origin: Vector3,
+	others: Array[Vector3],
+	slot: int,
+	following: bool = false,
 ) -> Vector3:
+	var avoid: float = FOLLOW_AVOID if following else ALLY_AVOID
+	var gap: float = FOLLOW_GAP if following else ALLY_GAP
 	var result: Vector3 = Vector3(desired.x, 0.0, desired.z)
 	var radial_push: Vector3 = Vector3.ZERO
 	var tangent_push: Vector3 = Vector3.ZERO
@@ -279,7 +292,7 @@ static func separate_velocity(
 		var away: Vector3 = origin - other
 		away.y = 0.0
 		var distance: float = away.length()
-		if distance >= ALLY_AVOID:
+		if distance >= avoid:
 			continue
 		var direction: Vector3
 		if distance > 0.001:
@@ -289,17 +302,31 @@ static func separate_velocity(
 		var closing: float = result.dot(-direction)
 		if closing > 0.0:
 			result += direction * closing
-		if distance < ALLY_GAP:
-			radial_push += direction * (1.0 - distance / ALLY_GAP)
+		if distance < gap:
+			# En combate, frena el avance mientras está demasiado cerca: si no,
+			# la velocidad deseada a tope se come el empuje radial al limitar la
+			# longitud y dos aliados avanzan en paralelo sin separarse. Al seguir
+			# no se aplica: la formación ya tiene sus puestos y el frenado
+			# introduciría un ciclo.
+			if not following:
+				result *= clampf(distance / gap, 0.0, 1.0)
+			radial_push += direction * (1.0 - distance / gap)
 		if distance > 0.05:
 			# Rodea al compañero en vez de quedarse clavado detrás de él: el
-			# puesto puede quedar justo al otro lado.
+			# puesto puede quedar justo al otro lado. Si el compañero está en la
+			# misma línea de avance, el lado es ambiguo; dos aliados del mismo
+			# hueco par elegían el mismo y avanzaban en paralelo sin separarse.
+			# En ese caso manda solo el empuje radial.
 			var perpendicular: Vector3 = Vector3(-direction.z, 0.0, direction.x)
 			var side: float = perpendicular.dot(result)
-			if absf(side) < 0.05:
-				side = 1.0 if posmod(slot, 2) == 0 else -1.0
-			var weight: float = 1.0 - distance / ALLY_AVOID
-			tangent_push += perpendicular * signf(side) * weight
+			if absf(side) >= 0.05:
+				var weight: float = 1.0 - distance / avoid
+				tangent_push += perpendicular * signf(side) * weight
+			elif following:
+				# Al seguir, el desempate por hueco mantiene la formación estable.
+				var weight: float = 1.0 - distance / avoid
+				var fallback: float = 1.0 if posmod(slot, 2) == 0 else -1.0
+				tangent_push += perpendicular * fallback * weight
 	result += radial_push * SPEED * SEPARATION_PUSH
 	result += tangent_push * SPEED * TANGENT_PUSH
 	return result.limit_length(SPEED)

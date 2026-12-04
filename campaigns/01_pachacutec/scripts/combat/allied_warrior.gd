@@ -31,6 +31,7 @@ func _ready() -> void:
 	floor_snap_length = 0.35
 	floor_max_angle = deg_to_rad(50.0)
 	_build_body()
+	_ignore_tent_collisions()
 	add_to_group(&"allied_warrior")
 
 
@@ -43,6 +44,17 @@ func setup(player_node: PlayerFPS, at: Vector3, slot: int = 0) -> void:
 ## Declara las tiendas que debe rodear.
 func set_obstacles(tents: Array[CampLayout.Tent]) -> void:
 	_tents = tents
+	_ignore_tent_collisions()
+
+
+## La colisión del cono atraparía a un aliado empujado dentro: la evitación es
+## la que lo mantiene fuera, pero la excepción le permite salir si ya está
+## dentro. Sin esto, `move_and_slide` lo dejaba clavado en el borde.
+func _ignore_tent_collisions() -> void:
+	for node: Node in get_tree().get_nodes_in_group(&"camp_tent"):
+		var body: StaticBody3D = node as StaticBody3D
+		if body != null:
+			add_collision_exception_with(body)
 
 
 func _physics_process(delta: float) -> void:
@@ -56,12 +68,21 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = 0.0
 		velocity.z = 0.0
-	_separate_from_allies()
+	var following: bool = target == null
+	_separate_from_allies(following)
 	_avoid_obstacles()
-	# Segunda pasada: la evitación de tiendas no puede devolver a dos aliados al
-	# mismo punto.
-	_separate_from_allies()
+	_separate_from_allies(following)
 	move_and_slide()
+
+
+## ¿El aliado está lo bastante cerca de una tienda como para que la separación
+## lo deje clavado en el borde? Al seguir, la formación ya evita las huellas;
+## empujar contra el borde solo añade un ciclo de separar y rodear.
+func _near_tent(margin: float) -> bool:
+	for tent: CampLayout.Tent in _tents:
+		if CampAvoidance.flat_distance(global_position, tent.center) < tent.radius + margin:
+			return true
+	return false
 
 
 ## Rodea las tiendas sin cambiar la velocidad vertical que aplica la gravedad.
@@ -81,8 +102,13 @@ func _engage(target: ChancaWarrior, _delta: float) -> void:
 	var distance: float = to_target.length()
 	var direction: Vector3 = to_target.normalized() if distance > 0.01 else Vector3.FORWARD
 	if distance > STOP_DISTANCE:
-		velocity.x = direction.x * AlliedFormation.SPEED
-		velocity.z = direction.z * AlliedFormation.SPEED
+		# Cada hueco flanquea por un lado distinto: sin esto, dos aliados con la
+		# misma línea de avance se acercan en paralelo y la separación no basta.
+		var side: Vector3 = Vector3(-direction.z, 0.0, direction.x)
+		var flank: float = float(posmod(_slot, 3) - 1) * 0.45
+		var approach: Vector3 = (direction + side * flank).normalized()
+		velocity.x = approach.x * AlliedFormation.SPEED
+		velocity.z = approach.z * AlliedFormation.SPEED
 	else:
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -101,8 +127,15 @@ func _follow_player() -> void:
 	velocity.z = desired.z
 
 
-## Empuja al aliado fuera de sus compañeros para que no se apilen en combate.
-func _separate_from_allies() -> void:
+## Empuja al aliado fuera de sus compañeros para que no se apilen.
+##
+## Al seguir usa el radio corto de [AlliedFormation.FOLLOW_AVOID]; en combate,
+## el radio amplio, porque todos convergen en el mismo chanca. Si el aliado está
+## dentro de una tienda, primero tiene que salir: la separación lo empujaría
+## contra el borde y lo dejaría clavado.
+func _separate_from_allies(following: bool) -> void:
+	if following and _near_tent(BODY_RADIUS + AlliedFormation.SPOT_MARGIN):
+		return
 	var others: Array[Vector3] = []
 	for node: Node in get_tree().get_nodes_in_group(&"allied_warrior"):
 		var ally: AlliedWarrior = node as AlliedWarrior
@@ -112,7 +145,7 @@ func _separate_from_allies() -> void:
 	if others.is_empty():
 		return
 	var adjusted: Vector3 = AlliedFormation.separate_velocity(
-		Vector3(velocity.x, 0.0, velocity.z), global_position, others, _slot
+		Vector3(velocity.x, 0.0, velocity.z), global_position, others, _slot, following
 	)
 	velocity.x = adjusted.x
 	velocity.z = adjusted.z
