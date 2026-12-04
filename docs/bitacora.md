@@ -6,9 +6,26 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-04 — Segundo repaso de aliados: temblor al seguir y alerta chanca
+
+**Decisión:** corregir el temblor que quedaba con el jugador quieto entre oleadas sin desactivar la separación. La causa era el radio de combate (1,3 m) actuando sobre la formación de espera, que deja 1,2 m entre filas: el aliado que debía cruzar una fila quedaba atrapado entre sus compañeros y cambiaba de sentido en cada fotograma. Se separa por modo: **1,3/1,1 en combate** y **1,05/0,95 al seguir**. Además, la separación se omite cerca de una tienda —la evitación manda—, los aliados ignoran la colisión del cono para poder salir si ya están dentro, nacen en sus seis puestos en vez de con `clear_near` por aliado y flanquean al chanca por hueco. Los chancas de oleada calculan su radio de alerta con la distancia real de aparición más 12 m. Se corrige el recuento de la revisión anterior: eran **seis** fallos, no cinco.
+
+| Cambio | Detalle |
+|---|---|
+| Seguimiento | `AlliedFormation.separate_velocity` recibe `following`: usa `FOLLOW_AVOID = 1,05` y `FOLLOW_GAP = 0,95` al seguir, y mantiene `ALLY_AVOID = 1,3` y `ALLY_GAP = 1,1` en combate. Con el radio de combate, dos huecos de la misma columna (1,2 m) se empujaban entre sí. |
+| Separación | Cerca de una tienda, la separación de seguimiento se omite: la evitación de la huella tiene la última palabra y no empuja al aliado contra el borde. En combate, si dos aliados avanzan en la misma línea, se frena el avance mientras están demasiado cerca para que el empuje radial no se pierda al limitar la velocidad. |
+| Combate | Cada aliado flanquea al chanca según su hueco (`_slot % 3`): sin esto, dos aliados con la misma línea de avance se acercaban en paralelo y el hueco mínimo bajaba a 0,36 m. |
+| Aparición | `CarmencaBattle._spawn_allies` usa `AlliedFormation.follow_spots`, no `CarmencaSpawn.clear_near` por aliado. Los seis nacen separados y fuera de las tiendas, como ya hacía la formación al seguir. |
+| Tiendas | `CarmencaOverlook` marca los cuerpos de colisión con el grupo `camp_tent`; `AlliedWarrior` les añade una excepción de colisión. La evitación sigue siendo la que los mantiene fuera, pero si un empuje los mete dentro ya pueden salir: antes `move_and_slide` los dejaba clavados en el cono. |
+| Chancas | `ChancaWarrior.alert_radius_for(spawn, player)` devuelve `max(60, distancia_en_aparición + 12)`. La oleada que nace alrededor del campamento avanza aunque el jugador esté a 50 m; si se aleja más allá del margen, deja de perseguirlo. |
+| Pruebas | `test_allied_follow` simula el orden real con separación de seguimiento y mide recorrido, reversos y neto en ocho orientaciones a CAMP+8; `test_carmenca_spawn` recorre la geometría de aparición con el jugador a 0, 30, 50, 80 y 120 m; `carmenca_flow_check` mide por fotograma de física y añade la quietud en CAMP+8; `carmenca_alert_check` comprueba en el mundo que la oleada avanza con el jugador a 50 m. |
+| Recuento | La revisión del 2026-11-25 hablaba de cinco fallos y la tabla de F3 §23 enumeraba seis frentes. Se unifica en **seis**: formación, seguimiento, combate, chancas, aparición y protocolo. La fila de rendimiento es una medición, no un fallo. |
+
+**Consecuencias:** `CARMENCA_FLOW_OK pasos=22`: tres oleadas en **40,2 s**, hueco mínimo de combate **1,11 m**, **0,00 s** por debajo de 0,9 m, recorrido máximo **0,00 m** y **0 reversos** en las ventanas de quietud de CAMP+8 y tienda 7. `CARMENCA_ALERT_OK pasos=9`: 4 chancas, **0 en IDLE**, 4 avanzan con el jugador a 50 m. Suite completa en verde. `test_following_allies_do_not_jitter_at_camp_plus_eight` y `test_wave_enemies_alert_covers_any_player_distance` fallan con el código anterior y pasan con este. Queda **no verificado** la pasada humana y la sensación de la formación con el radio nuevo.
+
 ## 2026-11-25 — Revisión de aliados y chancas en la batalla
 
-**Decisión:** corregir los cinco fallos que quedaban en la batalla de Carmenca después del PR #63: aliados que temblaban contra una tienda, apilamiento en combate, chancas esperando a 24 m, un protocolo que pedía ver aliados ya retirados y un respaldo de aparición sin comprobar. La formación se extrae a `AlliedFormation`, sin navmesh, y los chancas pasan a asaltar el campamento.
+**Decisión:** corregir los seis fallos que quedaban en la batalla de Carmenca después del PR #63: la formación contra las tiendas, el seguimiento para salir de una tienda, el apilamiento en combate, los chancas que esperaban a 24 m, un protocolo que pedía ver aliados ya retirados y un respaldo de aparición sin comprobar. La formación se extrae a `AlliedFormation`, sin navmesh, y los chancas pasan a asaltar el campamento.
 
 | Cambio | Detalle |
 |---|---|
