@@ -1,6 +1,6 @@
 # Acta de cierre de F3 — vertical slice
 
-- **Versión:** 0.16 (borrador para firma) — 2026-12-05
+- **Versión:** 0.17 (borrador para firma) — 2026-12-05
 - **Fase:** F3 — vertical slice de mundo abierto
 - **Campaña:** 01 — *Pachacútec. El despertar del Sol*
 - **Firma:** responsable del proyecto (pendiente)
@@ -11,6 +11,8 @@
 **Actualización 0.15 (2026-12-05):** tercera revisión de aliados y chancas. La segunda revisión no había cerrado el temblor: con los aliados agrupados tras un combate seguía apareciendo. La causa completa era la cancelación mutua del avance al seguir, no solo la zona muerta de 0,4 m. Se corrige la separación al seguir, se añade un suelo de contacto posicional en combate, se saca a los aliados de la huella de las tiendas cuando el empuje los mete dentro y la oleada pasa a ser una guardia de 60 m alrededor del campamento: fuera de ella vuelve al estandarte en vez de perseguir al jugador por la región. Suite: **181 pruebas en 68 archivos**, 33 recorridos. La pasada humana y la firma siguen pendientes.
 
 **Actualización 0.16 (2026-12-05):** cuarta revisión. El caso alto de la sonda de 48 salidas era un atrapamiento real de la cápsula en una costura de Terrain3D: con el `safe_margin` por defecto (1 mm), `move_and_slide` devolvía velocidad cero aunque el aliado quisiera avanzar. Se fija `safe_margin = 0,02` en aliados y chancas; la sonda dirigida al caso malo pasa de **951 fotogramas / 1,51 m** a **0 fotogramas / 0,04 m**. Además: la formación conserva el rumbo al mirar en reposo (deja de orbitar con cada giro de cámara), la guardia chanca tiene histéresis 60/55 m, cada chanca vuelve a un puesto separado del estandarte, `ALERT_RADIUS` baja a 90 m para que la comprobación de los 120 m pueda fallar de verdad y se añade la separación mínima entre chancas. Suite: **185 pruebas en 68 archivos**, 33 recorridos. La pasada humana y la firma siguen pendientes; el bot con ventana ya pasa ratón y controles (`76/0`).
+
+**Actualización 0.17 (2026-12-05):** quinta revisión. Un chanca podía quedarse en `IDLE` dentro de la guardia cuando el jugador y él estaban en extremos opuestos (hasta 120 m); ahora la guardia fuerza `APPROACH` y hay una fase 54/40 m que lo comprueba. Los puestos de la oleada se resuelven contra las tiendas con `ChancaPosts` (la tienda del jefe empieza a 1,62 m del estandarte) y la marcha al estandarte usa un `STOP_DISTANCE` de 0,1 m; se prueban 2/4/6/8 puestos y la oleada de 8 en juego (`min_gap 0,92 m`). La sonda de la costura entra en el repositorio y en CI (`carmenca_seam_check`: 951 / 1,51 → 0 / 0,04). Suite: **186 pruebas en 68 archivos**, 34 recorridos. La pasada humana y la firma siguen pendientes.
 
 ## 1. Qué se entrega
 
@@ -70,7 +72,7 @@ Observaciones:
 - Suite completa: **181 métodos `test_` en 68 archivos, 0 fallos** (`tests/run_tests.gd`).
 - Recorridos de integración de la slice en verde: `city_check`, `interiors_check`, `day_night_check`, `city_population_check`, `dialogue_check`, `mission_check`, `mission_stage2_check`, `side_activities_check`, `side_manta_load_check`, `mirador_check`, `defense_works_check`, `combat_check`, `carmenca_check`, `city_save_round_trip`, `region_player_check`, `region_walkthrough_check`, `poi_discovery_check`, `lantern_check`, `region_review_check`, `npc_lod_check`.
 - Salida de cada ejecución sin errores ni advertencias de `res://` (`tools/check_output.py`).
-- `gdlint` y `gdformat --check` limpios en los archivos nuevos; límites de GDScript e inventario de pruebas (**33 recorridos en CI**) OK.
+- `gdlint` y `gdformat --check` limpios en los archivos nuevos; límites de GDScript e inventario de pruebas (**34 recorridos en CI**) OK.
 - Exportación de Linux y Windows y arranque headless del build de Linux: OK. Windows se exporta, pero no se ejecuta en la CI ni en esta pasada.
 - Correcciones de la revisión (PR #54): catálogos remapeados del build, etapa 1 y etapa 2 cargada, Carmenca tras la victoria, NPC en el centro del cuerpo, manta pendiente, descubrimientos sincronizados, HUD y combate, pausa y salto, guardado con respaldo. Evidencia en la [ficha de F3](F3-vertical-slice.md) §18.
 - Correcciones de la revisión jugada del 2026-11-24 (PRs #56–#60): radio y derrota de Carmenca, entrada/pausa/ratón, altura de los NPC en el anillo, respaldo `.bak` ante un principal corrupto, atuendo con pieza nula y pasos etiquetados en las comprobaciones de integración. Evidencia en la [ficha de F3](F3-vertical-slice.md) §19.
@@ -80,6 +82,7 @@ Observaciones:
 - Correcciones de la segunda revisión de aliados del 2026-12-04: separación por modo (1,05/0,95 al seguir; 1,3/1,1 en combate), nacimiento en los seis puestos, flanqueo por hueco, excepción de colisión con las tiendas y alerta chanca calculada con la distancia de aparición. `carmenca_flow_check` mide el temblor por fotograma y recupera CAMP+8: hueco mínimo 1,11 m, 0,00 m de recorrido y 0 reversos; `carmenca_alert_check` cubre al jugador a 50 m. Evidencia en la [ficha de F3](F3-vertical-slice.md) §24.
 - Correcciones de la tercera revisión del 2026-12-05: el temblor persistía con salidas agrupadas (hasta 5,16 m de recorrido y 287 reversos en 60 s) porque dos aliados cancelaban mutuamente su avance; al seguir ya no se cancela y la zona muerta baja a 0,05 m. La salida agrupada y el aliado atrasado tienen prueba propia (`test_allied_cluster`). El combate usa un suelo posicional de contacto y una salida forzada de la huella de las tiendas: el flujo pasa de 0,60–0,67 m a **0,83–0,85 m** de hueco mínimo y no registra estancias dentro de tiendas en combate (≤2 fotogramas de tránsito). La oleada calcula una guardia de 60 m desde el campamento: a 120 m vuelve al estandarte (máx. 2,5 m del centro) en vez de perseguir al jugador. `carmenca_flow_check` (`CARMENCA_FLOW_OK pasos=23`, 39–46 s, 0,00 m de recorrido, 0 reversos y ≤2 fotogramas de tránsito, sin estancia dentro de tiendas) y `carmenca_alert_check` (`CARMENCA_ALERT_OK pasos=8`, fases de 50 y 120 m). Evidencia en la [ficha de F3](F3-vertical-slice.md) §25.
 - Correcciones de la cuarta revisión del 2026-12-05: `safe_margin = 0,02` en aliados y chancas, formación que conserva el rumbo en reposo, histéresis de guardia 60/55 m, puestos separados en el estandarte, `ALERT_RADIUS = 90` y comprobaciones de alerta que pueden fallar. La sonda de 48 salidas tenía **1 caso malo**; la sonda dirigida a ese caso pasa de **951 fotogramas / 1,51 m** a **0 fotogramas / 0,04 m**. El flujo sigue en `CARMENCA_FLOW_OK pasos=23` con 41,7 s y 0 estancias en tiendas. Evidencia en la [ficha de F3](F3-vertical-slice.md) §26.
+- Correcciones de la quinta revisión del 2026-12-05: la guardia fuerza `APPROACH` si `think` devuelve `IDLE` (caso 54/40 m), `ChancaPosts` resuelve los puestos contra las tiendas y la marcha usa un `STOP_DISTANCE` de 0,1 m; la oleada de 8 se prueba en juego (`min_gap 0,92 m`). La sonda de la costura entra en CI (`carmenca_seam_check`: 951 / 1,51 → 0 / 0,04). Evidencia en la [ficha de F3](F3-vertical-slice.md) §27.
 
 ## 4. Pasada humana
 
@@ -104,6 +107,9 @@ Lo que la slice **no** resuelve y pasa a F4, para que nadie lo confunda con un f
 | Perfiles | La escala de Bajo y Medio se revisa en F4 (§2). |
 | Guardado manual | El menú de pausa no guarda; el autoguardado es la cama. Decidir si entra en F4 o se implementa antes. |
 | Diálogo y ratón | El panel permite pulsar opciones, pero el puntero sigue capturado durante la conversación. Decidir en F4 si se muestra. |
+| Rumbo al retroceder | La formación sigue la vista, no la dirección de movimiento; al caminar de espaldas el jugador atraviesa los puestos. Preexistente; decidir en F4 si el rumbo debe seguir el movimiento. |
+| Moral chanca | La moral no baja (`ChancaWarrior.take_damage` no pasa `morale_loss`), así que la rama `FLEE` es inalcanzable. Decidir si la oleada huye o se retira la rama. |
+| Margen de costura | `safe_margin = 0,02` deja a los cuerpos ~2 cm sobre el terreno en algunos puntos; es deliberado para no engancharse y no se ha visto temblor. |
 | Pruebas que guardan | Las comprobaciones comparten la ranura automática de `user://test-saves`; deben ejecutarse en serie o recibir una raíz propia. |
 | Catálogo del build | La prueba cubre el árbol de origen; la carga de 11 diálogos y 31 POI del artefacto exportado se comprueba a mano en la pasada. |
 

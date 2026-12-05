@@ -141,6 +141,8 @@
 
 **Correcciones de la cuarta revisión (2026-12-05):** un aliado se atascaba en una costura de Terrain3D (951 fotogramas con velocidad cero, 1,51 m fuera de su puesto). `safe_margin = 0,02` en aliados y chancas elimina el caso: la sonda dirigida pasa de 951 fotogramas / 1,51 m a 0 / 0,04 m. La formación conserva el rumbo al mirar en reposo, la guardia chanca usa histéresis 60/55 m, cada chanca vuelve a un puesto separado del estandarte y `ALERT_RADIUS = 90` hace que la comprobación de los 120 m pueda fallar. La pasada humana y la firma siguen pendientes. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §26.
 
+**Correcciones de la quinta revisión (2026-12-05):** un chanca podía quedar en `IDLE` dentro de la guardia (jugador a 54 m, chanca a 40 m al otro lado, 94 m); la guardia ahora fuerza `APPROACH` y la fase 54/40 lo comprueba. Los puestos se resuelven contra las tiendas con `ChancaPosts` (la tienda del jefe empieza a 1,62 m del estandarte) y la marcha usa un `STOP_DISTANCE` de 0,1 m; se prueba con 2/4/6/8, incluida la oleada de 8 en juego (`min_gap 0,92 m`). La sonda de la costura entra en el repositorio y en CI (`carmenca_seam_check`: 951 / 1,51 → 0 / 0,04). El rumbo al caminar de espaldas y la moral que nunca baja quedan documentados como deuda. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §27.
+
 **Objetivo:** demostrar que el mundo se puede **habitar y jugar**, no solo recorrer.
 
 **Contenido mínimo:** la slice demuestra la **ciudad habitable y la defensa** (fases 1 y 2 de la campaña). El detalle, los criterios por tarea y el orden de recorte viven en la [ficha de F3](fases/F3-vertical-slice.md).

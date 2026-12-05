@@ -6,6 +6,22 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-05 — Quinta revisión: guardia, puestos y regresión de la costura
+
+**Decisión:** cerrar los huecos que dejó la cuarta revisión. Un chanca podía quedar en `IDLE` dentro de la guardia: con el jugador a 54 m y el chanca a 40 m al otro lado hay **94 m**, más que el radio de visión de 90, pero el jugador sigue dentro de la guardia. Ahora la guardia manda: si `think` devuelve `IDLE`, se fuerza `APPROACH`. Los puestos de 1,6–2,3 m caían dentro de la tienda del jefe (borde a **1,62 m** del estandarte); se mueven a `ChancaPosts`, que resuelve cada puesto contra las tiendas con separación de 0,9 m y margen de cuerpo + parada. La marcha al estandarte usa `STOP_DISTANCE = 0,1` (antes 1,15), para que el punto de parada sea el puesto y no 1,15 m antes.
+
+Alternativas consideradas: (a) subir `ALERT_RADIUS` a 125 m; cubre el máximo de 120 m, pero deja la regla en un número mágico y no expresa que la guardia es la que decide; (b) rotar solo los puestos afectados; podía amontonar los 8 en el sector libre y no resolvía el punto de parada; (c) bajar el radio de los puestos; el diámetro del cuerpo y la separación de 0,9 m no caben en el círculo libre de la tienda del jefe.
+
+| Cambio | Detalle |
+|---|---|
+| Guardia | Si `think` devuelve `IDLE` y el jugador está dentro de la guardia, se fuerza `APPROACH`. El comentario de `ALERT_RADIUS` y la ficha se corrigen: el máximo dentro de la guardia es 120 m, no 84. |
+| Puestos | `ChancaPosts.positions` resuelve 2/4/6/8 puestos contra las tiendas, con `GAP = 0,9` y `CLEARANCE = 0,67`. La prueba comprueba puestos y separación; la oleada de 8 se mide en juego (`min_gap 0,92 m`). |
+| Marcha | `ChancaPosts.STOP_DISTANCE = 0,1`: el chanca llega al puesto, en vez de parar 1,15 m antes. |
+| Regresión | `tests/carmenca_seam_check.gd` reproduce la secuencia de la costura con `safe_margin = 0,001` y `0,02` y entra en CI: 951 fotogramas / 1,51 m → 0 / 0,04 m. |
+| Deuda | El rumbo de la formación al caminar de espaldas y la moral que nunca baja (`FLEE` inalcanzable) quedan documentados en el acta §5 para F4. |
+
+**Consecuencias:** `CARMENCA_FLOW_OK pasos=23` en **41,9 s**, hueco mínimo **0,82 m**, **0,09 s** bajo 0,9 m, 0,00 m de recorrido, 0 reversos y 0 estancias en tiendas. `CARMENCA_ALERT_OK pasos=13`: 50 m, 4 de 4; 54/40 m, el chanca seleccionado pasa de 94 a **86,9 m** y no queda en `IDLE`; 120 m con 4, máx. 2,3 m del centro y `min_gap 1,58 m`; 120 m con 8, **8 chancas**, máx. 2,4 m y `min_gap 0,92 m`. `CARMENCA_SEAM_OK pasos=5`: 0,001 → 951 / 1,51; 0,02 → 0 / 0,04. Suite completa en verde (**186 métodos**), 0 fallos. Queda **no verificado** la pasada humana y la firma; el `min_gap` de 0,92 m de la oleada de 8 es ajustado y conviene mirarlo en juego.
+
 ## 2026-12-05 — Cuarta revisión: costura de Terrain3D, formación y guardia
 
 **Decisión:** corregir el aliado que se quedaba atascado en el terreno y cerrar los flecos de la revisión anterior. La sonda de 48 salidas agrupadas reprodujo **1 caso malo**: el `Aliado_5` pasaba **951 fotogramas** con velocidad cero y **1,51 m** fuera de su puesto, con la velocidad deseada intacta (`-2,673, 0, -0,380`) y tres contactos contra `RegionTerrain`. Con `safe_margin = 0,001` la cápsula no se movía; con 0,01 o más recuperaba el avance. Se fija **`safe_margin = 0,02`** en aliados y chancas: la recuperación saca la cápsula de la costura sin el salto vertical de 5 cm que aparece con 0,05. Además, la formación conserva el rumbo cuando el jugador está quieto, la guardia tiene histéresis 60/55 m, cada chanca vuelve a un puesto separado del estandarte y la comprobación de alerta de los 120 m pasa a poder fallar de verdad.
@@ -17,7 +33,7 @@ Alternativas consideradas: (a) subir `safe_margin` a 0,05; desatasca pero da un 
 | Terreno | `AlliedWarrior` y `ChancaWarrior` fijan `safe_margin = 0,02`. La sonda dirigida al caso malo pasa de **951 fotogramas / 1,51 m** a **0 fotogramas / 0,04 m**; el barrido de 48 salidas solo tenía ese caso malo. |
 | Formación | `AlliedFormation.stable_forward` conserva el rumbo en reposo y lo actualiza al moverse; `AlliedWarrior` lo reinicia en un teletransporte de más de 1 m. |
 | Guardia | `GUARD_HYSTERESIS = 5`: sale a 60 m y no vuelve a perseguir hasta 55 m. `post_position` reparte a cada chanca en un anillo de 1,6–2,3 m alrededor del estandarte. |
-| Alerta | `ALERT_RADIUS = 90` (cubre 60 + 24 = 84 m de la guardia y el anillo). A 120 m `think` devuelve `IDLE` y la rama de guardia lo pasa a `APPROACH`; la comprobación de `IDLE` deja de ser tautológica. |
+| Alerta | `ALERT_RADIUS = 90` cubre el anillo de aparición (60 + 24 = 84 m), **no toda la guardia**; la quinta revisión corrige el caso de `IDLE` dentro de la guardia (hasta 120 m). A 120 m `think` devuelve `IDLE` y la rama de guardia lo pasa a `APPROACH`; la comprobación de `IDLE` deja de ser tautológica. |
 | Pruebas | `test_allied_cluster` gana el rumbo estable; `test_carmenca_spawn` gana histéresis y puestos separados; `carmenca_alert_check` mide la separación mínima en el estandarte. `chanca_warrior.gd` y `carmenca_alert_check.gd` pasan `gdformat`. |
 | Recuento | **185 métodos en 68 archivos**, 33 recorridos. |
 
