@@ -33,10 +33,19 @@ const DEATH_SECONDS: float = 1.4
 ## estandarte en vez de perseguir al jugador por la región. Al volver el
 ## jugador, reanuda la persecución.
 const GUARD_RADIUS: float = 60.0
-## Radio de visión del combatiente. Cubre dos puntos opuestos de la guardia
-## (2 × 60 m = 120 m) más margen: si el jugador está dentro, el chanca lo ve
-## aunque esté en el borde contrario. La guardia es la que decide el objetivo.
-const ALERT_RADIUS: float = 140.0
+## Margen de histéresis al volver a entrar: sin él, un jugador que camina
+## alrededor de los 60 m hace que la oleada alterna entre perseguir y volver
+## en cada fotograma.
+const GUARD_HYSTERESIS: float = 5.0
+## Radio de visión del combatiente. Cubre la guardia más el anillo de
+## aparición (60 + 24 = 84 m) con margen: dentro de la guardia ve al jugador
+## aunque esté en el borde contrario. Fuera de la guardia la decisión la toma
+## [method guard_returns], no este radio.
+const ALERT_RADIUS: float = 90.0
+## Anillo de puestos alrededor del estandarte. Sin él, toda la oleada apunta
+## al mismo punto y los cuerpos, que no colisionan entre sí, se amontonan.
+const POST_RADIUS: float = 1.6
+const POST_SCALE_STEP: float = 0.35
 
 var player: PlayerFPS = null
 var combat: PlayerCombat = null
@@ -52,6 +61,9 @@ var _tents: Array[CampLayout.Tent] = []
 var _side_hint: int = 0
 var _anchor: Vector3 = Vector3.ZERO
 var _has_anchor: bool = false
+var _post: Vector3 = Vector3.ZERO
+var _has_post: bool = false
+var _outside_guard: bool = false
 
 
 func _ready() -> void:
@@ -60,6 +72,9 @@ func _ready() -> void:
 	collision_mask = 3
 	floor_snap_length = 0.35
 	floor_max_angle = deg_to_rad(50.0)
+	# Misma cápsula y mismo trimesh que los aliados: 2 cm de recuperación
+	# evitan que `move_and_slide` devuelva velocidad cero en una costura.
+	safe_margin = 0.02
 	_build_body()
 	character = CharacterState.new()
 	character.name = "CharacterState"
@@ -94,10 +109,22 @@ func set_director(value: EncounterDirector) -> void:
 
 
 ## Fija el punto al que vuelve la oleada cuando el jugador sale de la guardia:
-## el estandarte del campamento.
-func set_anchor(value: Vector3) -> void:
+## el estandarte del campamento. Cada chanca recibe además un puesto propio
+## en el anillo para no amontonarse en el centro.
+func set_anchor(value: Vector3, slot: int = 0, count: int = 1) -> void:
 	_anchor = value
 	_has_anchor = true
+	_outside_guard = false
+	_post = post_position(value, slot, count)
+	_has_post = true
+
+
+## Puesto de un chanca en el anillo del estandarte.
+static func post_position(anchor: Vector3, slot: int, count: int) -> Vector3:
+	var total: int = maxi(count, 1)
+	var angle: float = TAU * float(slot) / float(total)
+	var radius: float = POST_RADIUS + POST_SCALE_STEP * float(slot % 3)
+	return anchor + Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
 
 
 ## Declara las tiendas que debe rodear. `side_hint` desempata el lado estable.
@@ -116,10 +143,17 @@ func is_dead() -> bool:
 ## oleada que nace alrededor del campamento avanza aunque el jugador esté lejos,
 ## pero no cruza la región detrás de él.
 static func within_guard(player_position: Vector3, anchor: Vector3) -> bool:
-	var flat: float = (
-		Vector2(player_position.x - anchor.x, player_position.z - anchor.z).length()
-	)
+	var flat: float = Vector2(player_position.x - anchor.x, player_position.z - anchor.z).length()
 	return flat <= GUARD_RADIUS
+
+
+## ¿La oleada debe volver al estandarte? Usa histéresis: sale a 60 m y no
+## vuelve a perseguir hasta que el jugador entra a 55 m. Así una caminata
+## alrededor del borde no hace girar a toda la oleada en cada fotograma.
+static func guard_returns(player_position: Vector3, anchor: Vector3, was_outside: bool) -> bool:
+	var flat: float = Vector2(player_position.x - anchor.x, player_position.z - anchor.z).length()
+	var limit: float = GUARD_RADIUS - (GUARD_HYSTERESIS if was_outside else 0.0)
+	return flat > limit
 
 
 func get_health() -> float:
@@ -151,16 +185,13 @@ func _physics_process(delta: float) -> void:
 	# Fuera de la guardia la oleada vuelve al estandarte: no persigue al jugador
 	# por la región ni se queda en IDLE en el anillo. La moral manda: si está
 	# huyendo, sigue huyendo; el ancla no se ataca nunca.
-	if (
-		_has_anchor
-		and not within_guard(player.global_position, _anchor)
-		and intent != EnemyCombatant.Intent.FLEE
-		and not combatant.is_down()
-	):
-		_march_to_anchor()
-		_avoid_obstacles()
-		move_and_slide()
-		return
+	if _has_anchor:
+		_outside_guard = guard_returns(player.global_position, _anchor, _outside_guard)
+		if _outside_guard and intent != EnemyCombatant.Intent.FLEE and not combatant.is_down():
+			_march_to_anchor()
+			_avoid_obstacles()
+			move_and_slide()
+			return
 	match intent:
 		EnemyCombatant.Intent.APPROACH:
 			# Se acerca, pero se detiene antes de tocar al jugador.
@@ -191,9 +222,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-## Vuelve al estandarte sin atacar: el objetivo no es el jugador.
+## Vuelve a su puesto del estandarte sin atacar: el objetivo no es el jugador.
 func _march_to_anchor() -> void:
-	var to_anchor: Vector3 = _anchor - global_position
+	var target: Vector3 = _post if _has_post else _anchor
+	var to_anchor: Vector3 = target - global_position
 	to_anchor.y = 0.0
 	var distance: float = to_anchor.length()
 	if distance > STOP_DISTANCE:

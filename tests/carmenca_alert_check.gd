@@ -27,6 +27,9 @@ const FAR_GRACE_SECONDS: float = 10.0
 const MAX_CAMP_DISTANCE: float = 6.0
 ## Un chanca que persiguiera al jugador a 120 m quedaría muy por debajo.
 const MIN_PLAYER_DISTANCE: float = 60.0
+## Separación mínima entre dos chancas en el estandarte. El cuerpo mide 0,84 m
+## de diámetro; por debajo de 0,9 m se ven amontonados.
+const MIN_CAMP_GAP: float = 0.9
 
 
 ## Métricas de una fase. Clase con tipos fijos para no encadenar conversiones
@@ -38,6 +41,7 @@ class PhaseResult:
 	var moved_player: int = 0
 	var moved_camp: int = 0
 	var max_camp: float = INF
+	var min_gap: float = 0.0
 	var min_player: float = 0.0
 
 
@@ -56,15 +60,30 @@ func _run() -> void:
 		steps.report("CARMENCA_ALERT")
 		quit(1)
 		return
-	var near: PhaseResult = await _phase(manager, state, campaign, NEAR_DISTANCE, NEAR_GRACE_SECONDS)
+	var near: PhaseResult = await _phase(
+		manager, state, campaign, NEAR_DISTANCE, NEAR_GRACE_SECONDS
+	)
 	var far: PhaseResult = await _phase(manager, state, campaign, FAR_DISTANCE, FAR_GRACE_SECONDS)
 	steps.check("fase 50 m: batalla activa y chancas", near.ok)
-	steps.check("fase 50 m: ningún chanca espera en IDLE", near.idle == 0)
-	steps.check("fase 50 m: los chancas avanzan", near.moved_player > 0)
+	# La comprobación de IDLE a 50 m era tautológica: el jugador está a 50 m y
+	# el radio de visión es 90 m, así que `think` nunca devuelve IDLE. Lo que
+	# importa es que la oleada avance; se tolera un chanca bloqueado por una
+	# tienda en la ventana corta.
+	steps.check(
+		"fase 50 m: los chancas avanzan", near.enemies > 0 and near.moved_player >= near.enemies - 1
+	)
 	steps.check("fase 120 m: batalla activa y chancas", far.ok)
+	# A 120 m todos quedan fuera del radio de visión: `think` devuelve IDLE y
+	# solo la rama de guardia los devuelve a APPROACH. Esta comprobación sí
+	# puede fallar si la guardia se rompe.
 	steps.check("fase 120 m: ningún chanca espera en IDLE", far.idle == 0)
 	steps.check("fase 120 m: la oleada vuelve al campamento", far.max_camp <= MAX_CAMP_DISTANCE)
-	steps.check("fase 120 m: la oleada no persigue al jugador", far.min_player > MIN_PLAYER_DISTANCE)
+	steps.check(
+		"fase 120 m: la oleada no se amontona en el estandarte", far.min_gap >= MIN_CAMP_GAP
+	)
+	steps.check(
+		"fase 120 m: la oleada no persigue al jugador", far.min_player > MIN_PLAYER_DISTANCE
+	)
 	print(
 		"CARMENCA_ALERT fase=50 enemigos=",
 		near.enemies,
@@ -82,6 +101,7 @@ func _run() -> void:
 		" avanzan_camp=",
 		far.moved_camp,
 		" max_camp=%.1f" % far.max_camp,
+		" min_gap=%.2f" % far.min_gap,
 		" min_jugador=%.1f" % far.min_player
 	)
 	await process_frame
@@ -150,6 +170,7 @@ func _phase(
 	result.moved_player = moved_player
 	result.moved_camp = moved_camp
 	result.max_camp = _max_distance(after_camp)
+	result.min_gap = _min_pair_distance(after_camp)
 	result.min_player = _min_distance(after_player)
 	world.queue_free()
 	state.clear()
@@ -174,9 +195,10 @@ func _enemy_camp_distances() -> Dictionary:
 	for node: Node in get_nodes_in_group(&"chanca_warrior"):
 		var warrior: ChancaWarrior = node as ChancaWarrior
 		if warrior != null and not warrior.is_dead():
-			distances[warrior] = Vector2(
+			var offset: Vector2 = Vector2(
 				warrior.global_position.x - CAMP.x, warrior.global_position.z - CAMP.z
-			).length()
+			)
+			distances[warrior] = offset.length()
 	return distances
 
 
@@ -194,6 +216,26 @@ func _min_distance(distances: Dictionary) -> float:
 		var value: float = distances[warrior]
 		minimum = minf(minimum, value)
 	return minimum
+
+
+## Distancia mínima entre dos chancas del campamento. Se mide con las claves
+## del diccionario, que son los guerreros vivos.
+func _min_pair_distance(distances: Dictionary) -> float:
+	var warriors: Array = distances.keys()
+	var minimum: float = INF
+	for first: int in warriors.size():
+		for second: int in range(first + 1, warriors.size()):
+			var a: ChancaWarrior = warriors[first]
+			var b: ChancaWarrior = warriors[second]
+			var gap: float = (
+				Vector2(
+					a.global_position.x - b.global_position.x,
+					a.global_position.z - b.global_position.z
+				)
+				. length()
+			)
+			minimum = minf(minimum, gap)
+	return 0.0 if minimum == INF else minimum
 
 
 func _idle_enemy_count() -> int:

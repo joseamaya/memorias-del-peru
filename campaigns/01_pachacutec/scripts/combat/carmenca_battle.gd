@@ -183,8 +183,9 @@ func _spawn_enemy(slot: int, count: int) -> void:
 	_world.add_child(warrior)
 	warrior.setup(_world.get_player(), _combat(), point)
 	# La oleada asalta el campamento: el ancla es el estandarte y la guardia
-	# decide hasta dónde persigue. Fuera de 60 m, el chanca vuelve al campamento.
-	warrior.set_anchor(CAMP)
+	# decide hasta dónde persigue. Fuera de 60 m, el chanca vuelve al campamento
+	# a su puesto del anillo, no al mismo punto que toda la oleada.
+	warrior.set_anchor(CAMP, slot, count)
 	warrior.set_obstacles(_tents, slot)
 	warrior.set_director(_director)
 	warrior.tree_exited.connect(_forget_enemy.bind(warrior))
