@@ -15,8 +15,8 @@ const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_wo
 const CAMPAIGN: StringName = &"01_pachacutec"
 const SETTLE_FRAMES: int = 600
 const CAMP: Vector3 = Vector3(787.0, 0.0, 307.0)
-## Suficiente para que el lado opuesto quede fuera del radio de visión de 90 m
-## si el jugador está en el borde de la guardia; aquí debe perseguir.
+## Jugador a 50 m del campamento, dentro de la guardia: todos deben perseguir
+## aunque el chanca del lado opuesto esté a más de 60 m.
 const NEAR_DISTANCE: float = 50.0
 const NEAR_GRACE_SECONDS: float = 1.5
 ## Fuera de la guardia de 60 m: la oleada vuelve al estandarte.

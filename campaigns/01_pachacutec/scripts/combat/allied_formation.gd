@@ -19,7 +19,7 @@ const SLOT_DEPTH: float = 1.2
 ## Si el jugador se le echa encima, el aliado cede el paso en vez de bloquearlo.
 const PERSONAL_SPACE: float = 2.4
 const YIELD_SPEED: float = 3.2
-## Separación mínima entre dos aliados y empuje para recuperarla en combate.
+## Separación mínima en combate y empuje radial al seguir.
 const ALLY_GAP: float = 1.1
 const SEPARATION_PUSH: float = 1.0
 ## Empuje radial en combate. Con 1,0 el flujo medía huecos de 0,63–0,67 m
