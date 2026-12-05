@@ -22,6 +22,12 @@ const YIELD_SPEED: float = 3.2
 ## Separación mínima entre dos aliados y empuje para recuperarla en combate.
 const ALLY_GAP: float = 1.1
 const SEPARATION_PUSH: float = 1.0
+## Empuje radial en combate. Con 1,0 el flujo medía huecos de 0,63–0,67 m
+## (por debajo del contacto de 0,76 m) al cruzarse dos aliados que convergen en
+## el mismo chanca; con 1,6 el mínimo sube a 0,79 m y, con el suelo posicional
+## de `_resolve_contact`, el flujo queda en 0,83 m. Al seguir se mantiene 1,0:
+## un empuje mayor reabre el temblor de la salida agrupada.
+const COMBAT_PUSH: float = 1.6
 ## Radio en el que se empieza a rodear a un compañero para no bloquear su puesto.
 const ALLY_AVOID: float = 1.3
 const TANGENT_PUSH: float = 0.8
@@ -31,6 +37,12 @@ const TANGENT_PUSH: float = 0.8
 ## sigue por encima del contacto de dos cuerpos (2 × 0,38 m = 0,76 m).
 const FOLLOW_AVOID: float = 1.05
 const FOLLOW_GAP: float = 0.95
+## Radio de llegada al puesto. Debe quedar por debajo de la mitad del hueco
+## libre entre dos puestos ((SLOT_DEPTH - FOLLOW_AVOID) / 2 = 0,075 m): si dos
+## vecinos se dan por llegados antes de tiempo, pueden quedar dentro del radio
+## de separación y el que tiene que cruzar entre ellos se atasca. Con 0,4 m el
+## aliado recorría metros sin avanzar y cambiaba de sentido en cada fotograma.
+const ARRIVE_RADIUS: float = 0.05
 ## Margen libre alrededor de una tienda para un puesto de espera.
 const SPOT_MARGIN: float = 0.5
 ## Separación mínima entre dos puestos de la formación resuelta.
@@ -200,12 +212,15 @@ static func follow_velocity(
 		# del espacio personal empujaría hacia fuera de la tienda y lo dejaría
 		# clavado en el borde.
 		return to_spot.normalized() * SPEED if to_spot.length_squared() > 0.0001 else Vector3.ZERO
+	# El margen del espacio personal se queda corto a propósito: con 0,25 m, un
+	# aliado que pasa a 2,7 m del jugador podía entrar y salir de la órbita con
+	# cada empuje de la separación y alternaba de sentido junto a una tienda.
 	if (
 		distance < PERSONAL_SPACE
-		or _crosses_personal_space(ally_position, spot, player_position, PERSONAL_SPACE + 0.25)
+		or _crosses_personal_space(ally_position, spot, player_position, PERSONAL_SPACE + 0.1)
 	):
 		return _orbit_velocity(player_position, to_ally, to_spot, forward, spot_radius, slot, tents)
-	if to_spot.length() <= 0.4:
+	if to_spot.length() <= ARRIVE_RADIUS:
 		return Vector3.ZERO
 	return to_spot.normalized() * SPEED
 
@@ -273,9 +288,11 @@ static func _orbit_velocity(
 ##
 ## En combate cancela la componente que acerca a otro aliado, añade un empuje
 ## radial y rodea al compañero para no quedarse clavado detrás de él. Al seguir
-## usa un radio menor que la separación entre puestos: si el radio de combate
+## usa un radio menor que la separación entre puestos (si el radio de combate
 ## actúa sobre la formación de espera, el aliado que debe cruzar una fila queda
-## atrapado entre sus compañeros y cambia de sentido en cada fotograma.
+## atrapado) y NO cancela el avance: si dos vecinos se cancelan mutuamente, el
+## que tiene que pasar entre ellos se queda quieto o alterna de sentido; el
+## empuje radial y el tangencial bastan para que no se solapen.
 static func separate_velocity(
 	desired: Vector3,
 	origin: Vector3,
@@ -300,7 +317,7 @@ static func separate_velocity(
 		else:
 			direction = _slot_direction(slot)
 		var closing: float = result.dot(-direction)
-		if closing > 0.0:
+		if closing > 0.0 and not following:
 			result += direction * closing
 		if distance < gap:
 			# En combate, frena el avance mientras está demasiado cerca: si no,
@@ -327,7 +344,7 @@ static func separate_velocity(
 				var weight: float = 1.0 - distance / avoid
 				var fallback: float = 1.0 if posmod(slot, 2) == 0 else -1.0
 				tangent_push += perpendicular * fallback * weight
-	result += radial_push * SPEED * SEPARATION_PUSH
+	result += radial_push * SPEED * (SEPARATION_PUSH if following else COMBAT_PUSH)
 	result += tangent_push * SPEED * TANGENT_PUSH
 	return result.limit_length(SPEED)
 

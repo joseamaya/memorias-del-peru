@@ -305,27 +305,19 @@ func _step_follow(
 		var velocity: Vector3 = AlliedFormation.follow_velocity(
 			positions[slot], player, forward, slot, tents
 		)
-		var near_tent: bool = _near_tent(positions[slot], tents)
-		if not near_tent:
+		var inside_tent: bool = CampAvoidance.inside_any(positions[slot], tents, 0.0)
+		if not inside_tent:
 			velocity = AlliedFormation.separate_velocity(
 				velocity, positions[slot], _others(positions, slot), slot, true
 			)
 		velocity = CampAvoidance.steer(
 			velocity, positions[slot], tents, AlliedWarrior.BODY_RADIUS, slot
 		)
-		if not near_tent:
+		if not inside_tent:
 			velocity = AlliedFormation.separate_velocity(
 				velocity, positions[slot], _others(positions, slot), slot, true
 			)
 		positions[slot] += velocity * STEP
-
-
-func _near_tent(position: Vector3, tents: Array[CampLayout.Tent]) -> bool:
-	var margin: float = AlliedWarrior.BODY_RADIUS + AlliedFormation.SPOT_MARGIN
-	for tent: CampLayout.Tent in tents:
-		if _flat_distance(position, tent.center) < tent.radius + margin:
-			return true
-	return false
 
 
 func _advance_allies(

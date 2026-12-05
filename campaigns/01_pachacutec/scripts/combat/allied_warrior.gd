@@ -73,16 +73,7 @@ func _physics_process(delta: float) -> void:
 	_avoid_obstacles()
 	_separate_from_allies(following)
 	move_and_slide()
-
-
-## ¿El aliado está lo bastante cerca de una tienda como para que la separación
-## lo deje clavado en el borde? Al seguir, la formación ya evita las huellas;
-## empujar contra el borde solo añade un ciclo de separar y rodear.
-func _near_tent(margin: float) -> bool:
-	for tent: CampLayout.Tent in _tents:
-		if CampAvoidance.flat_distance(global_position, tent.center) < tent.radius + margin:
-			return true
-	return false
+	_resolve_contact()
 
 
 ## Rodea las tiendas sin cambiar la velocidad vertical que aplica la gravedad.
@@ -132,9 +123,11 @@ func _follow_player() -> void:
 ## Al seguir usa el radio corto de [AlliedFormation.FOLLOW_AVOID]; en combate,
 ## el radio amplio, porque todos convergen en el mismo chanca. Si el aliado está
 ## dentro de una tienda, primero tiene que salir: la separación lo empujaría
-## contra el borde y lo dejaría clavado.
+## contra el borde y lo dejaría clavado. Fuera de la huella sí se aplica: omitir
+## la separación en todo el margen (radio + 0,88 m) dejaba a dos aliados rodear
+## el mismo cono y solaparse en la salida agrupada junto a la tienda 7.
 func _separate_from_allies(following: bool) -> void:
-	if following and _near_tent(BODY_RADIUS + AlliedFormation.SPOT_MARGIN):
+	if following and CampAvoidance.inside_any(global_position, _tents, 0.0):
 		return
 	var others: Array[Vector3] = []
 	for node: Node in get_tree().get_nodes_in_group(&"allied_warrior"):
@@ -149,6 +142,34 @@ func _separate_from_allies(following: bool) -> void:
 	)
 	velocity.x = adjusted.x
 	velocity.z = adjusted.z
+
+
+## Corrige el solape residual entre dos cuerpos.
+##
+## La separación es una fuerza suave; con seis aliados convergiendo en el mismo
+## chanca, dos podían cruzarse por 0,60 m, por debajo del contacto real
+## (2 × BODY_RADIUS = 0,76 m). Es el último recurso: un desplazamiento pequeño
+## después de move_and_slide, sin cambiar la velocidad ni la lógica de combate.
+## El margen de 8 cm absorbe el cierre de un fotograma antes del siguiente.
+func _resolve_contact() -> void:
+	var correction: Vector3 = Vector3.ZERO
+	var contact: float = BODY_RADIUS * 2.0 + 0.08
+	for node: Node in get_tree().get_nodes_in_group(&"allied_warrior"):
+		var ally: AlliedWarrior = node as AlliedWarrior
+		if ally == null or ally == self:
+			continue
+		var away: Vector3 = global_position - ally.global_position
+		away.y = 0.0
+		var distance: float = away.length()
+		if distance >= contact:
+			continue
+		var direction: Vector3 = Vector3.RIGHT if posmod(_slot, 2) == 0 else Vector3.LEFT
+		if distance > 0.001:
+			direction = away / distance
+		correction += direction * ((contact - distance) * 0.5)
+	if correction.length_squared() <= 0.0001:
+		return
+	global_position += correction.limit_length(0.25)
 
 
 func _nearest_enemy() -> ChancaWarrior:
