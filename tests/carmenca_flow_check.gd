@@ -161,7 +161,9 @@ func _run() -> void:
 				idle_found = true
 		# Solo se mide la separación mientras hay enemigos vivos: entre oleadas
 		# los aliados siguen al jugador y cruzan cerca de las tiendas, y eso no
-		# es apilamiento de combate. La quietud se mide aparte, al final.
+		# es apilamiento de combate. La quietud se mide aparte, al final. Se
+		# muestrea por fotograma de física: a 0,1 s un cruce de 0,58 m podía
+		# caer entre dos muestras.
 		var gap_now: int = Time.get_ticks_msec()
 		var gap_delta: float = float(gap_now - last_gap_ms) / 1000.0
 		last_gap_ms = gap_now
@@ -183,7 +185,7 @@ func _run() -> void:
 		if battle.get_state() == CarmencaBattle.State.STANDARD:
 			cleared = true
 			break
-		await create_timer(0.1).timeout
+		await physics_frame
 	var elapsed: float = float(Time.get_ticks_msec() - started_ms) / 1000.0
 	steps.check("tres oleadas cerradas", cleared)
 	steps.check("oleada 1 con dos chancas", seen[1] == WAVE_SIZES[0])
