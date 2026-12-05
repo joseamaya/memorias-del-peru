@@ -96,6 +96,39 @@ func test_chanca_guard_is_the_camp_not_the_player() -> bool:
 	return ok and not ChancaWarrior.within_guard(edge_outside, anchor)
 
 
+func test_chanca_guard_has_hysteresis() -> bool:
+	# Salir a 60 m y volver a 55: un jugador que camina alrededor del borde no
+	# debe hacer alternar a la oleada entre perseguir y volver cada fotograma.
+	var anchor: Vector3 = CarmencaBattle.CAMP
+	var just_out: Vector3 = anchor + Vector3(ChancaWarrior.GUARD_RADIUS + 0.01, 0.0, 0.0)
+	var in_band: Vector3 = (
+		anchor
+		+ Vector3(ChancaWarrior.GUARD_RADIUS - ChancaWarrior.GUARD_HYSTERESIS + 1.0, 0.0, 0.0)
+	)
+	var back_in: Vector3 = (
+		anchor
+		+ Vector3(ChancaWarrior.GUARD_RADIUS - ChancaWarrior.GUARD_HYSTERESIS - 0.01, 0.0, 0.0)
+	)
+	var ok: bool = ChancaWarrior.guard_returns(just_out, anchor, false)
+	ok = ok and ChancaWarrior.guard_returns(in_band, anchor, true)
+	ok = ok and not ChancaWarrior.guard_returns(back_in, anchor, true)
+	return ok and not ChancaWarrior.guard_returns(in_band, anchor, false)
+
+
+func test_chanca_posts_are_separated() -> bool:
+	# Los chancas no colisionan entre sí: sin puestos propios se apilan en el
+	# estandarte. El anillo debe dejar al menos el diámetro del cuerpo.
+	for count: int in [2, 4, 6, 8]:
+		var posts: Array[Vector3] = []
+		for slot: int in count:
+			posts.append(ChancaWarrior.post_position(CarmencaBattle.CAMP, slot, count))
+		for first: int in posts.size():
+			for second: int in range(first + 1, posts.size()):
+				if _flat_distance(posts[first], posts[second]) < 0.9:
+					return false
+	return true
+
+
 func _tents() -> Array[CampLayout.Tent]:
 	return CampLayout.tents(CarmencaBattle.CAMP)
 

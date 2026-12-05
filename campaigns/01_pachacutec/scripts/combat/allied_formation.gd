@@ -225,6 +225,29 @@ static func follow_velocity(
 	return to_spot.normalized() * SPEED
 
 
+## Rumbo estable de la formación.
+##
+## La mirada cambia con el ratón. Si la formación la sigue siempre, los aliados
+## orbitan alrededor del jugador cada vez que mira. Al moverse se usa la mirada
+## actual; al quedarse quieto se conserva el último rumbo.
+static func stable_forward(
+	view_forward: Vector3,
+	player_velocity: Vector3,
+	previous: Vector3,
+	move_threshold: float = 0.2,
+) -> Vector3:
+	var view: Vector3 = Vector3(view_forward.x, 0.0, view_forward.z)
+	if view.length_squared() < 0.0001:
+		view = Vector3.FORWARD
+	var movement: Vector3 = Vector3(player_velocity.x, 0.0, player_velocity.z)
+	if movement.length() > move_threshold:
+		return view.normalized()
+	var kept: Vector3 = Vector3(previous.x, 0.0, previous.z)
+	if kept.length_squared() < 0.0001:
+		return view.normalized()
+	return kept.normalized()
+
+
 ## ¿El segmento aliado → hueco pasa demasiado cerca del jugador?
 static func _crosses_personal_space(
 	ally_position: Vector3, spot: Vector3, player_position: Vector3, radius: float

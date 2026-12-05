@@ -6,6 +6,23 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-05 — Cuarta revisión: costura de Terrain3D, formación y guardia
+
+**Decisión:** corregir el aliado que se quedaba atascado en el terreno y cerrar los flecos de la revisión anterior. La sonda de 48 salidas agrupadas reprodujo **1 caso malo**: el `Aliado_5` pasaba **951 fotogramas** con velocidad cero y **1,51 m** fuera de su puesto, con la velocidad deseada intacta (`-2,673, 0, -0,380`) y tres contactos contra `RegionTerrain`. Con `safe_margin = 0,001` la cápsula no se movía; con 0,01 o más recuperaba el avance. Se fija **`safe_margin = 0,02`** en aliados y chancas: la recuperación saca la cápsula de la costura sin el salto vertical de 5 cm que aparece con 0,05. Además, la formación conserva el rumbo cuando el jugador está quieto, la guardia tiene histéresis 60/55 m, cada chanca vuelve a un puesto separado del estandarte y la comprobación de alerta de los 120 m pasa a poder fallar de verdad.
+
+Alternativas consideradas: (a) subir `safe_margin` a 0,05; desatasca pero da un salto visible de 5 cm, y 0,02 ya resuelve; (b) cambiar `floor_max_angle` a 60/70 o `floor_stop_on_slope = false`; la velocidad seguía en cero; (c) mover al aliado con una corrección posicional o un empujón vertical; funcionaba a medias y añadía saltos; (d) dejar la formación atada a la mirada; se descartó porque los seis orbitaban con cada giro de cámara.
+
+| Cambio | Detalle |
+|---|---|
+| Terreno | `AlliedWarrior` y `ChancaWarrior` fijan `safe_margin = 0,02`. La sonda dirigida al caso malo pasa de **951 fotogramas / 1,51 m** a **0 fotogramas / 0,04 m**; el barrido de 48 salidas solo tenía ese caso malo. |
+| Formación | `AlliedFormation.stable_forward` conserva el rumbo en reposo y lo actualiza al moverse; `AlliedWarrior` lo reinicia en un teletransporte de más de 1 m. |
+| Guardia | `GUARD_HYSTERESIS = 5`: sale a 60 m y no vuelve a perseguir hasta 55 m. `post_position` reparte a cada chanca en un anillo de 1,6–2,3 m alrededor del estandarte. |
+| Alerta | `ALERT_RADIUS = 90` (cubre 60 + 24 = 84 m de la guardia y el anillo). A 120 m `think` devuelve `IDLE` y la rama de guardia lo pasa a `APPROACH`; la comprobación de `IDLE` deja de ser tautológica. |
+| Pruebas | `test_allied_cluster` gana el rumbo estable; `test_carmenca_spawn` gana histéresis y puestos separados; `carmenca_alert_check` mide la separación mínima en el estandarte. `chanca_warrior.gd` y `carmenca_alert_check.gd` pasan `gdformat`. |
+| Recuento | **185 métodos en 68 archivos**, 33 recorridos. |
+
+**Consecuencias:** `CARMENCA_FLOW_OK pasos=23` en **41,7 s**, hueco mínimo **0,82 m**, **0,08 s** bajo 0,9 m, **0,00 m** de recorrido, **0 reversos** y **0 estancias en tiendas**. `CARMENCA_ALERT_OK pasos=8`: a 50 m, 4 de 4 avanzan; a 120 m, 0 en `IDLE`, 4 vuelven al estandarte (máx. **3,1 m** del centro), **min_gap 2,45 m** y **120,1 m** del jugador. Suite completa en verde, 0 fallos. Queda **no verificado** la pasada humana de 30–45 min y la firma; el bot con ventana ya pasa ratón y controles tras diálogos, pausa y «Continuar» (`76/0`).
+
 ## 2026-12-05 — Tercera revisión: salida agrupada y guardia chanca
 
 **Decisión:** cerrar el temblor que seguía apareciendo cuando los aliados parten agrupados tras un combate. La segunda revisión solo había bajado el radio de separación; la causa completa era que `separate_velocity` cancelaba la componente de avance de **los dos** aliados cuando se acercaban. Ninguno cedía y el que tenía que cruzar entre ellos alternaba de sentido. Se deja de cancelar al seguir (en combate se mantiene), la zona muerta de llegada baja de 0,4 a 0,05 m y el combate gana un suelo posicional de contacto. La oleada chanca deja de calcular un radio que crece con la distancia al jugador: pasa a ser una **guardia de 60 m** alrededor del campamento y vuelve al estandarte cuando el jugador sale de ella.
