@@ -137,6 +137,8 @@
 
 **Correcciones de la segunda revisión de aliados (2026-12-04):** el temblor al seguir seguía apareciendo con el jugador quieto entre oleadas. La separación de combate (1,3 m) actuaba sobre la formación de espera (1,2 m entre filas) y dejaba al aliado atrapado. Se separa por modo (1,05/0,95 al seguir, 1,3/1,1 en combate), los aliados nacen en sus puestos, flanquean al chanca y pueden salir de una tienda si un empuje los mete dentro. Los chancas de oleada calculan su alerta con la distancia real de aparición. `carmenca_flow_check` mide ahora el temblor por fotograma y recupera CAMP+8; `carmenca_alert_check` cubre al jugador a 50 m. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §24 y en la [bitácora](bitacora.md).
 
+**Correcciones de la tercera revisión de aliados y chancas (2026-12-05):** la segunda revisión no cerró el temblor cuando los aliados parten agrupados tras un combate. La causa completa era la cancelación mutua del avance al seguir; se deja de cancelar, la zona muerta de llegada baja a 0,05 m y el combate gana un suelo posicional de contacto. La oleada deja de perseguir al jugador fuera de una guardia de 60 m del campamento: vuelve al estandarte. `carmenca_alert_check` cubre 50 y 120 m; `test_allied_cluster` cubre la salida agrupada y el aliado atrasado. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §25 y en la [bitácora](bitacora.md).
+
 **Objetivo:** demostrar que el mundo se puede **habitar y jugar**, no solo recorrer.
 
 **Contenido mínimo:** la slice demuestra la **ciudad habitable y la defensa** (fases 1 y 2 de la campaña). El detalle, los criterios por tarea y el orden de recorte viven en la [ficha de F3](fases/F3-vertical-slice.md).
