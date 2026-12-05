@@ -144,6 +144,7 @@ func _run() -> void:
 	var quiet_path: float = 0.0
 	var quiet_reversals: int = 0
 	var idle_found: bool = false
+	var inside_combat_frames: int = 0
 	var wave_since: Dictionary = {}
 	var last_gap_ms: int = Time.get_ticks_msec()
 	var deadline: float = float(Time.get_ticks_msec()) + MAX_SECONDS * 1000.0
@@ -171,6 +172,13 @@ func _run() -> void:
 			battle.get_state() == CarmencaBattle.State.WAVE and battle.get_enemy_count() > 0
 		)
 		if in_combat:
+			for node: Node in get_nodes_in_group(&"allied_warrior"):
+				var ally: AlliedWarrior = node as AlliedWarrior
+				if ally == null:
+					continue
+				var enemy: ChancaWarrior = ally._nearest_enemy()
+				if enemy != null and CampAvoidance.inside_any(ally.global_position, tents, 0.0):
+					inside_combat_frames += 1
 			var gap: float = _min_ally_gap()
 			combat_gap = minf(combat_gap, gap)
 			if gap < MIN_ALLY_GAP:
@@ -194,6 +202,7 @@ func _run() -> void:
 	steps.check("ningún chanca espera fuera de alcance", not idle_found)
 	steps.check("aliados separados en combate", combat_gap_low_max <= COMBAT_GAP_GRACE_SECONDS)
 	steps.check("aliados sin solaparse en combate", not combat_contact)
+	steps.check("aliados fuera de las tiendas en combate", inside_combat_frames == 0)
 	if cleared:
 		await create_timer(POST_BATTLE_SECONDS).timeout
 		var camp_stillness: Stillness = await _probe_stillness(STILL_SAMPLE_SECONDS, tents)
@@ -225,6 +234,7 @@ func _run() -> void:
 		" hueco_bajo=%.2fs" % combat_gap_low_max,
 		" recorrido_max=%.2f" % quiet_path,
 		" reversos_max=%d" % quiet_reversals,
+		" dentro_tiendas_combate=%d" % inside_combat_frames,
 		" oleadas=",
 		seen,
 		" enemigos=",

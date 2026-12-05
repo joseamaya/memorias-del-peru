@@ -74,6 +74,8 @@ func _physics_process(delta: float) -> void:
 	_separate_from_allies(following)
 	move_and_slide()
 	_resolve_contact()
+	if not following:
+		_resolve_tent_overlap()
 
 
 ## Rodea las tiendas sin cambiar la velocidad vertical que aplica la gravedad.
@@ -170,6 +172,26 @@ func _resolve_contact() -> void:
 	if correction.length_squared() <= 0.0001:
 		return
 	global_position += correction.limit_length(0.25)
+
+
+## Saca al aliado de la huella de una tienda.
+##
+## La evitación debería mantenerlo fuera, pero en combate la separación y el
+## empuje de contacto pueden meterlo. El cuerpo no colisiona con el cono
+## (excepción para poder salir), así que la corrección posicional es la última
+## garantía: el protocolo pide que los aliados no pisen las tiendas.
+func _resolve_tent_overlap() -> void:
+	for tent: CampLayout.Tent in _tents:
+		var away: Vector3 = global_position - tent.center
+		away.y = 0.0
+		var distance: float = away.length()
+		var limit: float = tent.radius + BODY_RADIUS
+		if distance >= limit:
+			continue
+		var direction: Vector3 = Vector3.FORWARD
+		if distance > 0.001:
+			direction = away / distance
+		global_position += direction * (limit - distance + 0.01)
 
 
 func _nearest_enemy() -> ChancaWarrior:
