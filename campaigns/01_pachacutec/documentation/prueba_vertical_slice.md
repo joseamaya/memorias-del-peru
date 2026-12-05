@@ -104,6 +104,7 @@ La pasada principal ya cubre varias. Estas son las que fallaron antes del PR #54
 | Escudo y carga | Equipar escudo, clic izquierdo y soltar; cargar un golpe y abrir el diario o pausar. | El bloqueo se levanta y la carga se cancela; al volver no queda activa. | `test_combat_input` |
 | Diálogo en pausa | Abrir un diálogo, pulsar `Esc` y probar `E` y `1–4`. | El menú manda: el diálogo no avanza ni fija banderas. | `test_dialogue_panel` |
 | Ratón al volver al título | `Esc → Volver al título`. | El título tiene puntero y se puede pulsar con el ratón. | Pasada humana; el modo de ratón no se observa en headless |
+| Ratón y controles tras diálogo, pausa y «Continuar» | Cerrar un diálogo, `Esc` para pausar y continuar, y cargar desde «Continuar». | El puntero vuelve a capturarse, se puede mirar y mover, y no queda bloqueado; el diálogo no deja los controles retenidos. | Pasada humana con ventana; el bot headless no lo observa. El bot con ventana pasa 76/0 esperando a que se liberen los controles (`restore_seconds = 0,4 s`) |
 | Clic con el diario | Con el diario abierto, clic fuera del panel. | El puntero sigue visible y no se recaptura. | `test_mouse_capture_requires_focus` y pasada humana |
 | Aviso fantasma | Liberar o teletransportar el NPC enfocado y pulsar `E`. | El aviso «Hablar · …» desaparece; no hay error de instancia liberada. | `test_interaction_focus` |
 | Aturdimiento | Golpear a un chanca y observar su siguiente ataque. | No ataca antes de que termine la espera. | `test_combat` |

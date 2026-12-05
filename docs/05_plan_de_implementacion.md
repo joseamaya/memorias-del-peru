@@ -139,6 +139,8 @@
 
 **Correcciones de la tercera revisión de aliados y chancas (2026-12-05):** la segunda revisión no cerró el temblor cuando los aliados parten agrupados tras un combate. La causa completa era la cancelación mutua del avance al seguir; se deja de cancelar, la zona muerta de llegada baja a 0,05 m y el combate gana un suelo posicional de contacto. La oleada deja de perseguir al jugador fuera de una guardia de 60 m del campamento: vuelve al estandarte. `carmenca_alert_check` cubre 50 y 120 m; `test_allied_cluster` cubre la salida agrupada y el aliado atrasado. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §25 y en la [bitácora](bitacora.md).
 
+**Correcciones de la cuarta revisión (2026-12-05):** un aliado se atascaba en una costura de Terrain3D (951 fotogramas con velocidad cero, 1,51 m fuera de su puesto). `safe_margin = 0,02` en aliados y chancas elimina el caso: la sonda dirigida pasa de 951 fotogramas / 1,51 m a 0 / 0,04 m. La formación conserva el rumbo al mirar en reposo, la guardia chanca usa histéresis 60/55 m, cada chanca vuelve a un puesto separado del estandarte y `ALERT_RADIUS = 90` hace que la comprobación de los 120 m pueda fallar. La pasada humana y la firma siguen pendientes. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §26.
+
 **Objetivo:** demostrar que el mundo se puede **habitar y jugar**, no solo recorrer.
 
 **Contenido mínimo:** la slice demuestra la **ciudad habitable y la defensa** (fases 1 y 2 de la campaña). El detalle, los criterios por tarea y el orden de recorte viven en la [ficha de F3](fases/F3-vertical-slice.md).
