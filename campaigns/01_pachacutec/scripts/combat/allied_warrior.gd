@@ -23,6 +23,8 @@ var _mesh: MeshInstance3D = null
 var _cooldown: float = 0.0
 var _slot: int = 0
 var _tents: Array[CampLayout.Tent] = []
+var _formation_forward: Vector3 = Vector3.FORWARD
+var _last_player_position: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -30,6 +32,11 @@ func _ready() -> void:
 	collision_mask = 3
 	floor_snap_length = 0.35
 	floor_max_angle = deg_to_rad(50.0)
+	# La cápsula sobre el trimesh de Terrain3D se engancha en algunas costuras
+	# con el margen por defecto (1 mm): `move_and_slide` devuelve velocidad cero
+	# aunque el aliado quiera avanzar. Con 2 cm la recuperación lo despega sin
+	# un salto visible; con 5 cm ya se ve un salto vertical.
+	safe_margin = 0.02
 	_build_body()
 	_ignore_tent_collisions()
 	add_to_group(&"allied_warrior")
@@ -39,6 +46,9 @@ func setup(player_node: PlayerFPS, at: Vector3, slot: int = 0) -> void:
 	player = player_node
 	global_position = at
 	_slot = slot
+	if player_node != null:
+		_formation_forward = -player_node.global_transform.basis.z
+		_last_player_position = player_node.global_position
 
 
 ## Declara las tiendas que debe rodear.
@@ -112,9 +122,20 @@ func _engage(target: ChancaWarrior, _delta: float) -> void:
 
 
 func _follow_player() -> void:
-	var forward: Vector3 = -player.global_transform.basis.z
+	var view_forward: Vector3 = -player.global_transform.basis.z
+	# Un teletransporte (derrota, carga o prueba) reinicia el rumbo; si no, la
+	# formación se queda con el de la posición anterior.
+	var player_moved: float = CampAvoidance.flat_distance(
+		player.global_position, _last_player_position
+	)
+	if player_moved > 1.0:
+		_formation_forward = view_forward
+	_last_player_position = player.global_position
+	_formation_forward = AlliedFormation.stable_forward(
+		view_forward, player.velocity, _formation_forward
+	)
 	var desired: Vector3 = AlliedFormation.follow_velocity(
-		global_position, player.global_position, forward, _slot, _tents
+		global_position, player.global_position, _formation_forward, _slot, _tents
 	)
 	velocity.x = desired.x
 	velocity.z = desired.z

@@ -87,6 +87,20 @@ func test_following_ally_does_not_stay_behind_a_moving_player() -> bool:
 	return true
 
 
+func test_stable_forward_holds_on_idle_camera_turn() -> bool:
+	# Mirar alrededor no debe hacer orbitar a los aliados: en reposo se conserva
+	# el rumbo anterior, aunque la mirada gire 90°.
+	var kept: Vector3 = AlliedFormation.stable_forward(Vector3.RIGHT, Vector3.ZERO, Vector3.FORWARD)
+	return kept.dot(Vector3.FORWARD) > 0.99
+
+
+func test_stable_forward_follows_the_player_when_moving() -> bool:
+	var forward: Vector3 = AlliedFormation.stable_forward(
+		Vector3.RIGHT, Vector3(2.0, 0.0, 0.0), Vector3.FORWARD
+	)
+	return forward.dot(Vector3.RIGHT) > 0.99
+
+
 func _follow_stays_still(
 	positions: Array[Vector3],
 	player: Vector3,
