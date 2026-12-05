@@ -8,6 +8,8 @@
 
 **Actualización 0.14:** recuento real de la suite (178 pruebas en 67 archivos, 33 recorridos en CI), correcciones de la segunda revisión de aliados del 2026-12-04 (temblor al seguir, separación por modo, nacimiento en los puestos, flanqueo y alerta chanca por aparición) y nueva comprobación de la oleada con el jugador a 50 m. La pasada humana y la firma siguen pendientes.
 
+**Actualización 0.15 (2026-12-05):** tercera revisión de aliados y chancas. La segunda revisión no había cerrado el temblor: con los aliados agrupados tras un combate seguía apareciendo. La causa completa era la cancelación mutua del avance al seguir, no solo la zona muerta de 0,4 m. Se corrige la separación al seguir, se añade un suelo de contacto posicional en combate, se saca a los aliados de la huella de las tiendas cuando el empuje los mete dentro y la oleada pasa a ser una guardia de 60 m alrededor del campamento: fuera de ella vuelve al estandarte en vez de perseguir al jugador por la región. Suite: **181 pruebas en 68 archivos**, 33 recorridos. La pasada humana y la firma siguen pendientes.
+
 ## 1. Qué se entrega
 
 La slice jugable de las fases 1 y 2 de la campaña: la ciudad que se queda y el día de Carmenca.
@@ -63,7 +65,7 @@ Observaciones:
 
 ## 3. Pruebas automatizadas
 
-- Suite completa: **175 métodos `test_` en 67 archivos, 0 fallos** (`tests/run_tests.gd`).
+- Suite completa: **181 métodos `test_` en 68 archivos, 0 fallos** (`tests/run_tests.gd`).
 - Recorridos de integración de la slice en verde: `city_check`, `interiors_check`, `day_night_check`, `city_population_check`, `dialogue_check`, `mission_check`, `mission_stage2_check`, `side_activities_check`, `side_manta_load_check`, `mirador_check`, `defense_works_check`, `combat_check`, `carmenca_check`, `city_save_round_trip`, `region_player_check`, `region_walkthrough_check`, `poi_discovery_check`, `lantern_check`, `region_review_check`, `npc_lod_check`.
 - Salida de cada ejecución sin errores ni advertencias de `res://` (`tools/check_output.py`).
 - `gdlint` y `gdformat --check` limpios en los archivos nuevos; límites de GDScript e inventario de pruebas (**33 recorridos en CI**) OK.
@@ -74,6 +76,7 @@ Observaciones:
 - Verificación posterior al merge del PR #63: `carmenca_flow_check` en `main` cierra las tres oleadas en 46,3 s; `measure_battle` se repitió tres veces por perfil (Medio 70,8 / Bajo 68,6 FPS) y la captura de la oleada 3 quedó en `build/evidencia/batalla_carmenca_oleada3.png`.
 - Correcciones de la revisión de aliados y chancas del 2026-11-25: `AlliedFormation` resuelve los seis puestos contra las tiendas, la separación radial y tangencial evita el apilamiento, los chancas avanzan desde todo el anillo y el respaldo de aparición queda fuera de toda huella. `carmenca_flow_check` cierra las tres oleadas en 33,5–35,5 s con hueco mínimo de 0,98–1,05 m y los aliados quietos, separados y fuera de las tiendas a los 10 s. `measure_battle`: Medio 71,7 FPS y Bajo 67,8, 259–261 draw calls, 183,4/181,2 MB y peor fotograma 25,0 ms. Evidencia en la [ficha de F3](F3-vertical-slice.md) §23.
 - Correcciones de la segunda revisión de aliados del 2026-12-04: separación por modo (1,05/0,95 al seguir; 1,3/1,1 en combate), nacimiento en los seis puestos, flanqueo por hueco, excepción de colisión con las tiendas y alerta chanca calculada con la distancia de aparición. `carmenca_flow_check` mide el temblor por fotograma y recupera CAMP+8: hueco mínimo 1,11 m, 0,00 m de recorrido y 0 reversos; `carmenca_alert_check` cubre al jugador a 50 m. Evidencia en la [ficha de F3](F3-vertical-slice.md) §24.
+- Correcciones de la tercera revisión del 2026-12-05: el temblor persistía con salidas agrupadas (hasta 5,16 m de recorrido y 287 reversos en 60 s) porque dos aliados cancelaban mutuamente su avance; al seguir ya no se cancela y la zona muerta baja a 0,05 m. La salida agrupada y el aliado atrasado tienen prueba propia (`test_allied_cluster`). El combate usa un suelo posicional de contacto y una salida forzada de la huella de las tiendas: el flujo pasa de 0,60–0,67 m a **0,83–0,85 m** de hueco mínimo y no registra ningún aliado dentro de una tienda en combate. La oleada calcula una guardia de 60 m desde el campamento: a 120 m vuelve al estandarte (máx. 2,5 m del centro) en vez de perseguir al jugador. `carmenca_flow_check` (`CARMENCA_FLOW_OK pasos=23`, 39–46 s, 0,00 m de recorrido, 0 reversos y 0 aliados dentro de tiendas en combate) y `carmenca_alert_check` (`CARMENCA_ALERT_OK pasos=8`, fases de 50 y 120 m). Evidencia en la [ficha de F3](F3-vertical-slice.md) §25.
 
 ## 4. Pasada humana
 

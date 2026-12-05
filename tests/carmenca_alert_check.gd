@@ -1,18 +1,44 @@
 extends SceneTree
-## Comprueba que una oleada que nace alrededor del campamento avanza aunque el
-## jugador esté lejos. Antes, con el jugador a 50 m, los chancas del lado
-## opuesto quedaban a más de 60 m y esperaban en IDLE.
+## Comprueba que la oleada avanza dentro de la guardia del campamento y vuelve
+## al estandarte cuando el jugador se aleja.
 ##
-## No cierra las oleadas: solo mide el arranque del asalto. El flujo completo
+## La fase de 50 m reproduce el caso que dejaba quietos a los chancas del lado
+## opuesto: el jugador está dentro de la guardia y todos deben avanzar. La fase
+## de 120 m comprueba el fallo contrario: el radio ya no crece con la distancia
+## al jugador, así que la oleada no cruza la región detrás de él y se queda en
+## el campamento, sin quedar en IDLE en el anillo.
+##
+## No cierra las oleadas: solo mide el arranque y la guardia. El flujo completo
 ## vive en `carmenca_flow_check`.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const CAMPAIGN: StringName = &"01_pachacutec"
 const SETTLE_FRAMES: int = 600
 const CAMP: Vector3 = Vector3(787.0, 0.0, 307.0)
-## Suficiente para que el lado opuesto quede fuera del radio base de 60 m.
-const FAR_DISTANCE: float = 50.0
-const ALERT_GRACE_SECONDS: float = 1.5
+## Jugador a 50 m del campamento, dentro de la guardia: todos deben perseguir
+## aunque el chanca del lado opuesto esté a más de 60 m.
+const NEAR_DISTANCE: float = 50.0
+const NEAR_GRACE_SECONDS: float = 1.5
+## Fuera de la guardia de 60 m: la oleada vuelve al estandarte.
+const FAR_DISTANCE: float = 120.0
+## Tiempo de sobra para recorrer los 7,8–13 m del anillo a 2,4 m/s.
+const FAR_GRACE_SECONDS: float = 10.0
+## Los chancas deben llegar al estandarte, no quedarse a mitad de camino.
+const MAX_CAMP_DISTANCE: float = 6.0
+## Un chanca que persiguiera al jugador a 120 m quedaría muy por debajo.
+const MIN_PLAYER_DISTANCE: float = 60.0
+
+
+## Métricas de una fase. Clase con tipos fijos para no encadenar conversiones
+## desde `Dictionary` en cada comprobación.
+class PhaseResult:
+	var ok: bool = false
+	var enemies: int = 0
+	var idle: int = 0
+	var moved_player: int = 0
+	var moved_camp: int = 0
+	var max_camp: float = INF
+	var min_player: float = 0.0
 
 
 func _initialize() -> void:
@@ -30,85 +56,108 @@ func _run() -> void:
 		steps.report("CARMENCA_ALERT")
 		quit(1)
 		return
+	var near: PhaseResult = await _phase(manager, state, campaign, NEAR_DISTANCE, NEAR_GRACE_SECONDS)
+	var far: PhaseResult = await _phase(manager, state, campaign, FAR_DISTANCE, FAR_GRACE_SECONDS)
+	steps.check("fase 50 m: batalla activa y chancas", near.ok)
+	steps.check("fase 50 m: ningún chanca espera en IDLE", near.idle == 0)
+	steps.check("fase 50 m: los chancas avanzan", near.moved_player > 0)
+	steps.check("fase 120 m: batalla activa y chancas", far.ok)
+	steps.check("fase 120 m: ningún chanca espera en IDLE", far.idle == 0)
+	steps.check("fase 120 m: la oleada vuelve al campamento", far.max_camp <= MAX_CAMP_DISTANCE)
+	steps.check("fase 120 m: la oleada no persigue al jugador", far.min_player > MIN_PLAYER_DISTANCE)
+	print(
+		"CARMENCA_ALERT fase=50 enemigos=",
+		near.enemies,
+		" idle=",
+		near.idle,
+		" avanzan=",
+		near.moved_player,
+		" max_camp=%.1f" % near.max_camp
+	)
+	print(
+		"CARMENCA_ALERT fase=120 enemigos=",
+		far.enemies,
+		" idle=",
+		far.idle,
+		" avanzan_camp=",
+		far.moved_camp,
+		" max_camp=%.1f" % far.max_camp,
+		" min_jugador=%.1f" % far.min_player
+	)
+	await process_frame
+	await process_frame
+	var ok: bool = steps.is_ok()
+	steps.report("CARMENCA_ALERT")
+	quit(0 if ok else 1)
+
+
+## Monta el mundo, arranca la batalla con el jugador a `distance` del campamento
+## y devuelve las métricas de la ventana de gracia.
+func _phase(
+	manager: SaveManagerService,
+	state: WorldStateService,
+	campaign: CampaignStateService,
+	distance: float,
+	grace_seconds: float,
+) -> PhaseResult:
 	_clear_campaign(manager)
 	state.clear()
 	campaign.clear()
 	var world: RegionWorld = _spawn()
-	steps.check("mundo instanciado", world != null)
 	if world == null:
-		steps.report("CARMENCA_ALERT")
-		quit(1)
-		return
-	steps.check("mundo listo", await _wait_ready(world))
-	if not steps.is_ok():
-		world.queue_free()
-		await process_frame
-		steps.report("CARMENCA_ALERT")
-		quit(1)
-		return
+		return PhaseResult.new()
+	var ready: bool = await _wait_ready(world)
 	var session: CampaignSession = world.get_session()
 	var battle: CarmencaBattle = session.get_battle() if session != null else null
 	var player: PlayerFPS = world.get_player()
 	var region: CampaignRegion = world.get_region()
-	steps.check("batalla, jugador y región", battle != null and player != null and region != null)
-	if not steps.is_ok():
+	if not ready or battle == null or player == null or region == null:
 		world.queue_free()
 		await process_frame
-		steps.report("CARMENCA_ALERT")
-		quit(1)
-		return
-
-	# El jugador se aleja antes de que la oleada nazca: el caso que dejaba
-	# quietos a los chancas del lado opuesto.
-	var far: Vector3 = CAMP + Vector3(FAR_DISTANCE, 0.0, 0.0)
-	player.global_position = Vector3(far.x, region.height_at(far.x, far.z) + 0.3, far.z)
+		await process_frame
+		return PhaseResult.new()
+	var point: Vector3 = CAMP + Vector3(distance, 0.0, 0.0)
+	player.global_position = Vector3(point.x, region.height_at(point.x, point.z) + 0.3, point.z)
 	state.set_flag(&"m01_agua", 1)
 	state.set_flag(&"m01_lana", 1)
 	state.set_flag(&"m01_maiz", 1)
 	await _wait_seconds(0.2)
 	state.set_flag(&"m01_queda", 1)
 	await _wait_seconds(0.2)
-	steps.check("etapa 3", state.get_flag(&"m01_etapa") == 3)
 	battle.force_start()
-	steps.check("batalla activa", battle.is_active())
-	steps.check("hay chancas", battle.get_enemy_count() > 0)
-	if not steps.is_ok():
-		world.queue_free()
-		await process_frame
-		steps.report("CARMENCA_ALERT")
-		quit(1)
-		return
-
-	var before: Dictionary = _enemy_distances(player)
-	await _wait_seconds(ALERT_GRACE_SECONDS)
+	var before_player: Dictionary = _enemy_distances(player)
+	var before_camp: Dictionary = _enemy_camp_distances()
+	await _wait_seconds(grace_seconds)
 	var idle: int = _idle_enemy_count()
-	var after: Dictionary = _enemy_distances(player)
-	var moved: int = 0
-	for warrior: ChancaWarrior in after:
-		var previous_distance: float = before.get(warrior, INF)
-		var current_distance: float = after[warrior]
+	var after_player: Dictionary = _enemy_distances(player)
+	var after_camp: Dictionary = _enemy_camp_distances()
+	var moved_player: int = 0
+	for warrior: ChancaWarrior in after_player:
+		var previous_distance: float = before_player.get(warrior, INF)
+		var current_distance: float = after_player[warrior]
 		if previous_distance - current_distance > 0.2:
-			moved += 1
-	steps.check("ningún chanca espera en IDLE", idle == 0)
-	steps.check("los chancas avanzan", moved > 0)
-	print(
-		"CARMENCA_ALERT enemigos=",
-		battle.get_enemy_count(),
-		" idle=",
-		idle,
-		" avanzan=",
-		moved,
-		" distancia_jugador=%.1f" % FAR_DISTANCE
-	)
+			moved_player += 1
+	var moved_camp: int = 0
+	for warrior: ChancaWarrior in after_camp:
+		var previous_distance: float = before_camp.get(warrior, INF)
+		var current_distance: float = after_camp[warrior]
+		if previous_distance - current_distance > 0.2:
+			moved_camp += 1
+	var result: PhaseResult = PhaseResult.new()
+	result.ok = battle.is_active() and not after_player.is_empty()
+	result.enemies = after_player.size()
+	result.idle = idle
+	result.moved_player = moved_player
+	result.moved_camp = moved_camp
+	result.max_camp = _max_distance(after_camp)
+	result.min_player = _min_distance(after_player)
 	world.queue_free()
 	state.clear()
 	campaign.clear()
 	_clear_campaign(manager)
 	await process_frame
 	await process_frame
-	var ok: bool = steps.is_ok()
-	steps.report("CARMENCA_ALERT")
-	quit(0 if ok else 1)
+	return result
 
 
 func _enemy_distances(player: PlayerFPS) -> Dictionary:
@@ -118,6 +167,33 @@ func _enemy_distances(player: PlayerFPS) -> Dictionary:
 		if warrior != null and not warrior.is_dead():
 			distances[warrior] = warrior.global_position.distance_to(player.global_position)
 	return distances
+
+
+func _enemy_camp_distances() -> Dictionary:
+	var distances: Dictionary = {}
+	for node: Node in get_nodes_in_group(&"chanca_warrior"):
+		var warrior: ChancaWarrior = node as ChancaWarrior
+		if warrior != null and not warrior.is_dead():
+			distances[warrior] = Vector2(
+				warrior.global_position.x - CAMP.x, warrior.global_position.z - CAMP.z
+			).length()
+	return distances
+
+
+func _max_distance(distances: Dictionary) -> float:
+	var maximum: float = 0.0
+	for warrior: ChancaWarrior in distances:
+		var value: float = distances[warrior]
+		maximum = maxf(maximum, value)
+	return maximum
+
+
+func _min_distance(distances: Dictionary) -> float:
+	var minimum: float = INF
+	for warrior: ChancaWarrior in distances:
+		var value: float = distances[warrior]
+		minimum = minf(minimum, value)
+	return minimum
 
 
 func _idle_enemy_count() -> int:

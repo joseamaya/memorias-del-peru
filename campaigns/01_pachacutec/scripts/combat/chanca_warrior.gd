@@ -28,15 +28,15 @@ const STOP_DISTANCE: float = 1.15
 const BODY_COLOR: Color = Color(0.55, 0.30, 0.22)
 const HEAD_COLOR: Color = Color(0.72, 0.58, 0.38)
 const DEATH_SECONDS: float = 1.4
-## Asalto al campamento: ningún chanca espera quieto a que el jugador se acerque.
-## Cubre el peor caso del disparador: 24 m del anillo de aparición más 30 m del
-## radio de activación, con margen. Si el jugador huye, deja de perseguirlo.
-const ALERT_RADIUS: float = 60.0
-## Margen de persecución desde el punto de aparición. El radio se calcula al
-## nacer con la distancia real al jugador: así una oleada que aparece alrededor
-## del campamento avanza aunque el jugador esté lejos. Pasado ese margen, deja
-## de perseguirlo.
-const ASSAULT_MARGIN: float = 12.0
+## Radio de guardia alrededor del campamento. La oleada es un asalto al
+## campamento, no una cacería: fuera de este radio el chanca vuelve al
+## estandarte en vez de perseguir al jugador por la región. Al volver el
+## jugador, reanuda la persecución.
+const GUARD_RADIUS: float = 60.0
+## Radio de visión del combatiente. Cubre dos puntos opuestos de la guardia
+## (2 × 60 m = 120 m) más margen: si el jugador está dentro, el chanca lo ve
+## aunque esté en el borde contrario. La guardia es la que decide el objetivo.
+const ALERT_RADIUS: float = 140.0
 
 var player: PlayerFPS = null
 var combat: PlayerCombat = null
@@ -50,6 +50,8 @@ var _dead: bool = false
 var _death_elapsed: float = 0.0
 var _tents: Array[CampLayout.Tent] = []
 var _side_hint: int = 0
+var _anchor: Vector3 = Vector3.ZERO
+var _has_anchor: bool = false
 
 
 func _ready() -> void:
@@ -91,6 +93,13 @@ func set_director(value: EncounterDirector) -> void:
 		director.register(self)
 
 
+## Fija el punto al que vuelve la oleada cuando el jugador sale de la guardia:
+## el estandarte del campamento.
+func set_anchor(value: Vector3) -> void:
+	_anchor = value
+	_has_anchor = true
+
+
 ## Declara las tiendas que debe rodear. `side_hint` desempata el lado estable.
 func set_obstacles(tents: Array[CampLayout.Tent], side_hint: int = 0) -> void:
 	_tents = tents
@@ -101,17 +110,16 @@ func is_dead() -> bool:
 	return _dead
 
 
-## Radio de alerta de un chanca que nace en `spawn` con el jugador en `player`.
+## ¿El jugador sigue dentro del radio de guardia del campamento?
 ##
-## La oleada asalta el campamento: el radio base de 60 m se queda corto si el
-## jugador se aleja entre oleadas y el chanca nace en el lado opuesto. El margen
-## se mide desde la aparición, no desde el centro, para cubrir cualquier
-## distancia sin convertirlo en una persecución infinita.
-static func alert_radius_for(spawn_position: Vector3, player_position: Vector3) -> float:
+## La oleada no persigue fuera de ese radio: vuelve al estandarte. Así una
+## oleada que nace alrededor del campamento avanza aunque el jugador esté lejos,
+## pero no cruza la región detrás de él.
+static func within_guard(player_position: Vector3, anchor: Vector3) -> bool:
 	var flat: float = (
-		Vector2(spawn_position.x - player_position.x, spawn_position.z - player_position.z).length()
+		Vector2(player_position.x - anchor.x, player_position.z - anchor.z).length()
 	)
-	return maxf(ALERT_RADIUS, flat + ASSAULT_MARGIN)
+	return flat <= GUARD_RADIUS
 
 
 func get_health() -> float:
@@ -140,6 +148,19 @@ func _physics_process(delta: float) -> void:
 	var distance: float = to_target.length()
 	var direction: Vector3 = to_target.normalized() if distance > 0.01 else Vector3.FORWARD
 	var intent: int = combatant.think(delta, distance, true)
+	# Fuera de la guardia la oleada vuelve al estandarte: no persigue al jugador
+	# por la región ni se queda en IDLE en el anillo. La moral manda: si está
+	# huyendo, sigue huyendo; el ancla no se ataca nunca.
+	if (
+		_has_anchor
+		and not within_guard(player.global_position, _anchor)
+		and intent != EnemyCombatant.Intent.FLEE
+		and not combatant.is_down()
+	):
+		_march_to_anchor()
+		_avoid_obstacles()
+		move_and_slide()
+		return
 	match intent:
 		EnemyCombatant.Intent.APPROACH:
 			# Se acerca, pero se detiene antes de tocar al jugador.
@@ -168,6 +189,23 @@ func _physics_process(delta: float) -> void:
 			velocity.z = 0.0
 	_avoid_obstacles()
 	move_and_slide()
+
+
+## Vuelve al estandarte sin atacar: el objetivo no es el jugador.
+func _march_to_anchor() -> void:
+	var to_anchor: Vector3 = _anchor - global_position
+	to_anchor.y = 0.0
+	var distance: float = to_anchor.length()
+	if distance > STOP_DISTANCE:
+		var direction: Vector3 = to_anchor / distance
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	else:
+		velocity.x = 0.0
+		velocity.z = 0.0
+	if distance > 0.01:
+		_face(to_anchor)
+	combatant.intent = EnemyCombatant.Intent.APPROACH
 
 
 ## Rodea las tiendas sin cambiar la velocidad vertical que aplica la gravedad.

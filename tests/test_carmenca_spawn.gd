@@ -1,7 +1,9 @@
 extends RefCounted
 ## Comprueba el anillo de aparición de Carmenca: ningún chanca nace sobre el
 ## jugador, sobre una tienda o dentro de una. El hueco que cae sobre el jugador
-## se refleja al otro lado del campamento.
+## se refleja al otro lado del campamento. También comprueba la guardia: la
+## oleada persigue dentro de 60 m del campamento y fuera vuelve al estandarte,
+## en vez de calcular un radio que crece con la distancia al jugador.
 ##
 ## Antes la rama del reflejo no se ejecutaba en ninguna prueba: con el jugador a
 ## 20 m y un radio máximo de 13 m, la distancia mínima era 7 m y la condición
@@ -79,31 +81,19 @@ func test_fallback_never_returns_a_point_inside_a_tent() -> bool:
 	return CampAvoidance.is_clear(point, tents, 0.0)
 
 
-func test_wave_enemies_alert_covers_any_player_distance() -> bool:
-	# La oleada nace alrededor del campamento. Si el jugador se alejó entre
-	# oleadas, el radio base de 60 m no cubre el lado opuesto: el chanca se
-	# queda en IDLE. El radio se calcula con la distancia real de aparición.
-	var tents: Array[CampLayout.Tent] = _tents()
-	var combatant: EnemyCombatant = EnemyCombatant.new()
-	for distance: float in [0.0, 30.0, 50.0, 80.0, 120.0]:
-		for angle_index: int in 8:
-			var angle: float = TAU * float(angle_index) / 8.0
-			var player: Vector3 = (
-				CarmencaBattle.CAMP + Vector3(cos(angle), 0.0, sin(angle)) * distance
-			)
-			for count: int in [2, 4, 6, 8]:
-				for slot: int in count:
-					var point: Vector3 = _slot(slot, count, player, tents)
-					var gap: float = _flat_distance(point, player)
-					combatant.alert_radius = ChancaWarrior.alert_radius_for(point, player)
-					if gap > combatant.alert_radius:
-						combatant.free()
-						return false
-					if combatant.think(0.016, gap, true) == EnemyCombatant.Intent.IDLE:
-						combatant.free()
-						return false
-	combatant.free()
-	return true
+func test_chanca_guard_is_the_camp_not_the_player() -> bool:
+	# La oleada persigue dentro de la guardia y vuelve al estandarte fuera de
+	# ella. Antes el radio se calculaba con la distancia al jugador y crecía sin
+	# tope: con el jugador a 120 m los chancas cruzaban la región detrás de él.
+	var anchor: Vector3 = CarmencaBattle.CAMP
+	var inside: Vector3 = anchor + Vector3(50.0, 0.0, 0.0)
+	var outside: Vector3 = anchor + Vector3(120.0, 0.0, 0.0)
+	var edge_inside: Vector3 = anchor + Vector3(ChancaWarrior.GUARD_RADIUS - 0.01, 0.0, 0.0)
+	var edge_outside: Vector3 = anchor + Vector3(ChancaWarrior.GUARD_RADIUS + 0.01, 0.0, 0.0)
+	var ok: bool = ChancaWarrior.within_guard(inside, anchor)
+	ok = ok and not ChancaWarrior.within_guard(outside, anchor)
+	ok = ok and ChancaWarrior.within_guard(edge_inside, anchor)
+	return ok and not ChancaWarrior.within_guard(edge_outside, anchor)
 
 
 func _tents() -> Array[CampLayout.Tent]:

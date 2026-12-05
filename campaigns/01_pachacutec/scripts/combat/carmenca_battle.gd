@@ -182,9 +182,9 @@ func _spawn_enemy(slot: int, count: int) -> void:
 	warrior.name = "Chanca_%d_%d" % [_wave, slot]
 	_world.add_child(warrior)
 	warrior.setup(_world.get_player(), _combat(), point)
-	# La oleada asalta el campamento: el radio se ajusta a la distancia real de
-	# aparición para que ningún hueco del lado opuesto se quede en IDLE.
-	warrior.combatant.alert_radius = ChancaWarrior.alert_radius_for(point, origin)
+	# La oleada asalta el campamento: el ancla es el estandarte y la guardia
+	# decide hasta dónde persigue. Fuera de 60 m, el chanca vuelve al campamento.
+	warrior.set_anchor(CAMP)
 	warrior.set_obstacles(_tents, slot)
 	warrior.set_director(_director)
 	warrior.tree_exited.connect(_forget_enemy.bind(warrior))

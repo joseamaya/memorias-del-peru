@@ -6,7 +6,26 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-05 — Tercera revisión: salida agrupada y guardia chanca
+
+**Decisión:** cerrar el temblor que seguía apareciendo cuando los aliados parten agrupados tras un combate. La segunda revisión solo había bajado el radio de separación; la causa completa era que `separate_velocity` cancelaba la componente de avance de **los dos** aliados cuando se acercaban. Ninguno cedía y el que tenía que cruzar entre ellos alternaba de sentido. Se deja de cancelar al seguir (en combate se mantiene), la zona muerta de llegada baja de 0,4 a 0,05 m y el combate gana un suelo posicional de contacto. La oleada chanca deja de calcular un radio que crece con la distancia al jugador: pasa a ser una **guardia de 60 m** alrededor del campamento y vuelve al estandarte cuando el jugador sale de ella.
+
+Alternativas consideradas: (a) solo reducir la zona muerta; el barrido de 60 s mostró que no arreglaba, movía el caso persistente a otra configuración; (b) cambiar solo el desempate tangencial; tampoco bastaba; (c) pausar o reiniciar la oleada cuando el jugador se aleja; se descartó por cambiar el flujo de la batalla y permitir escapar reiniciando; (d) tope al radio de alerta sin ancla; dejaba a los chancas quietos en el anillo.
+
+| Cambio | Detalle |
+|---|---|
+| Seguimiento | `AlliedFormation.separate_velocity` no cancela el avance cuando `following` es verdadero. `ARRIVE_RADIUS = 0,05`, por debajo de `(SLOT_DEPTH − FOLLOW_AVOID) / 2 = 0,075 m`. Medido en 147 salidas agrupadas en terreno abierto: 0 casos de temblor, hueco mínimo 1,17 m. |
+| Combate | `COMBAT_PUSH = 1,6`, `AlliedWarrior._resolve_contact` (8 cm de margen posicional) y `_resolve_tent_overlap` en combate: el solape residual y la entrada en la huella de una tienda se corrigen después de `move_and_slide`. El flujo pasa de 0,60–0,67 m a **0,83–0,85 m** de hueco mínimo y no registra aliados dentro de tiendas en combate. |
+| Tiendas | Al seguir, la separación se omite solo dentro de la huella, no en el margen de radio + 0,88 m. El margen del espacio personal baja de 0,25 a 0,10 m para cortar la órbita que entraba y salía a 2,7 m del jugador junto a un cono. Salida agrupada junto a la tienda 7: 0,00 m de recorrido, hueco 1,46 m; en combate, `_resolve_tent_overlap` los mantiene fuera. |
+| Chancas | `GUARD_RADIUS = 60` y ancla en el campamento (`set_anchor`); fuera de la guardia el chanca marcha al estandarte sin atacar. `ALERT_RADIUS = 140` cubre dos puntos opuestos de la guardia. Se retiran `alert_radius_for` y `ASSAULT_MARGIN`; desaparece la contradicción del comentario. |
+| Pruebas | `test_allied_cluster` (salida agrupada, aliado atrasado y avance no cancelado) vive aparte para no pasar el límite de 20 métodos y 400 líneas de `test_allied_follow`. `carmenca_alert_check` corre fases de 50 y 120 m; `carmenca_flow_check` mide el combate por fotograma de física. |
+| Recuento | El acta decía 175 en una línea y 178 en otra. La suite real tras esta revisión es **181 métodos en 68 archivos**, con 33 recorridos. |
+
+**Consecuencias:** `CARMENCA_FLOW_OK pasos=23`: tres oleadas en **39–46 s**, hueco mínimo **0,83–0,85 m**, **0,01–0,04 s** bajo 0,9 m, recorrido **0,00 m**, **0 reversos** y **0 aliados dentro de tiendas en combate**. `CARMENCA_ALERT_OK pasos=8`: a 50 m, 4 chancas, 0 en `IDLE`, 4 avanzan; a 120 m, 0 en `IDLE`, 4 vuelven al campamento (máx. **2,5 m** del centro) y se mantienen a **120,3 m** del jugador. Suite completa en verde, 0 fallos. Antes del arreglo se midieron 4,23 m / 253 reversos y 5,16 m / 287 reversos en los casos persistentes, un aliado a 1,95 m de su puesto, combate a 0,60–0,67 m, aliados dentro de tiendas en combate y la oleada persiguiendo a 120 m. Queda **no verificado** la pasada humana, la sonda exacta del aliado con velocidad cero (se reprodujo la clase de aliado atrasado) y la sensación del combate con el suelo de contacto.
+
 ## 2026-12-04 — Segundo repaso de aliados: temblor al seguir y alerta chanca
+
+**Nota (2026-12-05):** esta revisión no cerró el temblor con los aliados agrupados; ver la entrada del 2026-12-05.
 
 **Decisión:** corregir el temblor que quedaba con el jugador quieto entre oleadas sin desactivar la separación. La causa era el radio de combate (1,3 m) actuando sobre la formación de espera, que deja 1,2 m entre filas: el aliado que debía cruzar una fila quedaba atrapado entre sus compañeros y cambiaba de sentido en cada fotograma. Se separa por modo: **1,3/1,1 en combate** y **1,05/0,95 al seguir**. Además, la separación se omite cerca de una tienda —la evitación manda—, los aliados ignoran la colisión del cono para poder salir si ya están dentro, nacen en sus seis puestos en vez de con `clear_near` por aliado y flanquean al chanca por hueco. Los chancas de oleada calculan su radio de alerta con la distancia real de aparición más 12 m. Se corrige el recuento de la revisión anterior: eran **seis** fallos, no cinco.
 
