@@ -115,18 +115,27 @@ func test_chanca_guard_has_hysteresis() -> bool:
 	return ok and not ChancaWarrior.guard_returns(in_band, anchor, false)
 
 
-func test_chanca_posts_are_separated() -> bool:
+func test_chanca_posts_are_clear_of_tents_and_separated() -> bool:
 	# Los chancas no colisionan entre sí: sin puestos propios se apilan en el
-	# estandarte. El anillo debe dejar al menos el diámetro del cuerpo.
+	# estandarte. Además, el anillo de 1,6–2,3 m caía dentro de la tienda del
+	# jefe (borde a 1,62 m), así que cada puesto se resuelve contra las tiendas.
+	var tents: Array[CampLayout.Tent] = CampLayout.tents(CarmencaBattle.CAMP)
 	for count: int in [2, 4, 6, 8]:
-		var posts: Array[Vector3] = []
-		for slot: int in count:
-			posts.append(ChancaWarrior.post_position(CarmencaBattle.CAMP, slot, count))
+		var posts: Array[Vector3] = ChancaPosts.positions(CarmencaBattle.CAMP, count, tents)
+		for post: Vector3 in posts:
+			if not CampAvoidance.is_clear(post, tents, ChancaPosts.CLEARANCE):
+				return false
+			if CampAvoidance.flat_distance(post, CarmencaBattle.CAMP) > 4.0:
+				return false
 		for first: int in posts.size():
 			for second: int in range(first + 1, posts.size()):
-				if _flat_distance(posts[first], posts[second]) < 0.9:
+				if CampAvoidance.flat_distance(posts[first], posts[second]) < ChancaPosts.GAP:
 					return false
 	return true
+
+
+func test_chanca_posts_body_radius_matches_warrior() -> bool:
+	return is_equal_approx(ChancaPosts.BODY_RADIUS, ChancaWarrior.BODY_RADIUS)
 
 
 func _tents() -> Array[CampLayout.Tent]:

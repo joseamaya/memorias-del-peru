@@ -30,6 +30,12 @@ const MIN_PLAYER_DISTANCE: float = 60.0
 ## Separación mínima entre dos chancas en el estandarte. El cuerpo mide 0,84 m
 ## de diámetro; por debajo de 0,9 m se ven amontonados.
 const MIN_CAMP_GAP: float = 0.9
+## Caso de la revisión: jugador a 54 m (dentro) y un chanca a 40 m al otro
+## lado. Quedan a 94 m, fuera del radio de visión de 90 m, pero dentro de la
+## guardia: la guardia debe forzar la persecución.
+const CLOSE_GUARD_DISTANCE: float = 54.0
+const CLOSE_GUARD_OPPOSITE: float = 40.0
+const CLOSE_GUARD_SECONDS: float = 3.0
 
 
 ## Métricas de una fase. Clase con tipos fijos para no encadenar conversiones
@@ -43,6 +49,9 @@ class PhaseResult:
 	var max_camp: float = INF
 	var min_gap: float = 0.0
 	var min_player: float = 0.0
+	var selected_moved: bool = false
+	var selected_idle: bool = false
+	var selected_distance: float = 0.0
 
 
 func _initialize() -> void:
@@ -63,7 +72,13 @@ func _run() -> void:
 	var near: PhaseResult = await _phase(
 		manager, state, campaign, NEAR_DISTANCE, NEAR_GRACE_SECONDS
 	)
+	var close_guard: PhaseResult = await _phase(
+		manager, state, campaign, CLOSE_GUARD_DISTANCE, CLOSE_GUARD_SECONDS, true
+	)
 	var far: PhaseResult = await _phase(manager, state, campaign, FAR_DISTANCE, FAR_GRACE_SECONDS)
+	var far_eight: PhaseResult = await _phase(
+		manager, state, campaign, FAR_DISTANCE, FAR_GRACE_SECONDS, false, 3
+	)
 	steps.check("fase 50 m: batalla activa y chancas", near.ok)
 	# La comprobación de IDLE a 50 m era tautológica: el jugador está a 50 m y
 	# el radio de visión es 90 m, así que `think` nunca devuelve IDLE. Lo que
@@ -71,6 +86,15 @@ func _run() -> void:
 	# tienda en la ventana corta.
 	steps.check(
 		"fase 50 m: los chancas avanzan", near.enemies > 0 and near.moved_player >= near.enemies - 1
+	)
+	steps.check(
+		"fase 54/40 m: el chanca persigue dentro de la guardia",
+		(
+			close_guard.ok
+			and close_guard.selected_moved
+			and not close_guard.selected_idle
+			and close_guard.idle == 0
+		)
 	)
 	steps.check("fase 120 m: batalla activa y chancas", far.ok)
 	# A 120 m todos quedan fuera del radio de visión: `think` devuelve IDLE y
@@ -84,6 +108,21 @@ func _run() -> void:
 	steps.check(
 		"fase 120 m: la oleada no persigue al jugador", far.min_player > MIN_PLAYER_DISTANCE
 	)
+	steps.check(
+		"fase 120 m (8 chancas): batalla activa y ocho chancas",
+		far_eight.ok and far_eight.enemies == 8
+	)
+	steps.check(
+		"fase 120 m (8 chancas): la oleada vuelve al campamento",
+		far_eight.max_camp <= MAX_CAMP_DISTANCE
+	)
+	steps.check(
+		"fase 120 m (8 chancas): los puestos no se amontonan", far_eight.min_gap >= MIN_CAMP_GAP
+	)
+	steps.check(
+		"fase 120 m (8 chancas): la oleada no persigue al jugador",
+		far_eight.min_player > MIN_PLAYER_DISTANCE
+	)
 	print(
 		"CARMENCA_ALERT fase=50 enemigos=",
 		near.enemies,
@@ -92,6 +131,17 @@ func _run() -> void:
 		" avanzan=",
 		near.moved_player,
 		" max_camp=%.1f" % near.max_camp
+	)
+	print(
+		"CARMENCA_ALERT fase=54/40 enemigos=",
+		close_guard.enemies,
+		" idle=",
+		close_guard.idle,
+		" seleccionado_movio=",
+		close_guard.selected_moved,
+		" seleccionado_idle=",
+		close_guard.selected_idle,
+		" distancia=%.1f" % close_guard.selected_distance
 	)
 	print(
 		"CARMENCA_ALERT fase=120 enemigos=",
@@ -103,6 +153,13 @@ func _run() -> void:
 		" max_camp=%.1f" % far.max_camp,
 		" min_gap=%.2f" % far.min_gap,
 		" min_jugador=%.1f" % far.min_player
+	)
+	print(
+		"CARMENCA_ALERT fase=120_8 enemigos=",
+		far_eight.enemies,
+		" max_camp=%.1f" % far_eight.max_camp,
+		" min_gap=%.2f" % far_eight.min_gap,
+		" min_jugador=%.1f" % far_eight.min_player
 	)
 	await process_frame
 	await process_frame
@@ -119,6 +176,8 @@ func _phase(
 	campaign: CampaignStateService,
 	distance: float,
 	grace_seconds: float,
+	opposite_enemy: bool = false,
+	wave: int = 1,
 ) -> PhaseResult:
 	_clear_campaign(manager)
 	state.clear()
@@ -145,6 +204,22 @@ func _phase(
 	state.set_flag(&"m01_queda", 1)
 	await _wait_seconds(0.2)
 	battle.force_start()
+	# Prueba: fuerza una oleada concreta para medir los ocho puestos.
+	if wave > 1:
+		battle._start_wave(wave)
+	var selected: ChancaWarrior = null
+	if opposite_enemy:
+		for node: Node in get_nodes_in_group(&"chanca_warrior"):
+			selected = node as ChancaWarrior
+			if selected != null:
+				break
+		if selected != null:
+			var opposite: Vector3 = CAMP + Vector3(-CLOSE_GUARD_OPPOSITE, 0.0, 0.0)
+			selected.global_position = Vector3(
+				opposite.x, region.height_at(opposite.x, opposite.z) + 0.05, opposite.z
+			)
+			selected.velocity = Vector3.ZERO
+			await physics_frame
 	var before_player: Dictionary = _enemy_distances(player)
 	var before_camp: Dictionary = _enemy_camp_distances()
 	await _wait_seconds(grace_seconds)
@@ -172,6 +247,14 @@ func _phase(
 	result.max_camp = _max_distance(after_camp)
 	result.min_gap = _min_pair_distance(after_camp)
 	result.min_player = _min_distance(after_player)
+	if selected != null and is_instance_valid(selected):
+		var before_selected: float = before_player.get(selected, INF)
+		var after_selected: float = after_player.get(selected, INF)
+		result.selected_moved = before_selected - after_selected > 0.2
+		result.selected_idle = (
+			selected.combatant != null and selected.combatant.intent == EnemyCombatant.Intent.IDLE
+		)
+		result.selected_distance = after_selected
 	world.queue_free()
 	state.clear()
 	campaign.clear()

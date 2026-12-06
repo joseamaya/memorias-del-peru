@@ -263,6 +263,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/carmenca_alert_check.gd 2>&1 | tee /tmp/carmenca_alert.log
           python3 tools/check_output.py /tmp/carmenca_alert.log
 
+      - name: Costura del aliado en Terrain3D
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/carmenca_seam_check.gd 2>&1 | tee /tmp/carmenca_seam.log
+          python3 tools/check_output.py /tmp/carmenca_seam.log
+
       - name: Sectores del oeste
         run: |
           set -o pipefail

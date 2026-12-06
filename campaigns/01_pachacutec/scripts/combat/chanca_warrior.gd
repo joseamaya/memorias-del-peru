@@ -37,15 +37,11 @@ const GUARD_RADIUS: float = 60.0
 ## alrededor de los 60 m hace que la oleada alterna entre perseguir y volver
 ## en cada fotograma.
 const GUARD_HYSTERESIS: float = 5.0
-## Radio de visión del combatiente. Cubre la guardia más el anillo de
-## aparición (60 + 24 = 84 m) con margen: dentro de la guardia ve al jugador
-## aunque esté en el borde contrario. Fuera de la guardia la decisión la toma
-## [method guard_returns], no este radio.
+## Radio de visión inicial del combatiente. Dentro de la guardia manda la
+## guardia: si `think` devuelve IDLE, se fuerza APPROACH porque el jugador
+## puede estar a 120 m (los dos en extremos opuestos de los 60 m). Fuera de la
+## guardia la decisión la toma [method guard_returns] y el radio no decide.
 const ALERT_RADIUS: float = 90.0
-## Anillo de puestos alrededor del estandarte. Sin él, toda la oleada apunta
-## al mismo punto y los cuerpos, que no colisionan entre sí, se amontonan.
-const POST_RADIUS: float = 1.6
-const POST_SCALE_STEP: float = 0.35
 
 var player: PlayerFPS = null
 var combat: PlayerCombat = null
@@ -63,6 +59,8 @@ var _anchor: Vector3 = Vector3.ZERO
 var _has_anchor: bool = false
 var _post: Vector3 = Vector3.ZERO
 var _has_post: bool = false
+var _post_slot: int = 0
+var _post_count: int = 1
 var _outside_guard: bool = false
 
 
@@ -110,27 +108,32 @@ func set_director(value: EncounterDirector) -> void:
 
 ## Fija el punto al que vuelve la oleada cuando el jugador sale de la guardia:
 ## el estandarte del campamento. Cada chanca recibe además un puesto propio
-## en el anillo para no amontonarse en el centro.
+## fuera de las tiendas para no amontonarse en el centro.
 func set_anchor(value: Vector3, slot: int = 0, count: int = 1) -> void:
 	_anchor = value
 	_has_anchor = true
 	_outside_guard = false
-	_post = post_position(value, slot, count)
+	_post_slot = slot
+	_post_count = maxi(count, 1)
+	_refresh_post()
+
+
+## Recalcula el puesto con las tiendas actuales. `set_anchor` puede llamarse
+## antes de `set_obstacles`; este refresco resuelve el puesto contra las huellas.
+func _refresh_post() -> void:
+	if not _has_anchor:
+		return
+	var posts: Array[Vector3] = ChancaPosts.positions(_anchor, _post_count, _tents)
+	_post = posts[clampi(_post_slot, 0, posts.size() - 1)]
 	_has_post = true
-
-
-## Puesto de un chanca en el anillo del estandarte.
-static func post_position(anchor: Vector3, slot: int, count: int) -> Vector3:
-	var total: int = maxi(count, 1)
-	var angle: float = TAU * float(slot) / float(total)
-	var radius: float = POST_RADIUS + POST_SCALE_STEP * float(slot % 3)
-	return anchor + Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
 
 
 ## Declara las tiendas que debe rodear. `side_hint` desempata el lado estable.
 func set_obstacles(tents: Array[CampLayout.Tent], side_hint: int = 0) -> void:
 	_tents = tents
 	_side_hint = side_hint
+	if _has_anchor:
+		_refresh_post()
 
 
 func is_dead() -> bool:
@@ -192,6 +195,12 @@ func _physics_process(delta: float) -> void:
 			_avoid_obstacles()
 			move_and_slide()
 			return
+		# La guardia manda sobre la visión: un chanca en el borde contrario
+		# puede estar a 120 m del jugador y `think` devolver IDLE. Si el jugador
+		# está dentro, la oleada lo busca igualmente.
+		if intent == EnemyCombatant.Intent.IDLE and not combatant.is_down():
+			intent = EnemyCombatant.Intent.APPROACH
+			combatant.intent = EnemyCombatant.Intent.APPROACH
 	match intent:
 		EnemyCombatant.Intent.APPROACH:
 			# Se acerca, pero se detiene antes de tocar al jugador.
@@ -228,7 +237,7 @@ func _march_to_anchor() -> void:
 	var to_anchor: Vector3 = target - global_position
 	to_anchor.y = 0.0
 	var distance: float = to_anchor.length()
-	if distance > STOP_DISTANCE:
+	if distance > ChancaPosts.STOP_DISTANCE:
 		var direction: Vector3 = to_anchor / distance
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
