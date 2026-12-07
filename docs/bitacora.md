@@ -6,6 +6,14 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-07 — Hoja rápida para la pasada humana de F3
+
+**Decisión:** el protocolo de la pasada humana (v1.5) abre con una hoja rápida de una página (§0) para tener al lado mientras se juega. Por cada bloque dice lo esencial y qué mirar; después vienen lo que ninguna prueba automática cubre del todo (ratón tras diálogo, pausa y «Continuar»; encuadre de los diálogos; sensación del combate en la oleada de 8; build exportado y `.exe` de Windows) y la deuda del acta §5 que no debe anotarse como fallo. §3.1 y el registro de §4 suman las regresiones de la revisión visual (salud tras ganar y HUD con poca salud) y una fila para el encuadre de los diálogos.
+
+Alternativas consideradas: (a) un documento aparte; duplicaría el protocolo y podrían divergir; (b) recortar el protocolo; perdería el detalle que el acta exige. Se elige añadir una sección al principio del mismo documento.
+
+**Consecuencias:** solo cambia la documentación. Los criterios de cierre de F3 no cambian: siguen pendientes la pasada de 30–45 min y la firma.
+
 ## 2026-12-06 — Revisión visual y de rendimiento de la slice
 
 **Decisión:** curar al jugador al ganar la batalla y dibujar la viñeta de herido debajo del texto del HUD. La salud no se regenera y solo la derrota la devolvía, así que quien ganaba con poca vida recorría el resto de la región con la pantalla roja; además la viñeta estaba encima del HUD y volvía ilegible el estado de la oleada y el aliento.

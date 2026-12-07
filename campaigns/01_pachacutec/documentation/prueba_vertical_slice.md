@@ -1,10 +1,48 @@
 # Prueba humana de la vertical slice — F3
 
-- **Versión:** 1.4 — 2026-11-25
+- **Versión:** 1.5 — 2026-12-07
 - **Ámbito:** la slice de la campaña 01, de la mañana del arrabal a la batalla de Carmenca.
 - **Duración prevista:** 30–45 min reales.
 - **Estado:** protocolo listo; la pasada y el veredicto son del responsable.
 - **Manda:** [docs/06](../../../docs/06_estrategia_de_pruebas.md) §4.1–4.2 en la validación visual y de mundo abierto, y la [ficha de F3](../../../docs/fases/F3-vertical-slice.md) en los criterios de fase.
+
+## 0. Hoja rápida
+
+Resumen de una página para tenerlo al lado mientras se juega. El detalle está en §2–§6; las anotaciones van al registro de §4.
+
+**Antes de empezar:** perfil Medio, ventana de 1920 × 1080 y partida nueva con «Comenzar». Pon un cronómetro: 1 hora de juego son 2 minutos reales y el sol se pone hacia el minuto 20. El comando está en §2.
+
+**Qué mirar en cada bloque:**
+
+| Min | Bloque | Lo esencial | Mira sobre todo |
+|---|---|---|---|
+| 0–4 | Arrabal y casa | Entrar y salir de «Tu casa»; `Esc` y continuar | Que al continuar el ratón vuelva a mover la vista |
+| 4–10 | Los tres encargos | Curáca → molendera, tejedora y agricultor → pila, atado y saco | Si encuentras cada sitio solo con el diario y lo que dicen los NPC. **Encuadre de los diálogos:** ¿la cámara queda demasiado pegada al NPC? |
+| 10–16 | Secundarias | Decidir el turno del agua; tejer la manta | Que las conversaciones cambien y la manta quede colgada |
+| 16–20 | La partida | Decidir quedarse con la curáca | El aviso sale una sola vez y la ciudad entra en guerra |
+| 20–27 | El mirador | Buscar al oeste el montón de piedras sobre Carmenca | Si se encuentra sin etiqueta; el aviso no se repite |
+| 27–32 | La defensa | E sobre los fosos de los accesos | No responden antes de quedarse; siguen hechos al volver |
+| 32–42 | Carmenca | Tres oleadas (4, 6 y 8 chancas); caer una vez; tomar el estandarte | **Sensación del combate.** En la oleada de 8: chancas apelotonados, aliados que tiemblan o se meten en las tiendas. Tras ganar: salud completa, sin viñeta roja y el HUD legible |
+| 42–45 | Cierre | Diario, dormir, «Continuar», `Esc → Volver al título`, `Esc → Salir` | Ratón capturado al continuar; puntero visible en el título |
+
+**Lo que solo tú puedes comprobar** (ninguna prueba automática lo cubre del todo):
+
+1. El ratón y los controles tras un diálogo, tras la pausa y tras «Continuar». En headless no se observa y el bot con ventana depende de sus esperas.
+2. El encuadre de los diálogos y la distancia a los NPC.
+3. Cómo se siente el combate y la formación de aliados, sobre todo en la oleada de 8 (hueco mínimo medido entre chancas: 0,92 m).
+4. Si la orientación sin marcadores se sostiene durante 30–45 min.
+5. El build exportado: el artefacto de la CI carga 11 diálogos y 31 POI. Si puedes, arranca también el `.exe` de Windows; ni la CI ni la pasada lo ejecutan.
+6. Tirones al cruzar sectores o en mitad de una oleada.
+
+**No lo anotes como fallo** (es deuda declarada en el [acta](../../../docs/fases/F3-acta-de-cierre.md) §5):
+
+- todo el arte es blockout y no hay audio definitivo;
+- los chancas nunca huyen y los aliados no mueren;
+- el puntero sigue capturado mientras dura una conversación;
+- la pausa no guarda (solo guarda la cama) y cargar en mitad de la batalla vuelve al inicio de la oleada;
+- al caminar de espaldas atraviesas la formación de aliados.
+
+**Al terminar:** rellena §4 (bloques, incidencias y regresiones) y marca la decisión en el acta §6: continuar, recortar o replantear. Si una incidencia es repetible, apunta en qué bloque pasó y cómo reproducirla: con eso se abre la corrección.
 
 ## 1. Qué se prueba
 
@@ -87,7 +125,7 @@ Ruta de referencia —no es un marcador del juego, es una ayuda para la prueba�
 
 ### 3.1. Comprobaciones de regresión de la revisión
 
-La pasada principal ya cubre varias. Estas son las que fallaron antes del PR #54, en la revisión del 2026-11-24 o en la de la batalla del 2026-11-25, y conviene mirar de nuevo. Las que necesitan dormir cambian el reloj; se pueden hacer en una segunda sesión corta con «Continuar».
+La pasada principal ya cubre varias. Estas son las que fallaron antes del PR #54, en la revisión del 2026-11-24, en la de la batalla del 2026-11-25 o en la revisión visual del 2026-12-06, y conviene mirar de nuevo. Las que necesitan dormir cambian el reloj; se pueden hacer en una segunda sesión corta con «Continuar».
 
 | Caso | Cómo | Qué debe pasar | Prueba automática |
 |---|---|---|---|
@@ -109,6 +147,8 @@ La pasada principal ya cubre varias. Estas son las que fallaron antes del PR #54
 | Aviso fantasma | Liberar o teletransportar el NPC enfocado y pulsar `E`. | El aviso «Hablar · …» desaparece; no hay error de instancia liberada. | `test_interaction_focus` |
 | Aturdimiento | Golpear a un chanca y observar su siguiente ataque. | No ataca antes de que termine la espera. | `test_combat` |
 | Guardado a medias | No se simula a mano: se cubre con la prueba. | La ranura se recupera del respaldo `.bak`, también si el principal está corrupto. | `test_save_round_trip` |
+| Salud tras ganar | Llegar herido al estandarte y tomarlo. | Terminas con la salud completa y sin la viñeta roja en el resto de la región. | `carmenca_check` |
+| HUD con poca salud | Recibir golpes hasta que aparezca la viñeta. | El estado de la oleada, el aliento y los subtítulos se leen por encima de la viñeta. | `test_hud_combat` |
 | Build exportado | Usar el artefacto de CI o exportar de nuevo. | Carga 11 diálogos y 31 POI; se puede hablar y descubrir. | Pasada humana sobre el build; `test_resource_catalog` solo cubre el árbol de origen |
 
 ## 4. Registro de la pasada
@@ -148,6 +188,9 @@ Regresiones de §3.1:
 | Batalla sin bloqueos | | |
 | Aliados separados | | |
 | Aturdimiento | | |
+| Salud tras ganar | | |
+| HUD con poca salud | | |
+| Encuadre de los diálogos | | |
 | Build exportado | | |
 
 **Duración real de la pasada:** ______ min · **Perfil:** ______ · **Hora de juego al terminar:** ______
