@@ -88,7 +88,7 @@ Observaciones:
 
 ## 4. Pasada humana
 
-- Protocolo: [prueba_vertical_slice.md](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) v1.4. 8 bloques, 30–45 min, con registro de bloques, incidencias y las 18 regresiones de §3.1 (pausa, ratón, diálogo, NPC, HUD, etapa 2, manta, victoria, derrota, batalla sin bloqueos, aliados separados, aparición y build).
+- Protocolo: [prueba_vertical_slice.md](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) v1.5. Hoja rápida de una página (§0), 8 bloques, 30–45 min, con registro de bloques, incidencias y las 20 regresiones de §3.1 (pausa, ratón, diálogo, NPC, HUD, etapa 2, manta, victoria, salud tras ganar, viñeta, derrota, batalla sin bloqueos, aliados separados, aparición y build).
 - **Resultado:** pendiente de la pasada del responsable.
 - Criterio que cierra: 30–45 min de juego real con contenido no principal, sin bloqueos, con las incidencias anotadas y la decisión firmada.
 
