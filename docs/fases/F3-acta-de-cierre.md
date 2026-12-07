@@ -1,6 +1,6 @@
 # Acta de cierre de F3 — vertical slice
 
-- **Versión:** 0.17 (borrador para firma) — 2026-12-05
+- **Versión:** 0.18 (borrador para firma) — 2026-12-06
 - **Fase:** F3 — vertical slice de mundo abierto
 - **Campaña:** 01 — *Pachacútec. El despertar del Sol*
 - **Firma:** responsable del proyecto (pendiente)
@@ -13,6 +13,8 @@
 **Actualización 0.16 (2026-12-05):** cuarta revisión. El caso alto de la sonda de 48 salidas era un atrapamiento real de la cápsula en una costura de Terrain3D: con el `safe_margin` por defecto (1 mm), `move_and_slide` devolvía velocidad cero aunque el aliado quisiera avanzar. Se fija `safe_margin = 0,02` en aliados y chancas; la sonda dirigida al caso malo pasa de **951 fotogramas / 1,51 m** a **0 fotogramas / 0,04 m**. Además: la formación conserva el rumbo al mirar en reposo (deja de orbitar con cada giro de cámara), la guardia chanca tiene histéresis 60/55 m, cada chanca vuelve a un puesto separado del estandarte, `ALERT_RADIUS` baja a 90 m para que la comprobación de los 120 m pueda fallar de verdad y se añade la separación mínima entre chancas. Suite: **185 pruebas en 68 archivos**, 33 recorridos. La pasada humana y la firma siguen pendientes; el bot con ventana ya pasa ratón y controles (`76/0`).
 
 **Actualización 0.17 (2026-12-05):** quinta revisión. Un chanca podía quedarse en `IDLE` dentro de la guardia cuando el jugador y él estaban en extremos opuestos (hasta 120 m); ahora la guardia fuerza `APPROACH` y hay una fase 54/40 m que lo comprueba. Los puestos de la oleada se resuelven contra las tiendas con `ChancaPosts` (la tienda del jefe empieza a 1,62 m del estandarte) y la marcha al estandarte usa un `STOP_DISTANCE` de 0,1 m; se prueban 2/4/6/8 puestos y la oleada de 8 en juego (`min_gap 0,92 m`). La sonda de la costura entra en el repositorio y en CI (`carmenca_seam_check`: 951 / 1,51 → 0 / 0,04). Suite: **186 pruebas en 68 archivos**, 34 recorridos. La pasada humana y la firma siguen pendientes.
+
+**Actualización 0.18 (2026-12-06):** revisión visual y de rendimiento. La medición se repite en la referencia sin regresión (batalla 70,9 / 66,7 FPS en Medio / Bajo; Cusco 67,8 / 63,0). La victoria cura al jugador, así que la viñeta de herido ya no persiste tras la batalla, y la viñeta se dibuja debajo del texto del HUD. Suite: **187 pruebas**, 34 recorridos. La pasada humana y la firma siguen pendientes.
 
 ## 1. Qué se entrega
 

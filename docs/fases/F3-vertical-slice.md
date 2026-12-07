@@ -477,3 +477,23 @@ La revisión de la cuarta pasada dejó tres huecos que las pruebas no cubrían:
 | Deuda | El rumbo de la formación sigue la vista al caminar de espaldas (preexistente) y la moral de los chancas no baja, así que `FLEE` es inalcanzable. Se documenta para F4; no se cambia la sensación de combate en esta revisión. | Acta §5, bitácora |
 
 **Validación ejecutada:** **186 métodos `test_` en 68 archivos, 0 fallos**; `carmenca_flow_check` (`CARMENCA_FLOW_OK pasos=23`: 41,9 s, hueco mínimo **0,82 m**, **0,09 s** bajo 0,9 m, 0,00 m de recorrido, 0 reversos y 0 estancias en tiendas), `carmenca_alert_check` (`CARMENCA_ALERT_OK pasos=13`: 50 m, 4 de 4 avanzan; 54/40 m, el seleccionado avanza y no queda en `IDLE`; 120 m con 4, máx. 2,3 m del centro y min_gap **1,58 m**; 120 m con 8, **8 chancas**, máx. 2,4 m, min_gap **0,92 m** y mín. 120,9 m del jugador), `carmenca_seam_check` (`CARMENCA_SEAM_OK pasos=5`), `carmenca_check` (`CARMENCA_OK pasos=58`) y `mirador_check` (`MIRADOR_OK`, 12 tiendas); `tools/check_test_inventory.py` (68 archivos, 34 recorridos), `tools/check_gdscript_limits.py`, `gdlint`, `gdformat --check` y `tools/check_output.py` limpios. **No verificado:** la pasada humana de 30–45 min y la firma; el `min_gap` de 0,92 m de la oleada de 8 es ajustado y conviene mirarlo en la pasada humana; el rendimiento en la GPU de referencia no se repitió.
+
+## 28. Revisión visual y de rendimiento (2026-12-06)
+
+Tras las cinco revisiones de Carmenca se repitieron la medición de §4.2 y las capturas de la slice con ventana, en la referencia (UHD 770). El rendimiento sigue en presupuesto ([docs/08](../08_entorno_y_rendimiento.md) §4.2, «Repetición tras las revisiones de Carmenca»). Las capturas mostraron dos fallos y dos escenas de captura desfasadas:
+
+- **Viñeta de herido permanente:** la salud no se regenera y solo la derrota la devolvía (`revive`). Quien ganaba con poca vida seguía con la pantalla roja en el resto de la región.
+- **HUD bajo la viñeta:** `HealthVignette` estaba después de las etiquetas en `hud.tscn`, así que teñía el estado («Chancas · oleada»), el aliento, los subtítulos y los paneles de pausa y final.
+- **`capture_player`:** caminaba 15 s desde la aparición; con la aparición en el arrabal terminaba contra la pared de una casa.
+- **`capture_region`:** la niebla de distancia cubría el relieve y las etiquetas de los sectores desde 3 km.
+
+| Área | Corrección | Evidencia |
+|---|---|---|
+| Victoria | `CarmencaBattle._victory` llama a `combat.revive()`: el jugador termina la batalla con la salud completa y sin viñeta. | `carmenca_check` «la victoria cura al jugador» (llega herido con 60 de daño); sin la corrección la comprobación falla |
+| HUD | `HealthVignette` pasa a ser el primer hijo del HUD: se dibuja debajo de todo el texto. | `test_hud_combat::test_health_vignette_draws_under_hud_text` |
+| Capturas | `capture_player` hace la segunda toma desde un punto fijo a 22 m de la plaza del Cusco, mirando a ella; `capture_region` apaga la niebla solo para la toma técnica. | `PLAYER_POS plaza x=1178,0 z=400,0 floor=true`; `REGION_CAPTURE fog_off=1` |
+
+**No se cambia:** el encuadre de los diálogos. En las capturas del bot la cámara queda muy cerca de los NPC, pero el bot coloca al jugador a la distancia de interacción y un vecino está junto a la curaca: es disposición de NPC y se valora en la pasada humana. El auditor de `region_world` da 353 draw calls en su vista por defecto, 3 sobre el umbral; los recorridos jugables medidos quedan en 253–257 y se vigila en F4.
+
+**Validación ejecutada:** 187 métodos `test_`, 0 fallos; los 36 recorridos de CI con `check_output` limpio (`CARMENCA_OK pasos=59`); `check_test_inventory`, `check_gdscript_limits`, `gdlint` y `gdformat --check` limpios.
+

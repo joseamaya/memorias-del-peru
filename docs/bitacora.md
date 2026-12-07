@@ -6,6 +6,21 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-06 — Revisión visual y de rendimiento de la slice
+
+**Decisión:** curar al jugador al ganar la batalla y dibujar la viñeta de herido debajo del texto del HUD. La salud no se regenera y solo la derrota la devolvía, así que quien ganaba con poca vida recorría el resto de la región con la pantalla roja; además la viñeta estaba encima del HUD y volvía ilegible el estado de la oleada y el aliento.
+
+Alternativas consideradas: (a) regenerar salud fuera de combate; cambia la sensación del combate y es decisión del responsable; (b) apagar la viñeta fuera de combate sin tocar la salud; deja al jugador herido sin indicarlo; (c) curar al ganar, como ya hace la derrota al reaparecer: mínima y coherente con el relato («Carmenca queda en manos del barrio»). Se elige (c).
+
+| Cambio | Detalle |
+|---|---|
+| Victoria | `CarmencaBattle._victory` llama a `combat.revive()`. `carmenca_check` llega herido al estandarte y comprueba la salud completa tras ganar. |
+| HUD | `HealthVignette` es el primer hijo de `hud.tscn`; una prueba fija su orden frente al estado, subtítulos, aliento, salud, pausa y final. |
+| Capturas | `capture_player` toma la plaza desde un punto fijo (antes acababa contra una pared); `capture_region` apaga la niebla solo en la toma técnica. |
+| Medición | Repetición de §4.2 en la UHD 770: batalla 70,9 / 66,7 FPS (Medio / Bajo), Cusco 67,8 / 63,0; 253–257 draw calls y ≤ 183,4 MB. Sin regresión frente al 2026-11-25. |
+
+**Consecuencias:** la batalla termina sin viñeta y el HUD se lee con poca salud. Queda para la pasada humana el encuadre de los diálogos (NPC muy cerca de la cámara en las tomas del bot) y para F4 el auditor de `region_world` (353 draw calls en su vista por defecto, 3 sobre el umbral; no es un recorrido jugable).
+
 ## 2026-12-05 — Quinta revisión: guardia, puestos y regresión de la costura
 
 **Decisión:** cerrar los huecos que dejó la cuarta revisión. Un chanca podía quedar en `IDLE` dentro de la guardia: con el jugador a 54 m y el chanca a 40 m al otro lado hay **94 m**, más que el radio de visión de 90, pero el jugador sigue dentro de la guardia. Ahora la guardia manda: si `think` devuelve `IDLE`, se fuerza `APPROACH`. Los puestos de 1,6–2,3 m caían dentro de la tienda del jefe (borde a **1,62 m** del estandarte); se mueven a `ChancaPosts`, que resuelve cada puesto contra las tiendas con separación de 0,9 m y margen de cuerpo + parada. La marcha al estandarte usa `STOP_DISTANCE = 0,1` (antes 1,15), para que el punto de parada sea el puesto y no 1,15 m antes.
