@@ -23,3 +23,22 @@ func test_hud_vignette_and_ammo() -> bool:
 	ok = ok and not hud.is_ammo_visible()
 	hud.free()
 	return ok
+
+
+func test_health_vignette_draws_under_hud_text() -> bool:
+	# La viñeta de herido no debe teñir el texto: se dibuja antes que el estado,
+	# los subtítulos, el aliento y los paneles de pausa y final.
+	var packed: PackedScene = load(HUD) as PackedScene
+	if packed == null:
+		return false
+	var hud: Control = packed.instantiate() as Control
+	if hud == null:
+		return false
+	var vignette: int = hud.get_node("HealthVignette").get_index()
+	var ok: bool = true
+	for path: String in [
+		"StatusLabel", "SubtitleLabel", "StaminaLabel", "HealthLabel", "PausePanel", "EndPanel"
+	]:
+		ok = ok and vignette < hud.get_node(path).get_index()
+	hud.free()
+	return ok

@@ -189,3 +189,16 @@ Protocolo §4.2: 1920 × 1080, vsync libre, tres pasadas por perfil y caso, medi
 Los cuatro casos quedan bajo el presupuesto: ≥ 60 FPS en Medio, ≥ 30 en Bajo, ≤ 350 draw calls, ≤ 1,2 M de primitivas, ≤ 250 MB y hitch < 50 ms. En la batalla los aliados matan chancas durante el muestreo (8 al empezar, 6–7 al terminar), así que el promedio incluye ese desgaste. La mediana de p1 Bajo es 47,6 (70,2 % de su media); una pasada quedó en 41,8 (61,6 %) con carga 2,09 y se anota como atípica.
 
 **Observación de perfiles:** Bajo mide menos FPS que Medio en esta referencia (67,8 frente a 71,7). La escala de renderizado 3D es 0,75 en Bajo y 0,68 en Medio, de modo que Bajo pinta más píxeles aunque apague la oclusión ambiental. Se revisa en F4; ambos perfiles cumplen su umbral.
+
+### Repetición tras las revisiones de Carmenca (2026-12-06)
+
+Mismo protocolo, sobre `main` en `55e4741` (PR #63–#70), con carga del sistema entre 2,6 y 6,6 (navegador abierto): las cifras son conservadoras.
+
+| Caso | Perfil | FPS medio | FPS p1 | Draw calls | Primitivas | VRAM | Peor fotograma |
+|---|---|---|---|---|---|---|---|
+| S1 — Cusco | Medio | 67,8 (67,3–67,9) | 52,6–53,5 | 253 | — | 181,5 MB | — |
+| S1 — Cusco | Bajo | 63,0 (61,2–63,1) | 48,6–50,7 | 253 | — | 179,3 MB | — |
+| S2 — batalla de Carmenca | Medio | 70,9 (67,8–71,5) | 51,3–53,7 | 255–257 | 696.952–696.980 | 183,4 MB | 19,4–24,2 ms |
+| S2 — batalla de Carmenca | Bajo | 66,7 (66,7–66,9) | 48,4–50,0 | 257 | 696.980 | 181,2 MB | 20,4–21,4 ms |
+
+Los cuatro casos siguen bajo el presupuesto y en línea con la medición del 2026-11-25: las cinco revisiones de aliados y chancas no cuestan rendimiento. `scene_audit.gd` sobre `region_world.tscn` (vista por defecto, 1280 × 720) da **353 draw calls**, 515.538 primitivas y 175,6 MB; el desglose atribuye 282 a `SectorStreamer` y 209 a `Region`. No es un caso jugable (los recorridos medidos quedan en 253–257), pero supera en 3 el umbral de 350 y no tenía cifra anterior: se vigila en F4.

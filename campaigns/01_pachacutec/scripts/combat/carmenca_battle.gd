@@ -245,6 +245,10 @@ func _victory() -> void:
 	if combat != null:
 		combat.set_armed(false)
 		combat.set_damage_scale(1.0)
+		# La salud no se regenera: sin esto, quien gana con poca vida recorre
+		# el resto de la región con la viñeta roja de herido. Tras la batalla
+		# el barrio atiende al jugador, como hace la derrota al reaparecer.
+		combat.revive()
 	_clear_enemies()
 	_clear_allies()
 	var hud: PlayerHud = _hud()

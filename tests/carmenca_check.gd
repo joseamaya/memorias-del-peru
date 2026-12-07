@@ -185,6 +185,9 @@ func _run() -> void:
 		)
 	)
 	var standard: Vector3 = battle.get_standard_position()
+	# Llega herido al estandarte: la victoria debe curarlo y quitar la viñeta.
+	combat.take_damage(60.0)
+	var wounded: float = combat.get_health()
 	player.global_position = Vector3(
 		standard.x + 1.5, region.height_at(standard.x + 1.5, standard.z) + 0.3, standard.z
 	)
@@ -192,6 +195,13 @@ func _run() -> void:
 	steps.check("bandera de victoria", state.has_flag(&"m01_victoria"))
 	steps.check("diario cerrado", journal.is_done(&"m01_carmenca"))
 	steps.check("desarmado tras ganar", not combat.is_armed())
+	steps.check(
+		"la victoria cura al jugador",
+		(
+			wounded < combat.character.max_health
+			and is_equal_approx(combat.get_health(), combat.character.max_health)
+		)
+	)
 	var first_state: int = battle.get_state()
 	var first_allies: int = battle.get_ally_count()
 	var first_journal: int = journal.count()

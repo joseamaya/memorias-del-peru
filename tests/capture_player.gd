@@ -5,9 +5,13 @@ extends Node
 
 const WORLD_SCENE: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const WARMUP_FRAMES: int = 90
-## Quince segundos acercan la plaza y permiten ver el borde y el camino sin
-## quedar dentro de la malla; la toma sirve para leer escala y acceso.
-const WALK_FRAMES: int = 900
+## La segunda toma se hace desde un punto fijo junto a la plaza del Cusco. Antes
+## caminaba quince segundos desde la aparición; al mover la aparición al
+## arrabal, esa caminata terminaba contra la pared de una casa.
+const PLAZA_OFFSET: Vector3 = Vector3(-22.0, 0.0, 0.0)
+## Mirando a +X, hacia el centro de la plaza.
+const PLAZA_YAW: float = -PI / 2.0
+const SETTLE_FRAMES: int = 60
 
 
 func _ready() -> void:
@@ -26,15 +30,26 @@ func _run() -> void:
 		await get_tree().process_frame
 	_report_position(world, "inicio")
 	var ok: bool = await _save("res://build/evidencia/region_player.png")
-	Input.action_press("move_forward")
-	for _i: int in WALK_FRAMES:
+	var plaza: Vector3 = _plaza_point(world)
+	world.place_player(plaza, PLAZA_YAW)
+	for _i: int in SETTLE_FRAMES:
 		await get_tree().physics_frame
-	Input.action_release("move_forward")
-	for _i: int in 4:
-		await get_tree().process_frame
 	_report_position(world, "plaza")
 	ok = ok and await _save("res://build/evidencia/region_player_plaza.png")
 	get_tree().quit(0 if ok else 1)
+
+
+## Punto de la toma de la plaza, apoyado en el terreno.
+func _plaza_point(world: RegionWorld) -> Vector3:
+	var blockout: Node3D = world.get_streamer().get_loaded_node(&"s1_cusco")
+	if blockout == null:
+		printerr("PLAYER_CAPTURE sin sector S1 cargado; la toma queda en la aparición")
+		return world.get_player().global_position
+	var point: Vector3 = blockout.global_position + PLAZA_OFFSET
+	var region: CampaignRegion = world.get_region()
+	if region != null:
+		point.y = region.height_at(point.x, point.z) + 0.2
+	return point
 
 
 func _report_position(world: RegionWorld, label: String) -> void:
