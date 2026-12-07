@@ -22,6 +22,12 @@ func _run() -> void:
 	add_child(region)
 	for _i: int in WARMUP_FRAMES:
 		await get_tree().process_frame
+	# Toma técnica: desde 3 km la niebla de distancia cubre el relieve y las
+	# etiquetas de los sectores. Se apaga solo para esta captura.
+	var fog_off: int = _disable_fog(region)
+	print("REGION_CAPTURE fog_off=", fog_off)
+	for _i: int in 4:
+		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()
 	var absolute: String = ProjectSettings.globalize_path(OUTPUT)
@@ -32,3 +38,16 @@ func _run() -> void:
 	else:
 		printerr("REGION_CAPTURE_FAIL error=", error)
 	get_tree().quit(0 if error == OK else 1)
+
+
+## Apaga la niebla de todos los entornos de la región; devuelve cuántos tocó.
+func _disable_fog(root_node: Node) -> int:
+	var count: int = 0
+	for node: Node in root_node.find_children("*", "WorldEnvironment", true, false):
+		var world_environment: WorldEnvironment = node as WorldEnvironment
+		if world_environment == null or world_environment.environment == null:
+			continue
+		world_environment.environment.fog_enabled = false
+		world_environment.environment.volumetric_fog_enabled = false
+		count += 1
+	return count
