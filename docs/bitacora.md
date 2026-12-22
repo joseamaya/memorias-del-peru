@@ -6,6 +6,26 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — F4 4.1.5: navmesh con casas y campamento, y la frontera alcanzable
+
+**Decisión:** el navmesh del Cusco recorta las 38 casas, el de S2 llega hasta z = 350 y recorta las doce tiendas del campamento de Carmenca. Era deuda del acta de F3; el intento de F3 se abandonó porque «desconectaba los enlaces entre sectores».
+
+**Qué pasaba de verdad.** Al hacerlo aparecieron tres causas, dos de ellas anteriores a este cambio:
+
+| Causa | Efecto | Arreglo |
+|---|---|---|
+| Una búsqueda de ruta explora 4096 polígonos como máximo. Con las casas recortadas el Cusco pasa de 195 a unos 4900 | La ruta Cusco → frontera se quedaba en la llacta: lo que en F3 se leyó como enlaces rotos | `get_navmesh_path` usa `NavigationServer3D.query_path` con el límite ajustado al tamaño real del navmesh |
+| **Anterior:** el enlace S5–S6 empezaba en x = −1450, dentro de la franja que los dos sectores solapan, y se proyectaba sobre S6 | El enlace unía S6 consigo mismo: **la frontera nunca fue alcanzable por navmesh**. Las pruebas pasaban porque medían longitud, no llegada (la ruta se quedaba a 425 m) | El extremo pasa a x = −1400, dentro de S5 |
+| La partición por cuencas de Recast deja costuras con huellas recortadas | Aviso del motor «edge errors» al sincronizar la región | Partición por capas en `TerrainNavmesh` |
+
+Además, una huella recortada no se ensancha con el radio del agente y el prisma tenía altura fija: en ladera el terreno alto seguía siendo transitable dentro de la casa. Las huellas se ensanchan 1 m y el prisma cubre el desnivel.
+
+**Evidencia:** Cusco → frontera, 3.184 m y llega (antes 2.758 m y a 425 m del destino); afueras → campamento, 185 m y llega (antes a 18,7 m); las 38 casas se rodean; horneado 2,9 s (antes 3,2 s); 9.173 polígonos en total. `route_network_check`, `region_walkthrough_check` y `cusco_blockout_check` exigen ahora llegada, rodeo y coincidencia de huellas.
+
+**Alternativas consideradas:** (a) recortar solo con la colisión de las casas en tiempo de carga; se descarta porque el navmesh se hornea antes de que el sector exista. (b) Dejar el límite de 4096 y simplificar el navmesh del Cusco; no se exploró a fondo: queda como mejora si el coste de sincronización molesta. (c) Corregir solo el enlace en otra tarea; se descarta porque sin él no se puede exigir llegada en las pruebas.
+
+**Consecuencias:** cambia un contrato de Core: `TerrainNavmesh` hornea por capas y el prisma de un obstáculo cubre el desnivel de su huella. La planta de las casas del Cusco se expone como función estática (`CuscoBlockout.house_footprints`) y las dos casas del taller pasan a una constante. Los NPC de la ciudad siguen moviéndose por anclas; que usen el navmesh para rodear casas es trabajo del bloque 4.2.
+
 ## 2026-12-21 — F4 4.1.4: Bajo deja de pintar más píxeles que Medio
 
 **Decisión:** la escala de renderizado 3D de Bajo baja de 0,75 a **0,60**. Medio sigue en 0,68.

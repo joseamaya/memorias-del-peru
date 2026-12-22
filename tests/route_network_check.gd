@@ -5,6 +5,13 @@ extends SceneTree
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const TIMEOUT_SECONDS: float = 5.0
 
+const ARRIVE_TOLERANCE: float = 3.0
+## Junto a las tiendas del campamento de Carmenca, fuera del antiguo límite de
+## S2 (z = 300).
+const CAMP_APPROACH: Vector3 = Vector3(787.0, 0.0, 322.0)
+const CUSCO_ORIGIN: Vector3 = Vector3(1200.0, 0.0, 400.0)
+const HOUSE_SAMPLE_STEP: float = 0.5
+
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -56,6 +63,17 @@ func _run() -> void:
 		await process_frame
 	ok = ok and to_cusco.size() >= 2 and _length(to_cusco) > 800.0
 	ok = ok and to_frontera.size() >= 2 and _length(to_frontera) > 1800.0
+	# Una ruta que no llega también tiene longitud: se exige que termine en el
+	# destino. El enlace S5–S6 unía S6 consigo mismo y la frontera no se alcanzaba.
+	ok = ok and _arrives(to_cusco, cusco, "llacta -> Cusco")
+	ok = ok and _arrives(to_frontera, frontera, "llacta -> frontera")
+	var to_far: PackedVector3Array = routes.get_navmesh_path(cusco, frontera)
+	ok = ok and _arrives(to_far, frontera, "Cusco -> frontera")
+	var afueras: Vector3 = _ground(region, Vector3(750.0, 0.0, 150.0))
+	var camp: Vector3 = _ground(region, CAMP_APPROACH)
+	var to_camp: PackedVector3Array = routes.get_navmesh_path(afueras, camp)
+	ok = ok and _arrives(to_camp, camp, "afueras -> campamento")
+	ok = ok and _avoids_houses(routes, region)
 	print(
 		"ROUTES routes=",
 		routes.get_route_count(),
@@ -66,7 +84,13 @@ func _run() -> void:
 		" path_cusco=",
 		int(_length(to_cusco)),
 		" path_frontera=",
-		int(_length(to_frontera))
+		int(_length(to_frontera)),
+		" path_far=",
+		int(_length(to_far)),
+		" path_camp=",
+		int(_length(to_camp)),
+		" polygons=",
+		routes.get_polygon_total()
 	)
 	world.queue_free()
 	await process_frame
@@ -131,3 +155,43 @@ func _length(path: PackedVector3Array) -> float:
 	for index: int in range(1, path.size()):
 		total += path[index - 1].distance_to(path[index])
 	return total
+
+
+func _arrives(path: PackedVector3Array, target: Vector3, label: String) -> bool:
+	if path.size() < 2:
+		printerr("ROUTES_FAIL sin ruta ", label)
+		return false
+	var gap: float = path[path.size() - 1].distance_to(target)
+	if gap > ARRIVE_TOLERANCE:
+		printerr("ROUTES_FAIL ", label, " se queda a ", snappedf(gap, 0.1), " m")
+		return false
+	return true
+
+
+## Cruza cada casa del Cusco de lado a lado: la ruta tiene que rodearla. Con el
+## navmesh de solo terreno, la ruta era la recta que atraviesa la casa.
+func _avoids_houses(routes: CampaignRoutes, region: CampaignRegion) -> bool:
+	var checked: int = 0
+	for footprint: PackedVector3Array in CuscoBlockout.house_footprints(CUSCO_ORIGIN):
+		var center: Vector3 = (footprint[0] + footprint[2]) * 0.5
+		var half: Vector3 = (footprint[2] - footprint[0]) * 0.5
+		var rect: Rect2 = Rect2(
+			Vector2(footprint[0].x, footprint[0].z), Vector2(half.x, half.z) * 2.0
+		)
+		var from: Vector3 = _ground(region, center + Vector3(-half.x - 4.0, 0.0, 0.0))
+		var to: Vector3 = _ground(region, center + Vector3(half.x + 4.0, 0.0, 0.0))
+		var path: PackedVector3Array = routes.get_navmesh_path(from, to)
+		if not _arrives(path, to, "alrededor de una casa"):
+			return false
+		for index: int in range(1, path.size()):
+			var a: Vector3 = path[index - 1]
+			var b: Vector3 = path[index]
+			var steps: int = maxi(ceili(a.distance_to(b) / HOUSE_SAMPLE_STEP), 1)
+			for step: int in steps + 1:
+				var point: Vector3 = a.lerp(b, float(step) / float(steps))
+				if rect.has_point(Vector2(point.x, point.z)):
+					printerr("ROUTES_FAIL la ruta cruza la casa en ", center)
+					return false
+		checked += 1
+	print("ROUTES houses_avoided=", checked)
+	return checked > 0

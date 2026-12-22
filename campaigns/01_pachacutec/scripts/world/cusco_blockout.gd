@@ -23,6 +23,8 @@ const ARRABAL_HOUSES: Array[Vector2] = [
 	Vector2(-72.0, -44.0),
 	Vector2(-118.0, -16.0),
 ]
+## Las dos casas del taller, junto a los depósitos.
+const WORKSHOP_HOUSES: Array[Vector2] = [Vector2(60.0, -55.0), Vector2(75.0, -55.0)]
 ## Pirca de borde del arrabal: grosor y altura sobre el terreno.
 const ARRABAL_PIRCA_SIZE: Vector2 = Vector2(0.6, 1.2)
 const ARRABAL_PIRCA_WEST_X: float = -164.0
@@ -87,6 +89,34 @@ func get_arrabal_house_count() -> int:
 ## Centro de la abertura oeste de la pirca del arrabal, en coordenadas locales.
 func get_arrabal_gate() -> Vector2:
 	return ARRABAL_GATE
+
+
+## Huellas en planta de todas las casas del sector, en coordenadas de mundo.
+##
+## Es estática porque el navmesh se hornea antes de que el sector se cargue:
+## la planta sale de las mismas constantes que usa `_build_houses`.
+## [param margin] ensancha cada huella por los cuatro lados.
+static func house_footprints(origin: Vector3, margin: float = 0.0) -> Array[PackedVector3Array]:
+	var centers: Array[Vector2] = []
+	for x: float in HOUSE_X:
+		for z: float in HOUSE_Z:
+			if not _skip_cell(x, z):
+				centers.append(Vector2(x, z))
+	centers.append_array(ARRABAL_HOUSES)
+	centers.append_array(WORKSHOP_HOUSES)
+	var half: Vector2 = Vector2(HOUSE_SIZE.x, HOUSE_SIZE.z) * 0.5 + Vector2(margin, margin)
+	var result: Array[PackedVector3Array] = []
+	for center: Vector2 in centers:
+		var footprint: PackedVector3Array = PackedVector3Array()
+		for corner: Vector2 in [
+			Vector2(-half.x, -half.y),
+			Vector2(half.x, -half.y),
+			Vector2(half.x, half.y),
+			Vector2(-half.x, half.y)
+		]:
+			footprint.append(origin + Vector3(center.x + corner.x, 0.0, center.y + corner.y))
+		result.append(footprint)
+	return result
 
 
 func get_house_positions() -> PackedVector3Array:
@@ -260,8 +290,8 @@ func _build_market() -> void:
 
 
 func _build_workshop() -> void:
-	_house(60.0, -55.0, HOUSE_SIZE)
-	_house(75.0, -55.0, HOUSE_SIZE)
+	for point: Vector2 in WORKSHOP_HOUSES:
+		_house(point.x, point.y, HOUSE_SIZE)
 	var ground: float = _ground(67.0, -40.0)
 	for index: int in 3:
 		var x: float = 60.0 + float(index) * 5.0

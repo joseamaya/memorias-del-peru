@@ -9,6 +9,7 @@ extends SceneTree
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const STEP_METERS: float = 20.0
 const WALK_SPEED: float = 2.0
+const ARRIVE_TOLERANCE: float = 3.0
 const SECTOR_IDS: Array[StringName] = [
 	&"s1_cusco",
 	&"s2_afueras",
@@ -60,6 +61,11 @@ func _run() -> void:
 			break
 		await process_frame
 	ok = ok and path.size() >= 2
+	# La ruta tiene que llegar a la frontera, no acabar en el punto alcanzable
+	# más cercano: antes se quedaba a 425 m y la prueba pasaba por longitud.
+	if ok and path[path.size() - 1].distance_to(frontera) > ARRIVE_TOLERANCE:
+		printerr("WALKTHROUGH_FAIL la ruta no llega a la frontera")
+		ok = false
 	if not ok:
 		printerr("WALKTHROUGH_FAIL path")
 		world.queue_free()

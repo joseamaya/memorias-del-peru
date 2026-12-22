@@ -279,9 +279,9 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `streaming_soak_check.gd` | 60 ciclos de carga/descarga: latencia < 150 ms, hitch < 50 ms y memoria estable |
 | `region_terrain_check.gd` | 3,5 × 2,5 km de relieve: seis sectores con alturas plausibles, cumbres y cauce bajo la vega |
 | `region_streaming_check.gd` | Seis sectores cargan por cercanía, se descargan al alejarse y el terreno regional sigue cargado |
-| `route_network_check.gd` | Ocho rutas dibujadas, seis navmeshes con enlaces, rutas continuas a Cusco/frontera y R7 como acequia que termina en el río |
+| `route_network_check.gd` | Ocho rutas dibujadas, seis navmeshes con enlaces, rutas continuas a Cusco/frontera y R7 como acequia que termina en el río; las rutas **llegan** a su destino (≤ 3 m): llacta → Cusco, llacta → frontera, Cusco → frontera y afueras → campamento de Carmenca; cruzar de lado a lado cada una de las 38 casas del Cusco da una ruta que la rodea |
 | `llacta_blockout_check.gd` | S3 con 17 casas, 9 POI, 20 colisiones, plaza despejada, acequia sin cruzar casas y rutas al manantial y a las afueras; las tres paredes del corral siguen el terreno (coronación a 1,2 m ± 0,35 m en todo el recorrido) |
-| `cusco_blockout_check.gd` | S1 con 38 casas (28 de ayllu y 10 del arrabal), 7 POI, Coricancha, mercado, talleres, depósitos, acequia entre calles y rutas a afueras y llacta |
+| `cusco_blockout_check.gd` | S1 con 38 casas (28 de ayllu y 10 del arrabal), 7 POI, Coricancha, mercado, talleres, depósitos, acequia entre calles y rutas a afueras y llacta; la planta estática que recorta el navmesh coincide con las 38 casas construidas |
 | `city_check.gd` | Ciudad habitable: aparición en el arrabal de Chocos-chacona, 10 casas de barrio, plaza del Cusco a 154 m y jugador sobre el terreno; la abertura oeste de la pirca cae sobre el camino principal y se cruza andando, sin saltar |
 | `interiors_check.gd` | Tres interiores transitables: sala instanciada fuera del terreno, vestidos distintos, lecho bajo andino solo en la casa del jugador, leyendas visibles y vuelta exacta a la puerta |
 | `day_night_check.gd` | Ciclo día/noche: el reloj mueve sol, ambiente y niebla; cuatro franjas distinguibles y sin saltos de energía |
@@ -308,7 +308,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `carmenca_seam_check.gd` | Regresión del aliado atascado en la costura de Terrain3D: ejecuta la salida anterior y la mala con `safe_margin = 0,001` y con `0,02`; con 0,001 reproduce **951 fotogramas / 1,51 m** y con 0,02 queda en **0 / 0,04 m** |
 | `frontier_sectors_check.gd` | S4 quebrada, S5 paso y S6 frontera con POI, colisiones y rutas al oeste |
 | `poi_discovery_check.gd` | 30 POI, inicio y proximidad, diario/mapa, fases y persistencia |
-| `region_walkthrough_check.gd` | Recorrido Cusco–frontera de 2.758 m y 23 min a pie; seis sectores y ocho POI sin fallos |
+| `region_walkthrough_check.gd` | Recorrido Cusco–frontera de 2.758 m y 23 min a pie; seis sectores y ocho POI sin fallos; la ruta termina en la frontera, no en el punto alcanzable más cercano |
 | `region_review_check.gd` | Cámara cercana, etiquetas de POI ocultas por defecto, tecla H con una etiqueta y vista cenital con T (las de interacción siempre visibles) |
 | `region_player_check.gd` | Jugador en primera persona sobre el terreno, 9 m andados, plaza, streaming, rescate y marcador de S2 oculto |
 | `test_navigation_service` | Consulta fuera del árbol, mapa no listo, longitud de ruta y punto más cercano |

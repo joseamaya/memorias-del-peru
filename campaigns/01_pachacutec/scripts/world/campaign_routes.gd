@@ -19,13 +19,20 @@ const ROUTE_PATHS: Array[String] = [
 
 const SECTOR_BOUNDS: Dictionary[StringName, Vector2] = {
 	&"s1_cusco": Vector2(175.0, 150.0),
-	&"s2_afueras": Vector2(200.0, 150.0),
+	# S2 llega hasta z = 350 para cubrir el campamento de Carmenca (z = 307).
+	&"s2_afueras": Vector2(200.0, 200.0),
 	&"s3_llacta": Vector2(150.0, 125.0),
 	&"s4_quebrada": Vector2(200.0, 150.0),
 	&"s5_paso": Vector2(165.0, 150.0),
 	&"s6_frontera": Vector2(200.0, 175.0),
 }
 const NAVMESH_STEP: float = 6.0
+const TENT_FOOTPRINT_SIDES: int = 8
+## Una huella recortada no se ensancha con el radio del agente: se añade aquí
+## ese radio (0,5 m) más una celda del navmesh (0,5 m).
+const OBSTACLE_MARGIN: float = 1.0
+## Límite de serie de una búsqueda de ruta en Godot.
+const DEFAULT_SEARCH_POLYGONS: int = 4096
 const LINK_POINTS: Array[Vector3] = [
 	Vector3(1040.0, 0.0, 320.0),
 	Vector3(940.0, 0.0, 250.0),
@@ -35,7 +42,9 @@ const LINK_POINTS: Array[Vector3] = [
 	Vector3(-520.0, 0.0, 260.0),
 	Vector3(-870.0, 0.0, 330.0),
 	Vector3(-1160.0, 0.0, 190.0),
-	Vector3(-1450.0, 0.0, 90.0),
+	# Dentro de S5: en x = -1450 el extremo caía en la franja que S5 y S6
+	# solapan, se proyectaba sobre S6 y el enlace unía S6 consigo mismo.
+	Vector3(-1400.0, 0.0, 100.0),
 	Vector3(-1520.0, 0.0, 40.0),
 ]
 const RIBBON_STEP: float = 1.5
@@ -47,6 +56,7 @@ var _routes: Array[CampaignRoute] = []
 var _meshes: Array[MeshInstance3D] = []
 var _regions: Array[NavigationRegion3D] = []
 var _bake_ms: int = 0
+var _polygon_total: int = 0
 
 
 func _ready() -> void:
@@ -84,6 +94,11 @@ func get_region_count() -> int:
 	return _regions.size()
 
 
+## Polígonos de todos los navmeshes de sector.
+func get_polygon_total() -> int:
+	return _polygon_total
+
+
 func get_bake_ms() -> int:
 	return _bake_ms
 
@@ -94,7 +109,17 @@ func get_navmesh_path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	var map: RID = get_world_3d().navigation_map
 	if not map.is_valid() or not NavigationServer3D.map_is_active(map):
 		return PackedVector3Array()
-	return NavigationServer3D.map_get_path(map, from, to, true)
+	# Una búsqueda explora 4096 polígonos como máximo. Con las casas recortadas
+	# el Cusco pasa de 195 a unos 4600 y una ruta entre sectores se quedaba sin
+	# presupuesto a medio camino: el límite se ajusta al tamaño real del navmesh.
+	var parameters: NavigationPathQueryParameters3D = NavigationPathQueryParameters3D.new()
+	parameters.map = map
+	parameters.start_position = from
+	parameters.target_position = to
+	parameters.path_search_max_polygons = maxi(_polygon_total * 2, DEFAULT_SEARCH_POLYGONS)
+	var result: NavigationPathQueryResult3D = NavigationPathQueryResult3D.new()
+	NavigationServer3D.query_path(parameters, result)
+	return result.path
 
 
 func _build_ribbons() -> void:
@@ -198,17 +223,41 @@ func _build_navmeshes() -> void:
 		)
 		var profile: NavmeshProfile = NavmeshProfile.new()
 		profile.step = NAVMESH_STEP
-		var navmesh: NavigationMesh = TerrainNavmesh.bake(terrain, bounds, profile)
+		var navmesh: NavigationMesh = TerrainNavmesh.bake(
+			terrain, bounds, profile, _sector_obstacles(id)
+		)
 		if navmesh == null or navmesh.get_polygon_count() == 0:
 			push_error("CampaignRoutes: no se pudo hornear el sector %s." % id)
 			continue
 		var region: NavigationRegion3D = NavigationRegion3D.new()
 		region.name = "SectorNavmesh_%s" % id
 		region.navigation_mesh = navmesh
+		_polygon_total += navmesh.get_polygon_count()
 		add_child(region)
 		_regions.append(region)
 	# Los enlaces se crean en `_process`, cuando el mapa ya sincronizó las
 	# regiones y puede proyectar sus extremos sobre el navmesh.
+
+
+## Huellas que se recortan del navmesh de un sector: las casas del Cusco y las
+## tiendas del campamento de Carmenca. Sin ellas el navmesh era solo terreno y
+## un agente podía trazar una ruta a través de una casa.
+func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
+	if id == &"s1_cusco":
+		return CuscoBlockout.house_footprints(CampaignRegion.SECTORS[id], OBSTACLE_MARGIN)
+	var result: Array[PackedVector3Array] = []
+	if id == &"s2_afueras":
+		for tent: CampLayout.Tent in CampLayout.tents(CarmencaBattle.CAMP):
+			result.append(_circle_footprint(tent.center, tent.radius + OBSTACLE_MARGIN))
+	return result
+
+
+func _circle_footprint(center: Vector3, radius: float) -> PackedVector3Array:
+	var footprint: PackedVector3Array = PackedVector3Array()
+	for index: int in TENT_FOOTPRINT_SIDES:
+		var angle: float = TAU * float(index) / float(TENT_FOOTPRINT_SIDES)
+		footprint.append(center + Vector3(cos(angle), 0.0, sin(angle)) * radius)
+	return footprint
 
 
 ## Espera a que el mapa sincronice las regiones y crea los enlaces entre
