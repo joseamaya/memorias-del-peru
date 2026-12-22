@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="DailyErrandSet" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/daily_errand.gd" id="1_errand"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/daily_errand_set.gd" id="2_set"]
+
+[sub_resource type="Resource" id="agua"]
+script = ExtResource("1_errand")
+id = &"encargo_agua"
+take_key = &"PCH_ENCARGO_AGUA_COGER"
+give_key = &"PCH_ENCARGO_AGUA_DEJAR"
+carry_key = &"PCH_ENCARGO_AGUA_LLEVA"
+thanks_key = &"PCH_ENCARGO_AGUA_GRACIAS"
+from = Vector2(-118, -102)
+to = Vector2(-61.5, 51.5)
+size = Vector3(0.5, 0.75, 0.5)
+color = Color(0.55, 0.36, 0.26, 1)
+
+[sub_resource type="Resource" id="lana"]
+script = ExtResource("1_errand")
+id = &"encargo_lana"
+take_key = &"PCH_ENCARGO_LANA_COGER"
+give_key = &"PCH_ENCARGO_LANA_DEJAR"
+carry_key = &"PCH_ENCARGO_LANA_LLEVA"
+thanks_key = &"PCH_ENCARGO_LANA_GRACIAS"
+from = Vector2(60, -50.6)
+to = Vector2(91.5, 92)
+size = Vector3(0.9, 0.7, 0.9)
+color = Color(0.72, 0.6, 0.46, 1)
+
+[sub_resource type="Resource" id="maiz"]
+script = ExtResource("1_errand")
+id = &"encargo_maiz"
+take_key = &"PCH_ENCARGO_MAIZ_COGER"
+give_key = &"PCH_ENCARGO_MAIZ_DEJAR"
+carry_key = &"PCH_ENCARGO_MAIZ_LLEVA"
+thanks_key = &"PCH_ENCARGO_MAIZ_GRACIAS"
+from = Vector2(-61.5, 68.5)
+to = Vector2(106.5, -88.4)
+size = Vector3(1.0, 0.8, 0.7)
+color = Color(0.74, 0.62, 0.34, 1)
+
+[sub_resource type="Resource" id="lena"]
+script = ExtResource("1_errand")
+id = &"encargo_lena"
+take_key = &"PCH_ENCARGO_LENA_COGER"
+give_key = &"PCH_ENCARGO_LENA_DEJAR"
+carry_key = &"PCH_ENCARGO_LENA_LLEVA"
+thanks_key = &"PCH_ENCARGO_LENA_GRACIAS"
+from = Vector2(-50, -80)
+to = Vector2(-84.4, -116.4)
+size = Vector3(1.2, 0.5, 0.6)
+color = Color(0.36, 0.26, 0.18, 1)
+is_for_home = true
+
+[sub_resource type="Resource" id="piedra"]
+script = ExtResource("1_errand")
+id = &"encargo_piedra"
+take_key = &"PCH_ENCARGO_PIEDRA_COGER"
+give_key = &"PCH_ENCARGO_PIEDRA_DEJAR"
+carry_key = &"PCH_ENCARGO_PIEDRA_LLEVA"
+thanks_key = &"PCH_ENCARGO_PIEDRA_GRACIAS"
+from = Vector2(-48, -92)
+to = Vector2(-93, -139.8)
+size = Vector3(0.9, 0.55, 0.8)
+color = Color(0.62, 0.59, 0.52, 1)
+
+[sub_resource type="Resource" id="grano"]
+script = ExtResource("1_errand")
+id = &"encargo_grano"
+take_key = &"PCH_ENCARGO_GRANO_COGER"
+give_key = &"PCH_ENCARGO_GRANO_DEJAR"
+carry_key = &"PCH_ENCARGO_GRANO_LLEVA"
+thanks_key = &"PCH_ENCARGO_GRANO_GRACIAS"
+from = Vector2(-79, 51.5)
+to = Vector2(-91.6, -116.4)
+size = Vector3(0.6, 0.5, 0.5)
+color = Color(0.82, 0.72, 0.45, 1)
+is_for_home = true
+
+[resource]
+script = ExtResource("2_set")
+errands = Array[ExtResource("1_errand")]([SubResource("agua"), SubResource("lana"), SubResource("maiz"), SubResource("lena"), SubResource("piedra"), SubResource("grano")])

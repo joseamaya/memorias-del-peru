@@ -225,3 +225,31 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 **Ficha histórica:** PCH-050 · H / R; PCH-051 · N / R
 **Clasificación geográfica:** GR
 **Deuda:** el maíz que queda todavía no influye en la fase 2 más allá de lo que se dice; el bloque 4.3 lo decide.
+
+### E1 · Los encargos del barrio
+
+**Tipo:** actividad repetible
+**Sector y lugar:** S1, arrabal, mercado, taller, almacén y casa de Yauri
+**Momento:** desde que termina M01, en cualquier fase y a cualquier hora · **Estado:** Implementado
+**Objetivo del jugador:** ninguno obligatorio. Coger algo en un sitio y dejarlo en otro.
+
+| Encargo | De | A | Distancia aproximada |
+|---|---|---|---|
+| Agua | Pila del arrabal | Mercado, donde muele la molendera | 160 m |
+| Lana | Taller | Ayllus del este, casa de la tejedora | 150 m |
+| Maíz | Mercado | Almacén del ayllu | 230 m |
+| Leña | Este del arrabal | Casa de Yauri | 50 m |
+| Piedra | Este del arrabal | Pie de la pirca del norte | 65 m |
+| Grano | Mercado | Casa de Yauri | 170 m |
+
+**Reglas:** una carga a la vez, que se puede devolver; uno de cada por día; al dormir vuelven.
+**Pago:** una frase y la cuenta de veces. Si ese día se llevó leña o grano, en casa hay una olla en el fuego.
+**Persistencia:** `encargo_*` guarda el último día; `encargo_*_carga`, lo que se lleva; el cambio de mundo `encargo_*`, el total.
+
+**Aceptación:**
+- [x] Los seis se hacen, no se repiten el mismo día y vuelven al dormir.
+- [x] Se ignoran sin que la historia cambie.
+- [ ] Una persona los encuentra sin que se los expliquen.
+
+**Ficha histórica:** PCH-052 · R / N
+**Deuda:** la carga no se ve en las manos; los cestos y la olla son cajas de blockout.
