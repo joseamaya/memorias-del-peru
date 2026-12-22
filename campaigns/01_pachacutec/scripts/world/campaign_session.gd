@@ -1,5 +1,5 @@
 class_name CampaignSession
-extends Node
+extends ManualSaveHost
 ## Sesión de la campaña 01: descanso, guardado y carga.
 ##
 ## Es el punto donde se juntan los sistemas de Core (reloj, estado del mundo,
@@ -8,6 +8,8 @@ extends Node
 ## qué se guarda y qué se restaura.
 ##
 ## Contrato del guardado: el payload del jugador lleva `position`, `yaw`,
+## `place` (nombre del lugar del catálogo más cercano; falta en las partidas
+## anteriores a las ranuras manuales),
 ## `campaign` (banderas y datos de [CampaignState], donde vivirán misión e
 ## inventario cuando existan) y `npcs` (instantánea de [NpcDirector], solo NPC
 ## con nombre). Las obras de la defensa viven en [WorldState] y se guardan con
@@ -35,6 +37,7 @@ func setup(world: RegionWorld, player: PlayerFPS, population: CityPopulation) ->
 	_player = player
 	_population = population
 	add_to_group(&"campaign_session")
+	add_to_group(ManualSaveHost.GROUP)
 
 
 ## Prepara el aviso de pantalla y aplica la carga pendiente, si la hay.
@@ -76,6 +79,36 @@ func rest_until_morning() -> bool:
 
 ## Guarda el estado completo en la ranura automática. Devuelve si se escribió.
 func save_auto() -> bool:
+	return _save_to(SAVE_SLOT)
+
+
+func get_save_campaign() -> StringName:
+	return CAMPAIGN_ID
+
+
+## El guardado manual se rechaza en combate y en secuencias (diálogo abierto o
+## aviso de descanso en pantalla): docs/11 §10.1.
+func get_save_block_reason() -> StringName:
+	if _battle != null and _battle.is_active():
+		return &"UI_SAVE_BLOCKED_COMBAT"
+	if _overlay != null and _overlay.is_active():
+		return &"UI_SAVE_BLOCKED_SEQUENCE"
+	var hud: PlayerHud = _world.get_player_hud() if _world != null else null
+	if hud != null and hud.dialogue_panel != null and hud.dialogue_panel.is_open():
+		return &"UI_SAVE_BLOCKED_SEQUENCE"
+	return &""
+
+
+## Guarda en una de las tres ranuras manuales. Devuelve si se escribió.
+func save_manual(slot: StringName) -> bool:
+	if not SaveSlots.is_manual(slot) or get_save_block_reason() != &"":
+		return false
+	var saved: bool = _save_to(slot)
+	_log(&"manual_save", "ranura=%s ok=%s" % [slot, saved])
+	return saved
+
+
+func _save_to(slot: StringName) -> bool:
 	var clock: WorldClockService = WorldClockService.instance()
 	var manager: SaveManagerService = SaveManagerService.instance()
 	var world_state: WorldStateService = WorldStateService.instance()
@@ -84,13 +117,22 @@ func save_auto() -> bool:
 		return false
 	if _player == null:
 		return false
+	# El interior es un bolsillo bajo el terreno que no sobrevive al guardado:
+	# dentro de una casa se guarda la puerta por la que se entró.
+	var position: Vector3 = _player.global_position
+	var yaw: float = _player.rotation.y
+	var interiors: InteriorController = _world.get_interiors() if _world != null else null
+	if interiors != null and interiors.is_inside():
+		position = interiors.get_return_position()
+		yaw = interiors.get_return_yaw()
 	var payload: Dictionary = {
-		"position": _pack_vector(_player.global_position),
-		"yaw": _player.rotation.y,
+		"position": _pack_vector(position),
+		"yaw": yaw,
+		"place": _place_name(position),
 		"campaign": campaign_state.to_dict(),
 		"npcs": _npc_snapshot(),
 	}
-	_last_save_ok = manager.save_world(CAMPAIGN_ID, SAVE_SLOT, world_state, clock, payload)
+	_last_save_ok = manager.save_world(CAMPAIGN_ID, slot, world_state, clock, payload)
 	return _last_save_ok
 
 
@@ -196,9 +238,18 @@ func _restore() -> bool:
 	if _population != null and _population.is_built():
 		_on_population_built()
 	if _overlay != null:
-		_overlay.show_loaded(clock.get_day(), clock.get_minute_of_day())
+		_overlay.show_loaded(
+			clock.get_day(), clock.get_minute_of_day(), str(payload.get("place", ""))
+		)
 	_log(&"session_loaded", "dia=%d" % clock.get_day())
 	return true
+
+
+## Nombre del lugar del catálogo más cercano, para la lista de ranuras.
+func _place_name(point: Vector3) -> String:
+	var discovery: DiscoveryService = _world.get_discovery() if _world != null else null
+	var nearest: PoiDefinition = discovery.get_nearest(point) if discovery != null else null
+	return nearest.display_name if nearest != null else ""
 
 
 func _apply_player(payload: Dictionary) -> void:

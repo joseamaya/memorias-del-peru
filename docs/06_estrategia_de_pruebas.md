@@ -210,7 +210,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_player_collision_layers` | Capas y máscaras del jugador |
 | `test_player_camera_dialogue` | Bloqueo de controles, encuadre del interlocutor, retorno de la cámara y arma oculta al cerrar el diario sin equipo |
 | `test_jump` | El salto solo se aplica en el suelo y con los controles libres |
-| `test_pause_menu` | El panel de pausa ofrece continuar, volver al título y salir, con textos traducidos |
+| `test_pause_menu` | El panel de pausa ofrece continuar, guardar, volver al título y salir, con textos traducidos; «Guardar» solo aparece si la escena sabe guardar, avisa si no se puede ahora y guarda en la ranura elegida |
 | `test_footsteps_follow_bob` | Los pasos siguen el balanceo |
 | `test_quit_stops_audio` | El cierre ordenado detiene el audio |
 
@@ -262,7 +262,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_chaquitaclla` | GLB de la chaquitaclla del Agricultor, validador, altura y estribo |
 | `test_first_person_hands` | Mano de maniquí: antebrazo UAL1, falanges y poses abierta y puño |
 | `test_main_scene_is_title` | La escena principal es la pantalla de título |
-| `test_title_screen` | La portada traduce sus textos y, sin campaña, deshabilita Comenzar |
+| `test_title_screen` | La portada traduce sus textos y, sin campaña, deshabilita Comenzar; «Continuar» y «Cargar partida» dependen de que haya alguna partida, y la lista de ranuras sustituye a los botones |
 
 ### 3.4.1. Mundo y persistencia (F1)
 
@@ -288,6 +288,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `lantern_check.gd` | Antorcha de mano: apagada de día, encendida de noche, encendido gradual en el atardecer y sin sombras |
 | `city_population_check.gd` | 24 NPC registrados, 8 nombrados a 0,9 ± 0,10 m del suelo, rutinas de mañana y noche, y 20 min simulados sin atravesar casas |
 | `city_save_round_trip.gd` | Dormir en la casa del jugador, guardado automático y carga en una instancia nueva: hora, NPC, misión, inventario y obras |
+| `manual_save_check.gd` | Guardado manual desde la pausa (F4 4.1.6): tres ranuras manuales, confirmación al pisar una ocupada, rechazo con aviso en batalla, puerta en vez de interior, carga en el mismo sitio, hora y estado con lugar en la pantalla de carga, y una partida con el formato anterior sigue cargando |
 | `dialogue_check.gd` | Conversación y diario en el mundo: interactable de NPC con nombre, grafo traducido, bandera en `WorldState` y diario que abre y cierra con J |
 | `mission_check.gd` | Misión principal: tres etapas, encargos en el mundo, partida de Viracocha, fase de guerra, diario y guardado a mitad |
 | `mission_stage2_check.gd` | Cargar en la etapa 2 conserva la conversación de partida y `m01_queda` se fija recorriendo el grafo real de la curáca; cada paso lleva etiqueta |
@@ -302,6 +303,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_camp_avoidance` | Layout de las doce tiendas, evitación tangencial de un cono y simulación de cada hueco de oleada hasta el centro sin entrar en una tienda |
 | `test_terrain_wall` | Muro de blockout que sigue el terreno: tramos sin aberturas, con una y con varias solapadas; coronación a 1,2 m sobre una ladera del 15 %, base que no flota, abertura sin malla ni colisión, una malla y un cuerpo, y colisionadores que siguen la pendiente |
 | `test_save_sandbox` | Raíz de guardado por prueba: cada nombre recibe su carpeta bajo `user://test-saves`, dos raíces no comparten ranuras, `use` borra lo que dejó una ejecución anterior y un nombre con `..` o barras no sale de la base |
+| `test_save_slots` | Ranuras de guardado: identificadores estables (`auto`, `manual_1`–`manual_3`), resumen con lugar, día y hora, partida sin lugar (formato anterior), partida más reciente, y la lista de ranuras describe cada una y pide confirmación antes de pisar una ocupada |
 | `carmenca_check.gd` | Batalla: radio de activación del campamento por fuera y por dentro, porra inicial y aviso de teclas, tres oleadas con obras que restan enemigos, aliados, derrota con reaparición junto a los aliados, aparición reflejada con el jugador dentro del campamento, estandarte que fija `m01_victoria` y cierra la misión, y la victoria devuelve la salud completa (sin viñeta de herido al seguir explorando) |
 | `carmenca_flow_check.gd` | Flujo real de las tres oleadas desde CAMP+8: seis aliados y 2, 4 y 6 chancas; cierra en ≤ 90 s, ningún chanca espera fuera de alcance, el combate se mantiene separado sin solaparse (medido por fotograma, hueco mínimo ≥ 0,76 m), sin estancia de aliados con objetivo dentro de una tienda (≤2 fotogramas de tránsito) y la quietud se mide por fotograma (recorrido, reversos y neto) en CAMP+8 y junto a la tienda 7 |
 | `carmenca_alert_check.gd` | Guardia de la oleada en 13 pasos: 50 m (la oleada avanza, se tolera un chanca bloqueado en la ventana corta); **54/40 m** (el jugador está dentro, pero el chanca queda a 94 m, fuera del radio de visión de 90: la guardia debe forzar la persecución); 120 m con 4 chancas (vuelven al estandarte, no se acercan, no se amontonan y la rama de guardia los devuelve a `APPROACH`); 120 m con 8 chancas (los ocho puestos, `min_gap ≥ 0,9 m`) |

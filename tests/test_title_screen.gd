@@ -29,12 +29,19 @@ func test_title_screen() -> bool:
 	ok = ok and start.text == tr("UI_START") and not start.text.begins_with("UI_")
 	ok = ok and cont.text == tr("UI_CONTINUE") and not cont.text.begins_with("UI_")
 	ok = ok and quit.text == tr("UI_QUIT") and not quit.text.begins_with("UI_")
-	# Continuar solo se ofrece si la ranura automática de la campaña existe.
-	var save: SaveManagerService = SaveManagerService.instance()
-	var has_save: bool = (
-		save != null and save.has_slot(screen.get_campaign().id, SaveManagerService.AUTO_SLOT)
-	)
+	# Continuar y cargar solo se ofrecen si hay alguna partida de la campaña.
+	var has_save: bool = SaveSlots.latest(screen.get_campaign().id) != &""
 	ok = ok and cont.disabled != has_save
+	var load_button: Button = screen.get_load_button()
+	ok = ok and load_button != null and load_button.text == tr("UI_LOAD")
+	ok = ok and not load_button.text.begins_with("UI_") and load_button.disabled != has_save
+	# La lista de partidas sustituye a los botones y se puede volver.
+	screen.show_slot_list(true)
+	ok = ok and screen.get_slot_list().visible and not start.visible
+	ok = ok and screen.get_slot_list().get_slot_button(&"manual_3") != null
+	screen.show_slot_list(false)
+	ok = ok and not screen.get_slot_list().visible and start.visible
+	start.grab_focus()
 	ok = ok and not start.disabled and start.has_focus()
 	screen.free()
 	return ok

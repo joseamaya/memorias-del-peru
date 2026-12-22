@@ -32,3 +32,15 @@ INTERACT_WATER,Tomar agua
 INTERACT_WOOL,Recoger la lana
 INTERACT_MAIZE,Cargar el maíz
 UI_JOURNAL_DONE,hecho
+UI_SAVE,Guardar partida
+UI_LOAD,Cargar partida
+UI_BACK,Volver
+UI_SLOT_AUTO,Autoguardado
+UI_SLOT_MANUAL,Ranura %d
+UI_SLOT_EMPTY,vacía
+UI_SLOT_LINE,%s — %s
+UI_SLOT_PLACE,%s · %s
+UI_SLOT_OVERWRITE,¿Sobrescribir? Pulsa otra vez
+UI_PLACE_NEAR,Cerca de %s
+UI_SAVE_BLOCKED_COMBAT,No se puede guardar durante el combate
+UI_SAVE_BLOCKED_SEQUENCE,No se puede guardar en este momento

@@ -78,7 +78,7 @@ Los directorios se crean **solo** cuando reciben su primer archivo funcional.
 | `SessionLog` | Registro de sesión y duración | Implementado |
 | `WorldClock` | Hora, día y franjas; señales de cambio | Implementado (F1.6) |
 | `WorldState` | Fase, banderas, descubrimientos, estado de NPC y mundo físico | Implementado (F1.6) |
-| `SaveManager` | Serialización versionada, ranuras, autoguardado | Implementado (F1.6) |
+| `SaveManager` | Serialización versionada, ranuras, autoguardado. `SaveSlots` fija la ranura automática y las tres manuales; `ManualSaveHost` es el contrato por el que la pausa pide guardar a la sesión de la campaña | Implementado (F1.6; ranuras manuales en F4 4.1.6) |
 | `ContentRegistry` | Carga y valida definiciones de la campaña activa | F1 |
 
 Máximo 9. Un autoload solo se registra cuando tiene responsabilidad real y pruebas.
