@@ -29,10 +29,30 @@ start_minute = 1020
 anchor_id = &"arrabal"
 activity = &"rest"
 
+[sub_resource type="Resource" id="Resource_fase1_0"]
+script = ExtResource("1_84a7w")
+start_minute = 360
+end_minute = 1020
+anchor_id = &"camino_oeste"
+activity = &"guard"
+conditions = Dictionary[StringName, int]({
+&"fase": 1
+})
+
+[sub_resource type="Resource" id="Resource_fase2_1"]
+script = ExtResource("1_84a7w")
+start_minute = 360
+end_minute = 1020
+anchor_id = &"camino_oeste"
+activity = &"guard"
+conditions = Dictionary[StringName, int]({
+&"fase": 2
+})
+
 [resource]
 script = ExtResource("2_ivlb7")
 id = &"npc_vecino_14"
 tier = 2
 home_anchor = &"arrabal"
 work_anchor = &"arrabal_calle"
-schedule = Array[ExtResource("1_84a7w")]([SubResource("Resource_hom7y"), SubResource("Resource_e66ks"), SubResource("Resource_kbikf"), SubResource("Resource_lpnin")])
+schedule = Array[ExtResource("1_84a7w")]([SubResource("Resource_fase1_0"), SubResource("Resource_fase2_1"), SubResource("Resource_hom7y"), SubResource("Resource_e66ks"), SubResource("Resource_kbikf"), SubResource("Resource_lpnin")])

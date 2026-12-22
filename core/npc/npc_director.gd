@@ -38,6 +38,8 @@ var _positions: Dictionary[StringName, Vector3] = {}
 var _goals: Dictionary[StringName, Vector3] = {}
 var _targets: Dictionary[StringName, StringName] = {}
 var _indices: Dictionary[StringName, int] = {}
+## NPC que no están en el sector en la fase actual: no se instancian.
+var _absent: Dictionary[StringName, bool] = {}
 ## Altura del suelo para un XZ; sin ella se usa la altura del ancla.
 var _ground_sampler: Callable = Callable()
 var _minute: int = 0
@@ -93,6 +95,17 @@ func set_time(minute: int) -> void:
 	_refresh_schedule()
 
 
+## Fija quién falta en la fase actual. Quien vuelve aparece ya en su destino.
+func set_absent(ids: Array[StringName]) -> void:
+	_refresh_schedule()
+	for id: StringName in _absent:
+		if not ids.has(id) and _goals.has(id):
+			_positions[id] = _goals[id]
+	_absent.clear()
+	for id: StringName in ids:
+		_absent[id] = true
+
+
 ## Coloca a todos los NPC en su ancla actual y corta las rutas.
 func teleport_to_goal() -> void:
 	for id: StringName in _positions.keys():
@@ -125,17 +138,16 @@ func update_lod() -> void:
 	var candidates: Array[Dictionary] = []
 	for definition: NpcDefinition in _definitions:
 		var id: StringName = definition.id
+		if _absent.has(id):
+			_despawn(id)
+			continue
 		var npc_position: Vector3 = _positions.get(id, Vector3.ZERO)
-		(
-			candidates
-			. append(
-				{
-					"id": id,
-					"distance": npc_position.distance_to(center),
-					"tier": definition.tier,
-				}
-			)
-		)
+		var candidate: Dictionary = {
+			"id": id,
+			"distance": npc_position.distance_to(center),
+			"tier": definition.tier,
+		}
+		candidates.append(candidate)
 	candidates.sort_custom(_closer_first)
 	var active: int = 0
 	var animated: int = 0
@@ -232,7 +244,7 @@ func restore_snapshot(data: Dictionary) -> bool:
 	if not (npcs_value is Dictionary):
 		return false
 	var npcs: Dictionary = npcs_value
-	_minute = clampi(_to_int(data.get("minute", _minute)), 0, 1439)
+	_minute = clampi(JsonValue.to_int(data.get("minute", _minute)), 0, 1439)
 	for key: Variant in npcs.keys():
 		var id: StringName = StringName(str(key))
 		if not _positions.has(id):
@@ -246,7 +258,9 @@ func restore_snapshot(data: Dictionary) -> bool:
 			var point: Array = point_value
 			if point.size() == 3:
 				var restored: Vector3 = Vector3(
-					_to_float(point[0]), _to_float(point[1]), _to_float(point[2])
+					JsonValue.to_float(point[0]),
+					JsonValue.to_float(point[1]),
+					JsonValue.to_float(point[2])
 				)
 				# La Y guardada puede venir del cálculo viejo: se corrige aquí.
 				restored.y = _ground_y(restored.x, restored.z, restored.y)
@@ -377,22 +391,6 @@ func _target_position() -> Vector3:
 	if target != null and is_instance_valid(target):
 		return target.global_position
 	return global_position
-
-
-func _to_int(value: Variant) -> int:
-	var text: String = str(value)
-	if text.is_valid_int():
-		return text.to_int()
-	if text.is_valid_float():
-		return int(text.to_float())
-	return 0
-
-
-func _to_float(value: Variant) -> float:
-	var text: String = str(value)
-	if text.is_valid_float():
-		return text.to_float()
-	return 0.0
 
 
 func _closer_first(first: Dictionary, second: Dictionary) -> bool:

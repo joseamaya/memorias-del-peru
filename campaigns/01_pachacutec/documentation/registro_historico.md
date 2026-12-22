@@ -550,3 +550,16 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: —
 - Notas de representación: palo de madera con cabeza de fibra y una llama baja; se enciende al caer el sol y se apaga de día. Se descartan la lámpara de aceite y la vela: no hay documento para esas formas en este contexto y la tea es la solución más simple que no introduce tecnología posterior. La luz no proyecta sombras por rendimiento, no por criterio histórico.
 - Estado de verificación: **verificado (R)** por el responsable del proyecto el 2026-11-21.
+
+---
+
+## La noticia en el arrabal (2026-12-22)
+
+### PCH-045 — Los atados y la vigilancia del camino
+- Tipo: ambiente / objeto
+- Clasificación: N (la escena) / R (el atado de tela)
+- Uso en el juego: `campaigns/01_pachacutec/data/sector_phases/s1_cusco.tres`, fase `noticia`: cuatro atados junto a casas del arrabal; dos vecinos en el camino del oeste y otros dos en un corrillo en la plaza.
+- Fuentes: ninguna cita para esta escena. Se apoya en PCH-010 (textiles) para el atado, y en las fichas de la partida de Viracocha (PCH-001, PCH-002 y PCH-015) para el motivo.
+- Discrepancias entre fuentes: —
+- Notas de representación: bultos de tela sin forma precisa, en blockout. Que hubiera vecinos preparando la marcha o vigilando el camino es ficción necesaria; las crónicas cuentan quién se fue, no cómo lo vivió el barrio.
+- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.

@@ -27,6 +27,7 @@ var _side: SideActivities = null
 var _notes: DiscoveryNotes = null
 var _defense: DefenseWorks = null
 var _battle: CarmencaBattle = null
+var _phases: PhaseController = null
 var _pending_npcs: Dictionary = {}
 var _last_save_ok: bool = false
 var _restored: bool = false
@@ -48,11 +49,13 @@ func begin() -> void:
 	if _population != null:
 		_population.built.connect(_on_population_built)
 	_restored = _restore()
+	_build_phases()
 	_build_mission()
 	_build_side_activities()
 	_build_discovery_notes()
 	_build_defense_works()
 	_build_battle()
+	_phases.arm_autosave()
 
 
 ## Duerme en la casa del jugador: sale del interior, avanza a la mañana
@@ -169,6 +172,19 @@ func get_defense_works() -> DefenseWorks:
 
 func get_battle() -> CarmencaBattle:
 	return _battle
+
+
+func get_phases() -> PhaseController:
+	return _phases
+
+
+## Va antes que la misión: una partida antigua puede cambiar de fase al
+## restaurarla, y el mundo tiene que enterarse.
+func _build_phases() -> void:
+	_phases = PhaseController.new()
+	_phases.name = "Phases"
+	add_child(_phases)
+	_phases.setup(_world, _population, self)
 
 
 func _build_battle() -> void:

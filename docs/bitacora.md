@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.2: fases del mundo por datos
+
+**Decisión:** las cinco fases (D8) son una lista cerrada en `WorldPhases` y cada sector declara en `data/sector_phases/` quién falta y qué objetos aparecen. Las rutinas usan las condiciones que `ScheduleEntry` ya tenía y nadie alimentaba (`fase = 1`). `PhaseController` lo aplica sin recargar el sector y lleva la fase a los descubrimientos.
+
+**Qué se ve en la noticia:** dos vecinos vigilan el camino del oeste, dos dejan el mercado por un corrillo en la plaza y hay cuatro atados junto a casas del arrabal (PCH-045). En la guerra solo sigue la vigilancia: su contenido es de 4.3.
+
+**Cuándo empieza:** hoy, con la partida. Pasará a la llegada del mensajero en 4.2.7.
+
+**Autoguardado:** al avanzar de fase, y solo cuando no hay diálogo, descanso ni combate. No se guarda al cargar, para que abrir una ranura manual no pise la automática, ni al empezar otra partida.
+
+**Corrección:** el detalle de 4.2 decía que bastaba con esto para descubrir POI-21. Ese lugar se descubre por misión; la fase solo lo abre. Se cumple en 4.2.9.
+
+**Sin uso todavía:** ningún sector declara ausentes. El mecanismo está probado y lo estrena M03 (4.2.8).
+
 ## 2026-12-22 — F4 4.2.1: la población del Cusco sale de recursos
 
 **Decisión:** los 24 vecinos pasan de `city_population.gd` a un archivo cada uno en `data/npcs/`, y las once anclas a `data/populations/s1_cusco.tres`, que lista a los vecinos en orden. Añadir uno ya no toca código. `PopulationDefinition` (Core) valida los datos.

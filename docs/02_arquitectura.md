@@ -162,6 +162,7 @@ PlayerFPS (CharacterBody3D)
 | `QuestDirector` | Estado de misiones | `quest_started`, `stage_changed`, `quest_completed` |
 | `WorldEventDirector` | Disparadores y secuencias | `event_started`, `event_finished` |
 | `DiscoveryService` | Descubre POI por proximidad, diálogo o evento y alimenta diario y mapa | `poi_discovered` |
+| `SectorPhaseSet` | Estados de un sector por fase del mundo: NPC ausentes y objetos (`SectorPhaseEntry`, `PhaseProp`). La lista de fases es de la campaña | `get_entry`, `get_problems` |
 | `PoiDefinition` | ID, nombre, sector, clasificación, posición, disparador y fases de un POI | `is_valid`, `is_available` |
 
 Reglas:
@@ -250,7 +251,7 @@ el diccionario del jugador que compone la campaña. Misión e inventario viven e
 - Versión de esquema y migraciones explícitas.
 - Escritura atómica (temporal + rename).
 - IDs estables; nunca rutas de nodo.
-- Autoguardado al dormir; más adelante, al cambiar de fase y al entrar o salir de un sector seguro.
+- Autoguardado al dormir y al avanzar de fase; más adelante, al entrar o salir de un sector seguro.
 - Guardado manual fuera de combate.
 - Prueba de round-trip (`save → load → save`) y de migración.
 

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="SectorPhaseSet" format=3]
+
+[ext_resource type="Script" path="res://core/world/phase_prop.gd" id="1_prop"]
+[ext_resource type="Script" path="res://core/world/sector_phase_entry.gd" id="2_entry"]
+[ext_resource type="Script" path="res://core/world/sector_phase_set.gd" id="3_set"]
+
+[sub_resource type="Resource" id="atado_norte"]
+script = ExtResource("1_prop")
+id = &"atado_norte"
+position = Vector2(-109.0, -124.8)
+size = Vector3(0.9, 0.55, 0.6)
+yaw_degrees = 20.0
+color = Color(0.62, 0.4, 0.28, 1)
+
+[sub_resource type="Resource" id="atado_este"]
+script = ExtResource("1_prop")
+id = &"atado_este"
+position = Vector2(-91.0, -97.0)
+size = Vector3(0.8, 0.5, 0.6)
+yaw_degrees = -35.0
+color = Color(0.7, 0.58, 0.4, 1)
+
+[sub_resource type="Resource" id="atado_oeste"]
+script = ExtResource("1_prop")
+id = &"atado_oeste"
+position = Vector2(-132.8, -99.5)
+size = Vector3(0.9, 0.6, 0.65)
+yaw_degrees = 70.0
+color = Color(0.5, 0.34, 0.3, 1)
+
+[sub_resource type="Resource" id="atado_sur"]
+script = ExtResource("1_prop")
+id = &"atado_sur"
+position = Vector2(-76.5, -68.0)
+size = Vector3(0.8, 0.5, 0.55)
+yaw_degrees = 10.0
+color = Color(0.66, 0.5, 0.34, 1)
+
+[sub_resource type="Resource" id="fase_paz"]
+script = ExtResource("2_entry")
+phase = &"paz"
+
+[sub_resource type="Resource" id="fase_noticia"]
+script = ExtResource("2_entry")
+phase = &"noticia"
+props = Array[ExtResource("1_prop")]([SubResource("atado_norte"), SubResource("atado_este"), SubResource("atado_oeste"), SubResource("atado_sur")])
+
+[sub_resource type="Resource" id="fase_guerra"]
+script = ExtResource("2_entry")
+phase = &"guerra"
+
+[sub_resource type="Resource" id="fase_posguerra"]
+script = ExtResource("2_entry")
+phase = &"posguerra"
+
+[sub_resource type="Resource" id="fase_obra"]
+script = ExtResource("2_entry")
+phase = &"obra"
+
+[resource]
+script = ExtResource("3_set")
+sector = &"s1_cusco"
+entries = Array[ExtResource("2_entry")]([SubResource("fase_paz"), SubResource("fase_noticia"), SubResource("fase_guerra"), SubResource("fase_posguerra"), SubResource("fase_obra")])
