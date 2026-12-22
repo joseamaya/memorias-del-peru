@@ -593,4 +593,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: el campamento junto a Carmenca se apoya en PCH-039 (Cieza, cap. XLV). Ninguna cita para el mensajero, los rumores ni los fuegos.
 - Discrepancias entre fuentes: la situación del campamento varía según el cronista (ver PCH-039).
 - Notas de representación: nadie da cifras ni nombres de jefes. Que saquen bultos del Coricancha es un rumor en boca de un vecino, no un hecho mostrado.
-- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.
+- Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22.
