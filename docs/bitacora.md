@@ -6,6 +6,14 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — F4 4.1.7: puntero suelto mientras el diálogo ofrece opciones
+
+**Decisión (D7):** las opciones de un diálogo son botones, pero el ratón seguía capturado y solo se podían elegir con 1–4. `DialoguePresenter` avisa al jugador cuando una línea trae opciones; `MouseCapture` muestra el puntero y lo vuelve a capturar cuando la línea siguiente no las trae o el diálogo se cierra, aunque los controles sigan bloqueados.
+
+**Alternativas consideradas:** soltar el puntero durante todo el diálogo; se descarta porque en las líneas sin opciones no hay nada que pulsar y el puntero estorba sobre el encuadre.
+
+**Consecuencias:** mientras se elige, un clic fuera de los botones no recaptura. Las teclas 1–4 siguen funcionando. No verificado con ratón real: las pruebas interceptan el modo de ratón, que en headless no existe.
+
 ## 2026-12-21 — F4 4.1.6: guardado manual desde la pausa
 
 **Decisión (D7):** la pausa ofrece «Guardar partida» en tres ranuras (`manual_1`–`manual_3`) junto a la automática; la portada añade «Cargar partida» y «Continuar» carga la más reciente, sea manual o automática.
