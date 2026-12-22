@@ -1,0 +1,54 @@
+extends SceneTree
+## Carga los catálogos de diálogos y POI con los cargadores del juego e imprime
+## cuántos recursos encontró (F4, tarea 4.1.3).
+##
+## Está pensada para ejecutarse sobre el **paquete exportado**, que guarda los
+## recursos de texto como `.tres.remap`:
+##
+##   godot --headless --main-pack build/linux/memorias-del-peru.x86_64 \
+##       --script "$PWD/tests/build_catalog_probe.gd"
+##
+## La plantilla de exportación ignora `--script`, así que se usa el binario del
+## editor con el paquete del build. `tests/` no viaja en el build: el guion se
+## pasa por su ruta en disco y solo usa clases de `core/`.
+## `test_resource_catalog` cubre lo mismo sobre el árbol de origen; esto cubre el
+## artefacto, que antes se comprobaba a mano. `origen=build` confirma que se
+## leyó un paquete exportado y no el proyecto.
+
+const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
+const POI_DIR: String = "res://campaigns/01_pachacutec/data/pois"
+const DIALOGUE_COUNT: int = 11
+const POI_COUNT: int = 31
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var presenter: DialoguePresenter = DialoguePresenter.new()
+	var dialogues: int = presenter.register_directory(DIALOGUE_DIR)
+	presenter.free()
+	var discovery: DiscoveryService = DiscoveryService.new()
+	# `load_catalog` consulta `/root/WorldState`; el servicio debe estar en el árbol.
+	root.add_child(discovery)
+	var pois: int = discovery.load_catalog(POI_DIR)
+	discovery.free()
+	var origin: String = "build" if _is_exported_pack() else "fuente"
+	var ok: bool = dialogues == DIALOGUE_COUNT and pois == POI_COUNT
+	var summary: String = (
+		"origen=%s dialogos=%d/%d poi=%d/%d" % [origin, dialogues, DIALOGUE_COUNT, pois, POI_COUNT]
+	)
+	if ok:
+		print("BUILD_CATALOG_OK ", summary)
+	else:
+		printerr("BUILD_CATALOG_FAIL ", summary)
+	quit(0 if ok else 1)
+
+
+## Un paquete exportado lista los recursos de texto como `.tres.remap`.
+func _is_exported_pack() -> bool:
+	for file_name: String in DirAccess.get_files_at(POI_DIR):
+		if file_name.ends_with(".remap"):
+			return true
+	return false

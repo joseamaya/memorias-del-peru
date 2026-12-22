@@ -366,6 +366,16 @@ jobs:
           ~/godot/godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.output }}"
           test -s "${{ matrix.output }}"
 
+      # La plantilla de exportación ignora `--script`: el editor abre el paquete
+      # del build y carga los catálogos con los cargadores del juego. Falla si
+      # un `.tres.remap` deja de resolverse o si no se leyó un paquete exportado.
+      - name: Comprobar el catálogo del build
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --main-pack "${{ matrix.output }}" \
+            --script "$PWD/tests/build_catalog_probe.gd" 2>&1 | tee /tmp/build-catalog.log
+          grep -q "BUILD_CATALOG_OK origen=build" /tmp/build-catalog.log
+
       - name: Arrancar el build de Linux
         if: matrix.preset == 'Linux'
         run: timeout 60 ./${{ matrix.output }} --headless --quit-after 10
