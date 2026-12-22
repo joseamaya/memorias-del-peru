@@ -143,7 +143,7 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | 4.2.11 | Memoria y clasificación | Entradas del diario de la fase; fichas históricas que falten | 100 % del contenido nuevo con ID, texto y clasificación | Prueba de catálogo; enlaces |
 | 4.2.12 | Cierre de la fase | Medición, pasada humana **cronometrada** y protocolo | Criterio de paso de §8 | `measure_cusco` en Bajo y Medio; tu partida |
 
-**Estado (2026-12-22):** 4.2.1 a 4.2.11 implementadas y probadas; el resto, pendiente. La noticia se abre con la llegada del mensajero.
+**Estado (2026-12-22):** 4.2.1 a 4.2.11 implementadas y probadas. En 4.2.12 están hechos el recorte de dibujo, la medición y el [protocolo](../../campaigns/01_pachacutec/documentation/prueba_fase_1.md); faltan la pasada humana y repetir los FPS con el equipo libre. La noticia se abre con la llegada del mensajero.
 
 **Orden:** 4.2.1 → 4.2.2 → 4.2.3 y después el contenido. 4.2.8 necesita a la hermana de 4.2.4. 4.2.5 se puede intercalar.
 
@@ -164,8 +164,8 @@ Cada una es una rama y un PR. Ninguna añade arte.
 - [ ] La fase 1 se juega entera sin marcadores, de despertar a «Me quedo».
 - [ ] Cada decisión de M02, M03 y las secundarias se ve en la calle, no solo en el diario.
 - [ ] Se guarda y se carga en cualquier punto; una partida de 4.1 sigue cargando.
-- [ ] S1 dentro de presupuesto en los dos estados.
-- [ ] Todo el contenido nuevo clasificado.
+- [ ] S1 dentro de presupuesto en los dos estados. *Draw calls, primitivas y memoria, sí (296 como máximo); FPS, por repetir con el equipo libre.*
+- [x] Todo el contenido nuevo clasificado (`test_phase_content`).
 - [ ] Pasada humana cronometrada. **Con ese dato se revisa la cifra de 12 misiones** (D5) antes de producir las fases 3 y 4.
 
 ## 9. Riesgos y límites
@@ -182,6 +182,8 @@ Cada una es una rama y un PR. Ninguna añade arte.
 **Fuera del bloque:** arte y audio (4.7), equilibrio y coste de Carmenca (4.3), mapa dibujado (4.8), inventario, clima y viaje rápido.
 
 **Medido el 2026-12-22, mirando en las cuatro direcciones a 960 × 540:** el mercado llega a 419 draw calls y el arrabal a 352 **ya antes de este bloque**. La cifra oficial de 253 sale de una sola cámara fija. Hasta 4.2.8 el bloque suma como máximo 6 en el arrabal y 5 en el mercado, y 4 en la plaza; está dentro de sus 30, pero el sector supera los 350 en esos dos puntos. En las casas del este (POI-21) son 488 antes de `s01_pirca` y 495 después; junto al almacén, 524 sin los costales y 526 con ellos. Se resuelve en 4.2.12, antes del arte.
+
+**Resuelto en 4.2.12:** el peor punto queda en 296 draw calls. Cifras y método en [docs/08](../08_entorno_y_rendimiento.md).
 
 **Sin verificar:** la duración de la fase y que treinta y cuatro vecinos con actividad quepan en presupuesto.
 

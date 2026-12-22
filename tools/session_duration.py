@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Resume la duración por acto de un registro de sesión.
+"""Resume cuánto duró cada misión en un registro de sesión.
 
 El juego escribe una línea por marca cuando se arranca con `--session <código>`
-(ver `core/autoload/session_log.gd`). Este script lee ese registro y calcula
-cuánto duró cada acto entre su marca `act` y la del acto siguiente.
+(ver `core/autoload/session_log.gd` y `scripts/world/session_marks.gd` de la
+campaña). Cada misión va de su primera etapa a su final. Las pausas se descuentan.
 
 Uso:
     python3 tools/session_duration.py PCH-DUR-1
@@ -23,17 +23,18 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-STAMP = re.compile(r"^\+(?P<minutes>\d{2}):(?P<seconds>\d{2})\.(?P<millis>\d{3})$")
+STAMP = re.compile(r"^\+(?P<minutes>\d{2,}):(?P<seconds>\d{2})\.(?P<millis>\d{3})$")
 
-# Slugs de `SessionLog.mark(&"act", ...)` en el orden de la campaña.
-ACTS: tuple[tuple[str, str], ...] = (
-    ("llacta", "I — La casa que se vacía"),
-    ("paso", "II — El paso y la ciudad dividida"),
-    ("cusco", "III — La guerra de los chancas"),
-    ("posguerra", "IV — El precio de la victoria"),
-    ("obra", "V — El nombre nuevo"),
+# Misiones en el orden de `data/missions/catalogo.tres`.
+MISSIONS: tuple[tuple[str, str], ...] = (
+    ("m01", "La mañana del arrabal"),
+    ("m02", "Lo que trae el camino"),
+    ("m03", "La partida"),
+    ("m04", "Carmenca"),
 )
-END_MARKS: frozenset[str] = frozenset({"act_five_end", "session_end"})
+# La fase 1 del mundo termina con M03.
+PHASE_ONE = ("m01", "m03")
+DECISIONS = ("m02_aviso", "m03_hermana", "s01_pirca", "s01_deposito")
 
 DEFAULT_USER_DIR = Path.home() / ".local/share/godot/app_userdata/Memorias del Perú/sesiones"
 
@@ -47,147 +48,119 @@ class Mark:
     detail: str
 
 
-@dataclass(frozen=True)
-class ActSpan:
-    """Duración de un acto y marcas que la delimitan."""
-
-    slug: str
-    label: str
-    start: int
-    end: int
-    closed_by: str
-
-    @property
-    def seconds(self) -> float:
-        return (self.end - self.start) / 1000.0
-
-
 def parse_log(text: str) -> list[Mark]:
     """Convierte el contenido de un registro en marcas ordenadas."""
     marks: list[Mark] = []
     for raw in text.splitlines():
-        if not raw or raw.startswith("#"):
-            continue
         parts = raw.split("\t")
-        if len(parts) < 2:
-            continue
         match = STAMP.match(parts[0])
-        if match is None:
+        if match is None or len(parts) < 2:
             continue
         milliseconds = (
             int(match.group("minutes")) * 60_000
             + int(match.group("seconds")) * 1_000
             + int(match.group("millis"))
         )
-        detail = parts[2] if len(parts) > 2 else ""
-        marks.append(Mark(milliseconds, parts[1], detail))
+        marks.append(Mark(milliseconds, parts[1], parts[2] if len(parts) > 2 else ""))
     return marks
 
 
-def act_spans(marks: list[Mark]) -> list[ActSpan]:
-    """Calcula los tramos entre marcas `act`, en el orden de la campaña."""
-    starts: dict[str, int] = {}
+def without_pauses(marks: list[Mark]) -> tuple[list[Mark], int]:
+    """Pasa las marcas a tiempo jugado. Devuelve también lo que duró la pausa."""
+    result: list[Mark] = []
+    paused = 0
+    since: int | None = None
     for mark in marks:
-        if mark.event == "act" and mark.detail not in starts:
-            starts[mark.detail] = mark.milliseconds
-    ends: dict[str, tuple[int, str]] = {}
-    ordered = [slug for slug, _label in ACTS]
-    for index, slug in enumerate(ordered):
-        start = starts.get(slug)
-        if start is None:
-            continue
-        end: tuple[int, str] | None = None
-        for later in ordered[index + 1 :]:
-            later_start = starts.get(later)
-            if later_start is not None and later_start >= start:
-                end = (later_start, "act " + later)
-                break
-        if end is None:
-            for mark in marks:
-                if mark.event in END_MARKS and mark.milliseconds >= start:
-                    end = (mark.milliseconds, mark.event)
-                    break
-        if end is not None:
-            ends[slug] = end
-    spans: list[ActSpan] = []
-    for slug, label in ACTS:
-        if slug not in starts:
-            continue
-        end_ms, closed_by = ends.get(slug, (starts[slug], "sin cierre"))
-        spans.append(ActSpan(slug, label, starts[slug], end_ms, closed_by))
-    return spans
+        if mark.event == "pause" and since is None:
+            since = mark.milliseconds
+        now = since if since is not None else mark.milliseconds
+        result.append(Mark(now - paused, mark.event, mark.detail))
+        if mark.event == "resume" and since is not None:
+            paused += mark.milliseconds - since
+            since = None
+    return result, paused
 
 
-def format_seconds(seconds: float) -> str:
-    """Devuelve `MM:SS` redondeado al segundo."""
-    total = int(round(seconds))
+def first(marks: list[Mark], detail: str) -> int | None:
+    """Momento en que una bandera tomó por primera vez ese valor."""
+    for mark in marks:
+        if mark.event == "flag" and mark.detail == detail:
+            return mark.milliseconds
+    return None
+
+
+def summarize(marks: list[Mark]) -> dict[str, object]:
+    """Duraciones de las misiones, decisiones, lugares y errores."""
+    played, paused = without_pauses(marks)
+    missions = []
+    for slug, label in MISSIONS:
+        start, end = first(played, f"{slug}_etapa=1"), first(played, f"{slug}_fin=1")
+        seconds = None if start is None or end is None else (end - start) / 1000.0
+        missions.append(
+            {"id": slug, "label": label, "start_ms": start, "end_ms": end, "seconds": seconds}
+        )
+    start = first(played, f"{PHASE_ONE[0]}_etapa=1")
+    end = first(played, f"{PHASE_ONE[1]}_fin=1")
+    decisions = []
+    errands = 0
+    for mark in played:
+        key, _, value = mark.detail.partition("=")
+        if mark.event == "flag" and key in DECISIONS and value != "0":
+            decisions.append({"id": key, "value": int(value), "at_ms": mark.milliseconds})
+        if mark.event == "change" and key.startswith("encargo_"):
+            errands += 1
+    return {
+        "missions": missions,
+        "phase_one_seconds": None if start is None or end is None else (end - start) / 1000.0,
+        "paused_seconds": paused / 1000.0,
+        "decisions": decisions,
+        "errands": errands,
+        "places": [mark.detail for mark in played if mark.event == "poi"],
+        "console": sum(1 for mark in marks if mark.event == "console"),
+    }
+
+
+def clock(value: float | None) -> str:
+    """`MM:SS` redondeado al segundo, o un guion si falta el dato."""
+    if value is None:
+        return "—"
+    total = int(round(value))
     return f"{total // 60:02d}:{total % 60:02d}"
 
 
-def report(spans: list[ActSpan]) -> str:
-    """Tabla legible con cada acto y el total."""
-    if not spans:
-        return "Sin marcas «act»: el registro no contiene una partida por actos."
-    lines = ["Acto\tMarca\tInicio\tFin\tDuración"]
-    for span in spans:
-        lines.append(
-            f"{span.label}\t{span.slug}\t{format_seconds(span.start / 1000.0)}"
-            f"\t{format_seconds(span.end / 1000.0)}\t{format_seconds(span.seconds)}"
-        )
-    total = sum(span.seconds for span in spans)
-    complete = all(span.closed_by != "sin cierre" for span in spans)
-    lines.append(f"Total\t\t\t\t{format_seconds(total)}")
-    if not complete:
-        lines.append("Aviso: hay actos sin marca de cierre; el total está incompleto.")
+def report(data: dict) -> str:
+    """Resumen legible."""
+    if data["missions"][0]["start_ms"] is None:
+        return "El registro no contiene el comienzo de una partida nueva."
+    lines = ["Misión\tEmpieza\tDura"]
+    for item in data["missions"]:
+        start = None if item["start_ms"] is None else item["start_ms"] / 1000.0
+        lines.append(f"{item['label']}\t{clock(start)}\t{clock(item['seconds'])}")
+    lines.append(f"Fase 1 completa\t\t{clock(data['phase_one_seconds'])}")
+    lines.append(f"En pausa, sin contar arriba\t\t{clock(data['paused_seconds'])}")
+    for item in data["decisions"]:
+        lines.append(f"Decisión {item['id']} = {item['value']}\t{clock(item['at_ms'] / 1000.0)}")
+    lines.append(f"Encargos entregados: {data['errands']}")
+    lines.append(f"Lugares descubiertos: {len(data['places'])} ({', '.join(data['places'])})")
+    lines.append(f"Avisos o errores del motor: {data['console']}")
     return "\n".join(lines)
 
 
-def find_log(code: str, directory: Path) -> Path:
-    """Busca el registro del código en la carpeta de sesiones."""
-    candidate = directory / f"{code}.log"
-    if candidate.exists():
-        return candidate
-    raise FileNotFoundError(f"No existe el registro {candidate}")
-
-
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Duración por acto de una sesión.")
+    parser = argparse.ArgumentParser(description="Duración por misión de una sesión.")
     parser.add_argument("code", nargs="?", help="código de sesión, por ejemplo PCH-DUR-1")
     parser.add_argument("--file", type=Path, help="ruta directa al registro")
     parser.add_argument("--dir", type=Path, default=DEFAULT_USER_DIR, help="carpeta de sesiones")
     parser.add_argument("--json", action="store_true", help="salida JSON")
     args = parser.parse_args(argv)
-    if args.file is not None:
-        path = args.file
-    elif args.code:
-        try:
-            path = find_log(args.code, args.dir)
-        except FileNotFoundError as error:
-            print(error, file=sys.stderr)
-            return 1
-    else:
+    if args.file is None and not args.code:
         parser.error("indica un código de sesión o --file")
+    path = args.file if args.file is not None else args.dir / f"{args.code}.log"
     if not path.exists():
         print(f"No existe el registro {path}", file=sys.stderr)
         return 1
-    spans = act_spans(parse_log(path.read_text(encoding="utf-8")))
-    if args.json:
-        payload = {
-            "path": str(path),
-            "acts": [
-                {
-                    "slug": span.slug,
-                    "label": span.label,
-                    "seconds": round(span.seconds, 3),
-                    "closed_by": span.closed_by,
-                }
-                for span in spans
-            ],
-            "total_seconds": round(sum(span.seconds for span in spans), 3),
-        }
-        print(json.dumps(payload, ensure_ascii=False, indent=2))
-        return 0
-    print(report(spans))
+    data = summarize(parse_log(path.read_text(encoding="utf-8")))
+    print(json.dumps(data, ensure_ascii=False, indent=2) if args.json else report(data))
     return 0
 
 
