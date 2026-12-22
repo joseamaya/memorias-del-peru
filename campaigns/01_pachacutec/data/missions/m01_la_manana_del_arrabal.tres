@@ -9,7 +9,7 @@ script = ExtResource("2_stage")
 id = &"arrabal"
 title_key = &"PCH_M01_E1_TITULO"
 body_key = &"PCH_M01_E1_CUERPO"
-required_flags = Array[StringName]([&"m01_agua", &"m01_lana", &"m01_maiz"])
+required_flags = Array[StringName]([&"m01_agua", &"m01_lana", &"m01_maiz", &"m01_pirca"])
 
 [sub_resource type="Resource" id="punto_agua"]
 script = ExtResource("3_spot")

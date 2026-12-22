@@ -92,6 +92,7 @@ func _check_continues(world: RegionWorld) -> void:
 	var state: WorldStateService = WorldStateService.instance()
 	state.set_flag(&"m01_lana", 1)
 	state.set_flag(&"m01_maiz", 1)
+	state.set_flag(&"m01_pirca", 1)
 	await process_frame
 	var mission: MissionController = world.get_session().get_mission()
 	_steps.check("etapa_1: sigue en La partida", mission.get_mission_id() == &"m03")

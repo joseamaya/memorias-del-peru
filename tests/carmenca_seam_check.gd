@@ -54,7 +54,7 @@ func _run() -> void:
 		steps.report("CARMENCA_SEAM")
 		quit(1)
 		return
-	for flag: StringName in [&"m01_agua", &"m01_lana", &"m01_maiz"]:
+	for flag: StringName in [&"m01_agua", &"m01_lana", &"m01_maiz", &"m01_pirca"]:
 		state.set_flag(flag, 1)
 	await create_timer(0.2).timeout
 	state.set_flag(&"m01_queda", 1)

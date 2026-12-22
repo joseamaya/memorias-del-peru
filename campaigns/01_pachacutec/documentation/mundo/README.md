@@ -14,6 +14,7 @@
 | [rutas_y_poi.md](rutas_y_poi.md) | Catálogo de rutas y 30 puntos de interés con clasificación |
 | [experiencias_de_exploracion.md](experiencias_de_exploracion.md) | 25 experiencias no principales con lugar, disparador y consecuencia |
 | [clasificacion_geografica.md](clasificacion_geografica.md) | Qué es GD, GR y GN en esta región, con justificación |
+| [escenas.md](escenas.md) | Fichas de escena de las misiones, desde F4 4.2.6 |
 | [prueba_blockout.md](prueba_blockout.md) | Protocolo de la prueba humana de F2: rutas, qué mirar, incidencias y veredicto |
 
 ## Regla de trabajo

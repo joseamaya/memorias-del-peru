@@ -27,6 +27,7 @@ var _side: SideActivities = null
 var _notes: DiscoveryNotes = null
 var _defense: DefenseWorks = null
 var _battle: CarmencaBattle = null
+var _walls: WallRepairs = null
 var _phases: PhaseController = null
 var _pending_npcs: Dictionary = {}
 var _last_save_ok: bool = false
@@ -51,6 +52,7 @@ func begin() -> void:
 	_restored = _restore()
 	_build_phases()
 	_build_mission()
+	_build_wall_repairs()
 	_build_side_activities()
 	_build_family_home()
 	_build_discovery_notes()
@@ -171,6 +173,10 @@ func get_defense_works() -> DefenseWorks:
 	return _defense
 
 
+func get_wall_repairs() -> WallRepairs:
+	return _walls
+
+
 func get_battle() -> CarmencaBattle:
 	return _battle
 
@@ -207,6 +213,13 @@ func _build_discovery_notes() -> void:
 	_notes.name = "DiscoveryNotes"
 	add_child(_notes)
 	_notes.setup(_world)
+
+
+func _build_wall_repairs() -> void:
+	_walls = WallRepairs.new()
+	_walls.name = "WallRepairs"
+	add_child(_walls)
+	_walls.setup(_world)
 
 
 func _build_family_home() -> void:

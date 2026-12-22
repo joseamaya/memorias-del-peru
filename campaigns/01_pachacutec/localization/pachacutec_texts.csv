@@ -15,11 +15,11 @@ PCH_NPC_NINO,Muchacho del arrabal
 PCH_NPC_ANCIANO,Anciano del ayllu
 PCH_NPC_PRINCIPAL,Principal del ayllu
 PCH_HOME_DOOR,Tu casa
-PCH_M01_CURACA_1,Dicen que hay gente en los cerros. El inca no quiere oírlo. Yo no pienso dormir esta noche.
+PCH_M01_CURACA_1,"El barrio se levanta antes que el sol, Yauri. Hoy hay trabajo para todos, y para ti más."
 PCH_M01_CURACA_QUE,¿Qué hacemos?
 PCH_M01_CURACA_LUEGO,Tengo que irme.
-PCH_M01_CURACA_2,"Antes de que oscurezca: agua para la molendera, lana para la tejedora y maíz en los depósitos. Si viene lo que dicen, el barrio tiene que comer y estar abrigado."
-PCH_M01_MOLENDERA_1,No me queda agua y el maíz no se muele solo. ¿Me la traes de la acequia?
+PCH_M01_CURACA_2,"Agua para la molendera, lana para la tejedora y maíz en los depósitos. Y la pirca del norte, detrás de tu casa: se vino abajo con la helada. Esa no se la pido a nadie más."
+PCH_M01_MOLENDERA_1,"No me queda agua y el maíz no se muele solo. ¿Me la traes de la pila del arrabal?"
 PCH_M01_MOLENDERA_SI,Voy a por agua.
 PCH_M01_TEJEDORA_1,"El atado de lana sigue en el taller. Si no lo subo hoy, mañana no hay manta."
 PCH_M01_TEJEDORA_SI,Lo traigo.
@@ -37,7 +37,7 @@ PCH_M01_DIARIO_TITULO,La mañana del arrabal
 PCH_M01_DIARIO_CUERPO,"La curáca pide ayuda antes de que oscurezca: agua, lana y maíz."
 PCH_M01_TITULO,La ciudad que se queda
 PCH_M01_E1_TITULO,La mañana del arrabal
-PCH_M01_E1_CUERPO,"Ayuda a los tuyos antes de que oscurezca: agua para la molendera, lana para la tejedora y maíz en los depósitos."
+PCH_M01_E1_CUERPO,"Ayuda a los tuyos antes de que oscurezca: agua para la molendera, lana para la tejedora y maíz en los depósitos. Y levanta el tramo caído de la pirca del norte, detrás de tu casa."
 PCH_M01_E2_TITULO,La partida
 PCH_M01_E2_CUERPO,El inca abandona la ciudad con los suyos. Habla con Chanan Cury Coca: quedarse también se decide.
 PCH_M01_E3_TITULO,Carmenca
@@ -156,3 +156,7 @@ PCH_FRASE_CHARLA_GUERRA_2,¿Cuántos somos?
 PCH_FRASE_CHARLA_GUERRA_2_R,Los que estamos.
 PCH_FRASE_CHARLA_GUERRA_3,Si caen los de Carmenca…
 PCH_FRASE_CHARLA_GUERRA_3_R,No lo digas.
+PCH_PIRCA_HILADA_1,Asentar la piedra de abajo
+PCH_PIRCA_HILADA_2,Subir la segunda hilada
+PCH_PIRCA_HILADA_3,Coronar la pirca
+PCH_PIRCA_NORTE_HECHA,La pirca del norte está en pie. Bien puesta.

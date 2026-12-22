@@ -576,3 +576,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: —
 - Notas de representación: se escribe «Yauri», en grafía hispanizada tradicional, como los demás nombres de la campaña. No se da en pantalla ningún significado del nombre. La madre y la hermana aparecen como «Tu madre» y «Tu hermana». La nota del diario dice al jugador que la familia es ficción.
 - Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22, que eligió el nombre. La aprobación no añade fuente: el nombre sigue siendo ficción.
+
+### PCH-046 — La pirca caída
+- Tipo: arquitectura / actividad
+- Clasificación: R (levantar el muro por hiladas de piedra sin labrar) / N (este muro, su caída por la helada y que sea tarea de Yauri)
+- Uso en el juego: tramo de 3,6 m de la pirca del norte del arrabal, `data/pircas/s1_cusco.tres`; misión M01.
+- Fuentes: ninguna cita para esta escena ni para el oficio de pirquero en el arrabal. Se apoya en PCH-007 (muros de piedra tosca en hiladas desiguales), PCH-021 (pirca seca) y PCH-035 (reparar con las mismas técnicas).
+- Discrepancias entre fuentes: —
+- Notas de representación: tres hiladas de blockout; un muro real lleva más. No se muestran herramientas ni mortero.
+- Estado de verificación: **aprobado (R / N)** por el responsable del proyecto el 2026-12-22.
