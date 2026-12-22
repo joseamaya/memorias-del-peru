@@ -22,6 +22,8 @@ enum Tier {
 @export var faction: StringName = &""
 @export var appearance: StringName = &""
 @export var dialogue_id: StringName = &""
+## Conversaciones que cambian con el día y la fase; vacío = siempre la misma.
+@export var talks: Array[NpcTalk] = []
 
 
 ## Entrada activa para el minuto y las condiciones del mundo, o `null`.
@@ -48,6 +50,14 @@ func get_activity(minute: int, world_conditions: Dictionary[StringName, int] = {
 	if entry != null:
 		return entry.activity
 	return &"idle"
+
+
+## Conversación que toca hoy, o la actual si ninguna entrada coincide.
+func get_talk(day: int, world_conditions: Dictionary[StringName, int]) -> StringName:
+	for talk: NpcTalk in talks:
+		if talk != null and talk.matches(world_conditions):
+			return talk.pick(day)
+	return dialogue_id
 
 
 ## Indica si la definición es utilizable y todas sus franjas son válidas.

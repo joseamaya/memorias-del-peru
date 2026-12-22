@@ -52,6 +52,7 @@ func begin() -> void:
 	_build_phases()
 	_build_mission()
 	_build_side_activities()
+	_build_family_home()
 	_build_discovery_notes()
 	_build_defense_works()
 	_build_battle()
@@ -206,6 +207,13 @@ func _build_discovery_notes() -> void:
 	_notes.name = "DiscoveryNotes"
 	add_child(_notes)
 	_notes.setup(_world)
+
+
+func _build_family_home() -> void:
+	var home: FamilyHome = FamilyHome.new()
+	home.name = "FamilyHome"
+	add_child(home)
+	home.setup(_world, _population)
 
 
 func _build_side_activities() -> void:

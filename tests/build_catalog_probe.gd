@@ -19,9 +19,9 @@ const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
 const POI_DIR: String = "res://campaigns/01_pachacutec/data/pois"
 const POPULATION_PATH: String = "res://campaigns/01_pachacutec/data/populations/s1_cusco.tres"
 const MISSIONS_PATH: String = "res://campaigns/01_pachacutec/data/missions/catalogo.tres"
-const DIALOGUE_COUNT: int = 11
+const DIALOGUE_COUNT: int = 23
 const POI_COUNT: int = 31
-const NPC_COUNT: int = 24
+const NPC_COUNT: int = 26
 const MISSION_COUNT: int = 3
 
 

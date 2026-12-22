@@ -175,7 +175,7 @@ Respondida el 2026-12-21: «de acuerdo con todas».
 
 | # | Recomendación del agente | Veredicto |
 |---|---|---|
-| D1 | Pirquero; madre y hermana menor; nombre a elegir entre Yauri, Quispe y Guaman, o el que digas, con ficha PCH-043 | Aceptada; **falta elegir el nombre** |
+| D1 | Pirquero; madre y hermana menor; nombre a elegir entre Yauri, Quispe y Guaman, o el que digas, con ficha PCH-043 | Aceptada; nombre elegido el 2026-12-22: **Yauri** |
 | D2 | «Xaquixaguana» en mapa y diario; ningún jefe chanca con nombre en pantalla; ficha PCH-044 para la segunda batalla | Aceptada |
 | D3 | Guía de una página y piloto (una casa y un vecino) medido en el arrabal; tú aportas referencias | Aceptada |
 | D4 | Terrain3D adoptado, condicionado a la medición del piloto; Cyclops retirado | Aceptada |

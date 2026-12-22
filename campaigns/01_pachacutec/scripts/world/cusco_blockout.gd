@@ -237,6 +237,7 @@ func _build_arrabal() -> void:
 func _build_interior_doors() -> void:
 	var home: InteriorDoor = _add_interior_door(-88.0, -117.95, &"home", true)
 	home.caption_key = &"PCH_HOME_DOOR"
+	home.anchor_id = &"casa"
 	_add_interior_door(-136.0, -117.95, &"authority")
 	_add_interior_door(60.0, -52.95, &"workshop")
 

@@ -1,11 +1,11 @@
 extends SceneTree
-## Comprueba la población de S1: 24 NPC registrados, 8 nombrados, rutinas de
+## Comprueba la población de S1: 26 NPC registrados, 10 nombrados, rutinas de
 ## mañana y tarde distintas, y veinte minutos simulados sin atravesar casas.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const SETTLE_FRAMES: int = 240
-const TOTAL_NPCS: int = 24
-const NAMED_NPCS: int = 8
+const TOTAL_NPCS: int = 26
+const NAMED_NPCS: int = 10
 const MORNING_MINUTE: int = 480
 const EVENING_MINUTE: int = 1200
 const SIMULATED_MINUTES: float = 20.0
@@ -42,7 +42,7 @@ func _run() -> void:
 		return
 	ok = ok and population.get_definition_count() == TOTAL_NPCS
 	ok = ok and population.get_named_count() == NAMED_NPCS
-	ok = ok and director.get_registered_count() == TOTAL_NPCS
+	ok = ok and director.get_definitions().size() == TOTAL_NPCS
 	# El actor vive en el centro del cuerpo: 0,9 m sobre el suelo del punto
 	# desplazado. Un margen de 10 cm distingue una colocación correcta del
 	# error de pendiente, que llegaba a 0,7 m.

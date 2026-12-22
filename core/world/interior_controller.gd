@@ -6,6 +6,8 @@ extends Node3D
 ## terreno: el streaming de sectores no cambia de celda y el mundo sigue vivo
 ## detrás. Al salir, el jugador vuelve exactamente donde estaba.
 
+signal entered(door: InteriorDoor, room: InteriorRoom)
+
 ## Profundidad del bolsillo respecto de la puerta. La XZ se conserva.
 const POCKET_DEPTH: float = 400.0
 ## Separación del jugador respecto del suelo de la sala al entrar.
@@ -60,6 +62,7 @@ func enter(door: InteriorDoor) -> bool:
 		pocket + Vector3(0.0, ENTRY_CLEARANCE, InteriorRoom.DEPTH * 0.5 - ENTRY_INSET)
 	)
 	_player.rotation.y = 0.0
+	entered.emit(door, _room)
 	return true
 
 

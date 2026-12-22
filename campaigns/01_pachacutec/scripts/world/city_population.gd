@@ -17,6 +17,8 @@ var _streamer: SectorStreamer = null
 var _director: NpcDirector = null
 var _definitions: Array[NpcDefinition] = []
 var _built: bool = false
+var _talk_day: int = 0
+var _talk_conditions: Dictionary[StringName, int] = {}
 
 
 func setup(world: RegionWorld, streamer: SectorStreamer, player: PlayerFPS) -> void:
@@ -38,6 +40,7 @@ func _process(_delta: float) -> void:
 	if clock == null:
 		return
 	_director.set_time(clock.get_minute_of_day())
+	_refresh_talks(clock)
 
 
 func get_director() -> NpcDirector:
@@ -76,6 +79,18 @@ func get_named_count() -> int:
 	return count
 
 
+## Cambia la conversación de quien habla según el día y la fase. Solo al cambiar
+## uno de los dos, para no pisar lo que ponga una misión.
+func _refresh_talks(clock: WorldClockService) -> void:
+	var conditions: Dictionary[StringName, int] = _director.world_conditions
+	if clock == null or (clock.get_day() == _talk_day and conditions == _talk_conditions):
+		return
+	_talk_day = clock.get_day()
+	_talk_conditions = conditions.duplicate()
+	for definition: NpcDefinition in _definitions:
+		definition.dialogue_id = definition.get_talk(_talk_day, conditions)
+
+
 func _try_build() -> void:
 	var blockout: CuscoBlockout = _streamer.get_loaded_node(&"s1_cusco") as CuscoBlockout
 	if blockout == null or _world == null:
@@ -96,7 +111,7 @@ func _try_build() -> void:
 	# Las anclas son puntos del suelo; el director desplaza a cada NPC por el
 	# anillo y necesita la altura del terreno en el punto desplazado.
 	_director.set_ground_sampler(Callable(region, &"height_at"))
-	_built = _director.register(_definitions, anchors)
+	_built = _director.register(_definitions, anchors, population.indoor_anchors)
 	if not _built:
 		return
 	# La primera colocación usa la hora del reloj: al cargar una partida de
@@ -104,6 +119,7 @@ func _try_build() -> void:
 	var clock: WorldClockService = WorldClockService.instance()
 	if clock != null:
 		_director.set_time(clock.get_minute_of_day())
+	_refresh_talks(clock)
 	_director.teleport_to_goal()
 	_director.update_lod()
 	built.emit()
