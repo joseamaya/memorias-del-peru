@@ -81,3 +81,43 @@ PCH_BATALLA_VICTORIA,Los chancas huyen. Carmenca queda en manos del barrio.
 PCH_BATALLA_DERROTA,Has caído. El barrio aguanta: vuelve a la línea.
 PCH_BATALLA_ALIADOS,Los del barrio salen contigo.
 PCH_BATALLA_ARMA,1: honda · 2: porra · 3: escudo
+PCH_NPC_MADRE,Tu madre
+PCH_NPC_HERMANA,Tu hermana
+PCH_MEM_YAURI_TITULO,"Yauri, pirquero"
+PCH_MEM_YAURI_CUERPO,"Te llamas Yauri y levantas pircas en el arrabal de Chocos-chacona, como las levantaba tu padre. En casa están tu madre, que muele y teje, y tu hermana menor. Ninguna crónica habla de esta familia: es ficción dentro de un tiempo documentado."
+PCH_CASA_MADRE_PAZ_1,"Yauri, siéntate y come algo. Las piedras no se van a ir."
+PCH_CASA_MADRE_PAZ_1_R,¿Y tú?
+PCH_CASA_MADRE_PAZ_1_2,"Yo tengo el maíz por moler. Come tranquilo."
+PCH_CASA_MADRE_PAZ_2,"La pirca de tu padre sigue en pie. La toco cuando paso, para saber que está."
+PCH_CASA_MADRE_PAZ_2_R,Estaba bien puesta.
+PCH_CASA_MADRE_PAZ_2_2,Te enseñó a mirar la piedra de abajo antes que la de arriba. No lo olvides.
+PCH_CASA_MADRE_NOTICIA_1,"La vecina ya hizo su atado. Yo he puesto la olla, como siempre."
+PCH_CASA_MADRE_NOTICIA_1_R,¿Tienes miedo?
+PCH_CASA_MADRE_NOTICIA_1_2,Claro. Pero el miedo no muele.
+PCH_CASA_MADRE_NOTICIA_2,He contado lo que queda en las vasijas. Alcanza para los que estamos.
+PCH_CASA_MADRE_NOTICIA_2_R,¿Y si viene más gente?
+PCH_CASA_MADRE_NOTICIA_2_2,"Alcanzará para menos días. Comer, comemos todos."
+PCH_CASA_MADRE_GUERRA_1,Haz lo que te pida Chanan Cury Coca. Y vuelve. No te pido más.
+PCH_CASA_MADRE_GUERRA_1_R,Volveré.
+PCH_CASA_MADRE_GUERRA_1_2,"No lo prometas, Yauri. Hazlo."
+PCH_CASA_MADRE_GUERRA_2,"Tejo para no oír. Si paro, oigo."
+PCH_CASA_MADRE_GUERRA_2_R,Sigue tejiendo.
+PCH_CASA_MADRE_GUERRA_2_2,Eso hago.
+PCH_CASA_HERMANA_PAZ_1,Fui por agua y en la pila todos hablaban bajito.
+PCH_CASA_HERMANA_PAZ_1_R,¿De qué?
+PCH_CASA_HERMANA_PAZ_1_2,"Cuando me acerqué, se callaron."
+PCH_CASA_HERMANA_PAZ_2,"Si me enseñas a poner piedras, te ayudo. Mis manos caben donde las tuyas no."
+PCH_CASA_HERMANA_PAZ_2_R,Mañana empezamos.
+PCH_CASA_HERMANA_PAZ_2_2,Eso dijiste ayer.
+PCH_CASA_HERMANA_NOTICIA_1,Nuestra madre no me deja salir. Dice que mire desde la puerta.
+PCH_CASA_HERMANA_NOTICIA_1_R,Hazle caso.
+PCH_CASA_HERMANA_NOTICIA_1_2,Desde la puerta se ve quién hace el atado. Ya llevo cuatro casas.
+PCH_CASA_HERMANA_NOTICIA_2,"Los que vienen, ¿vienen por el camino del oeste?"
+PCH_CASA_HERMANA_NOTICIA_2_R,Eso dicen.
+PCH_CASA_HERMANA_NOTICIA_2_2,Entonces miraré hacia allí. Alguien tiene que mirar.
+PCH_CASA_HERMANA_GUERRA_1,He guardado piedras para la honda. De las redondas.
+PCH_CASA_HERMANA_GUERRA_1_R,¿Cuántas?
+PCH_CASA_HERMANA_GUERRA_1_2,Las que caben en la manta.
+PCH_CASA_HERMANA_GUERRA_2,¿Una pirca para a la gente?
+PCH_CASA_HERMANA_GUERRA_2_R,La frena.
+PCH_CASA_HERMANA_GUERRA_2_2,Con eso alcanza para correr.

@@ -21,6 +21,8 @@ const PANEL_COLOR: Color = Color(0.20, 0.16, 0.12)
 @export var player_home: bool = false
 ## Clave de la leyenda que va sobre «Entrar»; vacía si la puerta no la lleva.
 @export var caption_key: StringName = &""
+## Ancla de NPC que corresponde a esta puerta: quien está en ella está dentro.
+@export var anchor_id: StringName = &""
 ## Puerta interior que devuelve al mundo.
 @export var is_exit: bool = false
 

@@ -9,7 +9,7 @@ const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_wo
 const CAMPAIGN: StringName = &"01_pachacutec"
 const SETTLE_FRAMES: int = 600
 const POSITION_TOLERANCE: float = 1.5
-const NAMED_NPCS: int = 8
+const NAMED_NPCS: int = 10
 
 
 func _initialize() -> void:

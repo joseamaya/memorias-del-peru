@@ -64,7 +64,7 @@ La ficha pide sistemas solo cuando una experiencia los necesita. **Recomendació
 
 ### E6 — Nombre del protagonista
 
-Sigue pendiente desde D1: **Yauri**, **Quispe**, **Guaman** u otro. Ninguno tiene fuente registrada; el que elijas necesita la ficha PCH-043 antes de aparecer en pantalla. Bloquea solo la tarea 4.2.4.
+**Yauri**, elegido por el responsable el 2026-12-22 entre los tres candidatos de D1. No tiene fuente como nombre de persona en el Cusco del siglo XV: es ficción (N) y así consta en la ficha PCH-043.
 
 ## 3. Las tres misiones principales
 
@@ -143,9 +143,9 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | 4.2.11 | Memoria y clasificación | Entradas del diario de la fase; fichas históricas que falten | 100 % del contenido nuevo con ID, texto y clasificación | Prueba de catálogo; enlaces |
 | 4.2.12 | Cierre de la fase | Medición, pasada humana **cronometrada** y protocolo | Criterio de paso de §8 | `measure_cusco` en Bajo y Medio; tu partida |
 
-**Estado (2026-12-22):** 4.2.1, 4.2.2 y 4.2.3 implementadas y probadas; el resto, pendiente. La noticia se abre por ahora con la partida (`m03`), porque M02 aún no existe; 4.2.7 la adelanta a la llegada del mensajero.
+**Estado (2026-12-22):** 4.2.1 a 4.2.4 implementadas y probadas; el resto, pendiente. La noticia se abre por ahora con la partida (`m03`), porque M02 aún no existe; 4.2.7 la adelanta a la llegada del mensajero.
 
-**Orden:** 4.2.1 → 4.2.2 → 4.2.3 y después el contenido. 4.2.4 espera tu nombre (E6) y puede moverse sin frenar a las demás, salvo a 4.2.8, que necesita a la hermana. 4.2.5 se puede intercalar.
+**Orden:** 4.2.1 → 4.2.2 → 4.2.3 y después el contenido. 4.2.8 necesita a la hermana de 4.2.4. 4.2.5 se puede intercalar.
 
 ## 7. Persistencia
 
@@ -194,6 +194,6 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | E3 | La hermana puede marcharse o quedarse; ninguna opción la mata | Aceptada |
 | E4 | Sin inventario, trueque, clima ni hoja de personaje en este bloque | Aceptada |
 | E5 | Corregir el texto a la pila; no mover vecinos hasta cronometrar | Aceptada |
-| E6 | Nombre del protagonista: Yauri, Quispe, Guaman u otro | **Pendiente**; bloquea solo 4.2.4 y lo que depende de ella |
+| E6 | Nombre del protagonista: Yauri, Quispe, Guaman u otro | **Yauri** |
 
 Respondida el 2026-12-22.

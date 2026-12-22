@@ -12,9 +12,6 @@ signal npc_despawned(id: StringName)
 signal schedule_applied(id: StringName, anchor_id: StringName)
 
 const BODY_OFFSET: float = 0.9
-const ANCHOR_RADIUS: float = 1.6
-const ANCHOR_RING_STEP: float = 0.65
-const GOLDEN_ANGLE: float = 2.399963
 
 @export var simulate_distance: float = 90.0
 @export var animate_distance: float = 40.0
@@ -31,7 +28,7 @@ var target: Node3D = null
 
 var _definitions: Array[NpcDefinition] = []
 var _by_id: Dictionary[StringName, NpcDefinition] = {}
-var _anchors: Dictionary[StringName, Vector3] = {}
+var _anchors: NpcAnchors = NpcAnchors.new()
 var _actors: Dictionary[StringName, NpcSimActor] = {}
 var _movers: Dictionary[StringName, NpcMover] = {}
 var _positions: Dictionary[StringName, Vector3] = {}
@@ -40,8 +37,6 @@ var _targets: Dictionary[StringName, StringName] = {}
 var _indices: Dictionary[StringName, int] = {}
 ## NPC que no están en el sector en la fase actual: no se instancian.
 var _absent: Dictionary[StringName, bool] = {}
-## Altura del suelo para un XZ; sin ella se usa la altura del ancla.
-var _ground_sampler: Callable = Callable()
 var _minute: int = 0
 var _clock: WorldClockService = null
 
@@ -60,10 +55,15 @@ func _process(delta: float) -> void:
 
 ## Registra las definiciones y sus anclas. Las anclas son puntos del suelo: el
 ## director suma `BODY_OFFSET` sobre el suelo del punto desplazado por el anillo.
-func register(definitions: Array[NpcDefinition], anchors: Dictionary[StringName, Vector3]) -> bool:
+## Un NPC que llega a un ancla de [param indoor] entra: deja de verse fuera.
+func register(
+	definitions: Array[NpcDefinition],
+	anchors: Dictionary[StringName, Vector3],
+	indoor: Array[StringName] = []
+) -> bool:
 	if definitions.is_empty():
 		return false
-	_anchors = anchors.duplicate()
+	_anchors.setup(anchors, indoor)
 	for definition: NpcDefinition in definitions:
 		if definition == null or not definition.is_valid():
 			continue
@@ -72,11 +72,11 @@ func register(definitions: Array[NpcDefinition], anchors: Dictionary[StringName,
 		_definitions.append(definition)
 		_by_id[definition.id] = definition
 		_indices[definition.id] = _definitions.size() - 1
-		var anchor_id: StringName = _resolve_anchor(definition.home_anchor, definition)
+		var anchor_id: StringName = _anchors.resolve(definition.home_anchor, definition.home_anchor)
 		_targets[definition.id] = anchor_id
-		_goals[definition.id] = _goal_for(_indices[definition.id], anchor_id)
+		_goals[definition.id] = _anchors.goal_for(_indices[definition.id], anchor_id)
 		_positions[definition.id] = _goals[definition.id]
-		_movers[definition.id] = NpcMover.new(_ground_sampler)
+		_movers[definition.id] = NpcMover.new(_anchors.ground_sampler)
 	_refresh_schedule()
 	return not _definitions.is_empty()
 
@@ -87,7 +87,7 @@ func set_target(node: Node3D) -> void:
 
 ## Fija el muestreador de altura del suelo antes de `register`.
 func set_ground_sampler(sampler: Callable) -> void:
-	_ground_sampler = sampler
+	_anchors.ground_sampler = sampler
 
 
 func set_time(minute: int) -> void:
@@ -138,7 +138,10 @@ func update_lod() -> void:
 	var candidates: Array[Dictionary] = []
 	for definition: NpcDefinition in _definitions:
 		var id: StringName = definition.id
-		if _absent.has(id):
+		var indoors: bool = is_indoors(id)
+		if indoors:
+			_positions[id] = _goals[id]
+		if indoors or _absent.has(id):
 			_despawn(id)
 			continue
 		var npc_position: Vector3 = _positions.get(id, Vector3.ZERO)
@@ -184,11 +187,7 @@ func get_animated_count() -> int:
 	return count
 
 
-func get_registered_count() -> int:
-	return _definitions.size()
-
-
-## Definiciones registradas, en orden de alta. Solo para pruebas y depuración.
+## Definiciones registradas, en orden de alta.
 func get_definitions() -> Array[NpcDefinition]:
 	return _definitions
 
@@ -210,6 +209,13 @@ func get_goal(id: StringName) -> Vector3:
 
 func get_anchor(id: StringName) -> StringName:
 	return _targets.get(id, &"")
+
+
+## Está dentro de su casa: llegó a la puerta, o nadie lo veía por el camino.
+func is_indoors(id: StringName) -> bool:
+	if _absent.has(id) or not _anchors.is_indoor(get_anchor(id)):
+		return false
+	return not _actors.has(id) or is_at_goal(id)
 
 
 func get_lod(id: StringName) -> int:
@@ -263,12 +269,12 @@ func restore_snapshot(data: Dictionary) -> bool:
 					JsonValue.to_float(point[2])
 				)
 				# La Y guardada puede venir del cálculo viejo: se corrige aquí.
-				restored.y = _ground_y(restored.x, restored.z, restored.y)
+				restored.y = _anchors.ground_y(restored.x, restored.z, restored.y)
 				_positions[id] = restored
 		var anchor_id: StringName = StringName(str(state.get("anchor", _targets.get(id, &""))))
 		if _anchors.has(anchor_id):
 			_targets[id] = anchor_id
-			_goals[id] = _goal_for(_indices[id], anchor_id)
+			_goals[id] = _anchors.goal_for(_indices[id], anchor_id)
 		var actor: NpcSimActor = _actors.get(id)
 		if actor != null:
 			actor.position = _positions[id]
@@ -278,13 +284,13 @@ func restore_snapshot(data: Dictionary) -> bool:
 
 func _refresh_schedule() -> void:
 	for definition: NpcDefinition in _definitions:
-		var anchor_id: StringName = _resolve_anchor(
-			definition.get_anchor(_minute, world_conditions), definition
+		var anchor_id: StringName = _anchors.resolve(
+			definition.get_anchor(_minute, world_conditions), definition.home_anchor
 		)
 		if _targets.get(definition.id, &"") == anchor_id:
 			continue
 		_targets[definition.id] = anchor_id
-		_goals[definition.id] = _goal_for(_indices[definition.id], anchor_id)
+		_goals[definition.id] = _anchors.goal_for(_indices[definition.id], anchor_id)
 		schedule_applied.emit(definition.id, anchor_id)
 		var actor: NpcSimActor = _actors.get(definition.id)
 		if actor != null:
@@ -334,43 +340,6 @@ func _path_for(origin: Vector3, goal: Vector3) -> PackedVector3Array:
 	if path.size() < 2:
 		return fallback
 	return path
-
-
-func _goal_for(index: int, anchor_id: StringName) -> Vector3:
-	var base: Vector3 = Vector3.ZERO
-	if _anchors.has(anchor_id):
-		base = _anchors[anchor_id]
-	var radius: float = ANCHOR_RADIUS + float(index % 4) * ANCHOR_RING_STEP
-	var angle: float = float(index) * GOLDEN_ANGLE
-	# `_positions` y `_goals` son el centro del cuerpo: el actor coloca la
-	# cápsula a su alrededor y la conversación tiene que cubrirla entera.
-	var goal: Vector3 = base + Vector3(cos(angle) * radius, BODY_OFFSET, sin(angle) * radius)
-	# El anillo desplaza el punto en XZ: se muestrea el suelo del destino.
-	goal.y = _ground_y(goal.x, goal.z, goal.y)
-	return goal
-
-
-## Altura del centro del cuerpo en XZ, o `fallback` si no hay muestreador.
-func _ground_y(x: float, z: float, fallback: float) -> float:
-	if not _ground_sampler.is_valid():
-		return fallback
-	var terrain: Variant = _ground_sampler.call(x, z)
-	if terrain is float:
-		var ground: float = terrain
-		if is_finite(ground):
-			return ground + BODY_OFFSET
-	elif terrain is int:
-		var whole: int = terrain
-		return float(whole) + BODY_OFFSET
-	return fallback
-
-
-func _resolve_anchor(anchor_id: StringName, definition: NpcDefinition) -> StringName:
-	if _anchors.has(anchor_id):
-		return anchor_id
-	if _anchors.has(definition.home_anchor):
-		return definition.home_anchor
-	return anchor_id
 
 
 func _simulate_limit(tier: int) -> float:

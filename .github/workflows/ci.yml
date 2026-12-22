@@ -233,6 +233,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/side_manta_load_check.gd 2>&1 | tee /tmp/manta_load.log
           python3 tools/check_output.py /tmp/manta_load.log
 
+      - name: La casa de Yauri
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/family_home_check.gd 2>&1 | tee /tmp/family.log
+          python3 tools/check_output.py /tmp/family.log
+
       - name: Migración de partidas
         run: |
           set -o pipefail
