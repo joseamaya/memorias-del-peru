@@ -78,10 +78,10 @@ PALETTE = {
 	"clay_inside": ((0.25, 0.17, 0.12), 0.9),
 	"ichu_base": ((0.52, 0.50, 0.30), 1.0),
 	"ichu_tip": ((0.80, 0.70, 0.44), 1.0),
-	"quenua_bark": ((0.50, 0.26, 0.17), 0.9),
-	"quenua_peel": ((0.70, 0.46, 0.33), 0.9),
-	"quenua_leaf": ((0.22, 0.31, 0.18), 0.9),
-	"quenua_leaf_light": ((0.31, 0.40, 0.23), 0.9),
+	"quenua_bark": ((0.42, 0.27, 0.20), 0.9),
+	"quenua_peel": ((0.58, 0.41, 0.31), 0.9),
+	"quenua_leaf": ((0.24, 0.27, 0.14), 0.9),
+	"quenua_leaf_light": ((0.35, 0.37, 0.20), 0.9),
 	"skin": ((0.55, 0.37, 0.26), 0.7),
 	"hair": ((0.07, 0.05, 0.05), 0.8),
 	"eye": ((0.05, 0.04, 0.04), 0.5),
@@ -467,12 +467,14 @@ def trodden_apron(builder, rng, half_x, half_y, reach=(0.9, 1.7), segments=28):
 
 
 def build_house(name, rng, width, depth, wall_height, ridge_height, door_center, stone_mats, thatch_mats,
-		plaster=0.0):
+		plaster=0.0, apron=True, bundles=(0.45, 0.9), ruffle=0.02):
 	"""Vivienda rectangular de pirka con techo de ichu a dos aguas.
 
 	Planta [width] (X) × [depth] (Y); la puerta, pequeña y baja (Cobo), se
 	abre en el muro frontal (+Y), bajo el alero; los hastiales de piedra
-	cierran los lados X. [plaster] ≈ fracción del muro enlucida de barro."""
+	cierran los lados X. [plaster] ≈ fracción del muro enlucida de barro.
+	[bundles] es el ancho de los haces del techo y [ruffle], su desorden.
+	Sin [apron] no lleva tierra pisada alrededor: en ladera quedaría en el aire."""
 	collection = bpy.context.scene.collection
 	thickness = 0.45
 	door_bottom = 0.8
@@ -580,11 +582,11 @@ def build_house(name, rng, width, depth, wall_height, ridge_height, door_center,
 			# Haces de largo desigual: la hilada no es una tabla recta.
 			x = -roof_len * 0.5
 			while x < roof_len * 0.5 - 0.05:
-				bundle = min(rng.uniform(0.45, 0.9), roof_len * 0.5 - x)
-				wobble = rng.uniform(-0.02, 0.02)
-				reach = rng.uniform(-0.03, 0.04)
+				bundle = min(rng.uniform(*bundles), roof_len * 0.5 - x)
+				wobble = rng.uniform(-ruffle, ruffle)
+				reach = rng.uniform(-ruffle * 1.5, ruffle * 2.0)
 				center = top + down * ((t0 + t1 + reach) * 0.5) + normal * wobble + Vector((x + bundle * 0.5, 0.0, 0.0))
-				twist = Matrix.Rotation(rng.uniform(-0.03, 0.03), 3, "Z")
+				twist = Matrix.Rotation(rng.uniform(-ruffle * 1.5, ruffle * 1.5), 3, "Z")
 				# Casi todo del mismo tono: el ichu de un techo se corta a la vez.
 				shade = thatch_mats[1] if rng.random() < 0.15 else thatch_mats[0]
 				roof.box(center, (bundle + 0.04, t1 - t0 + 0.12 + reach, roof_thickness), shade, rotation @ twist)
@@ -628,13 +630,14 @@ def build_house(name, rng, width, depth, wall_height, ridge_height, door_center,
 		x = -roof_len * 0.42 + i * roof_len * 0.168
 		roof.box((x, 0.0, ridge_height + roof_thickness + 0.03), (0.05, 0.4, 0.42), "rope")
 
-	ground = MeshBuilder()
-	trodden_apron(ground, rng, hw, hd)
+	if apron:
+		ground = MeshBuilder()
+		trodden_apron(ground, rng, hw, hd)
+		ground.to_object(name + "_ground", collection)
 
 	core.to_object(name + "_walls", collection)
 	stones.to_object(name + "_stones", collection)
 	roof.to_object(name + "_roof", collection)
-	ground.to_object(name + "_ground", collection)
 	collision_box(collection, name + "_body", (0.0, 0.0, wall_height * 0.5), (width, depth, wall_height))
 
 
@@ -665,6 +668,28 @@ def build_house_e(rng):
 	"""Vivienda menor, casi toda enlucida, para el interior de las canchas."""
 	build_house("pch_house_e", rng, 4.4, 3.8, 2.0, 3.3, -0.4,
 		["stone_b", "stone_warm", "stone_c"], ["thatch_b", "thatch_c", "thatch_a"], plaster=0.0)
+
+
+def build_arrabal_house(name, rng, ridge, stone_mats, thatch_mats, plaster):
+	"""Casa del arrabal del Cusco (PCH-007, R): la planta de 5,5 × 4 m es la de
+	la maqueta, así que colisión, navegación y puertas no cambian."""
+	build_house(name, rng, 5.5, 4.0, 2.5, ridge, 0.0, stone_mats, thatch_mats,
+		plaster=plaster, apron=False, bundles=(0.12, 0.26), ruffle=0.045)
+
+
+def build_arrabal_a(rng):
+	build_arrabal_house("pch_house_arrabal_a", rng, 4.2, ["stone_a", "stone_b", "stone_c"],
+		["thatch_a", "thatch_b", "thatch_c"], 0.0)
+
+
+def build_arrabal_b(rng):
+	build_arrabal_house("pch_house_arrabal_b", rng, 4.0, ["stone_warm", "stone_a", "stone_b"],
+		["thatch_b", "thatch_a", "thatch_c"], 0.5)
+
+
+def build_arrabal_c(rng):
+	build_arrabal_house("pch_house_arrabal_c", rng, 4.3, ["stone_b", "stone_c", "stone_warm"],
+		["thatch_c", "thatch_b", "thatch_a"], 0.85)
 
 
 def build_pedestal(rng):
@@ -1006,7 +1031,7 @@ def build_ichu(rng, blades, height):
 		root = Vector((math.cos(heading), math.sin(heading), 0.0)) * rng.uniform(0.02, 0.09)
 		outward = Vector((math.cos(heading), math.sin(heading), 0.0))
 		side = Vector((-math.sin(heading), math.cos(heading), 0.0))
-		width = rng.uniform(0.018, 0.03)
+		width = rng.uniform(0.006, 0.011)
 		spine = []
 		for t in (0.0, 0.08, 0.55, 1.0):
 			spread = lean * blade_h * (0.3 * t + 0.45 * t * t)
@@ -1022,11 +1047,11 @@ def build_ichu(rng, blades, height):
 
 
 def build_ichu_a(rng):
-	build_ichu(rng, 20, 0.7)
+	build_ichu(rng, 34, 0.72)
 
 
 def build_ichu_b(rng):
-	build_ichu(rng, 15, 0.5)
+	build_ichu(rng, 26, 0.5)
 
 
 def build_quenua(rng):
@@ -1066,13 +1091,24 @@ def build_quenua(rng):
 			end = start + b_out * length + Vector((0.0, 0.0, length * 0.55))
 			builder.tube([start, mid, end], [radii[start_index] * 0.6, radii[start_index] * 0.4, 0.02], 5, bark)
 			tips.append(end)
+	# Follaje de hojas sueltas orientadas hacia fuera: las bolas macizas de
+	# antes parecían piedras verdes.
+	leaves = MeshBuilder(double_sided=True)
 	for tip in tips:
-		for _ in range(2):
-			offset = Vector((rng.uniform(-0.35, 0.35), rng.uniform(-0.35, 0.35), rng.uniform(-0.1, 0.2)))
-			size = rng.uniform(0.3, 0.48)
-			builder.blob(tip + offset, (size, size * rng.uniform(0.8, 1.1), size * 0.5),
-				"quenua_leaf" if rng.random() < 0.6 else "quenua_leaf_light", rng, rows=3, segments=6)
+		radius = rng.uniform(0.55, 0.8)
+		for _ in range(46):
+			direction = Vector((rng.gauss(0.0, 1.0), rng.gauss(0.0, 1.0), rng.gauss(0.15, 0.7))).normalized()
+			at = tip + Vector((direction.x, direction.y, direction.z * 0.6)) * radius * rng.uniform(0.35, 1.0)
+			side = direction.cross(Vector((rng.uniform(-1.0, 1.0), rng.uniform(-1.0, 1.0), 1.0))).normalized()
+			up = side.cross(direction).normalized()
+			size = rng.uniform(0.13, 0.22)
+			tilt = direction * rng.uniform(-0.08, 0.08)
+			quad = [at - side * size * 0.6 - up * size * 0.3, at - up * size + tilt,
+				at + side * size * 0.6 - up * size * 0.2, at + up * size - tilt]
+			mat_name = "quenua_leaf_light" if at.z > tip.z + 0.1 or rng.random() < 0.25 else "quenua_leaf"
+			leaves.face(quad, mat_name)
 	builder.to_object("quenua", collection)
+	leaves.to_object("quenua_leaves", collection)
 
 
 # --- Props de las viviendas (PCH-019 y PCH-020) ----------------------------
@@ -1195,6 +1231,9 @@ MODELS = {
 	"pch_house_c": build_house_c,
 	"pch_house_d": build_house_d,
 	"pch_house_e": build_house_e,
+	"pch_house_arrabal_a": build_arrabal_a,
+	"pch_house_arrabal_b": build_arrabal_b,
+	"pch_house_arrabal_c": build_arrabal_c,
 	"pch_pedestal": build_pedestal,
 	"pch_quero": build_quero,
 	"pch_pututu": build_pututu,
