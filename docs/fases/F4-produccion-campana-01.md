@@ -1,12 +1,12 @@
 # F4 · Producción de la campaña 01 — ficha de alcance
 
-**Estado:** **propuesta, pendiente de aprobación del responsable** · **Apertura:** 2026-12-21.
+**Estado:** **ficha aprobada por el responsable el 2026-12-21**; decisiones D1–D9 resueltas el mismo día ([veredictos](F4-0-arranque.md) §10) · **Apertura:** 2026-12-21.
 **Precondiciones:** F3 cerrada y firmada ([acta 1.0](F3-acta-de-cierre.md), decisión «continuar»).
 **Objetivo:** convertir la vertical slice en la campaña completa: las cinco fases de la [biblia](../09_biblia_narrativa.md) §3.5 sobre el mismo territorio, con su contenido, su arte y su audio.
 **Alcance:** campaña 01 entera, de «La ciudad que se queda» al epílogo político. Fuera: la validación final cronometrada (F5) y las campañas II–IV (F6).
 **Criterio de fase:** el de [docs/05](../05_plan_de_implementacion.md) §Fase 4.
 
-> **Nada de esta ficha se implementa todavía.** Es la propuesta de alcance que pide [AGENTS.md](../../AGENTS.md) §5. Mientras el responsable no la apruebe y no resuelva las decisiones de §2 que bloquean cada bloque, el único trabajo permitido es el bloque 4.0.
+> **La ficha está aprobada; los bloques, todavía no.** El bloque 4.0 está cerrado: las decisiones D1–D9 y el detalle de 4.1 están en [F4-0-arranque.md](F4-0-arranque.md). **El bloque 4.1 está en curso.** Ningún otro bloque empieza sin su detalle aprobado.
 
 ## 1. Punto de partida
 
@@ -22,7 +22,7 @@ Lo que F3 **no** deja: arte, personajes, audio propio, S3–S6 habitables, las f
 
 ## 2. Decisiones del responsable
 
-Son de dirección artística, canon, alcance o sensación de juego ([AGENTS.md](../../AGENTS.md) §9). El agente propone con evidencia; ninguna se da por tomada.
+Son de dirección artística, canon, alcance o sensación de juego ([AGENTS.md](../../AGENTS.md) §9). **Resueltas el 2026-12-21:** el responsable aceptó las nueve recomendaciones de [F4-0-arranque.md](F4-0-arranque.md); allí está lo decidido y dónde se aplica. Solo queda elegir el nombre del protagonista (D1).
 
 | # | Decisión | Bloquea | Qué hace falta |
 |---|---|---|---|
@@ -143,6 +143,7 @@ Los de [docs/05](../05_plan_de_implementacion.md) §Fase 4, más los de proceso:
 
 ## 9. Siguiente paso
 
-1. El responsable revisa esta ficha: la aprueba, la corrige o la recorta.
-2. Con la ficha aprobada, el bloque 4.0 prepara las propuestas de D1–D9 y el detalle de 4.1.
-3. Ningún bloque posterior empieza sin su detalle aprobado.
+1. ~~El responsable revisa esta ficha~~ — aprobada el 2026-12-21.
+2. ~~El bloque 4.0 prepara las propuestas de D1–D9 y el detalle de 4.1~~ — hecho: [F4-0-arranque.md](F4-0-arranque.md).
+3. El responsable responde la hoja de ese documento (§10) y da el visto bueno al detalle de 4.1 (§11).
+4. Ningún bloque posterior empieza sin su detalle aprobado.
