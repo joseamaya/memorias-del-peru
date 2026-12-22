@@ -23,6 +23,7 @@ func _on_entered(door: InteriorDoor, room: InteriorRoom) -> void:
 		actor.setup(residents[index], null)
 		actor.position = Vector3(spot.x, NpcDirector.BODY_OFFSET, spot.y)
 		room.add_child(actor)
+		actor.set_task(_director.posts.get_activity(actor.id), Vector3.ZERO)
 		actor.set_lod(NpcSimActor.Lod.ANIMATED)
 
 

@@ -19,10 +19,12 @@ const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
 const POI_DIR: String = "res://campaigns/01_pachacutec/data/pois"
 const POPULATION_PATH: String = "res://campaigns/01_pachacutec/data/populations/s1_cusco.tres"
 const MISSIONS_PATH: String = "res://campaigns/01_pachacutec/data/missions/catalogo.tres"
+const BARKS_PATH: String = "res://campaigns/01_pachacutec/data/barks/s1_cusco.tres"
 const DIALOGUE_COUNT: int = 23
 const POI_COUNT: int = 31
 const NPC_COUNT: int = 26
 const MISSION_COUNT: int = 3
+const BARK_SET_COUNT: int = 6
 
 
 func _initialize() -> void:
@@ -52,6 +54,10 @@ func _run() -> void:
 	)
 	ok = ok and missions == MISSION_COUNT
 	summary += " misiones=%d/%d" % [missions, MISSION_COUNT]
+	var barks: BarkCatalog = load(BARKS_PATH) as BarkCatalog
+	var bark_sets: int = barks.sets.size() if barks != null else 0
+	ok = ok and bark_sets == BARK_SET_COUNT
+	summary += " frases=%d/%d" % [bark_sets, BARK_SET_COUNT]
 	if ok:
 		print("BUILD_CATALOG_OK ", summary)
 	else:

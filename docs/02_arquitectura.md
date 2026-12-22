@@ -263,6 +263,9 @@ el diccionario del jugador que compone la campaña. Misión e inventario viven e
   mostrarlo fuera al llegar a la puerta y `InteriorResidents` lo pone en la sala
   al entrar el jugador. No guarda nada propio: sale de la hora, de la fase y de
   la instantánea de NPC. Lo que dice sale de `NpcDefinition.talks`, por fase y día.
+- Qué hace cada vecino y con quién conversa sale de su horario (`NpcPosts`,
+  F4 4.2.5), y las frases sueltas (`NpcBarks`) son ambiente: ninguna de las dos
+  cosas se guarda.
 - Dormir en la cama de la casa del jugador (interior de bolsillo) avanza el
   reloj a las 8:00 del día siguiente, despierta a los NPC en su rutina de
   mañana y escribe la ranura `auto` de la campaña.

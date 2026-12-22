@@ -21,7 +21,7 @@ script = ExtResource("1_uqeye")
 start_minute = 720
 end_minute = 1020
 anchor_id = &"plaza"
-activity = &"work"
+activity = &"converse"
 
 [sub_resource type="Resource" id="Resource_olo54"]
 script = ExtResource("1_uqeye")

@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.5: vecinos que trabajan y conversan
+
+**Qué se ve:** quien trabaja se inclina sobre la tarea, quien descansa se sienta, quien vigila mira a los lados y quien conversa lo hace cara a cara con otro. Son gestos de blockout: la cápsula de siempre con unos brazos.
+
+**Parejas:** se forman por orden de alta entre quienes conversan en la misma ancla. Dependen solo de la hora y la fase, así que no se guardan. Se descarta fijarlas en los datos: habría que revisarlas cada vez que alguien falta en una fase. Catorce franjas de trabajo pasan a conversación y seis vecinos charlan de 17 a 20 h; ningún vecino cambia de sitio.
+
+**Frases:** una cada vez, sobre quien habla, a menos de 9 m. Hay de 9 a 16 s de silencio entre ellas y 40 s por vecino. Ninguna se repite mientras queden otras de su grupo. Callan en diálogo, en combate y dentro de casa. Se muestran sobre el vecino y no en los subtítulos, que son de las misiones y no dicen quién habla.
+
+**Rendimiento:** en tres puntos de la ciudad, 261, 344 y 322 draw calls, frente a 262, 347 y 326 de antes; los brazos se compensan compartiendo la malla del cuerpo. El mercado sigue a seis del límite de 350: el arte que entre ahí tendrá que ahorrar antes. FPS sin medir, porque la máquina estaba ocupada por otros programas.
+
 ## 2026-12-22 — F4 4.2.4: la casa de Yauri
 
 **Decisión del responsable:** el protagonista se llama **Yauri** (E6). Es ficción: no se encontró fuente que lo registre como nombre de persona de la época (PCH-043).
