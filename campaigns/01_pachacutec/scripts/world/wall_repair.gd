@@ -6,6 +6,10 @@ extends Resource
 @export var id: StringName = &""
 ## Bandera que se pone al coronar el muro.
 @export var done_flag: StringName = &""
+## Valor de esa bandera: dos trazos del mismo muro comparten bandera.
+@export var done_value: int = 1
+## El otro trazo posible. Asentar la primera hilada en uno descarta el otro.
+@export var rival: StringName = &""
 ## Bandera que debe estar puesta para poder repararlo; vacía = siempre.
 @export var requires_flag: StringName = &""
 ## Si esta bandera ya está al cargar, el muro se da por reparado: así una partida

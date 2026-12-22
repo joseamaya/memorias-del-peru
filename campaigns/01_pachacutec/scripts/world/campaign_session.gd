@@ -226,6 +226,10 @@ func _build_wall_repairs() -> void:
 	_walls.name = "WallRepairs"
 	add_child(_walls)
 	_walls.setup(_world)
+	var dispute: WallDispute = WallDispute.new()
+	dispute.name = "WallDispute"
+	add_child(dispute)
+	dispute.setup(_world)
 
 
 func _build_camp_watch() -> void:

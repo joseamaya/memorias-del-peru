@@ -289,6 +289,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `wall_repair_check.gd` | La pirca caída de M01 (F4 4.2.6): hueco que se cruza, hiladas, guardado a medias, cierre del paso y de la misión, y partida anterior con el muro en pie |
 | `news_check.gd` | M02 (F4 4.2.7), una vez por decisión: llegada del mensajero, tres rumores en su sitio, carga a media misión, mirador, fuegos de noche, y quién queda en la calle antes y después de cargar |
 | `departure_check.gd` | M03 (F4 4.2.8), una vez por decisión: la pregunta espera de un día a otro, los parientes salen al dejar la casa, quién queda dentro, casas cerradas, y todo igual al cargar en la noticia y en la guerra |
+| `wall_dispute_check.gd` | S01, la pirca entre dos casas (F4 4.2.9): una vez de cada lado y otra cuando el vecino ya se fue; el primer trazo descarta el otro, y el muro, las conversaciones y la casa cerrada siguen igual al cargar y en la guerra |
 | `day_night_check.gd` | Ciclo día/noche: el reloj mueve sol, ambiente y niebla; cuatro franjas distinguibles y sin saltos de energía |
 | `lantern_check.gd` | Antorcha de mano: apagada de día, encendida de noche, encendido gradual en el atardecer y sin sombras |
 | `city_population_check.gd` | 26 NPC registrados, 10 nombrados a 0,9 ± 0,10 m del suelo, rutinas de mañana y noche, y 20 min simulados sin atravesar casas |

@@ -94,6 +94,16 @@ conditions = Dictionary[StringName, int]({
 lines = Array[StringName]([&"PCH_FRASE_GUERRA_CALLADOS_1", &"PCH_FRASE_GUERRA_CALLADOS_2"])
 replies = Array[StringName]([&"PCH_FRASE_GUERRA_CALLADOS_1_R", &"PCH_FRASE_GUERRA_CALLADOS_2_R"])
 
+[sub_resource type="Resource" id="converse_pirca"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"pirca": 0
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_PIRCA", &"PCH_FRASE_CHARLA_NOTICIA_1", &"PCH_FRASE_CHARLA_NOTICIA_2", &"PCH_FRASE_CHARLA_NOTICIA_3", &"PCH_FRASE_CHARLA_NOTICIA_4"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_PIRCA_R", &"PCH_FRASE_CHARLA_NOTICIA_1_R", &"PCH_FRASE_CHARLA_NOTICIA_2_R", &"PCH_FRASE_CHARLA_NOTICIA_3_R", &"PCH_FRASE_CHARLA_NOTICIA_4_R"])
+
 [resource]
 script = ExtResource("2_catalog")
-sets = Array[ExtResource("1_set")]([SubResource("guerra_avisados"), SubResource("guerra_callados"), SubResource("converse_avisados"), SubResource("converse_callados"), SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])
+sets = Array[ExtResource("1_set")]([SubResource("guerra_avisados"), SubResource("guerra_callados"), SubResource("converse_avisados"), SubResource("converse_callados"), SubResource("converse_pirca"), SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])

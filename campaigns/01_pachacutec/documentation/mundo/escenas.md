@@ -154,3 +154,41 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 **Ficha histórica:** PCH-043 · N / R; PCH-048 · N / R
 **Clasificación geográfica:** GR
 **Deuda:** la vuelta de la hermana, si la hay, se decide en la fase 4; las puertas cerradas son piedra de blockout.
+
+### S01.3 · La pirca entre dos casas
+
+**Tipo:** secundaria de mundo
+**Sector y lugar:** S1, entre la casa de POI-21 y la de su vecino del este
+**Momento:** `noticia` en adelante, con la pirca del norte ya hecha · cualquier hora
+**Duración:** sin cronometrar · **Estado:** Implementado
+**Objetivo narrativo:** el oficio de Yauri tiene consecuencias: un muro bien hecho también quita algo.
+**Objetivo del jugador:** decidir por dónde va el muro y levantarlo.
+
+**Presentes y bloqueo:**
+- La vecina, en su patio de día y dentro de su casa de noche.
+- El vecino, en el suyo. Cada uno sitúa el muro viejo junto a la casa del otro.
+- Dos montones de piedra, uno en cada trazo.
+
+**Textos:** `PCH_S01_PIRCA_*`; una frase de ambiente, `PCH_FRASE_CHARLA_PIRCA`, dice que riñen por el muro.
+
+**Decisiones:**
+- No hay menú: decide la primera piedra que se asienta. El otro trazo queda descartado.
+- Nadie dice quién tiene razón.
+
+**Estado del mundo:**
+- Fija: `s01_pirca_pedido`; cambios `pirca_ayllu_oeste` y `pirca_ayllu_este`; `s01_pirca` (1 = del lado de la vecina, 2 = del lado del vecino).
+
+**Consecuencias:**
+- El muro queda en pie en todas las fases y los dos cambian de conversación.
+- El vecino se marcha en M03, siempre. Su casa se cierra y ella habla del patio según a quién se le diera.
+- Si no se aceptó a tiempo, ella todavía deja levantarlo.
+
+**Persistencia:** se guarda por hiladas, también a medias.
+
+**Aceptación:**
+- [x] Los dos trazos y el caso tardío se juegan y se conservan al cargar, también en la guerra.
+- [ ] Una persona entiende que hay dos sitios posibles antes de poner la primera piedra.
+
+**Ficha histórica:** PCH-049 · N / R
+**Clasificación geográfica:** GR
+**Deuda:** los vecinos no rodean el muro nuevo, porque la navegación no se vuelve a calcular; no se les ha visto cruzarlo.

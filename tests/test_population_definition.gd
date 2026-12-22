@@ -5,8 +5,8 @@ extends RefCounted
 const POPULATION_PATH: String = "res://campaigns/01_pachacutec/data/populations/s1_cusco.tres"
 const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
 const NPC_DIR: String = "res://campaigns/01_pachacutec/data/npcs"
-const TOTAL_NPCS: int = 26
-const NAMED_NPCS: int = 10
+const TOTAL_NPCS: int = 28
+const NAMED_NPCS: int = 12
 
 
 func test_city_population_is_complete_and_consistent() -> bool:

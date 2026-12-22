@@ -84,7 +84,7 @@ func _on_phase_changed(phase: StringName) -> void:
 ## Las decisiones cambian quién está en la calle, dentro de la misma fase. Nadie
 ## desaparece delante del jugador: espera a que termine de hablar y salga de casa.
 func _on_flag_changed(key: StringName, value: int) -> void:
-	if value != 0 and (key == WorldPhases.NEWS_FLAG or key == WorldPhases.SISTER_FLAG):
+	if value != 0 and WorldPhases.DECISION_FLAGS.has(key):
 		_refresh_pending = true
 		_autosave_pending = _autosave_armed
 

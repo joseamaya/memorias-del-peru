@@ -13,6 +13,30 @@ to = Vector2(-86.4, -142)
 course_keys = Array[StringName]([&"PCH_PIRCA_HILADA_1", &"PCH_PIRCA_HILADA_2", &"PCH_PIRCA_HILADA_3"])
 done_key = &"PCH_PIRCA_NORTE_HECHA"
 
+[sub_resource type="Resource" id="pirca_ayllu_oeste"]
+script = ExtResource("1_wall")
+id = &"pirca_ayllu_oeste"
+done_flag = &"s01_pirca"
+done_value = 1
+requires_flag = &"s01_pirca_pedido"
+rival = &"pirca_ayllu_este"
+from = Vector2(87.5, 72.5)
+to = Vector2(87.5, 77.5)
+course_keys = Array[StringName]([&"PCH_S01_PIRCA_OESTE_1", &"PCH_PIRCA_HILADA_2", &"PCH_PIRCA_HILADA_3"])
+done_key = &"PCH_S01_PIRCA_OESTE_HECHA"
+
+[sub_resource type="Resource" id="pirca_ayllu_este"]
+script = ExtResource("1_wall")
+id = &"pirca_ayllu_este"
+done_flag = &"s01_pirca"
+done_value = 2
+requires_flag = &"s01_pirca_pedido"
+rival = &"pirca_ayllu_oeste"
+from = Vector2(92.5, 72.5)
+to = Vector2(92.5, 77.5)
+course_keys = Array[StringName]([&"PCH_S01_PIRCA_ESTE_1", &"PCH_PIRCA_HILADA_2", &"PCH_PIRCA_HILADA_3"])
+done_key = &"PCH_S01_PIRCA_ESTE_HECHA"
+
 [resource]
 script = ExtResource("2_set")
-walls = Array[ExtResource("1_wall")]([SubResource("pirca_norte")])
+walls = Array[ExtResource("1_wall")]([SubResource("pirca_norte"), SubResource("pirca_ayllu_oeste"), SubResource("pirca_ayllu_este")])

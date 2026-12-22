@@ -104,7 +104,7 @@ func _settle(site: Site) -> void:
 	if wall.implied_by != &"" and state.has_flag(wall.implied_by):
 		state.set_change(wall.id, wall.get_course_count())
 	if wall.done_flag != &"" and state.get_change(wall.id) >= wall.get_course_count():
-		state.set_flag(wall.done_flag, 1)
+		state.set_flag(wall.done_flag, wall.done_value)
 
 
 func _on_change_changed(id: StringName, value: int) -> void:
@@ -112,11 +112,13 @@ func _on_change_changed(id: StringName, value: int) -> void:
 	if site == null:
 		return
 	_show(site)
+	if _sites.has(site.wall.rival):
+		_show(_sites[site.wall.rival])
 	if value < site.wall.get_course_count():
 		return
 	_notice(site.wall.done_key)
 	if site.wall.done_flag != &"":
-		WorldStateService.instance().set_flag(site.wall.done_flag, 1)
+		WorldStateService.instance().set_flag(site.wall.done_flag, site.wall.done_value)
 
 
 func _show(site: Site) -> void:
@@ -126,7 +128,9 @@ func _show(site: Site) -> void:
 		site.masonry.queue_free()
 		site.masonry = null
 	site.rubble.multimesh.visible_instance_count = (total - courses) * STONES_PER_COURSE
-	site.rubble.visible = courses < total
+	# La piedra del trazo descartado se gasta en el otro.
+	var discarded: bool = WorldStateService.instance().get_change(site.wall.rival) > 0
+	site.rubble.visible = courses < total and not discarded
 	if courses == 0:
 		return
 	var from: Vector2 = site.root.get_meta(&"from")

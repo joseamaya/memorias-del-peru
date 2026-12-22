@@ -263,6 +263,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/departure_check.gd 2>&1 | tee /tmp/departure.log
           python3 tools/check_output.py /tmp/departure.log
 
+      - name: La pirca entre dos casas
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/wall_dispute_check.gd 2>&1 | tee /tmp/wall_dispute.log
+          python3 tools/check_output.py /tmp/wall_dispute.log
+
       - name: Migración de partidas
         run: |
           set -o pipefail
