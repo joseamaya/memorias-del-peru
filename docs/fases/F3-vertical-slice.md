@@ -36,6 +36,7 @@
 
 - Arrabal de Chocos-chacona al suroeste de S1: plaza de 13 m de radio, 10 casas, callejón de 4 m hacia el camino de entrada y pirca de borde con abertura al oeste.
 - Punto de aparición movido a la plaza del arrabal (1088, 294) y rumbo a la plaza del Cusco.
+- Pirca (2026-12-21): las dos pircas de borde siguen el terreno con `TerrainWall` (1,2 m sobre el suelo en todo su recorrido) y la del oeste deja 8 m libres donde cruza el camino principal. Antes eran dos cajas rectas: ver §29.
 - Evidencia: `city_check` (10 casas de arrabal, aparición a 0 m del centro, 154 m a la plaza, jugador en el suelo), `cusco_blockout_check` (38 casas, 7 POI), auditoría con **314 mallas y 0 flotantes**, y `measure_cusco` con **234 draw calls, 184,9 MB y 69,3 FPS** de media.
 - Santuario (2026-11-20): el recinto estaba al norte de la plaza; en el Cusco real está al sur. Se mueve a 86 m al sur (comprimido), con terraza de piedra de 38 × 12 m, escalinata medida contra la ladera y recinto que sobresale del muro. `CuscoSanctuary` lo construye aparte; POI-18 y el ancla de los NPC se mueven con él. Rótulo: «Santuario del Sol» (PCH-027).
 
@@ -497,3 +498,27 @@ Tras las cinco revisiones de Carmenca se repitieron la medición de §4.2 y las 
 
 **Validación ejecutada:** 187 métodos `test_`, 0 fallos; los 36 recorridos de CI con `check_output` limpio (`CARMENCA_OK pasos=59`); `check_test_inventory`, `check_gdscript_limits`, `gdlint` y `gdformat --check` limpios.
 
+## 29. Partida de extremo a extremo y pirca del arrabal (2026-12-21)
+
+Se jugó la slice completa con entrada simulada —acciones de movimiento, `E`, teclas 1–4, `J`, `Esc` y clic de ataque; ninguna llamada directa a misión, diálogo o batalla— desde «Comenzar» hasta «Continuar». La primera partida llegó a la victoria en Carmenca y se quedó contra la pirca oeste del arrabal al volver a casa.
+
+- **Pirca recta sobre ladera:** cada pirca era una caja apoyada en la altura de su centro. La del norte (96 m) quedaba enterrada 8,5 m al oeste y a 4,6 m del suelo al este; la del oeste (84 m), enterrada al sur y a 2,9 m al norte.
+- **Camino principal cortado:** R1 cruza la pirca oeste en (1036, 311,6). Allí quedaba un bordillo de 0,2 m por fuera y 0,6 m por dentro: el jugador no lo pasaba andando. La «abertura al oeste» de §2 no existía en el código.
+
+| Área | Corrección | Evidencia |
+|---|---|---|
+| Muro | `TerrainWall`: tramos de 2 m con la altura de su propio suelo, una malla y un cuerpo, aberturas por intervalo. | `test_terrain_wall` (8 casos): coronación a 1,2 m sobre una ladera del 15 %, base sin flotar, abertura sin malla ni colisión |
+| Arrabal | Las dos pircas usan `TerrainWall`; la del oeste se abre 8 m sobre R1. | `city_check`: `gate_offset=0.0 gate_crossed=4.0`; con el muro original, `gate_crossed=0.0` y `CITY_FAIL` |
+| Recorrido | El bot cruza por el camino en los dos sentidos y completa la partida. | 13 min, 55 comprobaciones, 0 incidencias, 3 atascos de su navegación en línea recta contra casas |
+
+**Lo que la partida comprobó sin fallos:** foco de «Comenzar», casa y vuelta a 1,9 m de la puerta, pausa que detiene al jugador, los seis diálogos de la etapa 1 con sus pedidos, tres encargos, turno del agua y eco en molendera y agricultor, manta colgada, foso sin respuesta antes de quedarse, etapa 2 con aviso, «Me quedo» y fase de guerra, diario con `J` y `Esc`, cuatro obras, mirador descubierto (6 → 7 POI) sin arrancar la batalla, batalla a 30,0 m con seis aliados y oleadas de 2, 4 y 6 (cuatro obras), una caída con reinicio de oleada, victoria con la salud completa, dormir con guardado y vuelta al exterior, título con «Continuar», y carga con etapa, victoria, obras, manta, diario, posición (0,11 m) y hora.
+
+**Observaciones que no se cambian** (son del responsable):
+
+- La molendera pide el agua «de la acequia» y el punto del encargo es la pila del arrabal, a 168 m de ella. La hoja de la pasada lo llama «pila».
+- Los cuatro vecinos de los encargos están a 160–290 m unos de otros: la etapa 1 son unos 6 min de carrera. Es ritmo de la slice, a valorar en la pasada.
+- El corral de la llacta (S3) repite el patrón de la pirca recta: un extremo queda enterrado 3,8 m. S3 está fuera de la slice.
+
+**No verificado:** la partida se jugó sin ventana. El modo de ratón, el encuadre y la sensación del combate no se observan; la pantalla virtual solo ofrece renderizado por software (~8 FPS), que no sirve para jugar ni para medir.
+
+**Validación ejecutada:** 195 métodos `test_` en 69 archivos, 0 fallos; los 36 recorridos de CI con `check_output` limpio (`CITY_OK`, `CARMENCA_OK pasos=59`, `CARMENCA_FLOW_OK pasos=23`); auditoría de flotantes con **344 mallas y 0 flotantes**; `check_test_inventory`, `check_gdscript_limits`, `gdlint` y `gdformat --check` limpios; exportación de Linux y arranque headless del build. Rendimiento de la ciudad (`measure_cusco`, 1920 × 1080, tres pasadas alternadas con el muro original en la misma sesión): **253 draw calls y 181,5 MB** en ambos casos; 52,8 / 49,2 / 51,9 FPS con la corrección frente a 52,4 / 51,0 / 51,0 con el muro original. La sesión tenía carga 5,3–5,9 por procesos ajenos, así que el valor absoluto no sustituye a la medición de referencia del acta §2 (67,8 FPS): solo demuestra que el cambio no añade coste.

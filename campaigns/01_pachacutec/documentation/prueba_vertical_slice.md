@@ -1,6 +1,6 @@
 # Prueba humana de la vertical slice — F3
 
-- **Versión:** 1.5 — 2026-12-07
+- **Versión:** 1.6 — 2026-12-21
 - **Ámbito:** la slice de la campaña 01, de la mañana del arrabal a la batalla de Carmenca.
 - **Duración prevista:** 30–45 min reales.
 - **Estado:** protocolo listo; la pasada y el veredicto son del responsable.
@@ -129,6 +129,7 @@ La pasada principal ya cubre varias. Estas son las que fallaron antes del PR #54
 
 | Caso | Cómo | Qué debe pasar | Prueba automática |
 |---|---|---|---|
+| Salida oeste del arrabal | Salir del arrabal por el camino principal hacia el oeste y volver por él. | La pirca sigue la ladera a la altura de la cintura y deja el camino libre: se cruza andando, sin saltar, en los dos sentidos. | `city_check`, `test_terrain_wall` |
 | Radio de Carmenca | Llegar al mirador y después bajar al campamento. | La batalla no arranca en el mirador (42 m); empieza al entrar en el campamento (30 m). | `carmenca_check` |
 | Cargar en la etapa 2 | Tras el bloque 16–20, dormir, salir y «Continuar». | La curáca conserva la conversación de la partida y se puede decidir quedarse; la etapa pasa a 3. | `mission_stage2_check` |
 | Manta pendiente | Entregar la lana, no aceptar la manta, dormir, salir y «Continuar». | La tejedora vuelve a ofrecerla y el encargo sigue en el diario. | `side_manta_load_check` |
@@ -178,6 +179,7 @@ Regresiones de §3.1:
 
 | Caso | Bien / regular / mal | Observación |
 |---|---|---|
+| Salida oeste del arrabal | | |
 | Cargar en la etapa 2 | | |
 | Manta pendiente | | |
 | Victoria y carga | | |
