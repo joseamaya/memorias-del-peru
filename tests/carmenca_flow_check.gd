@@ -147,6 +147,7 @@ func _run() -> void:
 	var combat_contact: bool = false
 	var quiet_path: float = 0.0
 	var quiet_reversals: int = 0
+	var back_gap: float = INF
 	var idle_found: bool = false
 	var inside_combat_frames: int = 0
 	var wave_since: Dictionary = {}
@@ -235,6 +236,15 @@ func _run() -> void:
 		steps.check("aliados quietos junto a la tienda 7", tent_stillness.settled)
 		steps.check("aliados separados junto a la tienda 7", tent_stillness.separated)
 		steps.check("aliados fuera de las tiendas junto a la tienda 7", tent_stillness.outside)
+		# Retroceso (F4 4.1.8): de espaldas, el jugador no atraviesa la formación.
+		BackwardWalk.place(player, region, CAMP)
+		await create_timer(POST_BATTLE_SECONDS).timeout
+		back_gap = await BackwardWalk.closest_ally(self, player, _ally_positions)
+		steps.check("no atraviesa a los aliados al retroceder", back_gap >= BackwardWalk.MIN_GAP)
+		await create_timer(POST_BATTLE_SECONDS).timeout
+		var back_stillness: Stillness = await _probe_stillness(STILL_SAMPLE_SECONDS, tents)
+		steps.check("aliados quietos tras retroceder", back_stillness.settled)
+		steps.check("aliados separados tras retroceder", back_stillness.separated)
 	print(
 		"CARMENCA_FLOW cerrada=",
 		cleared,
@@ -243,6 +253,7 @@ func _run() -> void:
 		" hueco_bajo=%.2fs" % combat_gap_low_max,
 		" recorrido_max=%.2f" % quiet_path,
 		" reversos_max=%d" % quiet_reversals,
+		" hueco_retroceso=%.2f" % back_gap,
 		" dentro_tiendas_combate=%d" % inside_combat_frames,
 		" oleadas=",
 		seen,
