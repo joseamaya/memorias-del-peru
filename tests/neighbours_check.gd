@@ -35,6 +35,12 @@ func _run() -> void:
 			WorldPhases.advance_to(phase)
 			for hour: int in HOURS:
 				await _check_hour(world, phase, hour)
+		# La misma noticia, con el barrio avisado (M02): el arrabal se llena.
+		WorldStateService.instance().clear()
+		WorldPhases.advance_to(WorldPhases.NOTICIA)
+		WorldStateService.instance().set_flag(WorldPhases.NEWS_FLAG, WorldPhases.NEWS_EVERYONE)
+		for hour: int in HOURS:
+			await _check_hour(world, &"avisados", hour)
 		WorldStateService.instance().clear()
 		await _check_arrival(world)
 		await _check_stroll(world)

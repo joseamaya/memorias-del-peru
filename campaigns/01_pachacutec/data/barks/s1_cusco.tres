@@ -54,6 +54,26 @@ conditions = Dictionary[StringName, int]({
 lines = Array[StringName]([&"PCH_FRASE_CHARLA_GUERRA_1", &"PCH_FRASE_CHARLA_GUERRA_2", &"PCH_FRASE_CHARLA_GUERRA_3"])
 replies = Array[StringName]([&"PCH_FRASE_CHARLA_GUERRA_1_R", &"PCH_FRASE_CHARLA_GUERRA_2_R", &"PCH_FRASE_CHARLA_GUERRA_3_R"])
 
+[sub_resource type="Resource" id="converse_avisados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"aviso": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_AVISADOS_1", &"PCH_FRASE_CHARLA_AVISADOS_2", &"PCH_FRASE_CHARLA_AVISADOS_3"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_AVISADOS_1_R", &"PCH_FRASE_CHARLA_AVISADOS_2_R", &"PCH_FRASE_CHARLA_AVISADOS_3_R"])
+
+[sub_resource type="Resource" id="converse_callados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"aviso": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_CALLADOS_1", &"PCH_FRASE_CHARLA_CALLADOS_2", &"PCH_FRASE_CHARLA_CALLADOS_3"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_CALLADOS_1_R", &"PCH_FRASE_CHARLA_CALLADOS_2_R", &"PCH_FRASE_CHARLA_CALLADOS_3_R"])
+
 [resource]
 script = ExtResource("2_catalog")
-sets = Array[ExtResource("1_set")]([SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])
+sets = Array[ExtResource("1_set")]([SubResource("converse_avisados"), SubResource("converse_callados"), SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])

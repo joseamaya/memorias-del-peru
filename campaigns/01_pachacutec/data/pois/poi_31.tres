@@ -12,5 +12,5 @@ classification = "N"
 trigger = 1
 radius = 14.0
 position = Vector3(825, 0, 325)
-phase_min = 0
+phase_min = 1
 phase_max = 4

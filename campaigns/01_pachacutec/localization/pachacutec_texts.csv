@@ -71,7 +71,7 @@ PCH_S01_MANTA_ACEPTA,"El telar está afuera, junto al taller. La manta estará c
 PCH_S01_MANTA_LISTA,La manta está seca y doblada. Que abrigue a quien la lleve.
 PCH_S01_TEJER,Tejer la manta
 PCH_S01_MIRADOR_MEM_TITULO,El mirador de Carmenca
-PCH_S01_MIRADOR_MEM_CUERPO,"Desde esta terraza se ven las tiendas de los chancas, al oeste, y el humo de sus fuegos. La ciudad todavía no lo sabe."
+PCH_S01_MIRADOR_MEM_CUERPO,"Desde esta terraza se ven las tiendas de los chancas, al oeste, y el humo de sus fuegos. Abajo, la ciudad discute si es verdad."
 PCH_S01_MIRADOR_AVISO,Has descubierto el mirador de Carmenca
 PCH_S01_FOSO,Cavar y cubrir el foso
 PCH_BATALLA_ESTADO,Chancas: %d · oleada %d de 3
@@ -160,3 +160,45 @@ PCH_PIRCA_HILADA_1,Asentar la piedra de abajo
 PCH_PIRCA_HILADA_2,Subir la segunda hilada
 PCH_PIRCA_HILADA_3,Coronar la pirca
 PCH_PIRCA_NORTE_HECHA,La pirca del norte está en pie. Bien puesta.
+PCH_NPC_VECINO,Vecino del barrio
+PCH_M02_E1_TITULO,Lo que trae el camino
+PCH_M02_E1_CUERPO,"Ha llegado un mensajero por el camino del oeste. Por la mañana está allí, a la salida del arrabal; después baja a la plaza. Pregúntale qué ha visto."
+PCH_M02_LLEGADA_AVISO,Llega un mensajero por el camino del oeste
+PCH_M02_E2_TITULO,Lo que dicen y lo que se ve
+PCH_M02_E2_CUERPO,"El barrio no se pone de acuerdo. Escucha qué se dice en el mercado, en la plaza y junto al Coricancha. Y compruébalo tú: sube por el camino del oeste hasta el montón de piedras que hay sobre Carmenca."
+PCH_M02_E3_TITULO,A quién se lo cuentas
+PCH_M02_E3_CUERPO,Has visto las tiendas. Chanan Cury Coca está en la plaza por la tarde y en el arrabal el resto del día. Decide si lo sabe todo el barrio o solo ella.
+PCH_M02_AVISO_AVISO,Ya lo has oído y ya lo has visto. Chanan querrá saberlo.
+PCH_M02_FUEGOS_AVISO,"Al oeste, por encima de la loma de Carmenca, el humo está rojo de fuegos."
+PCH_M02_MENSAJERO_1,He corrido toda la noche. Hay gente armada en los cerros del oeste. Mucha.
+PCH_M02_MENSAJERO_AYUDA,¿Viene alguien a ayudarnos?
+PCH_M02_MENSAJERO_2,Se pidió ayuda. No viene nadie.
+PCH_M02_MENSAJERO_3,"Yo digo lo que vi. En el barrio, cada uno te dirá otra cosa."
+PCH_M02_CURACA_LLEGADA,"Ha entrado un mensajero por el camino del oeste. Ve a oírlo tú, Yauri, antes de que lo cuenten otros."
+PCH_M02_CURACA_DUDAS,Unos ya hacen el atado y otros dicen que es miedo. Escucha a los dos. Y luego sube a Carmenca y mira: con lo que digan no me basta.
+PCH_M02_AVISO_1,Vienes del cerro. Dime qué hay.
+PCH_M02_AVISO_BARRIO,"Tiendas, muchas. Que lo sepa todo el barrio."
+PCH_M02_AVISO_CHANAN,"Tiendas, muchas. Te lo digo solo a ti."
+PCH_M02_AVISO_BARRIO_R,"Entonces reúno a la gente. Habrá quien se marche hoy mismo, y está en su derecho. Los que queden sabrán por qué."
+PCH_M02_AVISO_CHANAN_R,"Me lo guardo. Esta noche dormirán. Algún día nos preguntarán por qué callamos, y tendrás que estar delante."
+PCH_M02_RUMOR_MERCADO_1,Hoy todos quieren maíz seco y nadie quiere ollas. Lo que se carga y lo que no.
+PCH_M02_RUMOR_MERCADO_P,¿Se van?
+PCH_M02_RUMOR_MERCADO_2,Preguntan cuánto pesa. Con eso ya me lo han dicho.
+PCH_M02_RUMOR_PLAZA_1,"Gente armada, gente armada… El año pasado eran pastores con palos."
+PCH_M02_RUMOR_PLAZA_P,¿Y si esta vez no?
+PCH_M02_RUMOR_PLAZA_2,Entonces ya lo veré. No voy a dejar mi casa por lo que cuente uno que no conozco.
+PCH_M02_RUMOR_CORICANCHA_1,"Anoche sacaron bultos por la puerta de atrás. Envueltos, y sin hablar."
+PCH_M02_RUMOR_CORICANCHA_P,¿Qué bultos?
+PCH_M02_RUMOR_CORICANCHA_2,"No pregunté. Cuando los señores guardan lo suyo, uno mira lo que tiene en casa."
+PCH_FRASE_CHARLA_AVISADOS_1,Ya se han ido cuatro.
+PCH_FRASE_CHARLA_AVISADOS_1_R,Mejor saberlo que contarlos después.
+PCH_FRASE_CHARLA_AVISADOS_2,Yauri lo vio con sus ojos.
+PCH_FRASE_CHARLA_AVISADOS_2_R,Por eso sigo aquí. Sé a qué me quedo.
+PCH_FRASE_CHARLA_AVISADOS_3,¿Dónde me pongo?
+PCH_FRASE_CHARLA_AVISADOS_3_R,Donde el camino se estrecha.
+PCH_FRASE_CHARLA_CALLADOS_1,Chanan no quiso decirme nada.
+PCH_FRASE_CHARLA_CALLADOS_1_R,A mí tampoco. Y miró al suelo.
+PCH_FRASE_CHARLA_CALLADOS_2,"Si fuera grave, nos avisarían."
+PCH_FRASE_CHARLA_CALLADOS_2_R,¿Quién?
+PCH_FRASE_CHARLA_CALLADOS_3,Alguien subió a Carmenca y volvió.
+PCH_FRASE_CHARLA_CALLADOS_3_R,Pues que hable.

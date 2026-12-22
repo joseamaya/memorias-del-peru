@@ -35,8 +35,7 @@ func setup(npc_definition: NpcDefinition, npc_mover: NpcMover) -> void:
 		id = definition.id
 		name = String(id)
 	_build_body()
-	if definition != null and definition.dialogue_id != &"":
-		_build_talk()
+	_ensure_talk()
 	set_lod(Lod.DORMANT)
 
 
@@ -79,6 +78,7 @@ func advance(delta: float) -> void:
 ## Qué hace y hacia dónde mira, en el espacio de su padre.
 func set_task(activity: StringName, look: Vector3) -> void:
 	_look = look
+	_ensure_talk()
 	if not _walking:
 		_face(look)
 	if activity == _activity:
@@ -129,6 +129,12 @@ func _face(point: Vector3) -> void:
 	var way: Vector3 = point - position
 	if Vector2(way.x, way.z).length() > 0.01:
 		rotation.y = atan2(-way.x, -way.z)
+
+
+## Una misión puede dar conversación a un vecino que ya está en la calle.
+func _ensure_talk() -> void:
+	if definition != null and definition.dialogue_id != &"" and not has_node(^"Talk"):
+		_build_talk()
 
 
 func _build_talk() -> void:

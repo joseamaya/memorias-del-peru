@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.7: lo que trae el camino
+
+**Qué se hace:** M02 en tres etapas: oír al mensajero, escuchar tres rumores y subir al mirador, y decidir a quién se cuenta. La noticia se abre al empezar M02 y ya no con La partida.
+
+**La calle cambia con la decisión:** si se avisa al barrio, cuatro vecinos se van y tres se reúnen en el arrabal; si se calla, no falta nadie y los corrillos sospechan. Los horarios, las frases y las ausencias pueden preguntar ahora por `aviso`, igual que preguntaban por `fase`. Se descarta escribirlo en el código de la misión: 4.2.8 necesitará lo mismo para las casas cerradas.
+
+**El campamento no está en la mañana corriente:** antes se podía ver desde el primer minuto. Las tiendas y el mirador se abren con la noticia.
+
+**Los fuegos:** la loma tapa el campamento desde el arrabal; se comprobó con el terreno. Lo que se ve es humo iluminado por encima. Se descarta poner hogueras en la loma, porque quedarían junto al mirador sin nadie que las cuide.
+
+**Los rumores los cuentan vecinos sin nombre:** la molendera y el agricultor ya llevan el turno del agua, y cambiarles la conversación podía cortar esa secundaria.
+
+**Partidas anteriores:** quien iba por La partida o más allá tiene M02 por hecha, sin decisión y sin ausencias.
+
 ## 2026-12-22 — F4 4.2.6: la pirca caída y el oficio
 
 **Qué se hace:** M01 pide ahora cuatro cosas. La nueva es levantar un tramo caído de la pirca del norte, detrás de la casa de Yauri: tres usos, tres hiladas. Se puede dejar a medias y guardar.

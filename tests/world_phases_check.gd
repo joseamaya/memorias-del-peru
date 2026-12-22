@@ -60,7 +60,7 @@ func _check_news(world: RegionWorld) -> void:
 		state.set_flag(flag, 1)
 	for _i: int in 5:
 		await process_frame
-	_steps.check("la partida abre la noticia", state.get_phase() == WorldPhases.NOTICIA)
+	_steps.check("el mensajero abre la noticia", state.get_phase() == WorldPhases.NOTICIA)
 	_steps.check("no guarda durante el diálogo", phases.is_autosave_pending())
 	_steps.check("ranura aún vacía", not manager.has_slot(CAMPAIGN, AUTO))
 	_finish_dialogue(dialogue)

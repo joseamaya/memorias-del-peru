@@ -37,7 +37,7 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 
 **Consecuencias:**
 - El muro queda en pie en todas las fases y cierra el paso por el hueco.
-- Empieza La partida (`m03`), hasta que 4.2.7 ponga M02 en medio.
+- Llega el mensajero: empieza M02.
 
 **Persistencia:**
 - Se guarda: las hiladas puestas, también a medias, y las banderas.
@@ -52,4 +52,54 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 
 **Ficha histórica:** PCH-046 · R / N; PCH-043 · N
 **Clasificación geográfica:** GN (el trazado del muro)
-**Deuda:** sonido y animación de manos propios; conexión con M02.
+**Deuda:** sonido y animación de manos propios.
+
+### F1.2 · Lo que trae el camino
+
+**Tipo:** escena de mundo
+**Sector y lugar:** S1 (arrabal, plaza, mercado, Coricancha) y S2 (mirador de Carmenca)
+**Momento:** al terminar M01 · cualquier hora · `paz` → `noticia`
+**Duración:** sin cronometrar · **Estado:** Implementado
+**Objetivo narrativo:** que la guerra llegue como duda antes que como certeza, y que sea el jugador quien la confirme.
+**Objetivo del jugador:** oír al mensajero, escuchar tres versiones, subir a verlo y decidir a quién contárselo.
+
+**Presentes y bloqueo:**
+- Mensajero: no existe en `paz`; aparece con la noticia, por la mañana en el camino del oeste y después en la plaza.
+- Tres vecinos sin nombre, uno por lugar: `npc_vecino_16` en el mercado, `npc_vecino_02` en la plaza, `npc_vecino_11` junto al Coricancha.
+- Chanan Cury Coca, en el arrabal o en la plaza según la hora.
+
+**Cámara y sonido:**
+- Cámara al interlocutor. En el mirador no se quita el control. Sin sonido propio.
+
+**Textos:**
+- `PCH_M02_MENSAJERO_*`, `PCH_M02_RUMOR_*`, `PCH_M02_CURACA_*`, `PCH_M02_AVISO_*`.
+- `PCH_M02_FUEGOS_AVISO`: la primera noche en el arrabal.
+- `PCH_FRASE_CHARLA_AVISADOS_*` y `PCH_FRASE_CHARLA_CALLADOS_*`: lo que se oye después.
+
+**Decisiones:**
+- Contarlo a todo el barrio (`m02_aviso = 1`) o solo a Chanan (`m02_aviso = 2`).
+
+**Estado del mundo:**
+- Fija: `m02_noticia`, `m02_rumor_mercado`, `m02_rumor_plaza`, `m02_rumor_coricancha`, `m02_mirador`, `m02_aviso`, `m02_fuegos`.
+- Lee: la fase y la hora.
+- Descubrimientos: `poi_31`, que ahora se abre con la noticia.
+- Cambio visible: el campamento aparece con la noticia; de noche, sus fuegos.
+
+**Consecuencias:**
+- Si se avisa a todos: cuatro vecinos se van y tres pasan el día en la plaza del arrabal.
+- Si se calla: no falta nadie, y los corrillos sospechan.
+- Empieza La partida.
+
+**Persistencia:**
+- Se guarda: las banderas, también a media misión.
+- Se recupera: la etapa, el campamento y quién falta. Una partida anterior a M02 la da por hecha, sin decisión y sin ausencias.
+
+**Aceptación:**
+- [x] Las dos decisiones se juegan enteras y dejan una calle distinta.
+- [x] Se guarda y se carga a mitad de los rumores y después de decidir.
+- [x] De noche, los fuegos se ven desde el arrabal.
+- [ ] Una persona encuentra los tres rumores y el mirador sin ayuda.
+
+**Ficha histórica:** PCH-039 · H / R; PCH-047 · N / R
+**Clasificación geográfica:** GN (mirador)
+**Deuda:** el reproche a quien calló, que llega después de Carmenca; las casas cerradas, en 4.2.8; sonido de la plaza.

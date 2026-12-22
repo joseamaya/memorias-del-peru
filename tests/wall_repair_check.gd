@@ -78,7 +78,7 @@ func _check_finish(world: RegionWorld) -> void:
 	await _settle()
 	_steps.check("coronada", _walls(world).get_shown_courses(WALL) == 3)
 	_steps.check("cierra el paso", _is_blocked(world, 1.05))
-	_steps.check("M01 termina", mission.get_mission_id() == &"m03")
+	_steps.check("M01 termina", mission.get_mission_id() == &"m02")
 	_steps.check("diario cerrado", world.get_journal().is_done(&"m01_arrabal"))
 
 
