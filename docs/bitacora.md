@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — Cierre de F3 y ficha de alcance de F4
+
+**Decisión del responsable:** F3 se cierra con **continuar a F4**. El responsable jugó la pasada humana con la slice ya corregida (PR #73 en `main`) y la dio por buena **sin incidencias**. Lo comunicó en la sesión de trabajo y el agente lo transcribe en el [acta 1.0](fases/F3-acta-de-cierre.md) y en el [protocolo](../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) §4; no se dictaron observaciones por bloque, cronometraje ni hora de juego final, y así consta.
+
+**Decisión de proceso:** F4 empieza por su [ficha de alcance](fases/F4-produccion-campana-01.md) y **no por código**. La ficha es una propuesta: diez bloques (4.0–4.9), el reparto de la deuda del acta §5 y nueve decisiones que son del responsable (protagonista, versión de las crónicas, guía visual, addons, cifra de contenido, el coste, deuda con decisión, fases del mundo y orden de producción).
+
+**Alternativas consideradas:** (a) empezar por la deuda jugable de la slice, que es lo más acotado; se descarta como primer paso porque cinco de sus puntos piden una decisión de sensación de juego (D7). (b) Empezar por el arte del Cusco; se descarta porque no hay guía visual ni adopción definitiva de los addons (D3, D4). (c) Escribir de una vez el detalle de los diez bloques; se descarta porque S3–S6 no tienen ficha de lugar y el alcance de contenido tiene dos cifras en los documentos ([docs/11](11_diseno_de_mundo.md) §8.4 suma 8 misiones principales; §14.1 y [docs/05](05_plan_de_implementacion.md) piden 12–16).
+
+**Consecuencias:** [docs/05](05_plan_de_implementacion.md), [AGENTS.md](../AGENTS.md) §2, el README y los documentos de estado marcan F3 cerrada y F4 en preparación. Mientras la ficha no esté aprobada, el único trabajo de F4 es el bloque 4.0 (preparar las propuestas de las decisiones). No cambia código, escenas ni pruebas en esta entrega.
+
 ## 2026-12-21 — Partida jugada de extremo a extremo y pirca del arrabal
 
 **Decisión:** rehacer la pirca de borde del arrabal como un muro que sigue el terreno, con la abertura del oeste donde la cruza el camino principal. Se detectó jugando la slice completa con entrada simulada (teclas y acciones reales, sin llamar a los sistemas): al volver de Carmenca a casa, el jugador se quedaba contra el muro. Las dos pircas eran una caja recta cada una, apoyada en la altura de su centro: en una ladera con 13 m de desnivel, la del norte quedaba enterrada 8,5 m en un extremo y a **4,6 m** en el otro; la del oeste iba de enterrada a **2,9 m**. Además cerraba el camino principal (R1), que la cruza en z = 311,6: sobre la cinta quedaba un bordillo de 0,2–0,6 m que solo se pasaba saltando. La ficha de F3.1 describía una «pirca de borde con abertura al oeste» que el código no tenía.

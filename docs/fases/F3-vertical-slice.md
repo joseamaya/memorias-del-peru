@@ -1,6 +1,6 @@
 # F3 · Vertical slice de mundo abierto — tareas
 
-**Estado:** en curso · **Apertura:** 2026-11-20.
+**Estado:** **cerrada** (2026-12-21; ficha histórica) · **Apertura:** 2026-11-20. Acta firmada: [F3-acta-de-cierre.md](F3-acta-de-cierre.md). La fase activa es F4: [ficha de F4](F4-produccion-campana-01.md).
 **Precondiciones:** F2 cerrada; campaña 01 rediseñada ([docs/09](../09_biblia_narrativa.md) §3); fichas PCH-039 y PCH-040 en el registro.
 **Objetivo:** demostrar que el mundo se puede **habitar y jugar**: la ciudad que se queda y el día de Carmenca.
 **Alcance:** fases 1 y 2 de la campaña. Fuera: la embajada a la llacta, Xaquixaguana y el epílogo político.
@@ -10,16 +10,16 @@
 
 | # | Tarea | Estado | Criterio de paso | Evidencia |
 |---|---|---|---|---|
-| 3.1 | Ciudad habitable | **Base implementada; falta prueba humana** | Aparición en el arrabal; arrabal, plaza y Coricancha recorribles sin huecos; 60 FPS Medio | `city_check`, `cusco_blockout_check`; 38 casas, 10 en el arrabal, 234 draw calls y 69,3 FPS |
-| 3.2 | Tres interiores | **Base implementada; falta prueba humana** | Casa del jugador, casa de la curáca y taller transitables; ≤ 15 draw calls por interior | `interiors_check`; 3 puertas, 3 vestidos y vuelta exacta |
-| 3.3 | Ciclo día/noche | **Base implementada; falta prueba humana** | `WorldClock` mueve sol, ambiente y niebla; amanecer, tarde y noche legibles | `day_night_check`; sin saltos en 96 muestras |
-| 3.4 | Población | **Base implementada; falta prueba humana** | 24 NPC, 8 nombrados, rutinas de mañana, tarde y noche; sin atascos en 20 min | `city_population_check`; 24 y 8, 0 dentro de casas |
-| 3.5 | Misión principal | **Base implementada; falta prueba humana** | Tres etapas con estado persistente y diario | `mission_check`, `city_save_round_trip` |
-| 3.6 | Secundarias y descubrimiento | **Base implementada; falta prueba humana** | Dos actividades con consecuencia y un lugar descubierto sin marcador | `side_activities_check` |
-| 3.7 | Descanso y guardado | **Base implementada; falta prueba humana** | Dormir avanza el día; guardar/cargar conserva hora, NPC, misión e inventario | `city_save_round_trip`; día 4 a las 8:00, 8 NPC y posición a 0,1 m |
-| 3.8 | Preparación de la defensa | **Base implementada; falta prueba humana** | Fosos y púas construibles, persistentes y leídos por la batalla | `defense_works_check` |
-| 3.9 | Carmenca | **Base implementada; falta prueba humana** | Tres oleadas, aliados y estandarte como objetivo; sin bloqueos | `carmenca_check` |
-| 3.10 | Cierre de la slice | **Protocolo y medición listos; falta la pasada humana y la firma** | 30–45 min jugados, presupuesto medido y acta del responsable | [Protocolo](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md), [acta](F3-acta-de-cierre.md), `measure_battle` |
+| 3.1 | Ciudad habitable | **Cerrada** (pasada humana del 2026-12-21) | Aparición en el arrabal; arrabal, plaza y Coricancha recorribles sin huecos; 60 FPS Medio | `city_check`, `cusco_blockout_check`; 38 casas, 10 en el arrabal, 234 draw calls y 69,3 FPS |
+| 3.2 | Tres interiores | **Cerrada** (pasada humana del 2026-12-21) | Casa del jugador, casa de la curáca y taller transitables; ≤ 15 draw calls por interior | `interiors_check`; 3 puertas, 3 vestidos y vuelta exacta |
+| 3.3 | Ciclo día/noche | **Cerrada** (pasada humana del 2026-12-21) | `WorldClock` mueve sol, ambiente y niebla; amanecer, tarde y noche legibles | `day_night_check`; sin saltos en 96 muestras |
+| 3.4 | Población | **Cerrada** (pasada humana del 2026-12-21) | 24 NPC, 8 nombrados, rutinas de mañana, tarde y noche; sin atascos en 20 min | `city_population_check`; 24 y 8, 0 dentro de casas |
+| 3.5 | Misión principal | **Cerrada** (pasada humana del 2026-12-21) | Tres etapas con estado persistente y diario | `mission_check`, `city_save_round_trip` |
+| 3.6 | Secundarias y descubrimiento | **Cerrada** (pasada humana del 2026-12-21) | Dos actividades con consecuencia y un lugar descubierto sin marcador | `side_activities_check` |
+| 3.7 | Descanso y guardado | **Cerrada** (pasada humana del 2026-12-21) | Dormir avanza el día; guardar/cargar conserva hora, NPC, misión e inventario | `city_save_round_trip`; día 4 a las 8:00, 8 NPC y posición a 0,1 m |
+| 3.8 | Preparación de la defensa | **Cerrada** (pasada humana del 2026-12-21) | Fosos y púas construibles, persistentes y leídos por la batalla | `defense_works_check` |
+| 3.9 | Carmenca | **Cerrada** (pasada humana del 2026-12-21) | Tres oleadas, aliados y estandarte como objetivo; sin bloqueos | `carmenca_check` |
+| 3.10 | Cierre de la slice | **Cerrada** (acta 1.0 firmada el 2026-12-21) | 30–45 min jugados, presupuesto medido y acta del responsable | [Protocolo](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md), [acta](F3-acta-de-cierre.md), `measure_battle` |
 
 ## 2. F3.1 — Ciudad habitable
 
@@ -213,12 +213,12 @@ Fosos con piedra tapados con ramas y púas de palma (PCH-039). De tres a cinco p
 
 **Preparado (2026-11-21):**
 
-- **Protocolo humano:** [prueba_vertical_slice.md](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md), ocho bloques cronometrados de la mañana del arrabal al estandarte, con registro de incidencias. Desde la v1.5 (2026-12-07) abre con una hoja rápida de una página: qué mirar en cada bloque, lo que solo cubre la pasada humana y la deuda que no se anota como fallo. Falta la pasada del responsable.
+- **Protocolo humano:** [prueba_vertical_slice.md](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md), ocho bloques cronometrados de la mañana del arrabal al estandarte, con registro de incidencias. Desde la v1.5 (2026-12-07) abre con una hoja rápida de una página: qué mirar en cada bloque, lo que solo cubre la pasada humana y la deuda que no se anota como fallo. La pasada del responsable se hizo el 2026-12-21, sin incidencias.
 - **Medición F3:** S1 y la batalla de Carmenca, perfil Medio y Bajo, tres pasadas por caso, 1920 × 1080 y vsync libre. Nueva escena `tests/scenes/measure_battle.tscn`, que fuerza la oleada de ocho chancas con los seis aliados y muestrea 300 fotogramas.
   - S1: **66,4 FPS** de mediana en Medio y **61,0** en Bajo; 253 draw calls y 185 MB.
   - Batalla: **66,7 FPS** de mediana en Medio y **61,1** en Bajo; 248 draw calls, 673.578 primitivas y 190 MB; peor fotograma de 24,0 ms.
   - Todo dentro del presupuesto (§13). Detalle y observaciones en el [acta](F3-acta-de-cierre.md) §2.
-- **Acta:** [F3-acta-de-cierre.md](F3-acta-de-cierre.md). Borrador con medición, deuda declarada y decisión pendiente de firma.
+- **Acta:** [F3-acta-de-cierre.md](F3-acta-de-cierre.md). Versión 1.0, firmada el 2026-12-21 con la decisión «continuar».
 
 **Actualizado (2026-11-24):**
 
@@ -276,22 +276,24 @@ Si no cabe, se recorta en este orden:
 
 ## 16. Criterio de cierre
 
-- [ ] Sector S1 jugable: arrabal, plaza y Coricancha sin huecos ni flotantes.
-- [ ] Tres interiores transitables.
-- [ ] Ciclo día/noche con descanso funcional.
-- [ ] 20–30 NPC, 8 nombrados, con rutinas de mañana, tarde y noche.
-- [ ] Misión principal de tres etapas con consecuencia persistente.
-- [ ] Dos actividades secundarias con sentido social o económico.
-- [ ] Un descubrimiento sin marcador.
-- [ ] Preparación de la defensa persistente y leída por la batalla.
-- [ ] Carmenca completable sin bloqueos.
-- [ ] Guardado/carga conserva misión, NPC, inventario, hora y obras.
-- [ ] ≥ 30 FPS en Bajo y ≥ 60 FPS en Medio; ≤ 350 draw calls; ≤ 250 MB; hitch < 50 ms; carga de sector < 150 ms.
-- [ ] Cero errores y advertencias de GDScript procedentes de `res://`.
-- [ ] Suite y recorrido de la slice en verde.
-- [ ] 30–45 min de juego real en una pasada humana, con contenido no principal.
-- [ ] 100 % del contenido usado clasificado y con fuente.
-- [ ] Acta de revisión con decisión: continuar, recortar o replantear.
+- [x] Sector S1 jugable: arrabal, plaza y Coricancha sin huecos ni flotantes.
+- [x] Tres interiores transitables.
+- [x] Ciclo día/noche con descanso funcional.
+- [x] 20–30 NPC, 8 nombrados, con rutinas de mañana, tarde y noche.
+- [x] Misión principal de tres etapas con consecuencia persistente.
+- [x] Dos actividades secundarias con sentido social o económico.
+- [x] Un descubrimiento sin marcador.
+- [x] Preparación de la defensa persistente y leída por la batalla.
+- [x] Carmenca completable sin bloqueos.
+- [x] Guardado/carga conserva misión, NPC, inventario, hora y obras.
+- [x] ≥ 30 FPS en Bajo y ≥ 60 FPS en Medio; ≤ 350 draw calls; ≤ 250 MB; hitch < 50 ms; carga de sector < 150 ms.
+- [x] Cero errores y advertencias de GDScript procedentes de `res://`.
+- [x] Suite y recorrido de la slice en verde.
+- [x] 30–45 min de juego real en una pasada humana, con contenido no principal.
+- [x] 100 % del contenido usado clasificado y con fuente.
+- [x] Acta de revisión con decisión: continuar, recortar o replantear.
+
+Cerrado el 2026-12-21 con la firma del responsable ([acta](F3-acta-de-cierre.md) §6).
 
 ## 17. Deuda de arte declarada
 

@@ -53,7 +53,7 @@ La ciudad se queda sola: el inca se marcha, unos pocos se quedan y los chancas b
 
 ### 2.5. Estado
 
-Diseño redactado el 2026-11-20 sobre el contexto histórico y las crónicas (Betanzos, Cieza y Sarmiento). El [expediente](../campaigns/01_pachacutec/documentation/expediente_historico.md) y el [registro](../campaigns/01_pachacutec/documentation/registro_historico.md) incluyen la geografía de la defensa (PCH-039) y a Chanan Cury Coca (PCH-040). El territorio de F2 se conserva; cambian las funciones de los sectores. Falta escribir la ficha de la vertical slice (F3).
+Diseño redactado el 2026-11-20 sobre el contexto histórico y las crónicas (Betanzos, Cieza y Sarmiento). El [expediente](../campaigns/01_pachacutec/documentation/expediente_historico.md) y el [registro](../campaigns/01_pachacutec/documentation/registro_historico.md) incluyen la geografía de la defensa (PCH-039) y a Chanan Cury Coca (PCH-040). El territorio de F2 se conserva; cambian las funciones de los sectores. La vertical slice (F3) se cerró el 2026-12-21 con las fases 1 y 2 en versión jugable; la producción de la campaña completa se propone en la [ficha de F4](fases/F4-produccion-campana-01.md), pendiente de aprobación.
 
 ### 2.6. Riesgos
 

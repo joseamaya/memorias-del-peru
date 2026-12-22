@@ -1,9 +1,9 @@
 # Prueba humana de la vertical slice — F3
 
-- **Versión:** 1.6 — 2026-12-21
+- **Versión:** 1.7 — 2026-12-21
 - **Ámbito:** la slice de la campaña 01, de la mañana del arrabal a la batalla de Carmenca.
 - **Duración prevista:** 30–45 min reales.
-- **Estado:** protocolo listo; la pasada y el veredicto son del responsable.
+- **Estado:** pasada hecha y firmada el 2026-12-21, sin incidencias (§4). F3 cerrada.
 - **Manda:** [docs/06](../../../docs/06_estrategia_de_pruebas.md) §4.1–4.2 en la validación visual y de mundo abierto, y la [ficha de F3](../../../docs/fases/F3-vertical-slice.md) en los criterios de fase.
 
 ## 0. Hoja rápida
@@ -156,46 +156,46 @@ La pasada principal ya cubre varias. Estas son las que fallaron antes del PR #54
 
 Se rellena durante o justo después de jugar. Una fila por bloque.
 
+> **Pasada del 2026-12-21.** El responsable jugó la slice completa y comunicó el resultado: **sin incidencias**, decisión **continuar a F4**. El agente transcribe ese resultado; no hay observaciones por bloque porque no se dictaron.
+
 | Min | Bloque | Bien / regular / mal | Observación |
 |---|---|---|---|
-| 0–4 | Arrabal y casa | | |
-| 4–10 | Los tres encargos | | |
-| 10–16 | Secundarias | | |
-| 16–20 | La partida | | |
-| 20–27 | El mirador | | |
-| 27–32 | La defensa | | |
-| 32–42 | Carmenca | | |
-| 42–45 | Cierre | | |
+| 0–4 | Arrabal y casa | Bien | |
+| 4–10 | Los tres encargos | Bien | |
+| 10–16 | Secundarias | Bien | |
+| 16–20 | La partida | Bien | |
+| 20–27 | El mirador | Bien | |
+| 27–32 | La defensa | Bien | |
+| 32–42 | Carmenca | Bien | |
+| 42–45 | Cierre | Bien | |
 
 Incidencias (bloqueos, caídas, textos cortados, FPS, errores en consola):
 
 | # | Min | Qué pasó | Dónde | Repetible |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| — | — | Sin incidencias | — | — |
 
 Regresiones de §3.1:
 
 | Caso | Bien / regular / mal | Observación |
 |---|---|---|
-| Salida oeste del arrabal | | |
-| Cargar en la etapa 2 | | |
-| Manta pendiente | | |
-| Victoria y carga | | |
-| Hablar de pie | | |
-| HUD sin equipo | | |
-| Escudo | | |
-| Derrota | | |
-| Batalla sin bloqueos | | |
-| Aliados separados | | |
-| Aturdimiento | | |
-| Salud tras ganar | | |
-| HUD con poca salud | | |
-| Encuadre de los diálogos | | |
-| Build exportado | | |
+| Salida oeste del arrabal | Bien | |
+| Cargar en la etapa 2 | Bien | |
+| Manta pendiente | Bien | |
+| Victoria y carga | Bien | |
+| Hablar de pie | Bien | |
+| HUD sin equipo | Bien | |
+| Escudo | Bien | |
+| Derrota | Bien | |
+| Batalla sin bloqueos | Bien | |
+| Aliados separados | Bien | |
+| Aturdimiento | Bien | |
+| Salud tras ganar | Bien | |
+| HUD con poca salud | Bien | |
+| Encuadre de los diálogos | Bien | |
+| Build exportado | Bien | |
 
-**Duración real de la pasada:** ______ min · **Perfil:** ______ · **Hora de juego al terminar:** ______
+**Duración real de la pasada:** 30–45 min (sin cronometraje anotado) · **Perfil:** Medio · **Hora de juego al terminar:** no anotada
 
 ## 5. Qué no se prueba aquí
 

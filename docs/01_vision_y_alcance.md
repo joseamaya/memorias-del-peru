@@ -76,10 +76,10 @@ La métrica 5 sustituye a la validación con jugadores externos en la primera et
 | Etapa | Contenido | Estado |
 |---|---|---|
 | F0 | Redefinición documental y auditoría | **Cerrada** (2026-11-19) |
-| F1 | Spikes técnicos: terreno, streaming, navegación, NPC, guardado y rendimiento | **En curso** (1.3–1.6 base) |
-| F2 | Geografía y blockout de la región Pachacútec | Prevista |
-| F3 | Vertical slice de mundo abierto | Prevista |
-| F4 | Producción de la campaña 01 | Prevista |
+| F1 | Spikes técnicos: terreno, streaming, navegación, NPC, guardado y rendimiento | **Cerrada** (2026-11-19) |
+| F2 | Geografía y blockout de la región Pachacútec | **Cerrada** (2026-11-20) |
+| F3 | Vertical slice de mundo abierto | **Cerrada** (2026-12-21) |
+| F4 | Producción de la campaña 01 | **En preparación** |
 | F5 | Validación y cierre de la campaña 01 | Prevista |
 | F6 | Campañas II–IV, una a una | Futura |
 
