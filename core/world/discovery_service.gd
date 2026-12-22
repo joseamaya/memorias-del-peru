@@ -82,6 +82,20 @@ func get_definition(id: StringName) -> PoiDefinition:
 	return _definitions.get(id, null)
 
 
+## Lugar del catálogo más cercano a un punto, en planta. `null` sin catálogo.
+func get_nearest(point: Vector3) -> PoiDefinition:
+	var best: PoiDefinition = null
+	var best_distance: float = INF
+	for id: StringName in _definitions:
+		var definition: PoiDefinition = _definitions[id]
+		var offset: Vector3 = definition.position - point
+		var distance: float = Vector2(offset.x, offset.z).length_squared()
+		if distance < best_distance:
+			best = definition
+			best_distance = distance
+	return best
+
+
 ## Entradas del diario, solo para POI descubiertos.
 func get_journal() -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []

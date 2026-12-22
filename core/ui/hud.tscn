@@ -302,7 +302,7 @@ anchor_bottom = 0.5
 offset_left = -180.0
 offset_top = 34.0
 offset_right = 180.0
-offset_bottom = 234.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 14
@@ -311,6 +311,10 @@ alignment = 1
 [node name="Resume" type="Button" parent="PausePanel/PauseMenu"]
 layout_mode = 2
 text = "UI_RESUME"
+
+[node name="Save" type="Button" parent="PausePanel/PauseMenu"]
+layout_mode = 2
+text = "UI_SAVE"
 
 [node name="Title" type="Button" parent="PausePanel/PauseMenu"]
 layout_mode = 2

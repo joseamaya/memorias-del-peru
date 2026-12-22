@@ -44,8 +44,12 @@ func show_rest(day: int, minute: int, saved: bool) -> void:
 
 
 ## Aviso de partida cargada.
-func show_loaded(day: int, minute: int) -> void:
-	_show(tr(String(LOADED_TITLE_KEY)), tr(String(DETAIL_KEY)) % [day, format_minute(minute)])
+## [param place] es el lugar guardado con la partida; vacío en las antiguas.
+func show_loaded(day: int, minute: int, place: String = "") -> void:
+	var detail: String = tr(String(DETAIL_KEY)) % [day, format_minute(minute)]
+	if not place.is_empty():
+		detail = tr("UI_PLACE_NEAR") % place + "\n" + detail
+	_show(tr(String(LOADED_TITLE_KEY)), detail)
 
 
 ## Indica si el aviso sigue en pantalla.

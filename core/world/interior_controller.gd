@@ -35,6 +35,15 @@ func get_room() -> InteriorRoom:
 	return _room
 
 
+## Punto del exterior al que se vuelve al salir: la puerta por la que se entró.
+func get_return_position() -> Vector3:
+	return _return_position
+
+
+func get_return_yaw() -> float:
+	return _return_yaw
+
+
 ## Entra en la sala de la puerta indicada. Devuelve si se pudo.
 func enter(door: InteriorDoor) -> bool:
 	if _player == null or _room != null or door == null:

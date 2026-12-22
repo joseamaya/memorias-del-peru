@@ -25,6 +25,8 @@ var _title_label: Label = null
 var _subtitle_label: Label = null
 var _start_button: Button = null
 var _continue_button: Button = null
+var _load_button: Button = null
+var _slot_list: SaveSlotList = null
 var _quit_button: Button = null
 var _music: AudioStreamPlayer = null
 
@@ -41,6 +43,7 @@ func _ready() -> void:
 	_start_music()
 	_start_button.disabled = _campaign == null or not _campaign.has_entry_scene()
 	_continue_button.disabled = not can_continue()
+	_load_button.disabled = _continue_button.disabled
 	_start_button.grab_focus()
 
 
@@ -85,7 +88,7 @@ func can_continue() -> bool:
 	if _campaign == null or _campaign.id == &"":
 		return false
 	var manager: SaveManagerService = SaveManagerService.instance()
-	return manager != null and manager.has_slot(_campaign.id, SaveManagerService.AUTO_SLOT)
+	return manager != null and SaveSlots.latest(_campaign.id) != &""
 
 
 ## Escena de inicio de la campaña configurada.
@@ -115,14 +118,45 @@ func start_campaign() -> bool:
 	return _enter_scene(&"campaign_start")
 
 
-## Continúa la partida guardada. Devuelve si se pudo pedir el cambio.
+## Continúa la partida guardada más reciente, manual o automática. Devuelve si
+## se pudo pedir el cambio.
 func continue_campaign() -> bool:
 	if not can_continue():
 		return false
+	return load_slot(SaveSlots.latest(_campaign.id))
+
+
+## Carga una ranura concreta. Devuelve si se pudo pedir el cambio.
+func load_slot(slot: StringName) -> bool:
+	if _campaign == null or slot == &"":
+		return false
 	var manager: SaveManagerService = SaveManagerService.instance()
-	if manager == null or not manager.request_load(_campaign.id, SaveManagerService.AUTO_SLOT):
+	if manager == null or not manager.has_slot(_campaign.id, slot):
+		return false
+	if not manager.request_load(_campaign.id, slot):
 		return false
 	return _enter_scene(&"campaign_continue")
+
+
+func get_load_button() -> Button:
+	return _load_button
+
+
+func get_slot_list() -> SaveSlotList:
+	return _slot_list
+
+
+## Cambia entre los botones de la portada y la lista de partidas.
+func show_slot_list(shown: bool) -> void:
+	if shown:
+		_slot_list.setup(_campaign.id if _campaign != null else &"", SaveSlotList.Mode.LOAD)
+	_slot_list.visible = shown
+	for button: Button in [_start_button, _continue_button, _load_button, _quit_button]:
+		button.visible = not shown
+	if shown:
+		_slot_list.focus_first()
+	else:
+		_load_button.grab_focus()
 
 
 func _enter_scene(mark: StringName) -> bool:
@@ -246,6 +280,16 @@ func _build() -> void:
 	_continue_button = _make_button("Continue", tr(String(CONTINUE_KEY)))
 	_continue_button.pressed.connect(_on_continue_pressed)
 	column.add_child(_continue_button)
+	_load_button = _make_button("Load", tr("UI_LOAD"))
+	_load_button.pressed.connect(show_slot_list.bind(true))
+	column.add_child(_load_button)
+	_slot_list = SaveSlotList.new()
+	_slot_list.name = "SaveSlots"
+	_slot_list.add_theme_constant_override("separation", 14)
+	_slot_list.visible = false
+	_slot_list.slot_chosen.connect(load_slot)
+	_slot_list.closed.connect(show_slot_list.bind(false))
+	column.add_child(_slot_list)
 	_quit_button = _make_button("Quit", tr(String(QUIT_KEY)))
 	_quit_button.pressed.connect(_on_quit_pressed)
 	column.add_child(_quit_button)
