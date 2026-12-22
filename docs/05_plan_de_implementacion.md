@@ -2,7 +2,7 @@
 
 > La prioridad es el mundo habitable y su aspecto; las únicas reglas duras son licencias/procedencia, rigor histórico y pruebas. Cada fase tiene precondiciones y criterios de aceptación; una fase no se cierra con errores críticos ni con criterios incumplidos.
 
-**Fase activa:** **F3 — Vertical slice de mundo abierto.** F2 se cerró el 2026-11-20 con el blockout aprobado **con cambios**; Terrain3D y Cyclops siguen en adopción provisional hasta el sector real. **El 2026-11-20 el responsable decidió retirar la campaña lineal y su trama inventada** y repensar la campaña desde el contexto histórico. Por eso el orden de F3 es: retirar lo lineal, revisar el contexto histórico, repensar la campaña y escribir la ficha de alcance. La campaña 01 se redefine como un territorio continuo con fases históricas, no como cinco escenas.
+**Fase activa:** **F4 — Producción de la campaña 01, en preparación.** F3 se cerró el 2026-12-21: el responsable hizo la pasada humana sin incidencias y firmó **continuar** en el [acta 1.0](fases/F3-acta-de-cierre.md). F4 empieza por su [ficha de alcance](fases/F4-produccion-campana-01.md), que es una **propuesta pendiente de aprobación**: hasta que el responsable la apruebe y resuelva sus decisiones (§2), no se implementa nada de F4. Terrain3D y Cyclops siguen en adopción provisional; su revisión con el sector real es la decisión D4 de esa ficha.
 
 ## Estado
 
@@ -17,8 +17,8 @@
 | **F0 — Redefinición a mundo abierto** | **Cerrada** | 2026-11-19 |
 | **F1 — Spikes técnicos** | **Cerrada** (2026-11-19) | [Ficha de F1](fases/F1-spikes-tecnicos.md) |
 | **F2 — Geografía y blockout** | **Cerrada** (aprobada con cambios) | 2026-11-20 · [Ficha de F2](fases/F2-geografia-y-blockout.md) |
-| **F3 — Vertical slice** | **En curso** (3.1–3.9 implementadas; falta la pasada humana de 3.10; [ficha](fases/F3-vertical-slice.md)) | — |
-| F4 — Producción de la campaña 01 | Prevista | — |
+| **F3 — Vertical slice** | **Cerrada** (pasada humana sin incidencias; decisión: continuar) | 2026-12-21 · [Ficha de F3](fases/F3-vertical-slice.md) · [acta](fases/F3-acta-de-cierre.md) |
+| **F4 — Producción de la campaña 01** | **En preparación** (ficha de alcance propuesta, pendiente de aprobación; [ficha](fases/F4-produccion-campana-01.md)) | — |
 | F5 — Validación y cierre de la campaña 01 | Prevista | — |
 | F6 — Campañas II–IV | Futura | — |
 
@@ -127,9 +127,9 @@
 
 ## Fase 3 — Vertical slice de mundo abierto
 
-**Precondiciones:** F2 cerrada; presupuesto y navegación validados. **Estado:** **en curso** desde el 2026-11-20. Arranque completado: retirada de la campaña lineal, revisión del contexto histórico (PCH-039 y PCH-040), rediseño de la campaña y ficha de alcance escrita: [ficha de F3](fases/F3-vertical-slice.md). Las tareas 3.1–3.10 se ejecutan en el orden que fija la ficha; ninguna se adelanta sin su predecesora.
+**Precondiciones:** F2 cerrada; presupuesto y navegación validados. **Estado:** **cerrada el 2026-12-21.** El responsable jugó la pasada humana de 3.10 sin incidencias y firmó «continuar» en el [acta 1.0](fases/F3-acta-de-cierre.md). Los párrafos siguientes son el historial de la fase; el detalle vive en la [ficha de F3](fases/F3-vertical-slice.md).
 
-**Cierre preparado (2026-11-22; actualizado el 2026-11-24):** 3.1–3.9 están implementadas y probadas; 3.10 tiene el [protocolo humano](../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) v1.2, con las 15 regresiones de la revisión (pausa, ratón, diálogo, etapa 2, manta, victoria, derrota, NPC y build), y la medición por sector y perfil (S1 y la batalla: 66,4/66,7 FPS en Medio, 61,0/61,1 en Bajo, dentro del presupuesto). El [acta 0.11](fases/F3-acta-de-cierre.md) recoge el recuento actual (140 pruebas en 62 archivos) y las correcciones del lote #56–#60. Falta la pasada del responsable y su firma para cerrar la fase.
+**Cierre preparado (2026-11-22; actualizado el 2026-11-24):** 3.1–3.9 están implementadas y probadas; 3.10 tiene el [protocolo humano](../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) v1.2, con las 15 regresiones de la revisión (pausa, ratón, diálogo, etapa 2, manta, victoria, derrota, NPC y build), y la medición por sector y perfil (S1 y la batalla: 66,4/66,7 FPS en Medio, 61,0/61,1 en Bajo, dentro del presupuesto). El [acta 0.11](fases/F3-acta-de-cierre.md) recoge el recuento actual (140 pruebas en 62 archivos) y las correcciones del lote #56–#60. La pasada del responsable y su firma llegaron el 2026-12-21.
 
 **Correcciones de la revisión (2026-11-21):** la revisión de la partida detectó fallos que las pruebas no cubrían. Se corrigieron los bloqueantes —catálogos de diálogo y POI en la exportación (`.tres.remap`), bloqueo de la etapa 1 por el reparto del agua, pérdida de la conversación de la curáca al cargar la etapa 2, repetición de Carmenca y entrada del diario reabierta, y cápsula de conversación de los NPC—, los altos —manta perdida al cargar, descubrimientos sin sincronizar, avisos del HUD, arma y piedras visibles sin equipo, honda inútil a corta distancia, respawn de la derrota y bloqueo del escudo— y los bajos —pausa, salto, ayuda de desarrollo, diálogo bloqueado, aturdimiento y guardado interrumpido—. Los recorridos de integración guardan ahora en `user://test-saves` para no borrar la partida del jugador. Evidencia en la [ficha de F3](fases/F3-vertical-slice.md) §18 y en `tests/mission_stage2_check.gd`; el detalle cronológico, en la [bitácora](bitacora.md).
 
@@ -162,18 +162,18 @@
 
 **Criterios de aceptación:**
 
-- [ ] Se cumplen todos los criterios de la [ficha de F0](fases/F0-redefinicion-mundo-abierto.md) §5.
-- [ ] 30–45 min de juego real en una pasada humana, con contenido no principal.
-- [ ] El jugador puede volver al arrabal sin marcador y describir un lugar descubierto.
-- [ ] Rendimiento y estabilidad dentro del presupuesto.
-- [ ] Cero errores y advertencias de GDScript procedentes de `res://`.
-- [ ] Acta de revisión con decisión: continuar, recortar o replantear.
+- [x] Se cumplen todos los criterios de la [ficha de F0](fases/F0-redefinicion-mundo-abierto.md) §5.
+- [x] 30–45 min de juego real en una pasada humana, con contenido no principal.
+- [x] El jugador puede volver al arrabal sin marcador y describir un lugar descubierto.
+- [x] Rendimiento y estabilidad dentro del presupuesto.
+- [x] Cero errores y advertencias de GDScript procedentes de `res://`.
+- [x] Acta de revisión con decisión: continuar, recortar o replantear.
 
 ---
 
 ## Fase 4 — Producción de la campaña 01
 
-**Precondiciones:** F3 aprobada.
+**Precondiciones:** F3 aprobada (2026-12-21). **Estado:** **en preparación.** La [ficha de F4](fases/F4-produccion-campana-01.md) propone el alcance en diez bloques (4.0–4.9), el reparto de la deuda de F3 y nueve decisiones del responsable; está pendiente de aprobación y nada se implementa antes.
 
 **Objetivo:** convertir la vertical slice en la campaña completa, con las cinco fases históricas, el contenido principal y secundario, el arte y el audio.
 

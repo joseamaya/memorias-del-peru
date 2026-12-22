@@ -12,12 +12,12 @@ La prioridad es que el juego **se juegue bien y se vea bien**. El proceso está 
 
 ## 2. Fase actual
 
-**F2 cerrada y aprobada con cambios (2026-11-20); F3 — vertical slice en preparación.** Los siete spikes técnicos tienen escena, prueba y medición. Terrain3D y Cyclops quedan en adopción provisional hasta el sector real. El territorio de la campaña 01 está en blockout: heightmap regional, seis sectores, rutas, comunidades y POI. **Decisión del 2026-11-20:** la campaña lineal y su trama inventada se retiran; el punto de partida para repensar la campaña es el contexto histórico. Por eso el orden de F3 cambia: primero se retira lo lineal, después se revisa el contexto histórico y solo entonces se escribe la ficha de alcance.
+**F3 cerrada (2026-12-21); F4 — producción de la campaña 01, en preparación.** La vertical slice (la ciudad que se queda y el día de Carmenca) pasó la prueba humana sin incidencias y el responsable firmó «continuar». Terrain3D y Cyclops siguen en adopción provisional hasta su revisión con el sector real. **F4 empieza por su ficha de alcance**, que es una propuesta pendiente de aprobación: mientras el responsable no la apruebe y no resuelva las decisiones que bloquean cada bloque, no se implementa nada de F4. La campaña lineal y su trama inventada se retiraron el 2026-11-20; el punto de partida es el contexto histórico.
 
 - Estado y criterios de fase: [docs/05](docs/05_plan_de_implementacion.md).
 - Tareas, dependencias y evidencia de F1: [ficha de F1](docs/fases/F1-spikes-tecnicos.md).
-- Fase cerrada: [ficha de F2](docs/fases/F2-geografia-y-blockout.md).
-- Tareas de la fase activa: [ficha de F3](docs/fases/F3-vertical-slice.md).
+- Fases cerradas: [ficha de F2](docs/fases/F2-geografia-y-blockout.md) y [ficha de F3](docs/fases/F3-vertical-slice.md), con su [acta](docs/fases/F3-acta-de-cierre.md).
+- Tareas de la fase activa: [ficha de F4](docs/fases/F4-produccion-campana-01.md).
 - F0 cerrada: [ficha de F0](docs/fases/F0-redefinicion-mundo-abierto.md).
 - Fases lineales retiradas: 0 (documentación original), 1 (fundación y núcleo RPG), 2 (guion lineal de la campaña 01), 3 (arco jugable I–V lineal), F4-L y F5-L. Su contenido se retira del repositorio y solo queda en el historial de git; no se cita como canon.
 - **F4-L y F5-L (las fases lineales) se retiran**, no se cierran ni se congelan: su contenido sale del repositorio cuando se ejecute la retirada, y se conserva solo en el historial de git. La redefinición las sustituye por F0–F6 y la campaña se repiensa desde el contexto histórico.

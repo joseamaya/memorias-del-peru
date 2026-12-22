@@ -1,9 +1,9 @@
 # Acta de cierre de F3 — vertical slice
 
-- **Versión:** 0.19 (borrador para firma) — 2026-12-21
+- **Versión:** 1.0 (firmada) — 2026-12-21
 - **Fase:** F3 — vertical slice de mundo abierto
 - **Campaña:** 01 — *Pachacútec. El despertar del Sol*
-- **Firma:** responsable del proyecto (pendiente)
+- **Firma:** responsable del proyecto — **Continuar a F4**, 2026-12-21
 - **Manda:** criterios de fase en [docs/05](../05_plan_de_implementacion.md) §Fase 3 y criterio de cierre en la [ficha de F3](F3-vertical-slice.md) §16.
 
 **Actualización 0.14:** recuento real de la suite (178 pruebas en 67 archivos, 33 recorridos en CI), correcciones de la segunda revisión de aliados del 2026-12-04 (temblor al seguir, separación por modo, nacimiento en los puestos, flanqueo y alerta chanca por aparición) y nueva comprobación de la oleada con el jugador a 50 m. La pasada humana y la firma siguen pendientes.
@@ -17,6 +17,8 @@
 **Actualización 0.18 (2026-12-06):** revisión visual y de rendimiento. La medición se repite en la referencia sin regresión (batalla 70,9 / 66,7 FPS en Medio / Bajo; Cusco 67,8 / 63,0). La victoria cura al jugador, así que la viñeta de herido ya no persiste tras la batalla, y la viñeta se dibuja debajo del texto del HUD. Suite: **187 pruebas**, 34 recorridos. La pasada humana y la firma siguen pendientes.
 
 **Actualización 0.19 (2026-12-21):** partida de extremo a extremo con entrada simulada y pirca del arrabal. La pirca de borde era una caja recta sobre la ladera: quedaba enterrada en un extremo, a 2,9–4,6 m en el otro y cortaba el camino principal al oeste. Ahora sigue el terreno (`TerrainWall`) y se abre 8 m donde cruza R1; `city_check` cruza la abertura andando. La partida completa termina con 0 incidencias. Suite: **195 pruebas en 69 archivos**, 34 recorridos. La pasada humana y la firma siguen pendientes.
+
+**Cierre 1.0 (2026-12-21):** el responsable jugó la pasada humana con la slice ya corregida (PR #73 en `main`), la dio por buena **sin incidencias** y firmó **continuar a F4**. F3 queda cerrada. La decisión la comunicó el responsable y la transcribe el agente; el registro por bloque del protocolo no trae observaciones propias.
 
 ## 1. Qué se entrega
 
@@ -33,7 +35,7 @@ La slice jugable de las fases 1 y 2 de la campaña: la ciudad que se queda y el 
 | 3.7 | Descanso y guardado | Base implementada | `city_save_round_trip` |
 | 3.8 | Preparación de la defensa | Base implementada | `defense_works_check` |
 | 3.9 | Carmenca | Base implementada | `combat_check`, `carmenca_check` |
-| 3.10 | Cierre de la slice | **Protocolo y medición listos; falta la pasada humana y la firma** | Este acta |
+| 3.10 | Cierre de la slice | **Cerrada:** pasada humana sin incidencias y firma del 2026-12-21 | Este acta |
 
 **Base implementada** significa: código, contenido, pruebas e integración en el mundo; el arte es blockout y la aprobación estética es de F4.
 
@@ -93,7 +95,7 @@ Observaciones:
 ## 4. Pasada humana
 
 - Protocolo: [prueba_vertical_slice.md](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) v1.6. Hoja rápida de una página (§0), 8 bloques, 30–45 min, con registro de bloques, incidencias y las 22 regresiones de §3.1 (salida oeste del arrabal, pausa, ratón, diálogo, NPC, HUD, etapa 2, manta, victoria, salud tras ganar, viñeta, derrota, batalla sin bloqueos, aliados separados, aparición y build).
-- **Resultado:** pendiente de la pasada del responsable.
+- **Resultado (2026-12-21):** pasada completa del responsable en perfil Medio, **sin incidencias**. Todos los bloques y las regresiones de §3.1 quedan en «bien». No se anotó el cronometraje exacto ni la hora de juego final: se registra el intervalo del protocolo (30–45 min). Registro en el [protocolo](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) §4.
 - Criterio que cierra: 30–45 min de juego real con contenido no principal, sin bloqueos, con las incidencias anotadas y la decisión firmada.
 
 ## 5. Deuda declarada
@@ -124,21 +126,21 @@ El contenido histórico de la slice queda firmado: PCH-039, PCH-040, PCH-041 y P
 
 ## 6. Decisión
 
-Marcar una:
-
-- [ ] **Continuar** a F4 con el alcance previsto.
+- [x] **Continuar** a F4 con el alcance previsto.
 - [ ] **Recortar** antes de F4 (orden de recorte en la ficha de F3 §14).
 - [ ] **Replantear** la slice por un problema de fondo.
 
 Motivo y condiciones:
 
 ```text
-(pendiente de la pasada humana y de la firma del responsable; incluye las regresiones de la revisión de §4)
+Firmado por el responsable el 2026-12-21: pasada humana completa, sin incidencias.
+Se continúa a F4. F4 empieza por su ficha de alcance (docs/fases/F4-produccion-campana-01.md),
+que el responsable aprueba antes de implementar nada. La deuda de §5 se reparte en esa ficha.
 ```
 
-## 7. Si se cierra
+## 7. Cierre ejecutado
 
-1. `docs/05` marca F3 como cerrada y abre F4 con el alcance que fije el responsable.
-2. La ficha de F3 pasa a histórica y su §16 queda marcado.
-3. La deuda de §5 se reparte en las tareas de F4.
+1. [docs/05](../05_plan_de_implementacion.md) marca F3 como cerrada y F4 en preparación.
+2. La [ficha de F3](F3-vertical-slice.md) pasa a histórica y su §16 queda marcado.
+3. La deuda de §5 se reparte en la [ficha de F4](F4-produccion-campana-01.md) §4.
 4. La bitácora registra la decisión con su motivo.

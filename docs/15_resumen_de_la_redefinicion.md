@@ -51,7 +51,7 @@ Se aprueban las recomendaciones de la F0:
 3. **Campaña III:** expediente comparativo con **Ayacucho–Huanta–Cangallo** como hipótesis principal.
 4. **Campaña IV:** valle del Mantaro; Huamachuco como epílogo narrado o secuencia final.
 5. **Addons:** autorizar los spikes de Terrain3D y Cyclops, no su adopción definitiva.
-6. **Fases:** F4-L/F5-L retiradas (2026-11-20); F0 cerrada; F1 y F2 cerradas; F3 en preparación con la campaña por repensar.
+6. **Fases:** F4-L/F5-L retiradas (2026-11-20); F0 cerrada; F1 y F2 cerradas; F3 cerrada el 2026-12-21 (pasada humana sin incidencias; decisión: continuar); F4 en preparación, con su [ficha de alcance](fases/F4-produccion-campana-01.md) pendiente de aprobación.
 
 ## 5. No verificado
 
