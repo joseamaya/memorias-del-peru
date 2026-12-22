@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — F4 4.1.1: raíz de guardado propia por prueba
+
+**Decisión:** cada recorrido que guarda recibe su carpeta (`user://test-saves/<nombre>`) con `SaveSandbox.use`, y la carpeta se vacía al empezar. El ejecutor de unidad hace lo mismo.
+
+**Por qué:** los 15 recorridos compartían `user://test-saves` y la ranura automática de la campaña; dos a la vez se pisaban. Al mirar el ejecutor apareció algo más: `run_tests.gd` no fijaba ninguna raíz, así que las pruebas de unidad escribían en `user://saves` y `test_title_screen` leía si el jugador tenía partida.
+
+**Evidencia:** cinco recorridos lanzados a la vez (`mission_check`, `mission_stage2_check`, `side_activities_check`, `city_save_round_trip`, `defense_works_check`): los cinco pasan con el cambio y **los cinco fallan** con el código anterior.
+
+**Alternativas consideradas:** (a) un sufijo con el identificador de proceso, que además permite lanzar dos veces el mismo recorrido; se descarta porque deja carpetas huérfanas si el proceso muere. (b) Una ranura distinta por prueba en la misma raíz; se descarta porque los recorridos usan la ranura automática real, que es lo que se quiere probar.
+
+**Consecuencias:** los recorridos ya no tienen que ejecutarse en serie. La CI sigue en serie; paralelizarla es otra decisión.
+
 ## 2026-12-21 — Decisiones D1–D9 de F4
 
 **Decisión del responsable:** acepta las nueve recomendaciones del bloque 4.0 tal como están («de acuerdo con todas»). El razonamiento y las alternativas de cada una están en [F4-0-arranque.md](fases/F4-0-arranque.md).
