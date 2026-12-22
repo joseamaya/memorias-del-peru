@@ -235,3 +235,36 @@ PCH_FRASE_GUERRA_CALLADOS_1,Chanan lo sabía desde antes.
 PCH_FRASE_GUERRA_CALLADOS_1_R,Y Yauri también. Que me lo digan a la cara.
 PCH_FRASE_GUERRA_CALLADOS_2,Habría sacado a mis hijos.
 PCH_FRASE_GUERRA_CALLADOS_2_R,Ahora ya no hay camino.
+PCH_NPC_VECINA_PIRCA,Vecina del ayllu
+PCH_NPC_VECINO_PIRCA,Vecino del ayllu
+PCH_S01_CASA_AYLLU,Casa del ayllu
+PCH_S01_PIRCA_AHORA,Ahora no.
+PCH_S01_PIRCA_TITULO,La pirca entre dos casas
+PCH_S01_PIRCA_CUERPO,"Se cayó el muro entre dos casas del ayllu y nadie se pone de acuerdo en por dónde iba. Hay piedra en los dos sitios. Donde asiente la primera, ahí quedará."
+PCH_S01_PIRCA_OESTE_1,Asentar la primera piedra del lado de la vecina
+PCH_S01_PIRCA_ESTE_1,Asentar la primera piedra del lado del vecino
+PCH_S01_PIRCA_OESTE_HECHA,La pirca queda del lado de la vecina. El patio es del vecino.
+PCH_S01_PIRCA_ESTE_HECHA,La pirca queda del lado del vecino. El patio es de la vecina.
+PCH_S01_PIRCA_MEM_OESTE_TITULO,"La pirca, del lado de la vecina"
+PCH_S01_PIRCA_MEM_OESTE_CUERPO,Levanté el muro pegado a la casa de la vecina. El patio quedó para el vecino.
+PCH_S01_PIRCA_MEM_ESTE_TITULO,"La pirca, del lado del vecino"
+PCH_S01_PIRCA_MEM_ESTE_CUERPO,Levanté el muro pegado a la casa del vecino. El patio quedó para la vecina.
+PCH_FRASE_CHARLA_PIRCA,Los de las casas del este siguen riñendo por su muro.
+PCH_FRASE_CHARLA_PIRCA_R,Les falta un pirquero y les sobra lengua.
+PCH_S01_PIRCA_VECINA_PAZ,"La helada nos tiró el muro. Ya hablaremos, cuando se acabe el trabajo del arrabal."
+PCH_S01_PIRCA_VECINO_PAZ,¿Ves esas piedras? Eran un muro. Ahora son una discusión.
+PCH_S01_PIRCA_VECINA_SI,Yo lo levanto.
+PCH_S01_PIRCA_VECINA_2,"Habla también con él, si quieres. Pero mira bien dónde pones la primera piedra."
+PCH_S01_PIRCA_VECINA,"Tú eres quien levanta muros. El nuestro iba allá, junto a la casa de él. Este patio lo barrió mi madre toda la vida."
+PCH_S01_PIRCA_VECINO_SI,Yo lo levanto.
+PCH_S01_PIRCA_VECINO_2,Las piedras no se acuerdan. Tendrás que decidir tú.
+PCH_S01_PIRCA_VECINO,"Te habrá dicho que el patio es suyo. El muro iba allí, pegado a la casa de ella. Mi padre lo puso conmigo al lado."
+PCH_S01_PIRCA_VECINA_PIERDE,Lo has puesto en mi puerta. Está bien hecho. Eso no te lo voy a negar.
+PCH_S01_PIRCA_VECINO_GANA,"Ahí iba, sí. Gracias. Ahora falta que ella me salude."
+PCH_S01_PIRCA_VECINA_GANA,"Ahí iba. Mi madre estaría contenta. Él no me habla, pero ya se le pasará."
+PCH_S01_PIRCA_VECINO_PIERDE,"Mi padre lo puso en otro sitio. Pero el muro ya está, y no voy a tirar un muro."
+PCH_S01_PIRCA_SOLA_SI,Lo levantaré.
+PCH_S01_PIRCA_SOLA_2,Que quede alguno en pie.
+PCH_S01_PIRCA_SOLA,"Se fueron de noche. Tanto reñir por el muro, y ahora no hay con quién. Si vas a levantarlo, ponlo donde quieras."
+PCH_S01_PIRCA_SOLA_PIERDE,"Le diste el patio y se marchó. Ahí está, vacío, al otro lado del muro. No he querido pisarlo."
+PCH_S01_PIRCA_SOLA_GANA,Me quedé con el patio y sin vecino. Se fue sin despedirse. Lo barro igual.

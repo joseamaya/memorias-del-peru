@@ -4,7 +4,7 @@ extends SceneTree
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const SETTLE_FRAMES: int = 240
-const EXPECTED_DOORS: int = 3
+const EXPECTED_DOORS: int = 4
 const MIN_ROOM_MESHES: int = 8
 const MAX_RETURN_DISTANCE: float = 2.0
 ## El lecho es un poyo bajo, no una cama con patas (PCH-041).
@@ -77,7 +77,7 @@ func _run() -> void:
 	ok = ok and not doors[2].player_home and doors[2].get_caption_text().is_empty()
 	ok = ok and visited.size() == EXPECTED_DOORS
 	ok = ok and visited[0] == &"home" and visited[1] == &"authority"
-	ok = ok and visited[2] == &"workshop"
+	ok = ok and visited[2] == &"workshop" and visited[3] == &"home"
 	print("INTERIORS doors=", doors.size(), " visited=", visited, " room_meshes=", room_meshes)
 	world.queue_free()
 	await process_frame

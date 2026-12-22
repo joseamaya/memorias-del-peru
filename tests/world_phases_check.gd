@@ -11,7 +11,7 @@ const SETTLE_FRAMES: int = 600
 const MORNING: int = 480
 const NEWS_PROPS: int = 4
 ## Tres casas del arrabal cerradas, con dos piezas cada una.
-const WAR_PROPS: int = 6
+const WAR_PROPS: int = 8
 
 var _steps: CheckSteps = CheckSteps.new()
 

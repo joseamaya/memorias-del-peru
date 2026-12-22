@@ -24,8 +24,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	SaveSandbox.use("departure_check")
-	await _play("se va", WorldPhases.SISTER_GONE, WorldPhases.NEWS_EVERYONE, 5)
-	await _play("se queda", WorldPhases.SISTER_STAYS, WorldPhases.NEWS_CURACA_ONLY, 3)
+	await _play("se va", WorldPhases.SISTER_GONE, WorldPhases.NEWS_EVERYONE, 6)
+	await _play("se queda", WorldPhases.SISTER_STAYS, WorldPhases.NEWS_CURACA_ONLY, 4)
 	_clear()
 	var ok: bool = _steps.is_ok()
 	_steps.report("DEPARTURE")

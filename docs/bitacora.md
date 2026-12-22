@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.9 (primera parte): la pirca entre dos casas
+
+**Qué se hace:** dos vecinos riñen por dónde iba su muro y Yauri lo levanta. No hay menú: decide la primera piedra. El vecino se marcha en M03 en cualquier caso, así que el patio que se le dio queda vacío.
+
+**Por datos:** una pirca puede tener un trazo rival que la descarta. Lo que dice cada uno sale de una condición de mundo nueva, `pirca`, con el sistema que ya usaban la madre y la hermana. POI-21 tiene puerta e interior.
+
+**Por qué va sola:** la otra secundaria, la del depósito, necesitaba ficha antes de escribirse. La fuente apareció y contradice la premisa: en Betanzos los primeros depósitos públicos se hacen después de la guerra. Queda propuesta como PCH-050 y no se escribe nada hasta que el responsable decida. Afecta también a lo ya hecho: el encargo del maíz de M01 sube grano a «los depósitos» en la fase `paz`.
+
+**Medido:** la secundaria suma 7 draw calls como máximo desde el propio patio. Ese punto ya estaba en 488, el peor visto en S1; va con lo demás a 4.2.12.
+
 ## 2026-12-22 — F4 4.2.8: la partida y la hermana
 
 **Qué se hace:** M03 gana una etapa antes de «Me quedo». La madre pregunta qué hacer con la hermana; según la respuesta se va con los parientes o se queda.

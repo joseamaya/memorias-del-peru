@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_entry"]
+[ext_resource type="Script" path="res://core/npc/npc_talk.gd" id="2_talk"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="3_npc"]
+
+[sub_resource type="Resource" id="franja_0"]
+script = ExtResource("1_entry")
+start_minute = 0
+end_minute = 360
+anchor_id = &"casa_ayllu"
+activity = &"rest"
+
+[sub_resource type="Resource" id="franja_1"]
+script = ExtResource("1_entry")
+start_minute = 360
+end_minute = 720
+anchor_id = &"patio_oeste"
+activity = &"work"
+
+[sub_resource type="Resource" id="franja_2"]
+script = ExtResource("1_entry")
+start_minute = 720
+end_minute = 1080
+anchor_id = &"patio_oeste"
+activity = &"converse"
+
+[sub_resource type="Resource" id="franja_3"]
+script = ExtResource("1_entry")
+start_minute = 1080
+end_minute = 1440
+anchor_id = &"casa_ayllu"
+activity = &"rest"
+
+[sub_resource type="Resource" id="charla_0"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"pirca": 0
+})
+dialogue_ids = Array[StringName]([&"s01_pirca_sola"])
+
+[sub_resource type="Resource" id="charla_1"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"pirca": 1
+})
+dialogue_ids = Array[StringName]([&"s01_pirca_sola_pierde"])
+
+[sub_resource type="Resource" id="charla_2"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"pirca": 2
+})
+dialogue_ids = Array[StringName]([&"s01_pirca_sola_gana"])
+
+[sub_resource type="Resource" id="charla_3"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"pirca": 1
+})
+dialogue_ids = Array[StringName]([&"s01_pirca_vecina_pierde"])
+
+[sub_resource type="Resource" id="charla_4"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"pirca": 2
+})
+dialogue_ids = Array[StringName]([&"s01_pirca_vecina_gana"])
+
+[sub_resource type="Resource" id="charla_5"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 0
+})
+dialogue_ids = Array[StringName]([&"s01_pirca_vecina_paz"])
+
+[sub_resource type="Resource" id="charla_6"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 1
+})
+dialogue_ids = Array[StringName]([&"s01_pirca_vecina"])
+
+[resource]
+script = ExtResource("3_npc")
+id = &"npc_vecina_pirca"
+name_key = &"PCH_NPC_VECINA_PIRCA"
+home_anchor = &"casa_ayllu"
+work_anchor = &"patio_oeste"
+schedule = Array[ExtResource("1_entry")]([SubResource("franja_0"), SubResource("franja_1"), SubResource("franja_2"), SubResource("franja_3")])
+dialogue_id = &"s01_pirca_vecina_paz"
+talks = Array[ExtResource("2_talk")]([SubResource("charla_0"), SubResource("charla_1"), SubResource("charla_2"), SubResource("charla_3"), SubResource("charla_4"), SubResource("charla_5"), SubResource("charla_6")])

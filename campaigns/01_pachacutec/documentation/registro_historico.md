@@ -603,3 +603,21 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: —
 - Notas de representación: el inca no se muestra como personaje. La piedra ante la puerta es una solución del juego para que la casa se lea vacía.
 - Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22.
+
+### PCH-049 — La pirca entre dos casas
+- Tipo: personajes / actividad
+- Clasificación: N (los dos vecinos, su pleito, los dos trazos y la marcha de uno) / R (separar dos patios con una pirca)
+- Uso en el juego: secundaria S01.3; `data/pircas/s1_cusco.tres`; vecinos `npc_vecina_pirca` y `npc_vecino_pirca`; `scripts/world/wall_dispute.gd`.
+- Fuentes: ninguna cita para esta escena ni para cómo se resolvía un pleito así. La técnica se apoya en PCH-046.
+- Discrepancias entre fuentes: —
+- Notas de representación: los vecinos no llevan nombre propio. Nadie presenta la decisión como norma del ayllu.
+- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.
+
+### PCH-050 — Los depósitos del Cusco
+- Tipo: arquitectura / institución
+- Clasificación propuesta: H (tradición) para los depósitos públicos ordenados por Inca Yupanqui, **después** de la guerra; R para un almacén del ayllu antes de ella.
+- Uso en el juego: POI-22, encargo del maíz de M01 y, si se aprueba, la secundaria `s01_deposito`, **sin escribir**.
+- Fuentes: Betanzos, *Suma y narración de los Incas*, ed. Jiménez de la Espada, 1880, cap. XII, pp. 72–79 (Project Gutenberg n.º 25705, consultado el 2026-12-22): Inca Yupanqui «hizo hacer los primeros depósitos de comidas»; los llenan los caciques de las provincias, en laderas alrededor de la ciudad, y se tardó cinco años. El cap. XIII, p. 88, cuenta un reparto cada cuatro días. Cieza, segunda parte, trad. Markham, 1883, caps. XII y XIX (Project Gutenberg n.º 48785): cuenta con quipus y reparto a pobres y viudas, sin atribuir el sistema a un inca concreto.
+- Discrepancias entre fuentes: el juego enseña el depósito desde la fase `paz`, **antes** de la guerra, y en Betanzos los primeros públicos son posteriores. El propio Betanzos menciona comida guardada en casas de particulares (cap. IX, p. 51). No se encontró ninguna mención de un almacén de barrio o de ayllu. De Cieza no se leyeron los capítulos sobre los incas anteriores.
+- Notas de representación: si se conserva antes de la guerra, debe presentarse como almacén del ayllu y no como depósito del Inca; los públicos pueden aparecer en la fase `obra`.
+- Estado de verificación: **propuesto** por el agente el 2026-12-22; pendiente del responsable.

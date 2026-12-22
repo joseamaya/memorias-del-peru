@@ -246,6 +246,9 @@ func _build_interior_doors() -> void:
 	home.anchor_id = &"casa"
 	_add_interior_door(-136.0, -117.95, &"authority")
 	_add_interior_door(60.0, -52.95, &"workshop")
+	var ayllu: InteriorDoor = _add_interior_door(75.0, 77.05, &"home")
+	ayllu.caption_key = &"PCH_S01_CASA_AYLLU"
+	ayllu.anchor_id = &"casa_ayllu"
 
 
 func _add_interior_door(

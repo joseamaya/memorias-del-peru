@@ -27,6 +27,13 @@ const SISTER_STAYS: int = 2
 ## 1 cuando ya se fueron los que se iban: tras decidir lo de la hermana y en
 ## todas las fases siguientes.
 const LEFT_KEY: StringName = &"partida"
+## De qué lado quedó la pirca entre las dos casas (S01). 0 = sin levantar.
+const WALL_KEY: StringName = &"pirca"
+const WALL_FLAG: StringName = &"s01_pirca"
+const WALL_WEST: int = 1
+const WALL_EAST: int = 2
+## Decisiones que cambian la calle o lo que se cuenta en ella.
+const DECISION_FLAGS: Array[StringName] = [NEWS_FLAG, SISTER_FLAG, WALL_FLAG]
 
 
 ## Índice de la fase, o -1 si el nombre no está en la lista.
@@ -43,6 +50,7 @@ static func conditions_for(index: int, state: WorldStateService) -> Dictionary[S
 		NEWS_KEY: state.get_flag(NEWS_FLAG),
 		SISTER_KEY: sister,
 		LEFT_KEY: 1 if left else 0,
+		WALL_KEY: state.get_flag(WALL_FLAG),
 	}
 
 

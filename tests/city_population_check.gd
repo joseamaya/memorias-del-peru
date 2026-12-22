@@ -4,8 +4,8 @@ extends SceneTree
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const SETTLE_FRAMES: int = 240
-const TOTAL_NPCS: int = 26
-const NAMED_NPCS: int = 10
+const TOTAL_NPCS: int = 28
+const NAMED_NPCS: int = 12
 const MORNING_MINUTE: int = 480
 const EVENING_MINUTE: int = 1200
 const SIMULATED_MINUTES: float = 20.0

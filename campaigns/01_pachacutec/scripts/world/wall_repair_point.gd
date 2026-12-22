@@ -38,6 +38,8 @@ func is_available() -> bool:
 		return false
 	if wall.requires_flag != &"" and not state.has_flag(wall.requires_flag):
 		return false
+	if wall.rival != &"" and state.get_change(wall.rival) > 0:
+		return false
 	return get_courses() < wall.get_course_count()
 
 
