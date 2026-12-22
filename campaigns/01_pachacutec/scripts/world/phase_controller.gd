@@ -8,14 +8,18 @@ extends Node
 
 const PHASES_DIR: String = "res://campaigns/01_pachacutec/data/sector_phases"
 const PROPS_NODE: String = "PhaseProps"
+## Más lejos no se dibujan: son bultos pequeños y desde la plaza no se distinguen.
+const PROP_VISIBLE_DISTANCE: float = 80.0
 
 var _world: RegionWorld = null
 var _population: CityPopulation = null
 var _session: CampaignSession = null
 var _sets: Array[SectorPhaseSet] = []
 var _index: int = 0
+var _conditions: Dictionary[StringName, int] = {}
 var _autosave_armed: bool = false
 var _autosave_pending: bool = false
+var _refresh_pending: bool = false
 
 
 func setup(world: RegionWorld, population: CityPopulation, session: CampaignSession) -> void:
@@ -61,6 +65,9 @@ func get_prop_count(sector: StringName) -> int:
 ## El cambio suele llegar en mitad de una conversación. Se guarda cuando termina,
 ## con la misma regla que el guardado manual.
 func _process(_delta: float) -> void:
+	if _refresh_pending and not _world.get_dialogue().is_active():
+		if not _world.get_interiors().is_inside():
+			_apply(WorldPhases.ORDER[_index])
 	if _autosave_pending and _session.get_save_block_reason() == &"":
 		_autosave_pending = false
 		_session.save_auto()
@@ -74,12 +81,12 @@ func _on_phase_changed(phase: StringName) -> void:
 	_autosave_pending = _autosave_armed and _index > previous
 
 
-## La noticia contada cambia quién está en la calle, dentro de la misma fase.
+## Las decisiones cambian quién está en la calle, dentro de la misma fase. Nadie
+## desaparece delante del jugador: espera a que termine de hablar y salga de casa.
 func _on_flag_changed(key: StringName, value: int) -> void:
-	if key != WorldPhases.NEWS_FLAG or value == 0:
-		return
-	_apply(WorldPhases.ORDER[_index])
-	_autosave_pending = _autosave_armed
+	if value != 0 and (key == WorldPhases.NEWS_FLAG or key == WorldPhases.SISTER_FLAG):
+		_refresh_pending = true
+		_autosave_pending = _autosave_armed
 
 
 func _apply(phase: StringName) -> void:
@@ -92,19 +99,18 @@ func _apply(phase: StringName) -> void:
 	if discovery != null:
 		discovery.world_stage = index
 	var state: WorldStateService = WorldStateService.instance()
-	var conditions: Dictionary[StringName, int] = {
-		WorldPhases.CONDITION_KEY: index,
-		WorldPhases.NEWS_KEY: state.get_flag(WorldPhases.NEWS_FLAG) if state != null else 0,
-	}
+	if state != null:
+		_conditions = WorldPhases.conditions_for(index, state)
+	_refresh_pending = false
 	var absent: Array[StringName] = []
 	for phase_set: SectorPhaseSet in _sets:
 		var entry: SectorPhaseEntry = phase_set.get_entry(phase)
 		if entry != null:
-			absent.append_array(entry.get_absent(conditions))
+			absent.append_array(entry.get_absent(_conditions))
 		_rebuild_props(phase_set, _world.get_streamer().get_loaded_node(phase_set.sector))
 	var director: NpcDirector = _population.get_director() if _population != null else null
 	if director != null:
-		director.world_conditions.merge(conditions, true)
+		director.world_conditions.merge(_conditions, true)
 		director.set_absent(absent)
 
 
@@ -128,7 +134,8 @@ func _rebuild_props(phase_set: SectorPhaseSet, sector: Node3D) -> void:
 	root.name = PROPS_NODE
 	sector.add_child(root)
 	for prop: PhaseProp in entry.props:
-		_add_prop(prop, root)
+		if prop.matches(_conditions):
+			_add_prop(prop, root)
 
 
 func _add_prop(prop: PhaseProp, root: Node3D) -> void:
@@ -138,6 +145,7 @@ func _add_prop(prop: PhaseProp, root: Node3D) -> void:
 	mesh.name = String(prop.id)
 	mesh.mesh = box
 	mesh.material_override = BlockoutKit.material(prop.color)
+	mesh.visibility_range_end = PROP_VISIBLE_DISTANCE
 	root.add_child(mesh)
 	var point: Vector3 = root.to_global(Vector3(prop.position.x, 0.0, prop.position.y))
 	point.y = _world.get_region().height_at(point.x, point.z) + prop.size.y * 0.5

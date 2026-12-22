@@ -7,6 +7,7 @@ extends Node3D
 ## floten en la ladera.
 
 const WALKERS: int = 7
+const NOBLES: int = 3
 const SPEED: float = 1.4
 const DURATION: float = 30.0
 const SPACING: float = 1.7
@@ -21,13 +22,20 @@ var _elapsed: float = 0.0
 var _region: CampaignRegion = null
 
 
-## Coloca la columna en [param start] y la hace caminar en [param direction].
-func setup(start: Vector3, direction: Vector3, region: CampaignRegion) -> void:
+## Coloca la columna en [param start] y la hace caminar en [param direction]. Los
+## [param nobles] primeros visten como tales.
+func setup(
+	start: Vector3,
+	direction: Vector3,
+	region: CampaignRegion,
+	walkers: int = WALKERS,
+	nobles: int = NOBLES
+) -> void:
 	_region = region
 	_direction = direction.normalized()
 	position = start
-	for index: int in WALKERS:
-		_build_walker(index)
+	for index: int in walkers:
+		_build_walker(index, index < nobles)
 
 
 func get_walker_count() -> int:
@@ -44,12 +52,12 @@ func _process(delta: float) -> void:
 		queue_free()
 
 
-func _build_walker(index: int) -> void:
+func _build_walker(index: int, noble: bool) -> void:
 	var capsule: CapsuleMesh = CapsuleMesh.new()
 	capsule.radius = BODY_RADIUS
 	capsule.height = BODY_HEIGHT
 	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = NOBLE_COLOR if index < 3 else COMMONER_COLOR
+	material.albedo_color = NOBLE_COLOR if noble else COMMONER_COLOR
 	capsule.material = material
 	var walker: MeshInstance3D = MeshInstance3D.new()
 	walker.name = "Walker_%d" % index

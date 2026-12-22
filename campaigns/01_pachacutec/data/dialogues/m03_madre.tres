@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="DialogueGraph" format=3]
+
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_condition.gd" id="3_condition"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_effect.gd" id="4_effect"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_graph.gd" id="5_graph"]
+
+[sub_resource type="Resource" id="start"]
+script = ExtResource("1_node")
+id = &"start"
+speaker_key = &"PCH_NPC_MADRE"
+text_key = &"PCH_M03_MADRE_1"
+next_id = &"oferta"
+
+[sub_resource type="Resource" id="oferta_opcion_1"]
+script = ExtResource("2_choice")
+text_key = &"PCH_M03_MADRE_VA"
+next_id = &"va"
+
+[sub_resource type="Resource" id="oferta_opcion_2"]
+script = ExtResource("2_choice")
+text_key = &"PCH_M03_MADRE_QUEDA"
+next_id = &"queda"
+
+[sub_resource type="Resource" id="oferta_opcion_3"]
+script = ExtResource("2_choice")
+text_key = &"PCH_M03_MADRE_LUEGO"
+
+[sub_resource type="Resource" id="oferta"]
+script = ExtResource("1_node")
+id = &"oferta"
+speaker_key = &"PCH_NPC_MADRE"
+text_key = &"PCH_M03_MADRE_2"
+choices = Array[ExtResource("2_choice")]([SubResource("oferta_opcion_1"), SubResource("oferta_opcion_2"), SubResource("oferta_opcion_3")])
+
+[sub_resource type="Resource" id="va_efecto_1"]
+script = ExtResource("4_effect")
+key = &"m03_hermana"
+
+[sub_resource type="Resource" id="va"]
+script = ExtResource("1_node")
+id = &"va"
+speaker_key = &"PCH_NPC_MADRE"
+text_key = &"PCH_M03_MADRE_VA_R"
+effects = Array[ExtResource("4_effect")]([SubResource("va_efecto_1")])
+
+[sub_resource type="Resource" id="queda_efecto_1"]
+script = ExtResource("4_effect")
+key = &"m03_hermana"
+amount = 2
+
+[sub_resource type="Resource" id="queda"]
+script = ExtResource("1_node")
+id = &"queda"
+speaker_key = &"PCH_NPC_MADRE"
+text_key = &"PCH_M03_MADRE_QUEDA_R"
+effects = Array[ExtResource("4_effect")]([SubResource("queda_efecto_1")])
+
+[resource]
+script = ExtResource("5_graph")
+nodes = Array[ExtResource("1_node")]([SubResource("start"), SubResource("oferta"), SubResource("va"), SubResource("queda")])

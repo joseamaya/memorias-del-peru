@@ -10,6 +10,8 @@ const CITY: StringName = &"s1_cusco"
 const SETTLE_FRAMES: int = 600
 const MORNING: int = 480
 const NEWS_PROPS: int = 4
+## Tres casas del arrabal cerradas, con dos piezas cada una.
+const WAR_PROPS: int = 6
 
 var _steps: CheckSteps = CheckSteps.new()
 
@@ -123,7 +125,11 @@ func _check_round_trips() -> void:
 
 func _check_phase(world: RegionWorld, phase: StringName) -> void:
 	var index: int = WorldPhases.index_of(phase)
-	var expected: int = NEWS_PROPS if phase == WorldPhases.NOTICIA else 0
+	var expected: int = 0
+	if phase == WorldPhases.NOTICIA:
+		expected = NEWS_PROPS
+	elif phase == WorldPhases.GUERRA:
+		expected = WAR_PROPS
 	var phases: PhaseController = world.get_session().get_phases()
 	_steps.check("%s: se conserva" % phase, phases.get_phase_index() == index)
 	_steps.check("%s: lugares" % phase, world.get_discovery().world_stage == index)

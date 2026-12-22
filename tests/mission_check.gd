@@ -75,9 +75,12 @@ func _run() -> void:
 	MissionSkip.finish_news()
 	await process_frame
 	ok = ok and mission.get_mission_id() == &"m03"
-	ok = ok and journal.is_done(&"m01_arrabal") and journal.has(&"m03_partida")
+	ok = ok and journal.is_done(&"m01_arrabal") and journal.has(&"m03_hermana")
 	ok = ok and mission.has_departure()
 	ok = ok and world.get_player_hud().is_showing_subtitle()
+	MissionSkip.decide_sister()
+	await process_frame
+	ok = ok and journal.is_done(&"m03_hermana") and journal.has(&"m03_partida")
 	var talk: NpcInteractable = _find_curaca(world)
 	ok = ok and talk != null and talk.definition.dialogue_id == &"m01_curaca_partida"
 

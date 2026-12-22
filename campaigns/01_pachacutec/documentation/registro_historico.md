@@ -594,3 +594,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: la situación del campamento varía según el cronista (ver PCH-039).
 - Notas de representación: nadie da cifras ni nombres de jefes. Que saquen bultos del Coricancha es un rumor en boca de un vecino, no un hecho mostrado.
 - Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22.
+
+### PCH-048 — Los que se van del arrabal
+- Tipo: evento / arquitectura
+- Clasificación: N (los parientes, el ofrecimiento a la hermana y qué vecinos se marchan) / R (casas tapiadas con piedra al dejarlas)
+- Uso en el juego: misión M03; `data/sector_phases/s1_cusco.tres`; `scripts/world/family_home.gd`.
+- Fuentes: ninguna cita para esta escena ni para la costumbre de tapiar la puerta al marcharse. La salida de Viracocha está en el expediente histórico §3, como hecho referido.
+- Discrepancias entre fuentes: —
+- Notas de representación: el inca no se muestra como personaje. La piedra ante la puerta es una solución del juego para que la casa se lea vacía.
+- Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22.

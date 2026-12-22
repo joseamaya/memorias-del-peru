@@ -18,3 +18,8 @@ static func finish_news(told: int = WorldPhases.NEWS_CURACA_ONLY) -> void:
 	for flag: StringName in NEWS_FLAGS:
 		state.set_flag(flag, 1)
 	state.set_flag(WorldPhases.NEWS_FLAG, told)
+
+
+## Pasa la primera etapa de M03. Por defecto la hermana se queda.
+static func decide_sister(choice: int = WorldPhases.SISTER_STAYS) -> void:
+	WorldStateService.instance().set_flag(WorldPhases.SISTER_FLAG, choice)

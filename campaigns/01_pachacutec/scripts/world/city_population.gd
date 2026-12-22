@@ -21,6 +21,8 @@ var _barks: NpcBarks = null
 var _built: bool = false
 var _talk_day: int = 0
 var _talk_conditions: Dictionary[StringName, int] = {}
+## Quien tiene ahora una conversación de misión y no la del día.
+var _mission_talk: Dictionary[StringName, bool] = {}
 
 
 func setup(world: RegionWorld, streamer: SectorStreamer, player: PlayerFPS) -> void:
@@ -65,12 +67,19 @@ func get_dialogue_id(id: StringName) -> StringName:
 	return &""
 
 
-## Cambia el diálogo de un NPC con nombre. La misión lo usa al avanzar de etapa.
+## Cambia el diálogo de un NPC. La misión lo usa al avanzar de etapa.
+##
+## A quien conversa según el día, la misión le manda mientras dure: pasar la noche
+## no le quita la conversación. Vacío se la devuelve a su rutina.
 func set_dialogue(id: StringName, dialogue_id: StringName) -> void:
 	for definition: NpcDefinition in _definitions:
-		if definition.id == id:
-			definition.dialogue_id = dialogue_id
-			return
+		if definition.id != id:
+			continue
+		definition.dialogue_id = dialogue_id
+		if not definition.talks.is_empty():
+			_mission_talk[id] = dialogue_id != &""
+			_apply_talk(definition)
+		return
 
 
 func get_definition_count() -> int:
@@ -94,7 +103,12 @@ func _refresh_talks(clock: WorldClockService) -> void:
 	_talk_day = clock.get_day()
 	_talk_conditions = conditions.duplicate()
 	for definition: NpcDefinition in _definitions:
-		definition.dialogue_id = definition.get_talk(_talk_day, conditions)
+		_apply_talk(definition)
+
+
+func _apply_talk(definition: NpcDefinition) -> void:
+	if not _mission_talk.get(definition.id, false):
+		definition.dialogue_id = definition.get_talk(maxi(_talk_day, 1), _talk_conditions)
 
 
 func _build_barks() -> void:
