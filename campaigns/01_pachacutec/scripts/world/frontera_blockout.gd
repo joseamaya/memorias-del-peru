@@ -27,6 +27,7 @@ func _ready() -> void:
 	_build_camp()
 	_build_tower()
 	_build_battlefield()
+	BlockoutBatch.merge(self)
 
 
 func get_poi_count() -> int:

@@ -28,6 +28,7 @@ func _ready() -> void:
 	_build_cave()
 	_build_quarry()
 	_build_refuge()
+	BlockoutBatch.merge(self)
 
 
 func get_poi_count() -> int:

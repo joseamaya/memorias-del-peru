@@ -25,6 +25,8 @@ const CLOTH_DARK: Color = Color(0.50, 0.38, 0.26)
 
 var _region: CampaignRegion = null
 var _tents: Array[Node3D] = []
+## Las tiendas y su malla fusionada: se quitan y se ponen juntas.
+var _camp: Node3D = null
 var _camp_present: bool = true
 
 
@@ -49,6 +51,8 @@ func _build_when_ready() -> void:
 ## Pone o quita el campamento: en la fase de paz todavía no ha llegado nadie.
 func set_camp_present(present: bool) -> void:
 	_camp_present = present
+	if _camp != null:
+		_camp.visible = present
 	for tent: Node3D in _tents:
 		tent.visible = present
 		var shape: CollisionShape3D = tent.get_node(^"Collision/Shape") as CollisionShape3D
@@ -72,6 +76,7 @@ func camp_center() -> Vector3:
 
 func _build() -> void:
 	_build_terrace()
+	BlockoutBatch.merge(self)
 	_build_camp()
 
 
@@ -111,8 +116,12 @@ func _build_terrace() -> void:
 
 func _build_camp() -> void:
 	var camp: Vector3 = camp_center()
+	_camp = Node3D.new()
+	_camp.name = "Camp"
+	add_child(_camp)
 	for tent: CampLayout.Tent in CampLayout.tents(camp):
 		_add_tent(tent)
+	BlockoutBatch.merge(_camp)
 	set_camp_present(_camp_present)
 
 
@@ -142,7 +151,7 @@ func _add_tent(tent: CampLayout.Tent) -> void:
 	)
 	node.add_child(cone)
 	node.add_child(_tent_collision(mesh))
-	add_child(node)
+	_camp.add_child(node)
 
 
 ## Colisión de la tienda con la forma del cono, sin caja invisible alrededor.
