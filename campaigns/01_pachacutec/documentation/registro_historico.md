@@ -638,4 +638,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna cita para esta escena. El maíz se apoya en PCH-006 y PCH-050, el textil en PCH-010 y la pirca en PCH-046. Murra, citado en este registro para la reciprocidad, sigue identificado y sin consultar.
 - Discrepancias entre fuentes: —
 - Notas de representación: no se usa moneda ni se nombra una institución quechua, porque no se ha contrastado su uso en esta época.
-- Estado de verificación: **propuesto (R / N)** por el agente el 2026-12-22; pendiente del responsable.
+- Estado de verificación: **aprobado (R / N)** por el responsable del proyecto el 2026-12-22.
