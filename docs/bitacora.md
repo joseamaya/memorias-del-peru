@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — F4 4.1.8: la formación sigue el movimiento, no la mirada
+
+**Decisión (D7):** por encima de 0,6 m/s el rumbo de la formación es la dirección en que se mueve el jugador. Caminando de espaldas, los puestos quedan delante de sus ojos y no en su camino.
+
+**Desviación respecto a lo acordado.** La tarea decía «según la vista en reposo». No se hizo así: en reposo se **conserva el último rumbo**, y la vista solo decide cuando no hay rumbo previo (arranque, teletransporte). Seguir la vista en reposo reabriría el fallo corregido en la cuarta revisión de F3, en que los seis aliados orbitaban cada vez que el jugador miraba alrededor, y chocaría con el criterio «sin temblor» de la propia tarea. **El responsable confirmó conservar el rumbo el 2026-12-22.**
+
+**Evidencia:** en el tramo de retroceso de `carmenca_flow_check` (cinco segundos de espaldas con la entrada real), la menor distancia jugador–aliado pasa de 0,76 m (contacto) a 1,10 m, y la formación queda quieta después.
+
+**Consecuencias:** al arrancar de espaldas los aliados están todavía en el camino y tienen que apartarse; 1,10 m es holgura, no distancia de formación. Un cambio brusco de dirección reorienta la formación de golpe, igual que antes un giro brusco de ratón.
+
 ## 2026-12-21 — F4 4.1.7: puntero suelto mientras el diálogo ofrece opciones
 
 **Decisión (D7):** las opciones de un diálogo son botones, pero el ratón seguía capturado y solo se podían elegir con 1–4. `DialoguePresenter` avisa al jugador cuando una línea trae opciones; `MouseCapture` muestra el puntero y lo vuelve a capturar cuando la línea siguiente no las trae o el diálogo se cierra, aunque los controles sigan bloqueados.

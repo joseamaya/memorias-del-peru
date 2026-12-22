@@ -94,11 +94,30 @@ func test_stable_forward_holds_on_idle_camera_turn() -> bool:
 	return kept.dot(Vector3.FORWARD) > 0.99
 
 
-func test_stable_forward_follows_the_player_when_moving() -> bool:
-	var forward: Vector3 = AlliedFormation.stable_forward(
-		Vector3.RIGHT, Vector3(2.0, 0.0, 0.0), Vector3.FORWARD
+func test_stable_forward_follows_the_movement_not_the_view() -> bool:
+	# De espaldas: mira a +X y se mueve a -X. La formación se orienta a -X y
+	# sus puestos quedan delante de los ojos, no en el camino del jugador.
+	var back: Vector3 = AlliedFormation.stable_forward(
+		Vector3.RIGHT, Vector3(-2.0, 0.0, 0.0), Vector3.FORWARD
 	)
-	return forward.dot(Vector3.RIGHT) > 0.99
+	var ok: bool = back.dot(Vector3.LEFT) > 0.99
+	for slot: int in AlliedFormation.SLOT_COUNT:
+		var spot: Vector3 = AlliedFormation.slot_position(Vector3.ZERO, back, slot)
+		ok = ok and spot.x > 0.0
+	# De lado y con caída: solo cuenta el movimiento en planta.
+	var side: Vector3 = AlliedFormation.stable_forward(
+		Vector3.RIGHT, Vector3(0.0, -9.0, 3.0), Vector3.FORWARD
+	)
+	return ok and side.dot(Vector3.BACK) > 0.99
+
+
+func test_stable_forward_ignores_slow_drift() -> bool:
+	# Una frenada o un empujón por debajo del umbral no reorientan a nadie, y
+	# sin rumbo previo decide la mirada.
+	var slow: Vector3 = Vector3(AlliedFormation.HEADING_SPEED * 0.9, 0.0, 0.0)
+	var kept: Vector3 = AlliedFormation.stable_forward(Vector3.BACK, slow, Vector3.FORWARD)
+	var first: Vector3 = AlliedFormation.stable_forward(Vector3.BACK, slow, Vector3.ZERO)
+	return kept.dot(Vector3.FORWARD) > 0.99 and first.dot(Vector3.BACK) > 0.99
 
 
 func _follow_stays_still(

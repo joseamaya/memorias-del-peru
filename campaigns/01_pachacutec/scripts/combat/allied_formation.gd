@@ -10,6 +10,9 @@ extends RefCounted
 const SPEED: float = 2.7
 ## Punto de espera detrás del jugador, no delante de su mirada.
 const FOLLOW_DISTANCE: float = 3.6
+## Velocidad del jugador a partir de la cual su movimiento fija el rumbo de
+## la formación. Por debajo (frenada, empujones) se conserva el rumbo.
+const HEADING_SPEED: float = 0.6
 ## Formación de espera: tres columnas por dos filas detrás del jugador.
 const SLOT_COLUMNS: int = 3
 const SLOT_ROWS: int = 2
@@ -227,25 +230,25 @@ static func follow_velocity(
 
 ## Rumbo estable de la formación.
 ##
-## La mirada cambia con el ratón. Si la formación la sigue siempre, los aliados
-## orbitan alrededor del jugador cada vez que mira. Al moverse se usa la mirada
-## actual; al quedarse quieto se conserva el último rumbo.
+## En marcha manda el movimiento: los aliados forman detrás de hacia donde va
+## el jugador, también cuando camina de espaldas o de lado. Con la mirada, al
+## retroceder el jugador atravesaba sus puestos. En reposo se conserva el
+## último rumbo: si siguiera la mirada, los aliados orbitarían cada vez que el
+## jugador mira alrededor. La mirada solo decide cuando no hay rumbo previo.
 static func stable_forward(
 	view_forward: Vector3,
 	player_velocity: Vector3,
 	previous: Vector3,
-	move_threshold: float = 0.2,
+	move_threshold: float = HEADING_SPEED,
 ) -> Vector3:
-	var view: Vector3 = Vector3(view_forward.x, 0.0, view_forward.z)
-	if view.length_squared() < 0.0001:
-		view = Vector3.FORWARD
 	var movement: Vector3 = Vector3(player_velocity.x, 0.0, player_velocity.z)
 	if movement.length() > move_threshold:
-		return view.normalized()
+		return movement.normalized()
 	var kept: Vector3 = Vector3(previous.x, 0.0, previous.z)
-	if kept.length_squared() < 0.0001:
-		return view.normalized()
-	return kept.normalized()
+	if kept.length_squared() >= 0.0001:
+		return kept.normalized()
+	var view: Vector3 = Vector3(view_forward.x, 0.0, view_forward.z)
+	return view.normalized() if view.length_squared() >= 0.0001 else Vector3.FORWARD
 
 
 ## ¿El segmento aliado → hueco pasa demasiado cerca del jugador?
