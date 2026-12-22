@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_3ncsi"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_2lb48"]
+
+[sub_resource type="Resource" id="Resource_h54lg"]
+script = ExtResource("1_3ncsi")
+end_minute = 360
+anchor_id = &"arrabal_calle"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_8ssl2"]
+script = ExtResource("1_3ncsi")
+start_minute = 360
+end_minute = 720
+anchor_id = &"arrabal"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_y71dv"]
+script = ExtResource("1_3ncsi")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"plaza"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_o4pmq"]
+script = ExtResource("1_3ncsi")
+start_minute = 1020
+anchor_id = &"arrabal_calle"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_2lb48")
+id = &"npc_nino"
+name_key = &"PCH_NPC_NINO"
+home_anchor = &"arrabal_calle"
+work_anchor = &"arrabal"
+schedule = Array[ExtResource("1_3ncsi")]([SubResource("Resource_h54lg"), SubResource("Resource_8ssl2"), SubResource("Resource_y71dv"), SubResource("Resource_o4pmq")])

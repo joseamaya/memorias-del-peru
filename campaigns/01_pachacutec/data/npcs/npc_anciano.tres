@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_g3fuu"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_uyoai"]
+
+[sub_resource type="Resource" id="Resource_7t07y"]
+script = ExtResource("1_g3fuu")
+end_minute = 360
+anchor_id = &"ayllu_este"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_f5uqq"]
+script = ExtResource("1_g3fuu")
+start_minute = 360
+end_minute = 720
+anchor_id = &"plaza"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_cv8ea"]
+script = ExtResource("1_g3fuu")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"coricancha"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_p7318"]
+script = ExtResource("1_g3fuu")
+start_minute = 1020
+anchor_id = &"ayllu_este"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_uyoai")
+id = &"npc_anciano"
+name_key = &"PCH_NPC_ANCIANO"
+home_anchor = &"ayllu_este"
+work_anchor = &"plaza"
+schedule = Array[ExtResource("1_g3fuu")]([SubResource("Resource_7t07y"), SubResource("Resource_f5uqq"), SubResource("Resource_cv8ea"), SubResource("Resource_p7318")])

@@ -1,5 +1,5 @@
 extends SceneTree
-## Carga los catálogos de diálogos y POI con los cargadores del juego e imprime
+## Carga los catálogos de diálogos, POI y vecinos con los cargadores del juego e imprime
 ## cuántos recursos encontró (F4, tarea 4.1.3).
 ##
 ## Está pensada para ejecutarse sobre el **paquete exportado**, que guarda los
@@ -17,8 +17,10 @@ extends SceneTree
 
 const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
 const POI_DIR: String = "res://campaigns/01_pachacutec/data/pois"
+const POPULATION_PATH: String = "res://campaigns/01_pachacutec/data/populations/s1_cusco.tres"
 const DIALOGUE_COUNT: int = 11
 const POI_COUNT: int = 31
+const NPC_COUNT: int = 24
 
 
 func _initialize() -> void:
@@ -34,10 +36,15 @@ func _run() -> void:
 	root.add_child(discovery)
 	var pois: int = discovery.load_catalog(POI_DIR)
 	discovery.free()
+	var population: PopulationDefinition = load(POPULATION_PATH) as PopulationDefinition
+	var npcs: int = 0
+	if population != null and population.get_problems().is_empty():
+		npcs = population.npcs.size()
 	var origin: String = "build" if _is_exported_pack() else "fuente"
-	var ok: bool = dialogues == DIALOGUE_COUNT and pois == POI_COUNT
+	var ok: bool = dialogues == DIALOGUE_COUNT and pois == POI_COUNT and npcs == NPC_COUNT
 	var summary: String = (
-		"origen=%s dialogos=%d/%d poi=%d/%d" % [origin, dialogues, DIALOGUE_COUNT, pois, POI_COUNT]
+		"origen=%s dialogos=%d/%d poi=%d/%d vecinos=%d/%d"
+		% [origin, dialogues, DIALOGUE_COUNT, pois, POI_COUNT, npcs, NPC_COUNT]
 	)
 	if ok:
 		print("BUILD_CATALOG_OK ", summary)

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_84a7w"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_ivlb7"]
+
+[sub_resource type="Resource" id="Resource_hom7y"]
+script = ExtResource("1_84a7w")
+end_minute = 360
+anchor_id = &"arrabal"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_e66ks"]
+script = ExtResource("1_84a7w")
+start_minute = 360
+end_minute = 720
+anchor_id = &"arrabal_calle"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_kbikf"]
+script = ExtResource("1_84a7w")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"camino_oeste"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_lpnin"]
+script = ExtResource("1_84a7w")
+start_minute = 1020
+anchor_id = &"arrabal"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_ivlb7")
+id = &"npc_vecino_14"
+tier = 2
+home_anchor = &"arrabal"
+work_anchor = &"arrabal_calle"
+schedule = Array[ExtResource("1_84a7w")]([SubResource("Resource_hom7y"), SubResource("Resource_e66ks"), SubResource("Resource_kbikf"), SubResource("Resource_lpnin")])

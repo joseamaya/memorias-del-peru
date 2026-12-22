@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_jhnic"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_kau6d"]
+
+[sub_resource type="Resource" id="Resource_xpuyr"]
+script = ExtResource("1_jhnic")
+end_minute = 360
+anchor_id = &"coricancha"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_fdv3t"]
+script = ExtResource("1_jhnic")
+start_minute = 360
+end_minute = 720
+anchor_id = &"coricancha"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_yuwf1"]
+script = ExtResource("1_jhnic")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"plaza"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_8gp7q"]
+script = ExtResource("1_jhnic")
+start_minute = 1020
+anchor_id = &"coricancha"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_kau6d")
+id = &"npc_vecino_11"
+tier = 2
+home_anchor = &"coricancha"
+work_anchor = &"coricancha"
+schedule = Array[ExtResource("1_jhnic")]([SubResource("Resource_xpuyr"), SubResource("Resource_fdv3t"), SubResource("Resource_yuwf1"), SubResource("Resource_8gp7q")])

@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.1: la población del Cusco sale de recursos
+
+**Decisión:** los 24 vecinos pasan de `city_population.gd` a un archivo cada uno en `data/npcs/`, y las once anclas a `data/populations/s1_cusco.tres`, que lista a los vecinos en orden. Añadir uno ya no toca código. `PopulationDefinition` (Core) valida los datos.
+
+**Por qué una lista y no leer la carpeta:** el puesto de cada vecino alrededor de su ancla depende del orden de alta. Leer la carpeta por orden alfabético habría movido a casi todos. Una prueba exige que ningún archivo quede sin listar.
+
+**Trampa evitada:** la misión cambia el diálogo de un vecino escribiendo en su definición. Antes se creaba de nuevo en cada partida; un recurso cargado se comparte, y el cambio habría pasado a la partida siguiente. Cada partida trabaja sobre copias.
+
+**Evidencia:** definiciones, anclas y puestos a ocho horas del día, idénticos antes y después (216 líneas comparadas).
+
 ## 2026-12-22 — F4: detalle del bloque 4.2, aprobado
 
 **Qué se entrega:** el [detalle de la fase 1 completa](fases/F4-2-fase-1.md): tres misiones, dos secundarias nuevas, seis encargos, tres acontecimientos, doce tareas y seis decisiones para el responsable (E1–E6). **El responsable aceptó E1–E5 el mismo día**; el nombre del protagonista (E6) queda pendiente.

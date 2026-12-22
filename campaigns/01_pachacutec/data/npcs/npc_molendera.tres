@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_8nkw3"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_m7t6k"]
+
+[sub_resource type="Resource" id="Resource_567nu"]
+script = ExtResource("1_8nkw3")
+end_minute = 360
+anchor_id = &"ayllu_oeste"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_ts47t"]
+script = ExtResource("1_8nkw3")
+start_minute = 360
+end_minute = 720
+anchor_id = &"mercado"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_ryld2"]
+script = ExtResource("1_8nkw3")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"mercado"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_78gob"]
+script = ExtResource("1_8nkw3")
+start_minute = 1020
+anchor_id = &"ayllu_oeste"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_m7t6k")
+id = &"npc_molendera"
+name_key = &"PCH_NPC_MOLENDERA"
+home_anchor = &"ayllu_oeste"
+work_anchor = &"mercado"
+schedule = Array[ExtResource("1_8nkw3")]([SubResource("Resource_567nu"), SubResource("Resource_ts47t"), SubResource("Resource_ryld2"), SubResource("Resource_78gob")])
+dialogue_id = &"m01_molendera"
