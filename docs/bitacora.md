@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.4: la casa de Yauri
+
+**Decisión del responsable:** el protagonista se llama **Yauri** (E6). Es ficción: no se encontró fuente que lo registre como nombre de persona de la época (PCH-043).
+
+**Quién está en casa:** la madre y la hermana son dos vecinas más, por datos, y salen a la calle a sus horas. Sus rutinas se solapan para que siempre haya alguien dentro. Se descarta colocarlas fijas en la sala: estarían en casa y en la calle a la vez. Al llegar a su puerta dejan de verse fuera; si el jugador está delante, llegan andando.
+
+**Qué dicen:** dos conversaciones por cada una de las tres primeras fases y por persona, que se alternan cada día. Un diálogo no podía variar su entrada según el estado; se elige el grafo por datos (`NpcTalk`) en vez de añadir condiciones a cada nodo. Posguerra y obra aún no tienen conversación propia: ninguna misión llega hoy a esas fases, y la escribirá el bloque que las abra.
+
+**Fichas:** el responsable aprueba PCH-043 y PCH-045 el 2026-12-22, como ficción y reconstrucción.
+
+**Sin nombre propio para ellas:** «Tu madre» y «Tu hermana». Inventarles uno es canon y no se había pedido.
+
+**Defecto corregido:** pulsar la acción en pleno salto ante cualquier puerta expulsaba al jugador al punto de partida, con el juego creyendo que seguía dentro. El rescate por caída tomaba la sala, 400 m bajo el terreno, por un hueco. Andando no ocurría, y por eso no se vio en la prueba de F3. Lo descubrió una captura, no una prueba; `family_home_check` lo cubre ahora.
+
 ## 2026-12-22 — F4 4.2.3: misiones por datos y guardado versión 2
 
 **Decisión:** `m01` se separa en tres misiones con archivo propio: `m01` (La mañana del arrabal), `m03` (La partida) y `m04` (Carmenca, primera de la fase 2). `m02` queda reservada para 4.2.7. `data/missions/catalogo.tres` fija el orden. Cada etapa declara qué pide, qué dice cada vecino, qué fase abre, su aviso y su escena; los puntos de encargo también son datos. Se juega igual que antes.

@@ -315,7 +315,8 @@ func _follow_player() -> void:
 		return
 	var player_position: Vector3 = _player.global_position
 	_target.global_position = player_position
-	if _player.is_on_floor():
+	# Las salas están bajo el terreno: dentro, estar en el aire no es haber caído.
+	if _player.is_on_floor() or (_interiors != null and _interiors.is_inside()):
 		return
 	var ground: float = _region.height_at(player_position.x, player_position.z)
 	if player_position.y < ground - FALL_RESPAWN_DEPTH:

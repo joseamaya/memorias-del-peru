@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_entry"]
+[ext_resource type="Script" path="res://core/npc/npc_talk.gd" id="2_talk"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="3_npc"]
+
+[sub_resource type="Resource" id="franja_0"]
+script = ExtResource("1_entry")
+start_minute = 0
+end_minute = 360
+anchor_id = &"casa"
+activity = &"rest"
+
+[sub_resource type="Resource" id="franja_1"]
+script = ExtResource("1_entry")
+start_minute = 360
+end_minute = 600
+anchor_id = &"casa"
+activity = &"work"
+
+[sub_resource type="Resource" id="franja_2"]
+script = ExtResource("1_entry")
+start_minute = 600
+end_minute = 780
+anchor_id = &"arrabal_calle"
+activity = &"converse"
+
+[sub_resource type="Resource" id="franja_3"]
+script = ExtResource("1_entry")
+start_minute = 780
+end_minute = 1200
+anchor_id = &"casa"
+activity = &"work"
+
+[sub_resource type="Resource" id="franja_4"]
+script = ExtResource("1_entry")
+start_minute = 1200
+end_minute = 1440
+anchor_id = &"casa"
+activity = &"rest"
+
+[sub_resource type="Resource" id="charla_paz"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 0
+})
+dialogue_ids = Array[StringName]([&"casa_madre_paz_1", &"casa_madre_paz_2"])
+
+[sub_resource type="Resource" id="charla_noticia"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 1
+})
+dialogue_ids = Array[StringName]([&"casa_madre_noticia_1", &"casa_madre_noticia_2"])
+
+[sub_resource type="Resource" id="charla_guerra"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 2
+})
+dialogue_ids = Array[StringName]([&"casa_madre_guerra_1", &"casa_madre_guerra_2"])
+
+[resource]
+script = ExtResource("3_npc")
+id = &"npc_madre"
+name_key = &"PCH_NPC_MADRE"
+home_anchor = &"casa"
+work_anchor = &"casa"
+schedule = Array[ExtResource("1_entry")]([SubResource("franja_0"), SubResource("franja_1"), SubResource("franja_2"), SubResource("franja_3"), SubResource("franja_4")])
+dialogue_id = &"casa_madre_paz_1"
+talks = Array[ExtResource("2_talk")]([SubResource("charla_paz"), SubResource("charla_noticia"), SubResource("charla_guerra")])

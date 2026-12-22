@@ -10,6 +10,8 @@ extends Resource
 ## Anclas en coordenadas locales del sector (X, Z). Los IDs son estables: se
 ## guardan con la partida.
 @export var anchors: Dictionary[StringName, Vector2] = {}
+## Anclas que son la puerta de una casa: quien llega, entra.
+@export var indoor_anchors: Array[StringName] = []
 @export var npcs: Array[NpcDefinition] = []
 
 
@@ -31,6 +33,9 @@ func get_problems() -> PackedStringArray:
 	var problems: PackedStringArray = PackedStringArray()
 	if sector == &"":
 		problems.append("población sin sector")
+	for anchor: StringName in indoor_anchors:
+		if not anchors.has(anchor):
+			problems.append("puerta desconocida «%s»" % anchor)
 	var seen: Dictionary[StringName, bool] = {}
 	for npc: NpcDefinition in npcs:
 		if npc == null or not npc.is_valid():

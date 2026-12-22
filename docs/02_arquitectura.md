@@ -258,6 +258,11 @@ el diccionario del jugador que compone la campaña. Misión e inventario viven e
 
 ### 9.3. Descanso y carga
 
+- Un vecino está en casa cuando su horario lo lleva a un ancla de
+  `PopulationDefinition.indoor_anchors` (F4 4.2.4). El director deja de
+  mostrarlo fuera al llegar a la puerta y `InteriorResidents` lo pone en la sala
+  al entrar el jugador. No guarda nada propio: sale de la hora, de la fase y de
+  la instantánea de NPC. Lo que dice sale de `NpcDefinition.talks`, por fase y día.
 - Dormir en la cama de la casa del jugador (interior de bolsillo) avanza el
   reloj a las 8:00 del día siguiente, despierta a los NPC en su rutina de
   mañana y escribe la ranura `auto` de la campaña.

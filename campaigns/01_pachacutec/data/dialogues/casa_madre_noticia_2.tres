@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueGraph" format=3]
+
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_graph.gd" id="3_graph"]
+
+[sub_resource type="Resource" id="opcion_respuesta"]
+script = ExtResource("2_choice")
+text_key = &"PCH_CASA_MADRE_NOTICIA_2_R"
+next_id = &"cierre"
+
+[sub_resource type="Resource" id="opcion_irse"]
+script = ExtResource("2_choice")
+text_key = &"PCH_M01_CURACA_LUEGO"
+
+[sub_resource type="Resource" id="nodo_inicio"]
+script = ExtResource("1_node")
+id = &"start"
+speaker_key = &"PCH_NPC_MADRE"
+text_key = &"PCH_CASA_MADRE_NOTICIA_2"
+choices = Array[ExtResource("2_choice")]([SubResource("opcion_respuesta"), SubResource("opcion_irse")])
+
+[sub_resource type="Resource" id="nodo_cierre"]
+script = ExtResource("1_node")
+id = &"cierre"
+speaker_key = &"PCH_NPC_MADRE"
+text_key = &"PCH_CASA_MADRE_NOTICIA_2_2"
+
+[resource]
+script = ExtResource("3_graph")
+nodes = Array[ExtResource("1_node")]([SubResource("nodo_inicio"), SubResource("nodo_cierre")])

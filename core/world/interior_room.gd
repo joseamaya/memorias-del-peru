@@ -24,6 +24,8 @@ const SOIL: Color = Color(0.40, 0.32, 0.22)
 
 ## Posición del lecho dentro de la sala, en XZ local.
 const BED_POSITION: Vector2 = Vector2(-2.6, 1.4)
+## Dónde están los que viven en la casa: junto al fogón y al fondo.
+const RESIDENT_SPOTS: Array[Vector2] = [Vector2(2.2, 0.0), Vector2(-0.8, -1.7)]
 ## Altura del poyo: un banco bajo de piedra, no una cama con patas (PCH-041).
 const SLEEP_PLATFORM_HEIGHT: float = 0.32
 
