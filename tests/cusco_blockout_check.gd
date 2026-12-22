@@ -27,6 +27,9 @@ func _run() -> void:
 	var blockout: CuscoBlockout = streamer.get_loaded_node(&"s1_cusco") as CuscoBlockout
 	ok = ok and blockout != null
 	ok = ok and blockout.get_house_count() >= 38
+	# El navmesh recorta las casas a partir de la planta estática: tiene que
+	# coincidir con las casas que el sector construye de verdad.
+	ok = ok and _footprints_match_houses(blockout)
 	ok = ok and blockout.get_poi_count() >= 6
 	ok = ok and blockout.get_mesh_count() > 60
 	ok = ok and blockout.get_collision_count() >= blockout.get_house_count()
@@ -88,3 +91,25 @@ func _wait_loaded(streamer: SectorStreamer, id: StringName) -> bool:
 
 func _ground(region: CampaignRegion, point: Vector3) -> Vector3:
 	return Vector3(point.x, region.height_at(point.x, point.z), point.z)
+
+
+func _footprints_match_houses(blockout: CuscoBlockout) -> bool:
+	var footprints: Array[PackedVector3Array] = CuscoBlockout.house_footprints(
+		blockout.global_position
+	)
+	var houses: PackedVector3Array = blockout.get_house_positions()
+	if footprints.size() != houses.size():
+		printerr("CUSCO_FAIL huellas=", footprints.size(), " casas=", houses.size())
+		return false
+	for house: Vector3 in houses:
+		var world: Vector3 = blockout.global_position + house
+		var found: bool = false
+		for footprint: PackedVector3Array in footprints:
+			var center: Vector3 = (footprint[0] + footprint[2]) * 0.5
+			if Vector2(center.x, center.z).distance_to(Vector2(world.x, world.z)) < 0.01:
+				found = true
+				break
+		if not found:
+			printerr("CUSCO_FAIL casa sin huella en ", house)
+			return false
+	return true

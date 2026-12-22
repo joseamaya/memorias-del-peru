@@ -52,6 +52,11 @@ static func _create_mesh(settings: NavmeshProfile) -> NavigationMesh:
 	navigation_mesh.agent_max_climb = settings.agent_max_climb
 	navigation_mesh.agent_max_slope = settings.agent_max_slope
 	navigation_mesh.region_min_size = settings.region_min_size
+	# Con huellas recortadas, la partición por cuencas (la de serie) deja costuras
+	# donde tres polígonos comparten arista y el mapa avisa de «edge errors» al
+	# sincronizar la región. La partición por capas no las produce y cuesta lo
+	# mismo de hornear.
+	navigation_mesh.sample_partition_type = NavigationMesh.SAMPLE_PARTITION_LAYERS
 	return navigation_mesh
 
 
@@ -111,10 +116,16 @@ static func _add_obstructions(
 		if footprint.size() < 3:
 			continue
 		var ground: float = INF
+		var top: float = -INF
 		for point: Vector3 in footprint:
-			ground = minf(ground, height_at(terrain, point))
+			var height: float = height_at(terrain, point)
+			ground = minf(ground, height)
+			top = maxf(top, height)
 		if is_inf(ground):
 			continue
+		# El prisma cubre todo el desnivel de la huella: con una altura fija, en
+		# ladera el terreno del lado alto asomaba por encima y seguía siendo
+		# transitable dentro de la casa.
 		geometry.add_projected_obstruction(
-			footprint, ground - 0.5, settings.obstruction_height, true
+			footprint, ground - 0.5, top - ground + settings.obstruction_height, true
 		)
