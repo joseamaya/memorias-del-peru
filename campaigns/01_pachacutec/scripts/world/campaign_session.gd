@@ -233,6 +233,7 @@ func _restore() -> bool:
 	var campaign_state: CampaignStateService = CampaignStateService.instance()
 	if manager == null or clock == null or world_state == null or campaign_state == null:
 		return false
+	manager.register_migration(CAMPAIGN_ID, MissionSaveMigration.migrate)
 	var pending: Dictionary[StringName, StringName] = manager.consume_pending_load()
 	if not pending.has(CAMPAIGN_ID):
 		return false

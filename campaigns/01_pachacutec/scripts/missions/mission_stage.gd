@@ -1,22 +1,26 @@
 class_name MissionStage
 extends Resource
-## Una etapa de misión: encargo del diario y banderas que la completan.
+## Una etapa de misión: encargo del diario, banderas que la completan y lo que
+## cambia en el mundo al empezarla.
 ##
 ## Es solo un dato; [MissionController] decide cuándo entra y cuándo sale. Sin
 ## motor genérico: las condiciones son banderas de [WorldState].
 
-## Identificador estable de la etapa.
+## Identificador de la etapa, único dentro de su misión.
 @export var id: StringName = &""
 ## Clave del título y del cuerpo del encargo en el diario.
 @export var title_key: StringName = &""
 @export var body_key: StringName = &""
 ## Banderas que deben estar puestas para completar la etapa.
 @export var required_flags: Array[StringName] = []
-
-
-## Entrada del diario de esta etapa.
-func journal_id() -> StringName:
-	return StringName("m01_%s" % String(id))
+## Fase a la que avanza el mundo al empezar la etapa; vacía = no cambia.
+@export var phase: StringName = &""
+## Conversación que toma cada NPC desde esta etapa: ID del NPC → grafo.
+@export var dialogues: Dictionary[StringName, StringName] = {}
+## Aviso en pantalla y escena que empiezan con la etapa. Solo jugando: al cargar
+## una partida no se repiten.
+@export var notice_key: StringName = &""
+@export var event: StringName = &""
 
 
 ## Indica si todas las banderas de la etapa están puestas.

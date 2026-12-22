@@ -1,5 +1,5 @@
 extends SceneTree
-## Comprueba que al cargar en la etapa 2 la curáca conserva la conversación de
+## Comprueba que al cargar en M03 (La partida) la curáca conserva la conversación de
 ## la partida y que `m01_queda` se puede fijar de verdad.
 ##
 ## La población se construye después de `MissionController._restore()`: el
@@ -42,12 +42,12 @@ func _run() -> void:
 		quit(1)
 		return
 
-	# Etapa 1 con sus tres banderas; la misión entra en la etapa 2 en vivo.
+	# Etapa 1 con sus tres banderas; la misión entra en la M03 en vivo.
 	state.set_flag(&"m01_agua", 1)
 	state.set_flag(&"m01_lana", 1)
 	state.set_flag(&"m01_maiz", 1)
 	await process_frame
-	steps.check("etapa 2 en vivo", mission.get_stage() == 2)
+	steps.check("M03 en vivo", mission.get_mission_id() == &"m03")
 	steps.check(
 		"curáca ofrece la partida",
 		await _wait_until(
@@ -56,7 +56,7 @@ func _run() -> void:
 			2.0
 		)
 	)
-	steps.check("guardado en la etapa 2", session.save_auto())
+	steps.check("guardado en M03", session.save_auto())
 
 	# Cargar como si se hubiera cerrado el juego.
 	world.queue_free()
@@ -71,7 +71,7 @@ func _run() -> void:
 	var mission2: MissionController = session2.get_mission() if session2 != null else null
 	var population2: CityPopulation = world2.get_population() if world2 != null else null
 	steps.check("sesión restaurada", session2 != null and session2.is_restored())
-	steps.check("etapa 2 al cargar", mission2 != null and mission2.get_stage() == 2)
+	steps.check("M03 al cargar", mission2 != null and mission2.get_mission_id() == &"m03")
 	# El fallo original: la curáca volvía a `m01_curaca` y `m01_queda` no podía
 	# fijarse, bloqueando la misión.
 	steps.check("población recargada", population2 != null)
@@ -98,14 +98,14 @@ func _run() -> void:
 		await _wait_seconds(0.2)
 		steps.check("bandera m01_queda", state.get_flag(&"m01_queda") == 1)
 		steps.check(
-			"etapa 3 tras quedarse",
-			await _wait_until(func() -> bool: return mission2.get_stage() == 3, 2.0)
+			"M04 tras quedarse",
+			await _wait_until(func() -> bool: return mission2.get_mission_id() == &"m04", 2.0)
 		)
 		dialogue.runner.advance()
 
 	print(
-		"STAGE2 etapa=",
-		mission2.get_stage() if mission2 != null else -1,
+		"STAGE2 mision=",
+		mission2.get_mission_id() if mission2 != null else &"",
 		" curaca=",
 		population2.get_dialogue_id(&"npc_curaca") if population2 != null else &""
 	)

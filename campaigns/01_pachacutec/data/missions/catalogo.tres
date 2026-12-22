@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MissionCatalog" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_definition.gd" id="2_mission"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/missions/m01_la_manana_del_arrabal.tres" id="3_m01"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/missions/m03_la_partida.tres" id="4_m03"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/missions/m04_carmenca.tres" id="5_m04"]
+
+[resource]
+script = ExtResource("1_catalog")
+missions = Array[ExtResource("2_mission")]([ExtResource("3_m01"), ExtResource("4_m03"), ExtResource("5_m04")])

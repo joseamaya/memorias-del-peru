@@ -43,7 +43,7 @@ const STANDARD_RADIUS: float = 3.5
 const STANDARD_HEIGHT: float = 4.2
 const MANTA_SCALE: float = 0.85
 const DEFEAT_DELAY: float = 2.5
-const STAGE_FLAG: StringName = &"m01_etapa"
+const MISSION_FLAG: StringName = &"m04_etapa"
 const VICTORY_FLAG: StringName = &"m01_victoria"
 const MANTA_FLAG: StringName = &"s01_manta"
 
@@ -137,7 +137,7 @@ func _check_trigger() -> void:
 	var player: PlayerFPS = _world.get_player()
 	if state == null or player == null:
 		return
-	if state.get_flag(STAGE_FLAG) < 3 or state.get_flag(VICTORY_FLAG) != 0:
+	if state.get_flag(MISSION_FLAG) < 1 or state.get_flag(VICTORY_FLAG) != 0:
 		return
 	var flat: Vector2 = Vector2(
 		player.global_position.x - CAMP.x, player.global_position.z - CAMP.z

@@ -74,8 +74,8 @@ func _run() -> void:
 	await _wait_seconds(0.2)
 	state.set_flag(&"m01_queda", 1)
 	await _wait_seconds(0.2)
-	steps.check("etapa 3", state.get_flag(&"m01_etapa") == 3)
-	steps.check("diario con Carmenca", journal.has(&"m01_carmenca"))
+	steps.check("misión de Carmenca", state.get_flag(&"m04_etapa") == 1)
+	steps.check("diario con Carmenca", journal.has(&"m04_carmenca"))
 	for id: StringName in [&"defensa_1", &"defensa_2"]:
 		var spot: ChangeInteractable = works.get_spot(id)
 		if spot != null and spot.is_available():
@@ -193,7 +193,7 @@ func _run() -> void:
 	)
 	steps.check("victoria", await _wait_until(battle.is_finished.bind(), 5.0))
 	steps.check("bandera de victoria", state.has_flag(&"m01_victoria"))
-	steps.check("diario cerrado", journal.is_done(&"m01_carmenca"))
+	steps.check("diario cerrado", journal.is_done(&"m04_carmenca"))
 	steps.check("desarmado tras ganar", not combat.is_armed())
 	steps.check(
 		"la victoria cura al jugador",
@@ -237,7 +237,7 @@ func _run() -> void:
 	steps.check("jugador recargado", player2 != null)
 	steps.check("victoria conservada", state2 != null and state2.has_flag(&"m01_victoria"))
 	steps.check("batalla no se repite", battle2 != null and battle2.is_finished())
-	steps.check("diario cerrado al cargar", journal2 != null and journal2.is_done(&"m01_carmenca"))
+	steps.check("diario cerrado al cargar", journal2 != null and journal2.is_done(&"m04_carmenca"))
 	if player2 != null:
 		var region2: CampaignRegion = world2.get_region()
 		player2.global_position = Vector3(

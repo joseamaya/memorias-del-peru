@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.3: misiones por datos y guardado versión 2
+
+**Decisión:** `m01` se separa en tres misiones con archivo propio: `m01` (La mañana del arrabal), `m03` (La partida) y `m04` (Carmenca, primera de la fase 2). `m02` queda reservada para 4.2.7. `data/missions/catalogo.tres` fija el orden. Cada etapa declara qué pide, qué dice cada vecino, qué fase abre, su aviso y su escena; los puntos de encargo también son datos. Se juega igual que antes.
+
+**Avance:** cada misión tiene dos banderas, etapa y final. El final va aparte para que añadir etapas a una misión —la pirca de M01, en 4.2.6— no reabra las partidas que ya la terminaron. Una misión nueva que queda por detrás de la actual se da por hecha, sin entrada en el diario.
+
+**Guardado versión 2:** `SaveManager` deja que cada campaña registre su conversión, porque Core no conoce misiones. La alternativa, reconocer las banderas viejas al cargar, se descarta: `m01_etapa = 2` significaría dos cosas en cuanto M01 tenga una segunda etapa.
+
+**Evidencia:** cuatro partidas auténticas, generadas con el código del final de 4.1 y guardadas en `tests/fixtures/saves_v1/`, se retoman en su misión con diario, fase y conversación.
+
+**Sin cambiar:** las banderas `m01_queda` y `m01_victoria` y las claves de texto `PCH_M01_…` conservan su nombre aunque ahora pertenezcan a `m03` y `m04`. Renombrarlas no aporta nada al jugador y obligaría a otra conversión.
+
 ## 2026-12-22 — F4 4.2.2: fases del mundo por datos
 
 **Decisión:** las cinco fases (D8) son una lista cerrada en `WorldPhases` y cada sector declara en `data/sector_phases/` quién falta y qué objetos aparecen. Las rutinas usan las condiciones que `ScheduleEntry` ya tenía y nadie alimentaba (`fase = 1`). `PhaseController` lo aplica sin recargar el sector y lleva la fase a los descubrimientos.

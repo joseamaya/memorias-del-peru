@@ -11,7 +11,8 @@ extends Node
 ## el mundo, el reloj y un diccionario de estado del jugador.
 
 const SAVE_DIR: String = "user://saves"
-const SCHEMA_VERSION: int = 1
+## 1: F1–F4 4.1. 2: la campaña 01 separa su primera misión en tres (F4 4.2.3).
+const SCHEMA_VERSION: int = 2
 const MAX_NAME_LENGTH: int = 32
 const JSON_EXTENSION: String = ".json"
 const TEMP_SUFFIX: String = ".tmp"
@@ -25,6 +26,7 @@ static var _root_override: String = ""
 
 ## Carga pedida por la pantalla de título y pendiente de aplicar en el mundo.
 var _pending_load: Dictionary[StringName, StringName] = {}
+var _migrations: Dictionary[StringName, Callable] = {}
 
 
 ## Devuelve el autoload, o `null` si no existe.
@@ -78,6 +80,13 @@ func consume_pending_load() -> Dictionary[StringName, StringName]:
 ## Descarta una carga pendiente; lo usa una partida nueva.
 func cancel_pending_load() -> void:
 	_pending_load.clear()
+
+
+## Registra cómo convierte una campaña sus partidas antiguas. Core no conoce el
+## contenido: llama a `migration(data, versión)` una vez por versión, en orden.
+## Sin registro, la partida se lee tal cual.
+func register_migration(campaign: StringName, migration: Callable) -> void:
+	_migrations[campaign] = migration
 
 
 ## Guarda [param payload] en la ranura indicada.
@@ -285,8 +294,14 @@ func is_valid_name(value: StringName) -> bool:
 func _migrate(data: Dictionary, from_version: int) -> Dictionary:
 	var result: Dictionary = data.duplicate(true)
 	var version: int = from_version
+	var campaign: StringName = StringName(str(data.get("campaign", "")))
+	var migration: Callable = _migrations.get(campaign, Callable())
 	while version < SCHEMA_VERSION:
 		version += 1
+		if migration.is_valid():
+			var migrated: Variant = migration.call(result, version)
+			if migrated is Dictionary:
+				result = _as_dict(migrated)
 		result["version"] = version
 	return result
 
