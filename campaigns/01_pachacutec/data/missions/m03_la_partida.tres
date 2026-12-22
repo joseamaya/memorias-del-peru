@@ -11,7 +11,11 @@ body_key = &"PCH_M01_E2_CUERPO"
 required_flags = Array[StringName]([&"m01_queda"])
 phase = &"noticia"
 dialogues = Dictionary[StringName, StringName]({
-&"npc_curaca": &"m01_curaca_partida"
+&"npc_curaca": &"m01_curaca_partida",
+&"npc_mensajero": &"m01_mensajero",
+&"npc_vecino_16": &"",
+&"npc_vecino_02": &"",
+&"npc_vecino_11": &""
 })
 notice_key = &"PCH_M01_PARTIDA_AVISO"
 event = &"partida"

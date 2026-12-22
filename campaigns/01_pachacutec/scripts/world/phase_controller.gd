@@ -32,6 +32,7 @@ func setup(world: RegionWorld, population: CityPopulation, session: CampaignSess
 	if state == null:
 		return
 	state.phase_changed.connect(_on_phase_changed)
+	state.flag_changed.connect(_on_flag_changed)
 	_apply(state.get_phase())
 
 
@@ -73,6 +74,14 @@ func _on_phase_changed(phase: StringName) -> void:
 	_autosave_pending = _autosave_armed and _index > previous
 
 
+## La noticia contada cambia quién está en la calle, dentro de la misma fase.
+func _on_flag_changed(key: StringName, value: int) -> void:
+	if key != WorldPhases.NEWS_FLAG or value == 0:
+		return
+	_apply(WorldPhases.ORDER[_index])
+	_autosave_pending = _autosave_armed
+
+
 func _apply(phase: StringName) -> void:
 	var index: int = WorldPhases.index_of(phase)
 	if index < 0:
@@ -82,15 +91,20 @@ func _apply(phase: StringName) -> void:
 	var discovery: DiscoveryService = _world.get_discovery()
 	if discovery != null:
 		discovery.world_stage = index
+	var state: WorldStateService = WorldStateService.instance()
+	var conditions: Dictionary[StringName, int] = {
+		WorldPhases.CONDITION_KEY: index,
+		WorldPhases.NEWS_KEY: state.get_flag(WorldPhases.NEWS_FLAG) if state != null else 0,
+	}
 	var absent: Array[StringName] = []
 	for phase_set: SectorPhaseSet in _sets:
 		var entry: SectorPhaseEntry = phase_set.get_entry(phase)
 		if entry != null:
-			absent.append_array(entry.absent_npcs)
+			absent.append_array(entry.get_absent(conditions))
 		_rebuild_props(phase_set, _world.get_streamer().get_loaded_node(phase_set.sector))
 	var director: NpcDirector = _population.get_director() if _population != null else null
 	if director != null:
-		director.world_conditions[WorldPhases.CONDITION_KEY] = index
+		director.world_conditions.merge(conditions, true)
 		director.set_absent(absent)
 
 

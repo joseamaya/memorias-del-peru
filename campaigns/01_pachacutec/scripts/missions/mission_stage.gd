@@ -15,7 +15,8 @@ extends Resource
 @export var required_flags: Array[StringName] = []
 ## Fase a la que avanza el mundo al empezar la etapa; vacía = no cambia.
 @export var phase: StringName = &""
-## Conversación que toma cada NPC desde esta etapa: ID del NPC → grafo.
+## Conversación que toma cada NPC desde esta etapa: ID del NPC → grafo. Vacío =
+## deja de tener conversación.
 @export var dialogues: Dictionary[StringName, StringName] = {}
 ## Aviso en pantalla y escena que empiezan con la etapa. Solo jugando: al cargar
 ## una partida no se repiten.

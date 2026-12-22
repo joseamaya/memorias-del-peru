@@ -25,6 +25,7 @@ const CLOTH_DARK: Color = Color(0.50, 0.38, 0.26)
 
 var _region: CampaignRegion = null
 var _tents: Array[Node3D] = []
+var _camp_present: bool = true
 
 
 func _ready() -> void:
@@ -43,6 +44,19 @@ func _build_when_ready() -> void:
 		if _region != null:
 			_build()
 			return
+
+
+## Pone o quita el campamento: en la fase de paz todavía no ha llegado nadie.
+func set_camp_present(present: bool) -> void:
+	_camp_present = present
+	for tent: Node3D in _tents:
+		tent.visible = present
+		var shape: CollisionShape3D = tent.get_node(^"Collision/Shape") as CollisionShape3D
+		shape.set_deferred(&"disabled", not present)
+
+
+func is_camp_present() -> bool:
+	return _camp_present
 
 
 func get_tent_count() -> int:
@@ -99,6 +113,7 @@ func _build_camp() -> void:
 	var camp: Vector3 = camp_center()
 	for tent: CampLayout.Tent in CampLayout.tents(camp):
 		_add_tent(tent)
+	set_camp_present(_camp_present)
 
 
 func _add_tent(tent: CampLayout.Tent) -> void:

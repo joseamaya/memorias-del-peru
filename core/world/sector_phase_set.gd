@@ -31,7 +31,13 @@ func get_problems(phases: Array[StringName], npc_ids: Array[StringName]) -> Pack
 		if seen.has(entry.phase):
 			problems.append("%s: fase repetida «%s»" % [sector, entry.phase])
 		seen.append(entry.phase)
-		for id: StringName in entry.absent_npcs:
+		var mentioned: Array[StringName] = entry.absent_npcs.duplicate()
+		for absence: ConditionalAbsence in entry.conditional_absences:
+			if absence == null or absence.conditions.is_empty():
+				problems.append("%s: ausencia sin condición en «%s»" % [sector, entry.phase])
+				continue
+			mentioned.append_array(absence.npcs)
+		for id: StringName in mentioned:
 			if not npc_ids.has(id):
 				problems.append("%s: NPC desconocido «%s»" % [sector, id])
 		for prop: PhaseProp in entry.props:

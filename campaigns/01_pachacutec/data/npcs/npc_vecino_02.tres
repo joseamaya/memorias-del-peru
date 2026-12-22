@@ -36,10 +36,20 @@ start_minute = 1020
 anchor_id = &"plaza"
 activity = &"rest"
 
+[sub_resource type="Resource" id="m02_0"]
+script = ExtResource("1_eihag")
+start_minute = 360
+end_minute = 720
+anchor_id = &"plaza"
+activity = &"idle"
+conditions = Dictionary[StringName, int]({
+&"fase": 1
+})
+
 [resource]
 script = ExtResource("2_lr5x6")
 id = &"npc_vecino_02"
 tier = 2
 home_anchor = &"plaza"
 work_anchor = &"depositos"
-schedule = Array[ExtResource("1_eihag")]([SubResource("Resource_itvfy"), SubResource("Resource_d2px1"), SubResource("Resource_idukl"), SubResource("tarde_charla"), SubResource("Resource_xlp82")])
+schedule = Array[ExtResource("1_eihag")]([SubResource("m02_0"), SubResource("Resource_itvfy"), SubResource("Resource_d2px1"), SubResource("Resource_idukl"), SubResource("tarde_charla"), SubResource("Resource_xlp82")])

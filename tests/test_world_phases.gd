@@ -68,14 +68,32 @@ func test_schedules_ask_for_existing_phases() -> bool:
 			for key: StringName in entry.conditions:
 				conditioned += 1
 				var index: int = entry.conditions[key]
-				if (
-					key != WorldPhases.CONDITION_KEY
-					or index < 0
-					or index >= WorldPhases.ORDER.size()
-				):
+				var limit: int = WorldPhases.ORDER.size()
+				if key == WorldPhases.NEWS_KEY:
+					limit = WorldPhases.NEWS_CURACA_ONLY + 1
+				elif key != WorldPhases.CONDITION_KEY:
+					limit = 0
+				if index < 0 or index >= limit:
 					printerr("FASES condición no válida en ", npc.id, ": ", key, "=", index)
 					return false
 	return conditioned > 0
+
+
+## Quien se va solo si se avisó al barrio falta con esa condición y no sin ella.
+func test_conditional_absences_need_their_condition() -> bool:
+	var phase_set: SectorPhaseSet = load(PHASES_DIR.path_join("s1_cusco.tres")) as SectorPhaseSet
+	var entry: SectorPhaseEntry = phase_set.get_entry(WorldPhases.NOTICIA)
+	var silent: Dictionary[StringName, int] = {WorldPhases.NEWS_KEY: WorldPhases.NEWS_CURACA_ONLY}
+	var told: Dictionary[StringName, int] = {WorldPhases.NEWS_KEY: WorldPhases.NEWS_EVERYONE}
+	var ok: bool = entry.get_absent({}).is_empty() and entry.get_absent(silent).is_empty()
+	ok = ok and entry.get_absent(told).size() == 4
+	entry = SectorPhaseEntry.new()
+	entry.phase = WorldPhases.PAZ
+	entry.conditional_absences = [ConditionalAbsence.new()]
+	var broken: SectorPhaseSet = SectorPhaseSet.new()
+	broken.entries = [entry]
+	var text: String = "\n".join(broken.get_problems(WorldPhases.ORDER, _npc_ids()))
+	return ok and text.contains("ausencia sin condición")
 
 
 func test_pois_use_the_phase_range() -> bool:

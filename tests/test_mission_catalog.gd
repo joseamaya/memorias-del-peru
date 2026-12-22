@@ -14,6 +14,7 @@ func test_catalog_is_valid_and_ordered() -> bool:
 	for problem: String in problems:
 		printerr("MISIONES ", problem)
 	var ok: bool = problems.is_empty() and catalog.index_of(&"m01") == 0
+	ok = ok and catalog.index_of(&"m02") == 1
 	ok = ok and catalog.index_of(&"m03") < catalog.index_of(&"m04")
 	return ok and catalog.index_of(&"m99") == -1
 
@@ -26,6 +27,8 @@ func test_texts_and_dialogues_exist() -> bool:
 			if stage.notice_key != &"":
 				keys.append(stage.notice_key)
 			for npc: StringName in stage.dialogues:
+				if stage.dialogues[npc] == &"":
+					continue
 				if not ResourceLoader.exists("%s/%s.tres" % [DIALOGUE_DIR, stage.dialogues[npc]]):
 					printerr("MISIONES diálogo inexistente: ", stage.dialogues[npc])
 					return false

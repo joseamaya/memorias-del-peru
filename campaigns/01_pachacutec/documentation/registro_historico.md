@@ -585,3 +585,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: —
 - Notas de representación: tres hiladas de blockout; un muro real lleva más. No se muestran herramientas ni mortero.
 - Estado de verificación: **aprobado (R / N)** por el responsable del proyecto el 2026-12-22.
+
+### PCH-047 — La noticia y los fuegos de Carmenca
+- Tipo: evento / diálogo
+- Clasificación: N (el mensajero, los tres rumores y la decisión de Yauri) / R (fuegos y humo del campamento de noche)
+- Uso en el juego: misión M02; `scripts/world/camp_watch.gd`; diálogos `m02_*`.
+- Fuentes: el campamento junto a Carmenca se apoya en PCH-039 (Cieza, cap. XLV). Ninguna cita para el mensajero, los rumores ni los fuegos.
+- Discrepancias entre fuentes: la situación del campamento varía según el cronista (ver PCH-039).
+- Notas de representación: nadie da cifras ni nombres de jefes. Que saquen bultos del Coricancha es un rumor en boca de un vecino, no un hecho mostrado.
+- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.

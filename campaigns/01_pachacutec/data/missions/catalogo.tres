@@ -5,7 +5,8 @@
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/missions/m01_la_manana_del_arrabal.tres" id="3_m01"]
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/missions/m03_la_partida.tres" id="4_m03"]
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/missions/m04_carmenca.tres" id="5_m04"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/missions/m02_lo_que_trae_el_camino.tres" id="6_m02"]
 
 [resource]
 script = ExtResource("1_catalog")
-missions = Array[ExtResource("2_mission")]([ExtResource("3_m01"), ExtResource("4_m03"), ExtResource("5_m04")])
+missions = Array[ExtResource("2_mission")]([ExtResource("3_m01"), ExtResource("6_m02"), ExtResource("4_m03"), ExtResource("5_m04")])

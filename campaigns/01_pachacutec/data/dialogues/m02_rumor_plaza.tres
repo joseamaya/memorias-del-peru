@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DialogueGraph" format=3]
+
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_condition.gd" id="3_condition"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_effect.gd" id="4_effect"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_graph.gd" id="5_graph"]
+
+[sub_resource type="Resource" id="start_opcion_1"]
+script = ExtResource("2_choice")
+text_key = &"PCH_M02_RUMOR_PLAZA_P"
+next_id = &"respuesta"
+
+[sub_resource type="Resource" id="start"]
+script = ExtResource("1_node")
+id = &"start"
+speaker_key = &"PCH_NPC_VECINO"
+text_key = &"PCH_M02_RUMOR_PLAZA_1"
+choices = Array[ExtResource("2_choice")]([SubResource("start_opcion_1")])
+
+[sub_resource type="Resource" id="respuesta_efecto_1"]
+script = ExtResource("4_effect")
+key = &"m02_rumor_plaza"
+
+[sub_resource type="Resource" id="respuesta"]
+script = ExtResource("1_node")
+id = &"respuesta"
+speaker_key = &"PCH_NPC_VECINO"
+text_key = &"PCH_M02_RUMOR_PLAZA_2"
+effects = Array[ExtResource("4_effect")]([SubResource("respuesta_efecto_1")])
+
+[resource]
+script = ExtResource("5_graph")
+nodes = Array[ExtResource("1_node")]([SubResource("start"), SubResource("respuesta")])

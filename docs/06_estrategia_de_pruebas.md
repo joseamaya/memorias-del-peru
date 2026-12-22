@@ -287,6 +287,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `family_home_check.gd` | Volver a casa (F4 4.2.4): quién está dentro por hora y fase, qué dice cada día, vuelta andando a la vista del jugador, casa ajena vacía y guardado/carga |
 | `neighbours_check.gd` | Vecinos que trabajan y conversan (F4 4.2.5): nadie encima de otro y parejas juntas en 18 momentos, llegada andando, y paseo simulado de cinco minutos con frases espaciadas |
 | `wall_repair_check.gd` | La pirca caída de M01 (F4 4.2.6): hueco que se cruza, hiladas, guardado a medias, cierre del paso y de la misión, y partida anterior con el muro en pie |
+| `news_check.gd` | M02 (F4 4.2.7), una vez por decisión: llegada del mensajero, tres rumores en su sitio, carga a media misión, mirador, fuegos de noche, y quién queda en la calle antes y después de cargar |
 | `day_night_check.gd` | Ciclo día/noche: el reloj mueve sol, ambiente y niebla; cuatro franjas distinguibles y sin saltos de energía |
 | `lantern_check.gd` | Antorcha de mano: apagada de día, encendida de noche, encendido gradual en el atardecer y sin sombras |
 | `city_population_check.gd` | 26 NPC registrados, 10 nombrados a 0,9 ± 0,10 m del suelo, rutinas de mañana y noche, y 20 min simulados sin atravesar casas |

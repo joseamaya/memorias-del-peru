@@ -32,6 +32,8 @@ func _run() -> void:
 	_clear_campaign(manager)
 	state.clear()
 	campaign_state.clear()
+	# El mirador se abre con la noticia.
+	state.set_phase(WorldPhases.NOTICIA)
 
 	var world: RegionWorld = _spawn()
 	ok = ok and await _wait_ready(world)

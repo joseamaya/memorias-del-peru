@@ -56,6 +56,7 @@ func _run() -> void:
 		return
 	for flag: StringName in [&"m01_agua", &"m01_lana", &"m01_maiz", &"m01_pirca"]:
 		state.set_flag(flag, 1)
+	MissionSkip.finish_news()
 	await create_timer(0.2).timeout
 	state.set_flag(&"m01_queda", 1)
 	await create_timer(0.2).timeout

@@ -13,6 +13,12 @@ const OBRA: StringName = &"obra"
 const ORDER: Array[StringName] = [PAZ, NOTICIA, GUERRA, POSGUERRA, OBRA]
 ## Clave con la que un horario pide una fase: `conditions = { fase: 1 }`.
 const CONDITION_KEY: StringName = &"fase"
+## Clave con la que los datos preguntan a quién se contó la noticia (M02), y la
+## bandera que lo guarda. 0 = sin decidir o partida anterior a M02.
+const NEWS_KEY: StringName = &"aviso"
+const NEWS_FLAG: StringName = &"m02_aviso"
+const NEWS_EVERYONE: int = 1
+const NEWS_CURACA_ONLY: int = 2
 
 
 ## Índice de la fase, o -1 si el nombre no está en la lista.

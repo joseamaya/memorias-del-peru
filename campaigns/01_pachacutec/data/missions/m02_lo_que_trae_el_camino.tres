@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="MissionDefinition" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_definition.gd" id="1_mission"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_stage.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="etapa_mensajero"]
+script = ExtResource("2_stage")
+id = &"mensajero"
+title_key = &"PCH_M02_E1_TITULO"
+body_key = &"PCH_M02_E1_CUERPO"
+required_flags = Array[StringName]([&"m02_noticia"])
+phase = &"noticia"
+dialogues = Dictionary[StringName, StringName]({
+&"npc_mensajero": &"m02_mensajero",
+&"npc_curaca": &"m02_curaca_llegada"
+})
+notice_key = &"PCH_M02_LLEGADA_AVISO"
+
+[sub_resource type="Resource" id="etapa_rumores"]
+script = ExtResource("2_stage")
+id = &"rumores"
+title_key = &"PCH_M02_E2_TITULO"
+body_key = &"PCH_M02_E2_CUERPO"
+required_flags = Array[StringName]([&"m02_rumor_mercado", &"m02_rumor_plaza", &"m02_rumor_coricancha", &"m02_mirador"])
+dialogues = Dictionary[StringName, StringName]({
+&"npc_curaca": &"m02_curaca_dudas",
+&"npc_vecino_16": &"m02_rumor_mercado",
+&"npc_vecino_02": &"m02_rumor_plaza",
+&"npc_vecino_11": &"m02_rumor_coricancha"
+})
+
+[sub_resource type="Resource" id="etapa_aviso"]
+script = ExtResource("2_stage")
+id = &"aviso"
+title_key = &"PCH_M02_E3_TITULO"
+body_key = &"PCH_M02_E3_CUERPO"
+required_flags = Array[StringName]([&"m02_aviso"])
+dialogues = Dictionary[StringName, StringName]({
+&"npc_curaca": &"m02_curaca_aviso"
+})
+notice_key = &"PCH_M02_AVISO_AVISO"
+
+[resource]
+script = ExtResource("1_mission")
+id = &"m02"
+title_key = &"PCH_M02_E1_TITULO"
+stages = Array[ExtResource("2_stage")]([SubResource("etapa_mensajero"), SubResource("etapa_rumores"), SubResource("etapa_aviso")])
