@@ -297,7 +297,8 @@ def folds(angles, seed, amount):
 	)
 
 
-def torso_weights(point):
+def torso_weights(point, short=False):
+	"""Pesos del paño. La falda corta (`short`) va pegada al muslo."""
 	z = point[2]
 	keys = (("pelvis", 0.98), ("spine_01", 1.08), ("spine_02", 1.18), ("spine_03", 1.32))
 	if z >= keys[-1][1]:
@@ -306,10 +307,11 @@ def torso_weights(point):
 		if z >= a:
 			t = (z - a) / (b - a)
 			return {low: 1.0 - t, high: t}
-	drop = min(1.0, (0.98 - z) / 0.42)
+	drop = min(1.0, (0.98 - z) / (0.16 if short else 0.42))
 	knee = min(1.0, max(0.0, (0.52 - z) / 0.35))
-	side = min(1.0, max(-1.0, point[0] / 0.16))
-	leg = 0.62 * drop
+	side = min(1.0, max(-1.0, point[0] / (0.09 if short else 0.16)))
+	leg = (0.97 if short else 0.62) * drop
+	knee = 0.0 if short else knee
 	left, right = 0.5 + 0.5 * side, 0.5 - 0.5 * side
 	return {
 		"pelvis": 1.0 - leg,
@@ -350,7 +352,7 @@ def build_dress(part, drape, caped, spec, seed, collar):
 	sheet = np.array(rows)
 	for _ in range(0 if female else 3):
 		sheet[1:-1] = (sheet[:-2] + 2.0 * sheet[1:-1] + sheet[2:]) / 4.0
-	part.grid(list(sheet), "dress", torso_weights)
+	part.grid(list(sheet), "dress", lambda p: torso_weights(p, not female))
 
 
 def build_sleeves(part, joints):
@@ -737,7 +739,8 @@ def build(name, out_dir, preview):
 	build_sandals(cloth, body, weights, names)
 
 	# Cuerpo visible: cabeza, brazos y pies. Lo tapado no se dibuja.
-	ankle = spec["hem"] + 0.16
+	# Con falda corta, el muslo entero: al arrodillarse se ve por debajo.
+	ankle = spec["hem"] + (0.16 if female else 0.24)
 	shown = (head_share > 0.02) | (weights[:, names["neck_01"]] > 0.05) | (body[:, 2] < ankle)
 	fore = sum(weights[:, i] for n, i in names.items() if n.startswith(ARM[1:]))
 	shown |= fore > 0.02
