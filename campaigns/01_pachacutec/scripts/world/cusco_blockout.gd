@@ -23,6 +23,15 @@ const ARRABAL_HOUSES: Array[Vector2] = [
 	Vector2(-72.0, -44.0),
 	Vector2(-118.0, -16.0),
 ]
+## Pirca de borde del arrabal: grosor y altura sobre el terreno.
+const ARRABAL_PIRCA_SIZE: Vector2 = Vector2(0.6, 1.2)
+const ARRABAL_PIRCA_WEST_X: float = -164.0
+const ARRABAL_PIRCA_NORTH_Z: float = -142.0
+## Abertura del oeste: el camino principal (R1) cruza la pirca en z = −88,4
+## camino de Carmenca. Sin ella, la salida al mirador y la vuelta de la batalla
+## pasaban por encima del muro.
+const ARRABAL_GATE: Vector2 = Vector2(-164.0, -88.4)
+const ARRABAL_GATE_WIDTH: float = 8.0
 const HOUSE_X: Array[float] = [-135.0, -105.0, -75.0, -45.0, 45.0, 75.0, 105.0, 135.0]
 const HOUSE_Z: Array[float] = [-105.0, -75.0, -45.0, 45.0, 75.0, 105.0]
 
@@ -75,6 +84,11 @@ func get_arrabal_house_count() -> int:
 	return _arrabal_count
 
 
+## Centro de la abertura oeste de la pirca del arrabal, en coordenadas locales.
+func get_arrabal_gate() -> Vector2:
+	return ARRABAL_GATE
+
+
 func get_house_positions() -> PackedVector3Array:
 	return _house_positions
 
@@ -93,6 +107,33 @@ func get_mesh_count() -> int:
 
 func get_collision_count() -> int:
 	return find_children("*", "StaticBody3D", true, false).size()
+
+
+## Pirca de borde al norte y al oeste. Sigue el terreno por tramos: como caja
+## recta quedaba enterrada en un extremo y a casi 3 m (oeste) y 4,6 m (norte)
+## en el otro.
+func _build_arrabal_pirca() -> void:
+	var west_start: float = ARRABAL_CENTER.y - 42.0
+	var gate: float = ARRABAL_GATE.y - west_start
+	var half: float = ARRABAL_GATE_WIDTH * 0.5
+	var gaps: Array[Vector2] = [Vector2(gate - half, gate + half)]
+	TerrainWall.build(
+		self,
+		Vector2(ARRABAL_PIRCA_WEST_X, west_start),
+		Vector2(ARRABAL_PIRCA_WEST_X, ARRABAL_CENTER.y + 42.0),
+		ARRABAL_PIRCA_SIZE,
+		STONE,
+		_ground,
+		gaps
+	)
+	TerrainWall.build(
+		self,
+		Vector2(ARRABAL_CENTER.x - 48.0, ARRABAL_PIRCA_NORTH_Z),
+		Vector2(ARRABAL_CENTER.x + 48.0, ARRABAL_PIRCA_NORTH_Z),
+		ARRABAL_PIRCA_SIZE,
+		STONE,
+		_ground
+	)
 
 
 func _build_plaza() -> void:
@@ -154,25 +195,7 @@ func _build_arrabal() -> void:
 	for point: Vector2 in ARRABAL_HOUSES:
 		_house(point.x, point.y, HOUSE_SIZE)
 		_arrabal_count += 1
-	var edge: float = ARRABAL_CENTER.y - 36.0
-	BlockoutKit.add_box(
-		self,
-		Vector3(96.0, 1.2, 0.6),
-		Vector3(ARRABAL_CENTER.x, _ground(ARRABAL_CENTER.x, edge) + 0.6, edge),
-		STONE,
-		true,
-		Basis.IDENTITY,
-		"Pirca"
-	)
-	BlockoutKit.add_box(
-		self,
-		Vector3(0.6, 1.2, 84.0),
-		Vector3(-164.0, _ground(-164.0, ARRABAL_CENTER.y) + 0.6, ARRABAL_CENTER.y),
-		STONE,
-		true,
-		Basis.IDENTITY,
-		"Pirca"
-	)
+	_build_arrabal_pirca()
 	_add_label(
 		"POI-23 · Arrabal de Chocos-chacona",
 		Vector3(
