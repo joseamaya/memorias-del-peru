@@ -115,8 +115,7 @@ func _restore() -> void:
 			journal.complete_quest(stage.journal_id())
 	if _stage >= 2:
 		_switch_curaca(true)
-	if _stage >= 3:
-		_apply_war_phase()
+	_apply_phase()
 
 
 ## La población terminó de construirse: se colocan los puntos y se reaplica la
@@ -140,15 +139,14 @@ func _enter_stage(index: int, live: bool) -> void:
 	var journal: Journal = _world.get_journal()
 	if journal != null:
 		journal.add_quest(stage.journal_id(), stage.title_key, stage.body_key)
+	_apply_phase()
 	if index == 2:
 		_switch_curaca(true)
 		if live:
 			_start_departure()
 			_show_subtitle(&"PCH_M01_PARTIDA_AVISO")
-	if index == 3:
-		_apply_war_phase()
-		if live:
-			_show_subtitle(&"PCH_M01_GUERRA_AVISO")
+	if index == 3 and live:
+		_show_subtitle(&"PCH_M01_GUERRA_AVISO")
 
 
 func _on_flag_changed(key: StringName, value: int) -> void:
@@ -167,10 +165,13 @@ func _on_flag_changed(key: StringName, value: int) -> void:
 		_enter_stage(_stage + 1, true)
 
 
-func _apply_war_phase() -> void:
-	var world_state: WorldStateService = WorldStateService.instance()
-	if world_state != null:
-		world_state.set_phase(&"guerra")
+## La partida abre la fase de la noticia y Carmenca, la de la guerra. Cuando
+## exista M02 (4.2.7), la noticia pasará a la llegada del mensajero.
+func _apply_phase() -> void:
+	if _stage >= 3:
+		WorldPhases.advance_to(WorldPhases.GUERRA)
+	elif _stage == 2:
+		WorldPhases.advance_to(WorldPhases.NOTICIA)
 
 
 func _switch_curaca(partida: bool) -> void:

@@ -233,6 +233,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/side_manta_load_check.gd 2>&1 | tee /tmp/manta_load.log
           python3 tools/check_output.py /tmp/manta_load.log
 
+      - name: Fases del mundo
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/world_phases_check.gd 2>&1 | tee /tmp/phases.log
+          python3 tools/check_output.py /tmp/phases.log
+
       - name: Mirador de Carmenca
         run: |
           set -o pipefail

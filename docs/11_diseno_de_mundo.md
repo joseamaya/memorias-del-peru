@@ -322,9 +322,10 @@ Objetivos del rediseño del 2026-11-20. **El 2026-12-21 el responsable fijó 12 
 jugador, el guardado manual desde la pausa en tres ranuras (rechazado con aviso
 en combate, con un diálogo abierto o durante el aviso de descanso), «Continuar»
 (la partida más reciente) y «Cargar partida» en la portada, con lugar, día y
-hora por ranura y en el aviso de carga. Siguen previstos el autoguardado al
-cambiar de fase y al cruzar un sector seguro, y el aviso de partida
-incompatible por versión.
+hora por ranura y en el aviso de carga. Desde el 2026-12-22 también
+se autoguarda al avanzar de fase, en cuanto termina el diálogo o el combate.
+Siguen previstos el autoguardado al cruzar un sector seguro y el aviso de
+partida incompatible por versión.
 
 ## 11. Interfaz
 

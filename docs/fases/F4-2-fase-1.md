@@ -21,7 +21,7 @@ La fase 1 existe hoy en versión de slice. Lo que hay y lo que falta, leído del
 
 **Dos defectos encontrados al preparar este detalle:**
 
-1. **POI-21 (casa de un ayllu) y POI-22 (depósito) no se pueden descubrir.** Su ficha los abre desde la fase 1 del mundo, y `DiscoveryService.world_stage` se queda siempre en 0: solo lo cambia una prueba. Se arregla con los estados del mundo (4.2.2).
+1. **POI-21 (casa de un ayllu) y POI-22 (depósito) no se pueden descubrir.** Su ficha los abre desde la fase 1 del mundo, y `DiscoveryService.world_stage` se queda siempre en 0: solo lo cambia una prueba. Se arregla con los estados del mundo (4.2.2). *(Precisión del 2026-12-22: eso basta para POI-22. POI-21 se descubre por misión, no por cercanía, y además necesita `s01_pirca`, en 4.2.9.)*
 2. **La nota de 4.1.5 decía que los vecinos no usan el navmesh, y es falso.** `NpcDirector` pide cada ruta a `NavigationServer3D`. Con las casas recortadas, los 110 trayectos posibles entre las once anclas del Cusco llegan a su destino y ninguno cruza una casa (sonda del 2026-12-22, sin versionar). Rodear casas **no** es trabajo de este bloque; queda corregido en la [bitácora](../bitacora.md).
 
 ## 2. Decisiones del responsable
@@ -131,7 +131,7 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | # | Tarea | Qué cambia | Criterio de aceptación | Cómo se prueba |
 |---|---|---|---|---|
 | 4.2.1 | Población por datos | Los 24 vecinos y las once anclas pasan de `city_population.gd` a recursos | Mismo comportamiento que hoy; añadir un vecino no toca código | `city_population_check` sin cambiar sus cifras; prueba de catálogo; carga en el build exportado |
-| 4.2.2 | Estados del mundo | Lista cerrada de cinco estados; cada sector declara por datos qué NPC, rutinas y props activa; el estado llega a `NpcDirector` y a `DiscoveryService`; autoguardado al cambiar | Cambiar de estado se ve sin recargar el sector; un nombre mal escrito falla en una prueba; POI-21 y POI-22 se descubren | Prueba de estados; ciclo guardar/cargar en cada uno; `poi_discovery_check` jugando, sin forzar el valor |
+| 4.2.2 | Estados del mundo | Lista cerrada de cinco estados; cada sector declara por datos qué NPC, rutinas y props activa; el estado llega a `NpcDirector` y a `DiscoveryService`; autoguardado al cambiar | Cambiar de estado se ve sin recargar el sector; un nombre mal escrito falla en una prueba; POI-22 se descubre al pasar y POI-21 queda abierto para su misión (4.2.9) | Prueba de estados; ciclo guardar/cargar en cada uno; `poi_discovery_check` jugando, sin forzar el valor |
 | 4.2.3 | Misiones por datos | `MissionController` lleva varias misiones en orden; puntos de encargo y cambios de diálogo salen a recursos; `m01` se separa en M01, M03 y Carmenca | La slice se juega igual que hoy de principio a fin | `mission_check`, `mission_stage2_check` y `carmenca_flow_check`; **migración de una partida de 4.1 guardada en cada etapa** |
 | 4.2.4 | La casa del protagonista | Madre y hermana con rutina y diálogo; nombre en el diario; ficha PCH-043 | Al volver a casa hay alguien, y dice algo distinto según el día y el estado | Rutina y diálogo por estado; ciclo guardar/cargar |
 | 4.2.5 | Vecinos que trabajan y conversan | La actividad de cada franja se ve (postura o gesto de blockout); parejas que conversan; frases breves con límite de frecuencia | En un paseo de cinco minutos se ve trabajar y conversar; ninguna frase se repite seguida | Prueba de actividades y de frecuencia; `npc_lod_check` en presupuesto |
@@ -143,7 +143,7 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | 4.2.11 | Memoria y clasificación | Entradas del diario de la fase; fichas históricas que falten | 100 % del contenido nuevo con ID, texto y clasificación | Prueba de catálogo; enlaces |
 | 4.2.12 | Cierre de la fase | Medición, pasada humana **cronometrada** y protocolo | Criterio de paso de §8 | `measure_cusco` en Bajo y Medio; tu partida |
 
-**Estado (2026-12-22):** 4.2.1 implementada y probada; el resto, pendiente.
+**Estado (2026-12-22):** 4.2.1 y 4.2.2 implementadas y probadas; el resto, pendiente. En 4.2.2 la noticia se abre con la partida (etapa 2 de `m01`), porque M02 aún no existe; 4.2.7 la adelanta a la llegada del mensajero.
 
 **Orden:** 4.2.1 → 4.2.2 → 4.2.3 y después el contenido. 4.2.4 espera tu nombre (E6) y puede moverse sin frenar a las demás, salvo a 4.2.8, que necesita a la hermana. 4.2.5 se puede intercalar.
 
