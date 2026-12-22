@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — F4 4.1.2: el corral de la llacta sigue el terreno
+
+**Decisión:** las tres paredes del corral de S3 dejan de ser cajas rectas y pasan a `TerrainWall`, el muro que se hizo para la pirca del arrabal. El lado este sigue abierto: es la entrada.
+
+**Por qué:** era deuda del acta de F3. Cada caja se apoyaba en el punto más bajo de su huella, así que en la ladera un extremo quedaba enterrado (hasta 3,8 m) y solo asomaba un trozo de pared.
+
+**Evidencia:** `llacta_blockout_check` mide la coronación de las tres paredes sobre el terreno real: 1,19–1,21 m en las dos largas y 1,07–1,33 m en la que baja la pendiente de lado; con el código anterior la comprobación falla. Auditoría de flotantes: 344 mallas, 0 flotantes. Capturas antes y después en `build/evidencia/corral_llacta_*.png` (sin versionar).
+
+**Consecuencias:** mismas mallas (69) y mismas colisiones (20) en el sector. No cambia la planta de la llacta ni su contenido.
+
 ## 2026-12-21 — F4 4.1.1: raíz de guardado propia por prueba
 
 **Decisión:** cada recorrido que guarda recibe su carpeta (`user://test-saves/<nombre>`) con `SaveSandbox.use`, y la carpeta se vacía al empezar. El ejecutor de unidad hace lo mismo.
