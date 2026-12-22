@@ -125,6 +125,8 @@ func _add_site(work: Dictionary, blockout: CuscoBlockout, region: CampaignRegion
 	var drop: float = heights.y - heights.x
 	var open: Node3D = _build_open(root, drop)
 	var built: Node3D = _build_cover(root, drop)
+	BlockoutBatch.merge(open)
+	BlockoutBatch.merge(built)
 	built.visible = false
 	var spot: ChangeInteractable = ChangeInteractable.new()
 	spot.name = "Interact"

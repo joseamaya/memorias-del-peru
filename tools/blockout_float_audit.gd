@@ -135,7 +135,11 @@ func _audit_node(
 		meshes.append(node)
 	for item: Node in meshes:
 		var instance: MeshInstance3D = item as MeshInstance3D
-		if instance != null and instance.mesh != null:
+		# Un lote repite piezas que ya se revisan una a una, y su caja envolvente
+		# daría apoyo falso a las demás.
+		if instance == null or str(instance.get_meta(&"blockout_kind", "")) == BlockoutBatch.KIND:
+			continue
+		if instance.mesh != null:
 			instances.append(instance)
 
 	for instance: MeshInstance3D in instances:
