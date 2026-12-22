@@ -275,6 +275,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/store_account_check.gd 2>&1 | tee /tmp/store_account.log
           python3 tools/check_output.py /tmp/store_account.log
 
+      - name: Encargos diarios
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/daily_errands_check.gd 2>&1 | tee /tmp/errands.log
+          python3 tools/check_output.py /tmp/errands.log
+
       - name: Migración de partidas
         run: |
           set -o pipefail

@@ -143,7 +143,7 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | 4.2.11 | Memoria y clasificación | Entradas del diario de la fase; fichas históricas que falten | 100 % del contenido nuevo con ID, texto y clasificación | Prueba de catálogo; enlaces |
 | 4.2.12 | Cierre de la fase | Medición, pasada humana **cronometrada** y protocolo | Criterio de paso de §8 | `measure_cusco` en Bajo y Medio; tu partida |
 
-**Estado (2026-12-22):** 4.2.1 a 4.2.9 implementadas y probadas; el resto, pendiente. La noticia se abre con la llegada del mensajero.
+**Estado (2026-12-22):** 4.2.1 a 4.2.10 implementadas y probadas; el resto, pendiente. La noticia se abre con la llegada del mensajero.
 
 **Orden:** 4.2.1 → 4.2.2 → 4.2.3 y después el contenido. 4.2.8 necesita a la hermana de 4.2.4. 4.2.5 se puede intercalar.
 
@@ -155,7 +155,7 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | Misión y etapa | Banderas | Una por misión, con el patrón de `m01_etapa` |
 | Decisiones | Banderas | `m02_aviso`, `m03_hermana`, `s01_pirca`, `s01_deposito` |
 | Pircas reparadas | Cambios físicos de `WorldState` | Uno por muro |
-| Encargos del día | Bandera con el número de día | Uno por encargo |
+| Encargos del día | Bandera con el número de día, bandera de carga y cambio de `WorldState` con el total | `encargo_*` |
 
 **Partidas antiguas.** Separar `m01` cambia lo que significa `m01_etapa`. 4.2.3 sube la versión del guardado y convierte: etapa 1 → M01; etapa 2 → M03; etapa 3 → Carmenca. Quien cargue en las dos últimas no juega M02: se da por hecha, sin decisión tomada, y los textos posteriores tienen que admitir ese caso.
 

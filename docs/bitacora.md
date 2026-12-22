@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.10: los encargos del barrio
+
+**Qué se hace:** seis encargos que se repiten una vez al día. Se coge algo en un sitio y se deja en otro.
+
+**Sin conversación, a propósito:** los vecinos que los pedían ya cambian de charla con las misiones, el agua y el almacén. Un encargo pedido hablando habría competido con ellas. Lo cuenta una nota del diario y se ve en el mundo.
+
+**Agua, lana y maíz comparten sitio con M01:** los puntos de la misión se quedan como están y los diarios se colocan al terminarla, un poco más anchos para que el jugador los enfoque antes.
+
+**Para no bloquear a nadie:** la carga se puede devolver y dormir no la quita. El día que cuenta es el de la entrega.
+
+**Medido:** suman 6 draw calls como máximo junto a la pila y 3 ante la casa. No se dibujan a más de 60 m.
+
 ## 2026-12-22 — F4 4.2.9 (segunda parte): la cuenta del almacén
 
 **Decisión del responsable:** antes de la guerra no hay depósitos del Inca, sino un almacén del ayllu. Se cambia el nombre del POI-22 y los textos del encargo del maíz. La alternativa era recortar la secundaria. Los identificadores `s01_deposito` y `depositos` se conservan: cambiarlos no aporta nada al jugador.

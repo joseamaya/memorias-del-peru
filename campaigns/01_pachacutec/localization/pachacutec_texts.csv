@@ -292,3 +292,32 @@ PCH_S01_ALMACEN_PRINCIPAL_PLANTARSE,Quédate con el maíz. Ya veremos quién que
 PCH_S01_ALMACEN_AGRICULTOR_VACIO,Fui al almacén y sonaba a hueco. Se lo llevó todo. Lo que tenemos es lo que haya en las casas.
 PCH_S01_ALMACEN_AGRICULTOR_MITAD,"Queda la mitad. Si comemos poco, llega. Chanan ya ha dicho a quién le toca primero."
 PCH_S01_ALMACEN_AGRICULTOR_LLENO,El maíz está donde lo dejamos. Me han dicho que fue por ti. Hoy se come en el barrio.
+PCH_ENCARGO_DEVOLVER,Dejarlo donde estaba
+PCH_ENCARGO_CUENTA,Van %d.
+PCH_ENCARGO_COMIDA,Hay comida en el fuego.
+PCH_MEM_ENCARGOS_TITULO,Lo que hace falta cada día
+PCH_MEM_ENCARGOS_CUERPO,"Agua de la pila del arrabal para la molendera. Lana del taller para la tejedora. Maíz del mercado para el almacén. Leña y grano para casa. Piedra para la pirca del norte. Nadie lo exige, y todos se acuerdan de quién ayuda."
+PCH_ENCARGO_AGUA_COGER,Llenar el cántaro
+PCH_ENCARGO_AGUA_DEJAR,Dejar el agua
+PCH_ENCARGO_AGUA_LLEVA,Llevas agua para la molendera. Ella muele en el mercado.
+PCH_ENCARGO_AGUA_GRACIAS,La molendera ya tiene agua para hoy.
+PCH_ENCARGO_LANA_COGER,Cargar la lana
+PCH_ENCARGO_LANA_DEJAR,Dejar la lana
+PCH_ENCARGO_LANA_LLEVA,Llevas lana para la tejedora. Vive entre los ayllus del este.
+PCH_ENCARGO_LANA_GRACIAS,La tejedora tendrá con qué trabajar esta noche.
+PCH_ENCARGO_MAIZ_COGER,Cargar el maíz
+PCH_ENCARGO_MAIZ_DEJAR,Dejar el maíz
+PCH_ENCARGO_MAIZ_LLEVA,Llevas maíz para el almacén del ayllu.
+PCH_ENCARGO_MAIZ_GRACIAS,Un costal más en el almacén.
+PCH_ENCARGO_LENA_COGER,Cargar la leña
+PCH_ENCARGO_LENA_DEJAR,Dejar la leña
+PCH_ENCARGO_LENA_LLEVA,Llevas leña para tu casa.
+PCH_ENCARGO_LENA_GRACIAS,Hay leña para el fuego de hoy.
+PCH_ENCARGO_PIEDRA_COGER,Cargar una piedra
+PCH_ENCARGO_PIEDRA_DEJAR,Dejar la piedra
+PCH_ENCARGO_PIEDRA_LLEVA,"Llevas piedra para la pirca del norte, detrás de tu casa."
+PCH_ENCARGO_PIEDRA_GRACIAS,Una piedra más al pie de la pirca. Siempre hacen falta.
+PCH_ENCARGO_GRANO_COGER,Coger el grano
+PCH_ENCARGO_GRANO_DEJAR,Dejar el grano
+PCH_ENCARGO_GRANO_LLEVA,Llevas grano para tu madre.
+PCH_ENCARGO_GRANO_GRACIAS,Tu madre tiene grano para moler.

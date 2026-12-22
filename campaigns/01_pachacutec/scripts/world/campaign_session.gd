@@ -28,6 +28,7 @@ var _notes: DiscoveryNotes = null
 var _defense: DefenseWorks = null
 var _battle: CarmencaBattle = null
 var _walls: WallRepairs = null
+var _errands: DailyErrands = null
 var _camp: CampWatch = null
 var _phases: PhaseController = null
 var _pending_npcs: Dictionary = {}
@@ -57,6 +58,9 @@ func begin() -> void:
 	_build_camp_watch()
 	_build_side_activities()
 	_build_family_home()
+	_errands = DailyErrands.new()
+	add_child(_errands)
+	_errands.setup(_world)
 	_build_discovery_notes()
 	_build_defense_works()
 	_build_battle()
@@ -177,6 +181,10 @@ func get_defense_works() -> DefenseWorks:
 
 func get_wall_repairs() -> WallRepairs:
 	return _walls
+
+
+func get_errands() -> DailyErrands:
+	return _errands
 
 
 func get_camp_watch() -> CampWatch:

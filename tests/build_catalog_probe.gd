@@ -27,6 +27,8 @@ const NPC_COUNT: int = 28
 const MISSION_COUNT: int = 4
 const BARK_SET_COUNT: int = 11
 const WALL_COUNT: int = 3
+const ERRANDS_PATH: String = "res://campaigns/01_pachacutec/data/encargos/s1_cusco.tres"
+const ERRAND_COUNT: int = 6
 
 
 func _initialize() -> void:
@@ -64,6 +66,10 @@ func _run() -> void:
 	var wall_count: int = walls.walls.size() if walls != null else 0
 	ok = ok and wall_count == WALL_COUNT
 	summary += " pircas=%d/%d" % [wall_count, WALL_COUNT]
+	var errands: DailyErrandSet = load(ERRANDS_PATH) as DailyErrandSet
+	var errand_count: int = errands.errands.size() if errands != null else 0
+	ok = ok and errand_count == ERRAND_COUNT
+	summary += " encargos=%d/%d" % [errand_count, ERRAND_COUNT]
 	if ok:
 		print("BUILD_CATALOG_OK ", summary)
 	else:
