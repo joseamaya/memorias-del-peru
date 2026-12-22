@@ -1,8 +1,8 @@
 # Guía visual — campaña 01
 
-**Estado:** propuesta en revisión, con el arrabal como piloto · **Dirección elegida por el responsable (2026-12-22):** realismo sencillo.
+**Estado:** aspecto del arrabal aprobado por el responsable sobre imagen (2026-12-22) · **Dirección elegida por el responsable (2026-12-22):** realismo sencillo.
 
-Piedra, barro, paja y tierra con textura de verdad, formas simples y mucha luz. El responsable aprueba sobre imagen; nada de esto se extiende a otros sitios hasta entonces.
+Piedra, barro, paja y tierra con textura de verdad, formas simples y mucha luz. Cada sitio nuevo se aprueba sobre imagen, como el arrabal.
 
 ## Materiales
 

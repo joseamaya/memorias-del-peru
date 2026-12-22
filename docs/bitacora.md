@@ -20,7 +20,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Límite:** quedan 5 draw calls de margen en `guerra`. Extender esto a todo el Cusco pide agrupar más.
 
-**Pendiente:** el veredicto del responsable sobre las [imágenes](../campaigns/01_pachacutec/documentation/guia_visual.md).
+**Veredicto:** aprobado por el responsable sobre las [imágenes](../campaigns/01_pachacutec/documentation/guia_visual.md) («me convence»). Siguen los personajes.
 
 ## 2026-12-22 — F4 4.2.12: el dibujo del Cusco y la partida cronometrada
 
