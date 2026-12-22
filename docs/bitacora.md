@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — F4 4.1.4: Bajo deja de pintar más píxeles que Medio
+
+**Decisión:** la escala de renderizado 3D de Bajo baja de 0,75 a **0,60**. Medio sigue en 0,68.
+
+**Por qué:** deuda del acta de F3. Bajo medía menos FPS que Medio porque renderizaba a más resolución, aunque apagara la oclusión ambiental.
+
+**Evidencia** (UHD 770, 1080p, tres pasadas, carga 1,0–1,5): Cusco, Medio 68,1 FPS y Bajo 62,3 → **83,3**; batalla, Medio 74,1 y Bajo **87,2**. Tabla completa en [docs/08](08_entorno_y_rendimiento.md).
+
+**Alternativas consideradas:** (a) 0,50: 105 FPS en el Cusco, pero renderiza a 960 × 540 y Bajo solo necesita 30 FPS. (b) Intercambiar las escalas (Bajo 0,68, Medio 0,75): dejaría Medio por debajo de 60 FPS, que es su umbral. (c) Subir Medio: mismo problema.
+
+**Consecuencias:** `test_graphics_profiles_load` exige que la escala no baje al subir de perfil. La nitidez de Bajo a 0,60 no se ha valorado a ojo: es una decisión de aspecto y queda para el responsable.
+
 ## 2026-12-21 — F4 4.1.3: el catálogo del build se comprueba en CI
 
 **Decisión:** el trabajo de exportación de la CI carga los 11 diálogos y los 31 POI del paquete exportado con `tests/build_catalog_probe.gd`, para Linux y para Windows. Era deuda del acta de F3: hasta ahora se comprobaba a mano en la pasada humana.

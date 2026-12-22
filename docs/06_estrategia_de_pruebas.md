@@ -253,7 +253,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 
 | Archivo | Qué cubre |
 |---|---|
-| `test_graphics_profiles_load` | Los cuatro perfiles cargan |
+| `test_graphics_profiles_load` | Los cuatro perfiles cargan; la escala de renderizado no baja al subir de perfil y la de Bajo es menor que la de Medio |
 | `test_graphics_default_profile` | Perfil por defecto y selección por argumento |
 | `test_graphics_settings_apply` | Aplicación de escala, upscaler, MSAA y antialiasing |
 | `test_audio_manager_buses` | Buses y limitador |
