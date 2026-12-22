@@ -330,6 +330,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_world_phases` | Fases del mundo (F4 4.2.2): lista cerrada de cinco y sin marcha atrás; cada sector con estados los declara todos; horarios y POI solo piden fases existentes; nombres mal escritos detectados; ningún objeto de fase dentro de una casa |
 | `test_mission_catalog` | Misiones por datos (F4 4.2.3): catálogo ordenado, con textos, diálogos, fases, NPC y escenas que existen; referencias rotas detectadas; conversión de las banderas de la versión 1 y tolerancia a datos dañados |
 | `test_family_home` | La casa de Yauri (F4 4.2.4): alguien en casa a cualquier hora de cualquier fase, contando lo que tarda en volver; conversación distinta por día y fase, con grafos y textos que existen |
+| `test_npc_look` | Vecinos con modelo: datos, una sola pieza por persona, clip para cada gesto y figura de blockout para el resto |
 | `test_npc_posts` | Quién conversa con quién (F4 4.2.5): parejas por ancla, sin ausentes ni gente en casa, y puestos contiguos |
 | `test_npc_barks` | Frases sueltas (F4 4.2.5): ninguna se repite seguida ni antes de decir las demás; cada fase jugable tiene las suyas, traducidas |
 | `carmenca_check.gd` | Batalla: radio de activación del campamento por fuera y por dentro, porra inicial y aviso de teclas, tres oleadas con obras que restan enemigos, aliados, derrota con reaparición junto a los aliados, aparición reflejada con el jugador dentro del campamento, estandarte que fija `m01_victoria` y cierra la misión, y la victoria devuelve la salud completa (sin viñeta de herido al seguir explorando) |
@@ -392,6 +393,7 @@ Se exige cuando una tarea cambia escenarios, personajes, iluminación, materiale
 | `tests/scenes/capture_region.tscn` | Región completa desde el mirador |
 | `tests/scenes/capture_routes.tscn` | Rutas y red de caminos |
 | `tests/scenes/capture_cusco_blockout.tscn` | S1 Cusco preimperial |
+| `tests/scenes/capture_vecinos.tscn` | Vecinos con modelo: retrato, cuerpo entero, espalda y cinco gestos en el arrabal |
 | `tests/scenes/capture_arrabal.tscn` | Arrabal a la altura de los ojos: cinco sitios y tres horas, para comparar antes y después |
 | `tests/scenes/capture_llacta_blockout.tscn` | S3 Llacta del valle |
 | `tests/scenes/capture_west.tscn` | Quebrada, paso y frontera |

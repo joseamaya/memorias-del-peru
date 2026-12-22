@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.7: piloto de tres vecinos
+
+**Decisión del responsable:** personas con cara, partiendo de los cuerpos de Quaternius retirados el 2026-11-18, corregidas. Se le ofrecieron también los maniquíes vestidos y buscar otra base.
+
+**Por qué no se restauró lo antiguo:** la cara base es agradable; la endurecían las cejas y las texturas pintadas encima. La ropa copiaba la musculatura y cada persona eran cinco piezas. Se escribió un generador nuevo, `pch_vecinos.py`, en lugar de recuperar los tres anteriores (4.500 líneas).
+
+**Qué se hizo:** ropa que cuelga sobre la postura de espera, cuerpos más estrechos, una malla y un material por persona. `NpcLook` (Core) enlaza modelo, atlas y talla desde los datos del vecino; sin él, el actor sigue usando la figura de colores. `NpcClips` comparte las animaciones y quita la guardia de combate de las esperas.
+
+**Desvío:** se había previsto una figura sencilla para lejos. No hace falta: con una pieza por persona costaría lo mismo. De lejos se congela el gesto y se quita la sombra.
+
+**Pendiente:** el veredicto del responsable y ganar margen de rendimiento antes de vestir a los otros 25.
+
 ## 2026-12-22 — F4 4.7: piloto de arte en el arrabal
 
 **Por qué ahora:** el responsable intentó jugar la fase 1 en maqueta y le resultó horrible. Así no se puede juzgar si el juego engancha. El arte pasa delante; la partida cronometrada y las misiones nuevas esperan.

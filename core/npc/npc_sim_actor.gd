@@ -3,8 +3,8 @@ extends Node3D
 ## Representación viva de un NPC dentro de un sector.
 ##
 ## El actor solo existe mientras el director lo considera activo. El LOD decide
-## si se mueve y si reproduce animación. Los gestos son de blockout
-## ([NpcGestures]) hasta que haya personajes.
+## si se mueve y si reproduce animación. Con aspecto propio ([NpcLook]) usa su
+## modelo; sin él, la figura de blockout ([NpcGestures]).
 
 enum Lod {
 	DORMANT,
@@ -18,9 +18,10 @@ var mover: NpcMover = null
 
 var _lod: int = Lod.DORMANT
 var _activity: StringName = NpcGestures.IDLE
-var _look: Vector3 = Vector3.ZERO
+var _look_at: Vector3 = Vector3.ZERO
 var _walking: bool = false
-var _body: MeshInstance3D = null
+var _body: Node3D = null
+var _figure: NpcFigure = null
 var _animation: AnimationPlayer = null
 
 
@@ -69,7 +70,7 @@ func advance(delta: float) -> void:
 	var before: Vector3 = position
 	mover.advance(self, delta)
 	var walking: bool = Vector2(position.x - before.x, position.z - before.z).length() > 0.001
-	_face(position + (position - before) if walking else _look)
+	_face(position + (position - before) if walking else _look_at)
 	if walking != _walking:
 		_walking = walking
 		_apply_gesture()
@@ -77,7 +78,7 @@ func advance(delta: float) -> void:
 
 ## Qué hace y hacia dónde mira, en el espacio de su padre.
 func set_task(activity: StringName, look: Vector3) -> void:
-	_look = look
+	_look_at = look
 	_ensure_talk()
 	if not _walking:
 		_face(look)
@@ -93,10 +94,18 @@ func get_shown_activity() -> StringName:
 
 
 func _build_body() -> void:
-	_body = MeshInstance3D.new()
-	_body.name = "Body"
-	_body.mesh = NpcGestures.get_body(_tier_color())
-	add_child(_body)
+	if definition != null and definition.look != null:
+		_figure = NpcFigure.new()
+		_figure.name = "Body"
+		add_child(_figure)
+		_figure.setup(definition.look, NpcDirector.BODY_OFFSET)
+		_body = _figure
+		return
+	var capsule: MeshInstance3D = MeshInstance3D.new()
+	capsule.name = "Body"
+	capsule.mesh = NpcGestures.get_body(_tier_color())
+	add_child(capsule)
+	_body = capsule
 	var arms: MeshInstance3D = MeshInstance3D.new()
 	arms.name = "Arms"
 	arms.mesh = NpcGestures.get_arms()
@@ -111,6 +120,9 @@ func _build_body() -> void:
 
 ## Animado, el gesto se mueve; de lejos queda la postura, sin coste.
 func _apply_gesture() -> void:
+	if _figure != null:
+		_apply_figure()
+		return
 	if _animation == null:
 		return
 	if _lod == Lod.DORMANT:
@@ -118,11 +130,23 @@ func _apply_gesture() -> void:
 		return
 	var gesture: StringName = NpcGestures.WALK if _walking else NpcGestures.gesture_for(_activity)
 	_animation.play(gesture)
-	# Cada uno empieza en un punto distinto: dos vecinos no se mueven a la vez.
-	var phase: float = float(absi(String(id).hash()) % 100) / 100.0
-	_animation.seek(phase * _animation.current_animation_length, true)
+	_animation.seek(_phase() * _animation.current_animation_length, true)
 	if _lod == Lod.SIMULATED:
 		_animation.pause()
+
+
+func _apply_figure() -> void:
+	if _lod == Lod.DORMANT:
+		_figure.stop()
+		return
+	var gesture: StringName = NpcGestures.WALK if _walking else NpcGestures.gesture_for(_activity)
+	var speed: float = mover.speed if mover != null else 0.0
+	_figure.play(gesture, _phase(), _lod == Lod.ANIMATED, speed)
+
+
+## Cada uno empieza en un punto distinto: dos vecinos no se mueven a la vez.
+func _phase() -> float:
+	return float(absi(String(id).hash()) % 100) / 100.0
 
 
 func _face(point: Vector3) -> void:

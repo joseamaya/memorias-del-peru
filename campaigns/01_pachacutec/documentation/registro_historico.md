@@ -232,6 +232,7 @@ Las fichas en estado “pendiente” tienen clasificación definitiva pero citas
 
   Las medidas, la forma de anudar y la caída son reconstrucción (R). El unku del juego mide unos 55 cm de ancho, menos que la túnica del Met (75,6 cm), para que los brazos bajados no atraviesen la tela; es una desviación declarada.
 - **Actualización 2026-11-17:** el elenco vigente es Quaternius; los modelos MakeHuman/Rocketbox citados en esta ficha son históricos. La chaquitaclla del Agricultor se documenta en PCH-037.
+- **Actualización 2026-12-22 (F4 4.7):** modelos vigentes `pch_madre.glb`, `pch_hermana.glb` y `pch_vecino.glb` (R): anacu con faja, lliclla con tupu y trenzas; unku hasta la rodilla y cinta de lana en la cabeza; ojotas en los tres. Los rombos y franjas, los colores y los rostros son reconstrucción, no copia de una pieza ni retratos. Los modelos citados arriba ya no están en el repositorio.
 - Fuentes en que se basa (A, consultadas el 2026-11-11):
   - Dumbarton Oaks, *All T'oqapu Tunic*, PC.B.518: túnica (unku) tejida como un rectángulo doblado con abertura para el cuello y los lados cosidos hasta las sisas; algodón y fibra de camélido teñida. Según la ficha, el t'oqapu estaba reservado a personas de alto rango.
   - The Met, *Tunic*, inca, 1460–1540, 33.149.100 (https://www.metmuseum.org/art/collection/search/308120): pelo de camélido y algodón, 75,6 × 94 cm.

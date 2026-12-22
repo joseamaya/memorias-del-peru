@@ -5,7 +5,7 @@ extends Node3D
 ## El muro de [TerrainWall] queda debajo como relleno de barro y conserva la
 ## colisión. Las piedras son una sola malla repetida por tramos.
 
-const CHUNK: float = 24.0
+const CHUNK: float = 40.0
 ## Alto y largo medios de una piedra.
 const COURSE: float = 0.24
 const LENGTH: float = 0.36
