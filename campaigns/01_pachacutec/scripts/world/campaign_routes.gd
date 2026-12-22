@@ -123,12 +123,7 @@ func get_navmesh_path(from: Vector3, to: Vector3) -> PackedVector3Array:
 
 
 func _build_ribbons() -> void:
-	var path_material: StandardMaterial3D = StandardMaterial3D.new()
-	path_material.albedo_color = Color(0.46, 0.38, 0.27)
-	path_material.roughness = 1.0
-	var water_material: StandardMaterial3D = StandardMaterial3D.new()
-	water_material.albedo_color = Color(0.22, 0.42, 0.55)
-	water_material.roughness = 0.85
+	var water_material: ShaderMaterial = SurfaceMaterials.water_material()
 	for route: CampaignRoute in _routes:
 		var mesh: ArrayMesh = _ribbon_mesh(route)
 		if mesh == null:
@@ -137,7 +132,9 @@ func _build_ribbons() -> void:
 		instance.name = "Route_%s" % route.id
 		instance.mesh = mesh
 		instance.material_override = (
-			water_material if route.surface == &"water" else path_material
+			water_material
+			if route.surface == &"water"
+			else SurfaceMaterials.trail_material(route.width)
 		)
 		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if route.surface == &"water":
@@ -165,6 +162,7 @@ func _ribbon_mesh(route: CampaignRoute) -> ArrayMesh:
 		return null
 	var vertices: PackedVector3Array = PackedVector3Array()
 	var normals: PackedVector3Array = PackedVector3Array()
+	var uvs: PackedVector2Array = PackedVector2Array()
 	var indices: PackedInt32Array = PackedInt32Array()
 	var half_width: float = route.width * 0.5
 	for index: int in centers.size():
@@ -176,6 +174,8 @@ func _ribbon_mesh(route: CampaignRoute) -> ArrayMesh:
 		vertices.append(_on_terrain(terrain, centers[index] - side, RIBBON_LIFT))
 		normals.append(Vector3.UP)
 		normals.append(Vector3.UP)
+		uvs.append(Vector2(0.0, float(index)))
+		uvs.append(Vector2(1.0, float(index)))
 	for index: int in range(centers.size() - 1):
 		var base: int = index * 2
 		indices.append_array([base, base + 1, base + 2])
@@ -184,6 +184,7 @@ func _ribbon_mesh(route: CampaignRoute) -> ArrayMesh:
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh: ArrayMesh = ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

@@ -37,6 +37,7 @@ Clasificación según [docs/07_convenciones_historicas.md](../../../docs/07_conv
 | [expediente_historico.md](expediente_historico.md) | **v1.0** — cronología, lugares, personajes, cultura material, controversias y ficción declarada |
 | [registro_historico.md](registro_historico.md) | 29 fichas verificadas; PCH-025 (armadura acolchada) fuera del juego; PCH-032 a PCH-036 verificadas el 2026-11-15 |
 | [prueba_fase_1.md](prueba_fase_1.md) | Protocolo de la pasada humana cronometrada de la fase 1 |
+| [guia_visual.md](guia_visual.md) | Guía visual y piloto de arte del arrabal, con antes y después |
 | [hoja_verificacion_fichas.md](hoja_verificacion_fichas.md) | Hoja de trabajo para verificar las fichas: dónde consultar cada fuente y correcciones detectadas |
 
 ## 5. Estado de construcción

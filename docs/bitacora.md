@@ -6,6 +6,22 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.7: piloto de arte en el arrabal
+
+**Por qué ahora:** el responsable intentó jugar la fase 1 en maqueta y le resultó horrible. Así no se puede juzgar si el juego engancha. El arte pasa delante; la partida cronometrada y las misiones nuevas esperan.
+
+**Dirección:** realismo sencillo, elegida por el responsable. Lo que más molestaba eran las casas, los objetos, el paisaje y la luz.
+
+**Qué se hizo:** diez casas de piedra y paja, pircas de piedra suelta, hierba y roca con textura, senderos de borde roto, ichu, queñuas, enseres, humo y nubes. Se aprovecharon el generador de modelos y las texturas que quedaron sin uso con la redefinición.
+
+**Lo jugable no cambia:** `ArrabalArt` oculta las cajas y conserva su colisión, sus huellas y sus puertas. Las queñuas añaden nueve troncos con colisión, fuera de los pasos.
+
+**La luz era parte del problema:** el sol tenía un rumbo fijo y la montaña tapaba el arrabal por la mañana y por la tarde. Ahora sale por el este, culmina al norte y se pone por el oeste. Afecta a toda la región, igual que el terreno, los caminos, el agua y el cielo.
+
+**Límite:** quedan 5 draw calls de margen en `guerra`. Extender esto a todo el Cusco pide agrupar más.
+
+**Pendiente:** el veredicto del responsable sobre las [imágenes](../campaigns/01_pachacutec/documentation/guia_visual.md).
+
 ## 2026-12-22 — F4 4.2.12: el dibujo del Cusco y la partida cronometrada
 
 **El problema:** desde el almacén se dibujaban 621 órdenes, con un límite de 350. La medición oficial decía 253 porque usa una sola cámara fija.

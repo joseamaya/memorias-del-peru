@@ -20,6 +20,11 @@ const RIVER_SHORE_WIDTH: float = 15.0
 const RIVER_RISE: float = 0.22
 const RIVER_STEP: float = 12.0
 const RIVER_COLOR: Color = Color(0.22, 0.42, 0.55)
+const CLOUD_SHADER_PATH: String = "res://shared_assets/materials/nubes.gdshader"
+const CLOUD_RADIUS: float = 6000.0
+const TEXTURE_PATH: String = "res://shared_assets/textures/terreno_%s.webp"
+const GRASS_UV_SCALE: float = 0.16
+const ROCK_UV_SCALE: float = 0.09
 const SHORE_COLOR: Color = Color(0.42, 0.36, 0.26)
 
 const SECTORS: Dictionary[StringName, Vector3] = {
@@ -149,6 +154,7 @@ func _build_environment() -> void:
 	sky_material.turbidity = 1.7
 	sky_material.ground_color = Color(0.22, 0.2, 0.17)
 	sky_material.sun_disk_scale = 1.0
+	sky_material.energy_multiplier = 1.5
 	var sky: Sky = Sky.new()
 	sky.sky_material = sky_material
 
@@ -168,8 +174,9 @@ func _build_environment() -> void:
 	environment.fog_light_energy = 0.5
 	environment.fog_sky_affect = 0.2
 	environment.fog_density = 0.00025
+	environment.fog_aerial_perspective = 0.35
 	environment.tonemap_mode = Environment.TONE_MAPPER_ACES
-	environment.tonemap_exposure = 1.0
+	environment.tonemap_exposure = 1.12
 	var world_environment: WorldEnvironment = WorldEnvironment.new()
 	world_environment.name = "BlockoutEnvironment"
 	world_environment.environment = environment
@@ -202,7 +209,28 @@ func _build_environment() -> void:
 	var cycle: DayNightCycle = DayNightCycle.new()
 	cycle.name = "DayNightCycle"
 	cycle.setup(sun, fill, environment)
+	cycle.set_clouds(_build_clouds())
 	add_child(cycle)
+
+
+## Cúpula de nubes altas. El dibujo sale de la dirección de la mirada, así que no
+## hace falta que siga a la cámara.
+func _build_clouds() -> ShaderMaterial:
+	var material: ShaderMaterial = ShaderMaterial.new()
+	material.shader = load(CLOUD_SHADER_PATH) as Shader
+	material.set_shader_parameter("opacity", 0.62)
+	var sphere: SphereMesh = SphereMesh.new()
+	sphere.radius = CLOUD_RADIUS
+	sphere.height = CLOUD_RADIUS * 2.0
+	var dome: MeshInstance3D = MeshInstance3D.new()
+	dome.name = "Clouds"
+	dome.set_meta(&"blockout_kind", "Nubes")
+	dome.mesh = sphere
+	dome.material_override = material
+	dome.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	dome.position.y = 3500.0
+	add_child(dome)
+	return material
 
 
 func _build_terrain() -> void:
@@ -213,9 +241,6 @@ func _build_terrain() -> void:
 	_terrain.vertex_spacing = SPACING
 	_terrain.free_editor_textures = false
 	add_child(_terrain)
-	# Sin assets, Terrain3D dibuja su damero por defecto y el blockout parece
-	# una textura ausente. Dos texturas planas de 8 × 8 dan pradera en llano y
-	# roca en pendiente; el autoshader del material por defecto hace la mezcla.
 	_build_terrain_assets()
 	var image: Image = Image.create(REGION_SIZE, REGION_SIZE, false, Image.FORMAT_RF)
 	for row: int in REGION_SIZE:
@@ -245,33 +270,36 @@ func _build_water() -> void:
 	)
 	shore.name = "Ribera"
 	shore.set_meta(&"blockout_kind", "Ribera")
+	shore.material_override = SurfaceMaterials.trail_material(RIVER_SHORE_WIDTH)
 	_water = BlockoutKit.add_flat_ribbon(
 		self, points, RIVER_WIDTH, RIVER_COLOR, source, RIVER_RISE, "Rio"
 	)
+	_water.material_override = SurfaceMaterials.water_material()
 
 
-## Assets mínimos de blockout: una textura de pradera y otra de roca. No son
-## arte final; solo evitan el damero y permiten leer pendientes y valles.
+## Hierba seca en llano y roca en pendiente. Las genera
+## `tools/build_terrain_textures.py` con las texturas CC0 del proyecto; el
+## autoshader de Terrain3D las mezcla según la inclinación.
 func _build_terrain_assets() -> void:
-	var grass: Terrain3DTextureAsset = _texture_asset(Color(0.38, 0.45, 0.30), "BlockoutPradera", 0)
-	var rock: Terrain3DTextureAsset = _texture_asset(Color(0.50, 0.48, 0.44), "BlockoutRoca", 1)
 	var assets: Terrain3DAssets = Terrain3DAssets.new()
-	assets.texture_list = [grass, rock]
+	assets.texture_list = [
+		_texture_asset("hierba", 0, GRASS_UV_SCALE), _texture_asset("roca", 1, ROCK_UV_SCALE)
+	]
 	_terrain.assets = assets
+	# Manchas anchas de pasto más verde y más seco: sin ellas la ladera es lisa.
+	_terrain.material.set_shader_param(&"auto_slope", 1.6)
+	_terrain.material.set_shader_param(&"macro_variation1", Color(0.78, 0.86, 0.66))
+	_terrain.material.set_shader_param(&"macro_variation2", Color(0.86, 0.76, 0.64))
 
 
-func _texture_asset(color: Color, asset_name: String, asset_id: int) -> Terrain3DTextureAsset:
-	var image: Image = Image.create(8, 8, false, Image.FORMAT_RGBA8)
-	image.fill(color)
-	image.generate_mipmaps()
-	var texture: ImageTexture = ImageTexture.create_from_image(image)
+func _texture_asset(ground: String, asset_id: int, uv_scale: float) -> Terrain3DTextureAsset:
 	var asset: Terrain3DTextureAsset = Terrain3DTextureAsset.new()
-	asset.name = asset_name
+	asset.name = ground.capitalize()
 	asset.id = asset_id
-	asset.albedo_color = Color.WHITE
-	asset.albedo_texture = texture
-	asset.roughness = 0.95
-	asset.uv_scale = 0.05
+	asset.albedo_texture = load(TEXTURE_PATH % ground) as Texture2D
+	asset.normal_texture = load(TEXTURE_PATH % (ground + "_normal")) as Texture2D
+	asset.uv_scale = uv_scale
+	asset.detiling_rotation = 0.12
 	return asset
 
 
