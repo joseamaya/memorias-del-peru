@@ -6,7 +6,7 @@
 **Alcance:** campaña 01 entera, de «La ciudad que se queda» al epílogo político. Fuera: la validación final cronometrada (F5) y las campañas II–IV (F6).
 **Criterio de fase:** el de [docs/05](../05_plan_de_implementacion.md) §Fase 4.
 
-> **La ficha está aprobada; los bloques, todavía no.** El bloque 4.0 está cerrado: las decisiones D1–D9 y el detalle de 4.1 están en [F4-0-arranque.md](F4-0-arranque.md). **El bloque 4.1 está en curso.** Ningún otro bloque empieza sin su detalle aprobado.
+> **La ficha está aprobada; los bloques, todavía no.** El bloque 4.0 está cerrado: las decisiones D1–D9 y el detalle de 4.1 están en [F4-0-arranque.md](F4-0-arranque.md). **El bloque 4.1 está en curso.** El detalle del 4.2 está [propuesto](F4-2-fase-1.md) y espera veredicto. Ningún otro bloque empieza sin su detalle aprobado.
 
 ## 1. Punto de partida
 
