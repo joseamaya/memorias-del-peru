@@ -2,7 +2,7 @@
 
 > La prioridad es el mundo habitable y su aspecto; las únicas reglas duras son licencias/procedencia, rigor histórico y pruebas. Cada fase tiene precondiciones y criterios de aceptación; una fase no se cierra con errores críticos ni con criterios incumplidos.
 
-**Fase activa:** **F4 — Producción de la campaña 01, en preparación.** F3 se cerró el 2026-12-21: el responsable hizo la pasada humana sin incidencias y firmó **continuar** en el [acta 1.0](fases/F3-acta-de-cierre.md). F4 empieza por su [ficha de alcance](fases/F4-produccion-campana-01.md), que es una **propuesta pendiente de aprobación**: hasta que el responsable la apruebe y resuelva sus decisiones (§2), no se implementa nada de F4. Terrain3D y Cyclops siguen en adopción provisional; su revisión con el sector real es la decisión D4 de esa ficha.
+**Fase activa:** **F4 — Producción de la campaña 01 (bloque 4.0, arranque).** F3 se cerró el 2026-12-21: el responsable hizo la pasada humana sin incidencias y firmó **continuar** en el [acta 1.0](fases/F3-acta-de-cierre.md). F4 empieza por su [ficha de alcance](fases/F4-produccion-campana-01.md), aprobada por el responsable el 2026-12-21. El bloque 4.0 está en curso: las propuestas para las nueve decisiones y el detalle del bloque 4.1 están en [F4-0-arranque.md](fases/F4-0-arranque.md), pendientes de veredicto; hasta entonces no se implementa nada de F4. Terrain3D y Cyclops siguen en adopción provisional; su revisión con el sector real es la decisión D4 de esa ficha.
 
 ## Estado
 
@@ -18,7 +18,7 @@
 | **F1 — Spikes técnicos** | **Cerrada** (2026-11-19) | [Ficha de F1](fases/F1-spikes-tecnicos.md) |
 | **F2 — Geografía y blockout** | **Cerrada** (aprobada con cambios) | 2026-11-20 · [Ficha de F2](fases/F2-geografia-y-blockout.md) |
 | **F3 — Vertical slice** | **Cerrada** (pasada humana sin incidencias; decisión: continuar) | 2026-12-21 · [Ficha de F3](fases/F3-vertical-slice.md) · [acta](fases/F3-acta-de-cierre.md) |
-| **F4 — Producción de la campaña 01** | **En preparación** (ficha de alcance propuesta, pendiente de aprobación; [ficha](fases/F4-produccion-campana-01.md)) | — |
+| **F4 — Producción de la campaña 01** | **En curso** (ficha aprobada el 2026-12-21; bloque 4.0: [propuestas D1–D9](fases/F4-0-arranque.md) pendientes de veredicto; [ficha](fases/F4-produccion-campana-01.md)) | — |
 | F5 — Validación y cierre de la campaña 01 | Prevista | — |
 | F6 — Campañas II–IV | Futura | — |
 
@@ -173,7 +173,7 @@
 
 ## Fase 4 — Producción de la campaña 01
 
-**Precondiciones:** F3 aprobada (2026-12-21). **Estado:** **en preparación.** La [ficha de F4](fases/F4-produccion-campana-01.md) propone el alcance en diez bloques (4.0–4.9), el reparto de la deuda de F3 y nueve decisiones del responsable; está pendiente de aprobación y nada se implementa antes.
+**Precondiciones:** F3 aprobada (2026-12-21). **Estado:** **en curso (bloque 4.0).** La [ficha de F4](fases/F4-produccion-campana-01.md) propone el alcance en diez bloques (4.0–4.9), el reparto de la deuda de F3 y nueve decisiones del responsable; se aprobó el 2026-12-21. El bloque 4.0 entrega las [propuestas para D1–D9 y el detalle de 4.1](fases/F4-0-arranque.md); nada se implementa hasta su veredicto.
 
 **Objetivo:** convertir la vertical slice en la campaña completa, con las cinco fases históricas, el contenido principal y secundario, el arte y el audio.
 

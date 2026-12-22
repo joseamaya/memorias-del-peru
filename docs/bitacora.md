@@ -6,6 +6,24 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — Ficha de F4 aprobada y propuestas del bloque 4.0
+
+**Decisión del responsable:** aprueba la [ficha de alcance de F4](fases/F4-produccion-campana-01.md) y pide seguir con el bloque 4.0.
+
+**Qué se entrega:** [F4-0-arranque.md](fases/F4-0-arranque.md), con una propuesta por cada decisión D1–D9, una hoja de respuesta y el detalle del bloque 4.1 en ocho tareas. Son propuestas: ninguna decisión se da por tomada.
+
+**Lo que salió al reunir la evidencia:**
+
+- **Cyclops no se usa.** Solo aparece en siete archivos de `tests/` del spike de F1; el blockout de los seis sectores se hizo por código. Se propone retirarlo (D4).
+- **La fase del mundo no la lee nadie.** `WorldState` pasa de `paz` a `guerra` al empezar Carmenca, pero ningún sistema reacciona. Se propone una lista cerrada de cinco estados y activación por datos (D8).
+- **La cifra de misiones se puede acotar con la slice:** a 30–45 min por misión, 8 principales dan 4–6 h y 12 dan 6–9 h. Se proponen 12 (D5).
+- **La población vive en código** (`city_population.gd`), no en recursos; pasarla a datos es la primera tarea de 4.2.
+- **D2 estaba medio decidida:** PCH-039, verificada el 2026-11-21, ya fija terreno y maniobra. Queda el nombre del lugar de la segunda batalla y su ficha.
+
+**Alternativas consideradas:** preguntar las nueve decisiones una a una en la conversación; se descarta porque varias necesitan una tabla de evidencia y deben quedar escritas. Empezar ya las tres tareas de 4.1 que no dependen de ninguna decisión; se descarta porque el detalle del bloque no está aprobado ([AGENTS.md](../AGENTS.md) §5).
+
+**Consecuencias:** el trabajo queda a la espera de la hoja de respuesta. Sin cambios de código.
+
 ## 2026-12-21 — Cierre de F3 y ficha de alcance de F4
 
 **Decisión del responsable:** F3 se cierra con **continuar a F4**. El responsable jugó la pasada humana con la slice ya corregida (PR #73 en `main`) y la dio por buena **sin incidencias**. Lo comunicó en la sesión de trabajo y el agente lo transcribe en el [acta 1.0](fases/F3-acta-de-cierre.md) y en el [protocolo](../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) §4; no se dictaron observaciones por bloque, cronometraje ni hora de juego final, y así consta.
