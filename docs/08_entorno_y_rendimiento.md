@@ -64,7 +64,7 @@ Así Core no conoce las escenas de campaña: cada mundo de campaña incluye su c
 | Resolución del atlas de sombras | Baja | Media | Alta | Máxima |
 | SSAO | No | Sí | Sí | Sí |
 | SSIL / SDFGI | No | No | Evaluar | Evaluar |
-| Escala de renderizado 3D | 0.75 | 0.68 | 1.0 | 1.0 |
+| Escala de renderizado 3D | 0.60 | 0.68 | 1.0 | 1.0 |
 | Antialiasing | FXAA | TAA o MSAA 2× | MSAA 4× / TAA | MSAA 4× + TAA |
 
 Implementación de sombras: atlas de 1024 / 2048 / 4096 / 4096 y filtro `SOFT_VERY_LOW` / `SOFT_LOW` / `SOFT_MEDIUM` / `SOFT_HIGH`. La distancia de sombras la aplica el controlador del mundo según el perfil.
@@ -188,7 +188,7 @@ Protocolo §4.2: 1920 × 1080, vsync libre, tres pasadas por perfil y caso, medi
 
 Los cuatro casos quedan bajo el presupuesto: ≥ 60 FPS en Medio, ≥ 30 en Bajo, ≤ 350 draw calls, ≤ 1,2 M de primitivas, ≤ 250 MB y hitch < 50 ms. En la batalla los aliados matan chancas durante el muestreo (8 al empezar, 6–7 al terminar), así que el promedio incluye ese desgaste. La mediana de p1 Bajo es 47,6 (70,2 % de su media); una pasada quedó en 41,8 (61,6 %) con carga 2,09 y se anota como atípica.
 
-**Observación de perfiles:** Bajo mide menos FPS que Medio en esta referencia (67,8 frente a 71,7). La escala de renderizado 3D es 0,75 en Bajo y 0,68 en Medio, de modo que Bajo pinta más píxeles aunque apague la oclusión ambiental. Se revisa en F4; ambos perfiles cumplen su umbral.
+**Observación de perfiles:** Bajo mide menos FPS que Medio en esta referencia (67,8 frente a 71,7). La escala de renderizado 3D es 0,75 en Bajo y 0,68 en Medio, de modo que Bajo pinta más píxeles aunque apague la oclusión ambiental. Se revisa en F4; ambos perfiles cumplen su umbral. **Resuelto el 2026-12-21 (F4 4.1.4):** Bajo pasa a 0,60; ver «Perfiles Bajo y Medio» más abajo.
 
 ### Repetición tras las revisiones de Carmenca (2026-12-06)
 
@@ -202,3 +202,19 @@ Mismo protocolo, sobre `main` en `55e4741` (PR #63–#70), con carga del sistema
 | S2 — batalla de Carmenca | Bajo | 66,7 (66,7–66,9) | 48,4–50,0 | 257 | 696.980 | 181,2 MB | 20,4–21,4 ms |
 
 Los cuatro casos siguen bajo el presupuesto y en línea con la medición del 2026-11-25: las cinco revisiones de aliados y chancas no cuestan rendimiento. `scene_audit.gd` sobre `region_world.tscn` (vista por defecto, 1280 × 720) da **353 draw calls**, 515.538 primitivas y 175,6 MB; el desglose atribuye 282 a `SectorStreamer` y 209 a `Region`. No es un caso jugable (los recorridos medidos quedan en 253–257), pero supera en 3 el umbral de 350 y no tenía cifra anterior: se vigila en F4.
+
+
+### Perfiles Bajo y Medio (F4 4.1.4, 2026-12-21)
+
+Mismo protocolo: 1920 × 1080, vsync libre, tres pasadas alternadas, mediana y rango, carga del sistema entre 1,0 y 1,5. La escala de renderizado de Bajo baja de 0,75 a **0,60**; Medio no cambia.
+
+| Caso | Perfil | Escala | FPS medio | FPS p1 | Draw calls | VRAM | Peor fotograma |
+|---|---|---|---|---|---|---|---|
+| S1 — Cusco | Medio | 0,68 | 68,1 (67,5–69,4) | 54,8–57,0 | 253 | 181,5 MB | — |
+| S1 — Cusco | Bajo, antes | 0,75 | 62,3 (61,5–62,3) | 36,6–49,4 | 253 | 179,3 MB | — |
+| S1 — Cusco | **Bajo** | **0,60** | **83,3 (83,3–84,5)** | 62,3–64,0 | 253 | 169,3 MB | — |
+| S1 — Cusco | Bajo, descartado | 0,50 | 105,2 (104,3–106,3) | 74,7–100,0 | 253 | 163,9 MB | — |
+| S2 — batalla de Carmenca | Medio | 0,68 | 74,1 (72,7–75,1) | 56,6–57,0 | 251–255 | 183,4 MB | 18,6–20,0 ms |
+| S2 — batalla de Carmenca | **Bajo** | **0,60** | **87,2 (85,1–87,9)** | 66,1–68,1 | 247 | 171,2 MB | 16,0–16,8 ms |
+
+Bajo mide ahora un 22 % más que Medio en la ciudad y un 18 % más en la batalla, y los dos cumplen su umbral. Se descarta 0,50: da más margen, pero renderiza el 3D a 960 × 540 y Bajo ya supera con holgura los 30 FPS que se le piden. `test_graphics_profiles_load` impide que un perfil más bajo vuelva a tener una escala mayor que el siguiente. **No verificado:** la nitidez de Bajo a 0,60 a ojo; solo se midió.

@@ -28,3 +28,17 @@ func test_graphics_profiles_load() -> bool:
 		and low.shadow_filter_quality == RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW
 		and ultra.shadow_filter_quality == RenderingServer.SHADOW_QUALITY_SOFT_HIGH
 	)
+
+
+## Un perfil más bajo nunca pinta más píxeles que el siguiente. Hasta la tarea
+## 4.1.4 de F4, Bajo tenía escala 0,75 y Medio 0,68: Bajo medía menos FPS.
+func test_render_scale_never_drops_with_quality() -> bool:
+	var previous: float = 0.0
+	for path: String in [LOW, MEDIUM, HIGH, ULTRA]:
+		var profile: GraphicsProfile = load(path) as GraphicsProfile
+		if profile == null or profile.render_scale < previous:
+			return false
+		previous = profile.render_scale
+	var low: GraphicsProfile = load(LOW) as GraphicsProfile
+	var medium: GraphicsProfile = load(MEDIUM) as GraphicsProfile
+	return low.render_scale < medium.render_scale
