@@ -6,6 +6,29 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — Partida jugada de extremo a extremo y pirca del arrabal
+
+**Decisión:** rehacer la pirca de borde del arrabal como un muro que sigue el terreno, con la abertura del oeste donde la cruza el camino principal. Se detectó jugando la slice completa con entrada simulada (teclas y acciones reales, sin llamar a los sistemas): al volver de Carmenca a casa, el jugador se quedaba contra el muro. Las dos pircas eran una caja recta cada una, apoyada en la altura de su centro: en una ladera con 13 m de desnivel, la del norte quedaba enterrada 8,5 m en un extremo y a **4,6 m** en el otro; la del oeste iba de enterrada a **2,9 m**. Además cerraba el camino principal (R1), que la cruza en z = 311,6: sobre la cinta quedaba un bordillo de 0,2–0,6 m que solo se pasaba saltando. La ficha de F3.1 describía una «pirca de borde con abertura al oeste» que el código no tenía.
+
+Alternativas consideradas: (a) partir cada pirca en cajas de 4 m con `add_box`; corrige la altura, pero añade ~40 mallas y draw calls a un sector que mide 253 de 350; (b) quitar la pirca; el borde del barrio es parte de F3.1 y la ciudad se cierra «con desnivel y pircas»; (c) un muro de una sola malla y un solo cuerpo, por tramos de 2 m que toman la altura de su propio suelo, con aberturas por intervalo. Se elige (c): mismo número de draw calls que antes y sirve para cualquier muro largo en ladera.
+
+| Cambio | Detalle |
+|---|---|
+| `TerrainWall` | Clase nueva de la campaña: muro entre dos puntos con tramos de 2 m, coronación a altura fija sobre el terreno, base hundida 0,3 m, aberturas y un colisionador inclinado por tramo. Una malla y un `StaticBody3D`. |
+| Arrabal | `CuscoBlockout` construye las dos pircas con `TerrainWall`. La del oeste deja 8 m libres centrados en (−164, −88,4), donde cruza R1. `get_arrabal_gate()` expone el punto. |
+| Pruebas | `test_terrain_wall` (8 casos sobre una ladera sintética del 15 %) y `city_check`, que ahora comprueba que la abertura cae sobre R1 y cruza la pirca andando, sin saltar. Con el muro original y con la abertura a 0 m, `city_check` falla (`gate_crossed=0`). |
+| Barrido | Sonda de cajas largas en los seis sectores: fuera de plataformas y terrazas, solo el corral de la llacta (S3) repite el patrón (un extremo enterrado 3,8 m). Está fuera de la slice y se anota como deuda. |
+
+**Consecuencias:** el camino del arrabal al mirador y a Carmenca se recorre andando en los dos sentidos. La partida de extremo a extremo —título, casa, pausa, los cinco vecinos, tres encargos, turno del agua, manta, quedarse, cuatro obras, mirador, tres oleadas, estandarte, dormir, volver al título y «Continuar»— termina en 13 min con **0 incidencias** y la salida limpia. Esa partida se jugó sin ventana: **no verifica** el ratón, el encuadre ni la sensación del combate, que siguen siendo de la pasada humana. Siguen pendientes la pasada de 30–45 min y la firma; F4 no se abre hasta entonces.
+
+## 2026-12-07 — Hoja rápida para la pasada humana de F3
+
+**Decisión:** el protocolo de la pasada humana (v1.5) abre con una hoja rápida de una página (§0) para tener al lado mientras se juega. Por cada bloque dice lo esencial y qué mirar; después vienen lo que ninguna prueba automática cubre del todo (ratón tras diálogo, pausa y «Continuar»; encuadre de los diálogos; sensación del combate en la oleada de 8; build exportado y `.exe` de Windows) y la deuda del acta §5 que no debe anotarse como fallo. §3.1 y el registro de §4 suman las regresiones de la revisión visual (salud tras ganar y HUD con poca salud) y una fila para el encuadre de los diálogos.
+
+Alternativas consideradas: (a) un documento aparte; duplicaría el protocolo y podrían divergir; (b) recortar el protocolo; perdería el detalle que el acta exige. Se elige añadir una sección al principio del mismo documento.
+
+**Consecuencias:** solo cambia la documentación. Los criterios de cierre de F3 no cambian: siguen pendientes la pasada de 30–45 min y la firma.
+
 ## 2026-12-06 — Revisión visual y de rendimiento de la slice
 
 **Decisión:** curar al jugador al ganar la batalla y dibujar la viñeta de herido debajo del texto del HUD. La salud no se regenera y solo la derrota la devolvía, así que quien ganaba con poca vida recorría el resto de la región con la pantalla roja; además la viñeta estaba encima del HUD y volvía ilegible el estado de la oleada y el aliento.

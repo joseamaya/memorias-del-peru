@@ -1,6 +1,6 @@
 # Acta de cierre de F3 — vertical slice
 
-- **Versión:** 0.18 (borrador para firma) — 2026-12-06
+- **Versión:** 0.19 (borrador para firma) — 2026-12-21
 - **Fase:** F3 — vertical slice de mundo abierto
 - **Campaña:** 01 — *Pachacútec. El despertar del Sol*
 - **Firma:** responsable del proyecto (pendiente)
@@ -15,6 +15,8 @@
 **Actualización 0.17 (2026-12-05):** quinta revisión. Un chanca podía quedarse en `IDLE` dentro de la guardia cuando el jugador y él estaban en extremos opuestos (hasta 120 m); ahora la guardia fuerza `APPROACH` y hay una fase 54/40 m que lo comprueba. Los puestos de la oleada se resuelven contra las tiendas con `ChancaPosts` (la tienda del jefe empieza a 1,62 m del estandarte) y la marcha al estandarte usa un `STOP_DISTANCE` de 0,1 m; se prueban 2/4/6/8 puestos y la oleada de 8 en juego (`min_gap 0,92 m`). La sonda de la costura entra en el repositorio y en CI (`carmenca_seam_check`: 951 / 1,51 → 0 / 0,04). Suite: **186 pruebas en 68 archivos**, 34 recorridos. La pasada humana y la firma siguen pendientes.
 
 **Actualización 0.18 (2026-12-06):** revisión visual y de rendimiento. La medición se repite en la referencia sin regresión (batalla 70,9 / 66,7 FPS en Medio / Bajo; Cusco 67,8 / 63,0). La victoria cura al jugador, así que la viñeta de herido ya no persiste tras la batalla, y la viñeta se dibuja debajo del texto del HUD. Suite: **187 pruebas**, 34 recorridos. La pasada humana y la firma siguen pendientes.
+
+**Actualización 0.19 (2026-12-21):** partida de extremo a extremo con entrada simulada y pirca del arrabal. La pirca de borde era una caja recta sobre la ladera: quedaba enterrada en un extremo, a 2,9–4,6 m en el otro y cortaba el camino principal al oeste. Ahora sigue el terreno (`TerrainWall`) y se abre 8 m donde cruza R1; `city_check` cruza la abertura andando. La partida completa termina con 0 incidencias. Suite: **195 pruebas en 69 archivos**, 34 recorridos. La pasada humana y la firma siguen pendientes.
 
 ## 1. Qué se entrega
 
@@ -65,6 +67,7 @@ Observaciones:
 - La oleada se mide con **8 chancas al empezar y 6–7 al terminar**: los aliados matan alguno durante los 300 fotogramas. El promedio incluye ese desgaste; el peor caso de dibujo es el arranque con los ocho.
 - **El perfil Bajo mide menos FPS que el Medio** en la batalla (68,6 frente a 70,8). La causa es la escala de renderizado: Bajo dibuja el 3D al 75 % y Medio al 68 %, así que Bajo pinta más píxeles. Se anota para la revisión de perfiles de F4; no bloquea el cierre porque ambos superan su umbral.
 - La medición no cubre el recorrido completo de 10 minutos con streaming, que sigue siendo la de F2 (`region_walkthrough_check` y `streaming_soak_check`); en F3 el mundo no cambió de escala.
+- La pirca del arrabal (2026-12-21) pasa de dos cajas a dos mallas que siguen el terreno: **253 draw calls y 181,5 MB**, igual que antes. Medida en alternancia con el muro original bajo carga 5,3–5,9 (52,8 / 49,2 / 51,9 frente a 52,4 / 51,0 / 51,0 FPS): sin diferencia. Con esa carga el valor absoluto no es de referencia y la tabla de esta sección no se sustituye.
 - Las correcciones de la revisión (PR #54) no añaden geometría ni draw calls: el actor de los NPC sube al centro del cuerpo, el menú de pausa es un `Control` oculto y el resto son cambios de lógica y datos. La medición de esta sección sigue vigente; no se repitieron las tres pasadas.
 - Las correcciones del 2026-11-24 (PRs #56–#60) movieron el campamento y no repitieron la medición entonces. La batalla se volvió a medir el 2026-11-25 con el campamento actual y la corrección de movimiento: S2 Medio 70,8 FPS y Bajo 68,6, 261–265 draw calls, 698.574 primitivas y 181,2–183,4 MB, todo bajo presupuesto. La mediana de p1 Bajo es 77,3 % de su media; una primera pasada quedó en 65,8 % con carga 1,82 y se anota como atípica.
 - La captura de la oleada 3 con el campamento actual y los chancas entre las tiendas está en `build/evidencia/batalla_carmenca_oleada3.png` (no versionada).
@@ -85,10 +88,11 @@ Observaciones:
 - Correcciones de la tercera revisión del 2026-12-05: el temblor persistía con salidas agrupadas (hasta 5,16 m de recorrido y 287 reversos en 60 s) porque dos aliados cancelaban mutuamente su avance; al seguir ya no se cancela y la zona muerta baja a 0,05 m. La salida agrupada y el aliado atrasado tienen prueba propia (`test_allied_cluster`). El combate usa un suelo posicional de contacto y una salida forzada de la huella de las tiendas: el flujo pasa de 0,60–0,67 m a **0,83–0,85 m** de hueco mínimo y no registra estancias dentro de tiendas en combate (≤2 fotogramas de tránsito). La oleada calcula una guardia de 60 m desde el campamento: a 120 m vuelve al estandarte (máx. 2,5 m del centro) en vez de perseguir al jugador. `carmenca_flow_check` (`CARMENCA_FLOW_OK pasos=23`, 39–46 s, 0,00 m de recorrido, 0 reversos y ≤2 fotogramas de tránsito, sin estancia dentro de tiendas) y `carmenca_alert_check` (`CARMENCA_ALERT_OK pasos=8`, fases de 50 y 120 m). Evidencia en la [ficha de F3](F3-vertical-slice.md) §25.
 - Correcciones de la cuarta revisión del 2026-12-05: `safe_margin = 0,02` en aliados y chancas, formación que conserva el rumbo en reposo, histéresis de guardia 60/55 m, puestos separados en el estandarte, `ALERT_RADIUS = 90` y comprobaciones de alerta que pueden fallar. La sonda de 48 salidas tenía **1 caso malo**; la sonda dirigida a ese caso pasa de **951 fotogramas / 1,51 m** a **0 fotogramas / 0,04 m**. El flujo sigue en `CARMENCA_FLOW_OK pasos=23` con 41,7 s y 0 estancias en tiendas. Evidencia en la [ficha de F3](F3-vertical-slice.md) §26.
 - Correcciones de la quinta revisión del 2026-12-05: la guardia fuerza `APPROACH` si `think` devuelve `IDLE` (caso 54/40 m), `ChancaPosts` resuelve los puestos contra las tiendas y la marcha usa un `STOP_DISTANCE` de 0,1 m; la oleada de 8 se prueba en juego (`min_gap 0,92 m`). La sonda de la costura entra en CI (`carmenca_seam_check`: 951 / 1,51 → 0 / 0,04). Evidencia en la [ficha de F3](F3-vertical-slice.md) §27.
+- Partida de extremo a extremo del 2026-12-21: la pirca del arrabal sigue el terreno y deja libre el camino principal; `test_terrain_wall` y `city_check` (`gate_crossed=4.0`; con el muro original, 0.0). Evidencia en la [ficha de F3](F3-vertical-slice.md) §29.
 
 ## 4. Pasada humana
 
-- Protocolo: [prueba_vertical_slice.md](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) v1.4. 8 bloques, 30–45 min, con registro de bloques, incidencias y las 18 regresiones de §3.1 (pausa, ratón, diálogo, NPC, HUD, etapa 2, manta, victoria, derrota, batalla sin bloqueos, aliados separados, aparición y build).
+- Protocolo: [prueba_vertical_slice.md](../../campaigns/01_pachacutec/documentation/prueba_vertical_slice.md) v1.6. Hoja rápida de una página (§0), 8 bloques, 30–45 min, con registro de bloques, incidencias y las 22 regresiones de §3.1 (salida oeste del arrabal, pausa, ratón, diálogo, NPC, HUD, etapa 2, manta, victoria, salud tras ganar, viñeta, derrota, batalla sin bloqueos, aliados separados, aparición y build).
 - **Resultado:** pendiente de la pasada del responsable.
 - Criterio que cierra: 30–45 min de juego real con contenido no principal, sin bloqueos, con las incidencias anotadas y la decisión firmada.
 
@@ -113,6 +117,7 @@ Lo que la slice **no** resuelve y pasa a F4, para que nadie lo confunda con un f
 | Moral chanca | La moral no baja (`ChancaWarrior.take_damage` no pasa `morale_loss`), así que la rama `FLEE` es inalcanzable. Decidir si la oleada huye o se retira la rama. |
 | Margen de costura | `safe_margin = 0,02` deja a los cuerpos ~2 cm sobre el terreno en algunos puntos; es deliberado para no engancharse y no se ha visto temblor. |
 | Pruebas que guardan | Las comprobaciones comparten la ranura automática de `user://test-saves`; deben ejecutarse en serie o recibir una raíz propia. |
+| Corral de la llacta | Las paredes de 12 m del corral de S3 son cajas rectas: un extremo queda enterrado 3,8 m. Fuera de la slice; se corrige con `TerrainWall` cuando se trabaje la llacta. |
 | Catálogo del build | La prueba cubre el árbol de origen; la carga de 11 diálogos y 31 POI del artefacto exportado se comprueba a mano en la pasada. |
 
 El contenido histórico de la slice queda firmado: PCH-039, PCH-040, PCH-041 y PCH-042 se verificaron el 2026-11-21 (ver [hoja de verificación](../../campaigns/01_pachacutec/documentation/hoja_verificacion_fichas.md) §12). PCH-037 y PCH-038 pertenecen a la llacta y no forman parte de la slice.
