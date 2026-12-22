@@ -10,7 +10,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	SaveManagerService.set_save_root("user://test-saves")
+	SaveSandbox.use("grey_sector_check")
 	var packed: PackedScene = load(SCENE_PATH) as PackedScene
 	if packed == null:
 		printerr("GREY_SECTOR_FAIL no scene")

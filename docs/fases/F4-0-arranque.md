@@ -204,6 +204,8 @@ D7 se aceptó como está, así que el detalle queda firme. Cada tarea es una ram
 | 4.1.7 | Puntero en el diálogo | El ratón se libera mientras hay opciones y se recaptura al cerrar | Las opciones se eligen con el ratón viendo el puntero; teclado y mando siguen igual | Comprobación de modo de ratón al abrir y cerrar; regresiones de pausa y diario del protocolo |
 | 4.1.8 | Rumbo de la formación | Los aliados forman según el movimiento del jugador en marcha y según la vista en reposo | Al caminar de espaldas el jugador no atraviesa los puestos; sin temblor | `carmenca_flow_check` con un tramo de retroceso; `test_allied_cluster` |
 
+**Estado (2026-12-21):** 4.1.1 implementada y probada; el resto, pendiente.
+
 **Orden propuesto:** 4.1.1 → 4.1.2 → 4.1.3 → 4.1.4 → 4.1.5 → 4.1.6 → 4.1.7 → 4.1.8. Las tres primeras no dependen de ninguna decisión; 4.1.4 y 4.1.5 necesitan la GPU de referencia libre de carga; las tres últimas dependen de D7.
 
 **Persistencia.** Solo 4.1.6 cambia lo que se guarda: añade ranuras con ID estable (`manual_1`–`manual_3`) junto a la automática, sin tocar el formato de la partida. Su prueba incluye cargar una partida guardada antes del cambio.

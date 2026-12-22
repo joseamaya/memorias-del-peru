@@ -20,6 +20,9 @@ func _reset_world_state() -> void:
 
 
 func _run_tests() -> void:
+	# Sin raíz propia, las pruebas escribían en `user://saves` y la portada leía
+	# la partida real del jugador.
+	SaveSandbox.use("run_tests")
 	var failures: int = 0
 	var files: PackedStringArray = DirAccess.get_files_at(TESTS_DIR)
 	for file_name: String in files:

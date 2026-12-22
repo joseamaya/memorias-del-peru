@@ -32,7 +32,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	SaveManagerService.set_save_root("user://test-saves")
+	SaveSandbox.use("carmenca_seam_check")
 	var state: WorldStateService = WorldStateService.instance()
 	CampaignStateService.instance().clear()
 	state.clear()

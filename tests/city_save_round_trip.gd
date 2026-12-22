@@ -17,7 +17,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	SaveManagerService.set_save_root("user://test-saves")
+	SaveSandbox.use("city_save_round_trip")
 	var manager: SaveManagerService = SaveManagerService.instance()
 	var clock: WorldClockService = WorldClockService.instance()
 	var world_state: WorldStateService = WorldStateService.instance()
