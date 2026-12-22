@@ -51,3 +51,25 @@ func test_journal_panel_empty() -> bool:
 	panel.free()
 	journal.free()
 	return ok
+
+
+## Los cuatro sellos salen en palabras, nunca como letra ni como clave sin traducir.
+func test_journal_panel_badges_in_words() -> bool:
+	var journal: Journal = Journal.new()
+	for badge: StringName in Journal.BADGES:
+		journal.add_memory(StringName("mem_%s" % badge), &"T", &"B", badge, &"PCH-010")
+	var panel: JournalPanel = _spawn()
+	if panel == null:
+		journal.free()
+		return false
+	panel.open(journal)
+	var ok: bool = panel.get_entry_count() == Journal.BADGES.size()
+	var seen: Array[String] = []
+	for index: int in panel.get_entry_count():
+		panel.select_entry(index)
+		var text: String = panel.get_detail_badge()
+		ok = ok and text.length() > 1 and not text.begins_with("UI_") and not seen.has(text)
+		seen.append(text)
+	panel.free()
+	journal.free()
+	return ok

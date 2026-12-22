@@ -77,6 +77,11 @@ func get_detail_text() -> String:
 	return detail_body.text
 
 
+## Sello del detalle, para las pruebas.
+func get_detail_badge() -> String:
+	return detail_badge.text
+
+
 ## Texto del título del detalle, para las pruebas.
 func get_detail_title() -> String:
 	return detail_title.text
@@ -94,7 +99,7 @@ func _refresh(journal: Journal) -> void:
 	for entry: JournalEntry in _entries:
 		var label: String = tr(String(entry.title_key))
 		if entry.kind == JournalEntry.Kind.MEMORY and entry.badge != &"":
-			label += "  [" + String(entry.badge) + "]"
+			label += "  · " + _badge_text(entry)
 		if entry.done:
 			label += "  · " + tr("UI_JOURNAL_DONE")
 		entry_list.add_item(label)
@@ -111,11 +116,16 @@ func _show_entry(index: int) -> void:
 		detail_title.text += "  · " + tr("UI_JOURNAL_DONE")
 	detail_badge.text = ""
 	if entry.kind == JournalEntry.Kind.MEMORY and entry.badge != &"":
-		detail_badge.text = "[" + String(entry.badge) + "]"
+		detail_badge.text = _badge_text(entry)
 	detail_body.text = tr(String(entry.body_key))
 	detail_source.text = ""
 	if entry.kind == JournalEntry.Kind.MEMORY and entry.source_key != &"":
 		detail_source.text = tr("UI_JOURNAL_SOURCE") % String(entry.source_key)
+
+
+## El sello en palabras: la letra sola no le decía nada al jugador.
+func _badge_text(entry: JournalEntry) -> String:
+	return tr("UI_JOURNAL_BADGE_" + String(entry.badge))
 
 
 func _on_entry_selected(index: int) -> void:

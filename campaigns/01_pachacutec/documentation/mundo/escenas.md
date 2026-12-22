@@ -278,6 +278,7 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 
 **Aceptación:**
 - [x] Los ocho lugares de la fase y las dos decisiones escriben su nota, y vuelven al cargar.
-- [ ] Una persona entiende qué significa cada sello.
+- [x] El sello se lee en palabras: Documentado, Arqueología, Reconstrucción o Ficción.
+- [ ] Una persona entiende la diferencia entre los cuatro.
 
 **Clasificación geográfica:** la de cada lugar

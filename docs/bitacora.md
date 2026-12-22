@@ -16,6 +16,8 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Corregido, dos nombres en pantalla:** los textos decían «Coricancha» y «mercado». PCH-027 reserva el primero para después de 1438 y pide no nombrar una institución de mercado. Se dice «santuario» y «puestos de trueque». En la documentación interna los lugares conservan su nombre.
 
+**El sello, en palabras:** el responsable pidió cambiar la letra suelta. El diario dice «Documentado», «Arqueología», «Reconstrucción» o «Ficción»; en los datos siguen siendo H, A, R y N.
+
 **Para que no se repita:** `test_phase_content` falla si falta un texto, si una ficha citada no existe o espera aprobación, o si vuelve uno de esos dos nombres.
 
 **Límite conocido:** una partida antigua que ya hubiera pasado M02 no recibe la nota de la marcha del inca.
