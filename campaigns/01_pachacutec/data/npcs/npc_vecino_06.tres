@@ -14,14 +14,14 @@ script = ExtResource("1_7jjbx")
 start_minute = 360
 end_minute = 720
 anchor_id = &"mercado"
-activity = &"work"
+activity = &"converse"
 
 [sub_resource type="Resource" id="Resource_0g3xq"]
 script = ExtResource("1_7jjbx")
 start_minute = 720
 end_minute = 1020
 anchor_id = &"arrabal"
-activity = &"work"
+activity = &"converse"
 
 [sub_resource type="Resource" id="Resource_ojn8b"]
 script = ExtResource("1_7jjbx")

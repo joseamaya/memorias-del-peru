@@ -11,11 +11,13 @@ extends Node3D
 signal built
 
 const POPULATION_PATH: String = "res://campaigns/01_pachacutec/data/populations/s1_cusco.tres"
+const BARKS_PATH: String = "res://campaigns/01_pachacutec/data/barks/s1_cusco.tres"
 
 var _world: RegionWorld = null
 var _streamer: SectorStreamer = null
 var _director: NpcDirector = null
 var _definitions: Array[NpcDefinition] = []
+var _barks: NpcBarks = null
 var _built: bool = false
 var _talk_day: int = 0
 var _talk_conditions: Dictionary[StringName, int] = {}
@@ -45,6 +47,10 @@ func _process(_delta: float) -> void:
 
 func get_director() -> NpcDirector:
 	return _director
+
+
+func get_barks() -> NpcBarks:
+	return _barks
 
 
 func is_built() -> bool:
@@ -91,6 +97,24 @@ func _refresh_talks(clock: WorldClockService) -> void:
 		definition.dialogue_id = definition.get_talk(_talk_day, conditions)
 
 
+func _build_barks() -> void:
+	_barks = NpcBarks.new()
+	_barks.name = "Barks"
+	_barks.is_muted = _is_busy
+	add_child(_barks)
+	_barks.setup(_director, load(BARKS_PATH) as BarkCatalog)
+
+
+## Nadie comenta nada mientras el jugador conversa, combate o está en una sala.
+func _is_busy() -> bool:
+	if _world.get_dialogue() != null and _world.get_dialogue().is_active():
+		return true
+	if _world.get_interiors() != null and _world.get_interiors().is_inside():
+		return true
+	var session: CampaignSession = _world.get_session()
+	return session != null and session.get_battle() != null and session.get_battle().is_active()
+
+
 func _try_build() -> void:
 	var blockout: CuscoBlockout = _streamer.get_loaded_node(&"s1_cusco") as CuscoBlockout
 	if blockout == null or _world == null:
@@ -122,4 +146,5 @@ func _try_build() -> void:
 	_refresh_talks(clock)
 	_director.teleport_to_goal()
 	_director.update_lod()
+	_build_barks()
 	built.emit()

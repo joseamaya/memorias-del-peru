@@ -239,6 +239,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/family_home_check.gd 2>&1 | tee /tmp/family.log
           python3 tools/check_output.py /tmp/family.log
 
+      - name: Vecinos que trabajan y conversan
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/neighbours_check.gd 2>&1 | tee /tmp/neighbours.log
+          python3 tools/check_output.py /tmp/neighbours.log
+
       - name: Migración de partidas
         run: |
           set -o pipefail

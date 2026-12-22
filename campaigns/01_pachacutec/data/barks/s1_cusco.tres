@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="BarkCatalog" format=3]
+
+[ext_resource type="Script" path="res://core/npc/bark_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://core/npc/bark_catalog.gd" id="2_catalog"]
+
+[sub_resource type="Resource" id="work_paz"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 0
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_PAZ_1", &"PCH_FRASE_TRABAJO_PAZ_2", &"PCH_FRASE_TRABAJO_PAZ_3", &"PCH_FRASE_TRABAJO_PAZ_4", &"PCH_FRASE_TRABAJO_PAZ_5"])
+
+[sub_resource type="Resource" id="converse_paz"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 0
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_PAZ_1", &"PCH_FRASE_CHARLA_PAZ_2", &"PCH_FRASE_CHARLA_PAZ_3", &"PCH_FRASE_CHARLA_PAZ_4"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_PAZ_1_R", &"PCH_FRASE_CHARLA_PAZ_2_R", &"PCH_FRASE_CHARLA_PAZ_3_R", &"PCH_FRASE_CHARLA_PAZ_4_R"])
+
+[sub_resource type="Resource" id="work_noticia"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_NOTICIA_1", &"PCH_FRASE_TRABAJO_NOTICIA_2", &"PCH_FRASE_TRABAJO_NOTICIA_3", &"PCH_FRASE_TRABAJO_NOTICIA_4"])
+
+[sub_resource type="Resource" id="converse_noticia"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_NOTICIA_1", &"PCH_FRASE_CHARLA_NOTICIA_2", &"PCH_FRASE_CHARLA_NOTICIA_3", &"PCH_FRASE_CHARLA_NOTICIA_4"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_NOTICIA_1_R", &"PCH_FRASE_CHARLA_NOTICIA_2_R", &"PCH_FRASE_CHARLA_NOTICIA_3_R", &"PCH_FRASE_CHARLA_NOTICIA_4_R"])
+
+[sub_resource type="Resource" id="work_guerra"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_GUERRA_1", &"PCH_FRASE_TRABAJO_GUERRA_2", &"PCH_FRASE_TRABAJO_GUERRA_3", &"PCH_FRASE_TRABAJO_GUERRA_4"])
+
+[sub_resource type="Resource" id="converse_guerra"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_GUERRA_1", &"PCH_FRASE_CHARLA_GUERRA_2", &"PCH_FRASE_CHARLA_GUERRA_3"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_GUERRA_1_R", &"PCH_FRASE_CHARLA_GUERRA_2_R", &"PCH_FRASE_CHARLA_GUERRA_3_R"])
+
+[resource]
+script = ExtResource("2_catalog")
+sets = Array[ExtResource("1_set")]([SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])

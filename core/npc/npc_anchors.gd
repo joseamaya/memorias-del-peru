@@ -9,6 +9,8 @@ extends RefCounted
 const RADIUS: float = 1.6
 const RING_STEP: float = 0.65
 const GOLDEN_ANGLE: float = 2.399963
+## Separación entre dos que conversan, de centro a centro.
+const TALK_DISTANCE: float = 1.2
 
 ## Altura del suelo para un XZ; sin ella se usa la altura del ancla.
 var ground_sampler: Callable = Callable()
@@ -46,6 +48,21 @@ func goal_for(index: int, anchor_id: StringName) -> Vector3:
 	# El anillo desplaza el punto en XZ: se muestrea el suelo del destino.
 	goal.y = ground_y(goal.x, goal.z, goal.y)
 	return goal
+
+
+## Puesto de quien conversa con el NPC número [param index]: a su lado, hacia
+## fuera del ancla, para no meterse en el puesto de otro.
+func goal_beside(index: int, anchor_id: StringName) -> Vector3:
+	var goal: Vector3 = goal_for(index, anchor_id)
+	var angle: float = float(index) * GOLDEN_ANGLE
+	goal += Vector3(cos(angle), 0.0, sin(angle)) * TALK_DISTANCE
+	goal.y = ground_y(goal.x, goal.z, goal.y)
+	return goal
+
+
+## Centro del ancla: hacia donde mira quien no tiene con quién hablar.
+func center(anchor_id: StringName) -> Vector3:
+	return _points.get(anchor_id, Vector3.ZERO)
 
 
 ## Altura del centro del cuerpo en XZ, o [param fallback] si no hay muestreador.

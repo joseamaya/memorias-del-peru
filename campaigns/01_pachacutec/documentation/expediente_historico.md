@@ -117,6 +117,7 @@ Las ediciones y páginas concretas están en las fichas del [registro histórico
 |---|---|---|
 | Protagonista | N | Varón de 19–20 años, del ayllu de Chaco/Chacona. La edad se apoya en la de Cusi Yupanqui según Sarmiento («a lad of 20 or 22 years», cap. XXVII); el personaje es ficción. Oficio: pirquero (decisión del 2026-12-21), apoyado en la pirca documentada (PCH-021, PCH-035). Nombre: Yauri (PCH-043), sin fuente como nombre de persona de la época. |
 | Su familia y sus vecinos | N | Madre viuda y hermana menor (decisión del 2026-12-21), sin nombre propio en pantalla (PCH-043); el ayllu y el arrabal sí están documentados. |
+| Frases sueltas de los vecinos (F4 4.2.5) | N | Treinta y cinco líneas de ambiente, incluidas las respuestas, en `data/barks/s1_cusco.tres`. Hablan del trabajo, de la helada, del turno de agua y de la partida del Inca; ninguna atribuye palabras a un personaje histórico. |
 | La llacta del valle y su planta | R / N | Construida con modelos documentados; la aldea como tal es ficción. En el rediseño es la comunidad vecina a la que se pide ayuda. |
 | El refugio del paso | R | No es un tambo |
 | La embajada a la llacta y su negativa | H / N | La negativa de los curacas vecinos está en Betanzos y en Rostworowski; la embajada concreta es puesta en escena. |

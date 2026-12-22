@@ -3,8 +3,8 @@ extends Node3D
 ## Representación viva de un NPC dentro de un sector.
 ##
 ## El actor solo existe mientras el director lo considera activo. El LOD decide
-## si se mueve y si reproduce animación; la animación real llegará con los
-## personajes de F2, aquí es un balanceo de malla que sí cuesta CPU/GPU.
+## si se mueve y si reproduce animación. Los gestos son de blockout
+## ([NpcGestures]) hasta que haya personajes.
 
 enum Lod {
 	DORMANT,
@@ -17,6 +17,9 @@ var definition: NpcDefinition = null
 var mover: NpcMover = null
 
 var _lod: int = Lod.DORMANT
+var _activity: StringName = NpcGestures.IDLE
+var _look: Vector3 = Vector3.ZERO
+var _walking: bool = false
 var _body: MeshInstance3D = null
 var _animation: AnimationPlayer = null
 
@@ -43,11 +46,7 @@ func set_lod(level: int) -> void:
 	_lod = level
 	if _body != null:
 		_body.visible = level != Lod.DORMANT
-	if _animation != null:
-		if level == Lod.ANIMATED:
-			_animation.play(&"idle")
-		else:
-			_animation.stop()
+	_apply_gesture()
 
 
 func get_lod() -> int:
@@ -66,35 +65,70 @@ func focus_point() -> Vector3:
 
 
 func advance(delta: float) -> void:
-	if mover != null:
-		mover.advance(self, delta)
+	if mover == null:
+		return
+	var before: Vector3 = position
+	mover.advance(self, delta)
+	var walking: bool = Vector2(position.x - before.x, position.z - before.z).length() > 0.001
+	_face(position + (position - before) if walking else _look)
+	if walking != _walking:
+		_walking = walking
+		_apply_gesture()
+
+
+## Qué hace y hacia dónde mira, en el espacio de su padre.
+func set_task(activity: StringName, look: Vector3) -> void:
+	_look = look
+	if not _walking:
+		_face(look)
+	if activity == _activity:
+		return
+	_activity = activity
+	_apply_gesture()
+
+
+## Actividad que se le ve hacer; vacía mientras camina.
+func get_shown_activity() -> StringName:
+	return &"" if _walking else _activity
 
 
 func _build_body() -> void:
-	var capsule: CapsuleMesh = CapsuleMesh.new()
-	capsule.radius = 0.35
-	capsule.height = 1.7
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = _tier_color()
-	capsule.material = material
 	_body = MeshInstance3D.new()
 	_body.name = "Body"
-	_body.mesh = capsule
+	_body.mesh = NpcGestures.get_body(_tier_color())
 	add_child(_body)
+	var arms: MeshInstance3D = MeshInstance3D.new()
+	arms.name = "Arms"
+	arms.mesh = NpcGestures.get_arms()
+	arms.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	arms.position = Vector3(0.0, 0.25, -0.22)
+	_body.add_child(arms)
 	_animation = AnimationPlayer.new()
 	_animation.name = "Animation"
-	var animation: Animation = Animation.new()
-	var track: int = animation.add_track(Animation.TYPE_VALUE)
-	animation.track_set_path(track, NodePath("Body:position"))
-	animation.track_insert_key(track, 0.0, Vector3.ZERO)
-	animation.track_insert_key(track, 0.5, Vector3(0.0, 0.05, 0.0))
-	animation.track_insert_key(track, 1.0, Vector3.ZERO)
-	animation.length = 1.0
-	animation.loop_mode = Animation.LOOP_LINEAR
-	var library: AnimationLibrary = AnimationLibrary.new()
-	library.add_animation(&"idle", animation)
-	_animation.add_animation_library(&"", library)
+	_animation.add_animation_library(&"", NpcGestures.get_library())
 	add_child(_animation)
+
+
+## Animado, el gesto se mueve; de lejos queda la postura, sin coste.
+func _apply_gesture() -> void:
+	if _animation == null:
+		return
+	if _lod == Lod.DORMANT:
+		_animation.stop()
+		return
+	var gesture: StringName = NpcGestures.WALK if _walking else NpcGestures.gesture_for(_activity)
+	_animation.play(gesture)
+	# Cada uno empieza en un punto distinto: dos vecinos no se mueven a la vez.
+	var phase: float = float(absi(String(id).hash()) % 100) / 100.0
+	_animation.seek(phase * _animation.current_animation_length, true)
+	if _lod == Lod.SIMULATED:
+		_animation.pause()
+
+
+func _face(point: Vector3) -> void:
+	var way: Vector3 = point - position
+	if Vector2(way.x, way.z).length() > 0.01:
+		rotation.y = atan2(-way.x, -way.z)
 
 
 func _build_talk() -> void:

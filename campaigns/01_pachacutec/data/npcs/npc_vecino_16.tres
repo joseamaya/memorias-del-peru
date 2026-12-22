@@ -21,7 +21,7 @@ script = ExtResource("1_yssth")
 start_minute = 720
 end_minute = 1020
 anchor_id = &"mercado"
-activity = &"work"
+activity = &"converse"
 
 [sub_resource type="Resource" id="Resource_kx0ex"]
 script = ExtResource("1_yssth")
