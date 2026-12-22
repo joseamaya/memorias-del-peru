@@ -2,7 +2,7 @@ class_name CuscoBlockout
 extends Node3D
 ## Blockout de S1 — Cusco preimperial.
 ##
-## Plaza, recinto del Coricancha, ayllus, mercado, talleres, depósitos y
+## Plaza, recinto del Coricancha, ayllus, mercado, talleres, almacén y
 ## acequia urbana. Geometría gris de blockout, no arte ni reconstrucción.
 
 const PLAZA_RADIUS: float = 28.0
@@ -23,7 +23,7 @@ const ARRABAL_HOUSES: Array[Vector2] = [
 	Vector2(-72.0, -44.0),
 	Vector2(-118.0, -16.0),
 ]
-## Las dos casas del taller, junto a los depósitos.
+## Las dos casas del taller, junto al almacén.
 const WORKSHOP_HOUSES: Array[Vector2] = [Vector2(60.0, -55.0), Vector2(75.0, -55.0)]
 ## Pirca de borde del arrabal: grosor y altura sobre el terreno.
 const ARRABAL_PIRCA_SIZE: Vector2 = Vector2(0.6, 1.2)
@@ -331,7 +331,7 @@ func _build_deposits() -> void:
 			Basis.IDENTITY,
 			"Deposito"
 		)
-	_add_label("POI-22 · Depósito del Cusco", Vector3(115.0, _ground(115.0, -80.0) + 4.0, -80.0))
+	_add_label("POI-22 · Almacén del ayllu", Vector3(115.0, _ground(115.0, -80.0) + 4.0, -80.0))
 
 
 func _build_acequia() -> void:

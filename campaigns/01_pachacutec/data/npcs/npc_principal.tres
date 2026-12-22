@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_560ku"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_b57ew"]
 
+[ext_resource type="Script" path="res://core/npc/npc_talk.gd" id="3_talk"]
+
 [sub_resource type="Resource" id="Resource_hpojc"]
 script = ExtResource("1_560ku")
 end_minute = 360
@@ -29,10 +31,54 @@ start_minute = 1020
 anchor_id = &"ayllu_este"
 activity = &"rest"
 
+[sub_resource type="Resource" id="cuenta_maiz"]
+script = ExtResource("1_560ku")
+start_minute = 360
+end_minute = 1020
+anchor_id = &"depositos"
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"almacen": 0
+})
+
+[sub_resource type="Resource" id="charla_0"]
+script = ExtResource("3_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"almacen": 0
+})
+dialogue_ids = Array[StringName]([&"s01_almacen_principal"])
+
+[sub_resource type="Resource" id="charla_1"]
+script = ExtResource("3_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"almacen": 1
+})
+dialogue_ids = Array[StringName]([&"s01_almacen_principal_callar"])
+
+[sub_resource type="Resource" id="charla_2"]
+script = ExtResource("3_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"almacen": 2
+})
+dialogue_ids = Array[StringName]([&"s01_almacen_principal_avisar"])
+
+[sub_resource type="Resource" id="charla_3"]
+script = ExtResource("3_talk")
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"almacen": 3
+})
+dialogue_ids = Array[StringName]([&"s01_almacen_principal_plantarse"])
+
 [resource]
 script = ExtResource("2_b57ew")
 id = &"npc_principal"
 name_key = &"PCH_NPC_PRINCIPAL"
 home_anchor = &"ayllu_este"
 work_anchor = &"coricancha"
-schedule = Array[ExtResource("1_560ku")]([SubResource("Resource_hpojc"), SubResource("Resource_qdtnt"), SubResource("Resource_tho7m"), SubResource("Resource_q0mhm")])
+schedule = Array[ExtResource("1_560ku")]([SubResource("cuenta_maiz"), SubResource("Resource_hpojc"), SubResource("Resource_qdtnt"), SubResource("Resource_tho7m"), SubResource("Resource_q0mhm")])
+talks = Array[ExtResource("3_talk")]([SubResource("charla_0"), SubResource("charla_1"), SubResource("charla_2"), SubResource("charla_3")])

@@ -9,7 +9,9 @@ const AUTO: StringName = SaveManagerService.AUTO_SLOT
 const CITY: StringName = &"s1_cusco"
 const SETTLE_FRAMES: int = 600
 const MORNING: int = 480
-const NEWS_PROPS: int = 4
+## Atados del arrabal y costales del almacén.
+const NEWS_PROPS: int = 8
+const PEACE_PROPS: int = 4
 ## Tres casas del arrabal cerradas, con dos piezas cada una.
 const WAR_PROPS: int = 8
 
@@ -50,7 +52,7 @@ func _check_news(world: RegionWorld) -> void:
 	await _visit(world, &"poi_22")
 	_steps.check("paz: POI-22 cerrado al pasar", not discovery.is_discovered(&"poi_22"))
 	_steps.check("paz: POI-21 cerrado", not discovery.discover(&"poi_21"))
-	_steps.check("paz: sin atados", phases.get_prop_count(CITY) == 0)
+	_steps.check("paz: sin atados", phases.get_prop_count(CITY) == PEACE_PROPS)
 	_steps.check("paz: vecino en el mercado", director.get_anchor(&"npc_vecino_03") == &"mercado")
 	_steps.check("paz: calle normal", director.get_anchor(&"npc_vecino_14") == &"arrabal_calle")
 	_steps.check("paz: nada guardado", not manager.has_slot(CAMPAIGN, AUTO))
@@ -126,7 +128,9 @@ func _check_round_trips() -> void:
 func _check_phase(world: RegionWorld, phase: StringName) -> void:
 	var index: int = WorldPhases.index_of(phase)
 	var expected: int = 0
-	if phase == WorldPhases.NOTICIA:
+	if phase == WorldPhases.PAZ:
+		expected = PEACE_PROPS
+	elif phase == WorldPhases.NOTICIA:
 		expected = NEWS_PROPS
 	elif phase == WorldPhases.GUERRA:
 		expected = WAR_PROPS

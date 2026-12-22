@@ -5,7 +5,7 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 ### F1.1 · La mañana del arrabal
 
 **Tipo:** escena de mundo
-**Sector y lugar:** S1, arrabal de Chocos-chacona; un encargo en el taller y otro en los depósitos
+**Sector y lugar:** S1, arrabal de Chocos-chacona; un encargo en el taller y otro en el almacén del ayllu
 **Momento:** primer día · mañana · fase `paz`
 **Duración:** sin cronometrar · **Estado:** Implementado
 **Objetivo narrativo:** enseñar qué tiene el protagonista antes de que lo amenacen: una casa, un oficio y un barrio que cuenta con él.
@@ -192,3 +192,36 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 **Ficha histórica:** PCH-049 · N / R
 **Clasificación geográfica:** GR
 **Deuda:** los vecinos no rodean el muro nuevo, porque la navegación no se vuelve a calcular; no se les ha visto cruzarlo.
+
+### S01.4 · La cuenta del almacén
+
+**Tipo:** secundaria de mundo
+**Sector y lugar:** S1, almacén del ayllu (POI-22)
+**Momento:** `noticia`, antes de La partida · el principal está allí de día
+**Duración:** sin cronometrar · **Estado:** Implementado
+**Objetivo narrativo:** el maíz que se subió en M01 era de todos; ahora alguien quiere su parte.
+**Objetivo del jugador:** decidir qué hace con lo que ha visto.
+
+**Presentes y bloqueo:**
+- El agricultor, que avisa de que el principal cuenta el maíz.
+- El principal, junto a los costales.
+- Chanan, si se le quiere contar. La opción solo aparece tras hablar con el principal.
+
+**Textos:** `PCH_S01_ALMACEN_*`.
+
+**Decisiones y consecuencias:**
+- Callar (`s01_deposito = 1`): no queda ningún costal.
+- Avisar a Chanan (`2`): queda la mitad.
+- Plantarse (`3`): se queda todo, y el principal no lo olvida.
+- No decir nada hasta que se van cuenta como callar.
+- El agricultor habla de lo que quedó, también en la guerra.
+
+**Persistencia:** la bandera; los costales, las conversaciones y el diario se recuperan de ella.
+
+**Aceptación:**
+- [x] Los tres finales y el silencio se juegan y se conservan al cargar.
+- [ ] Una persona relaciona los costales que faltan con lo que decidió.
+
+**Ficha histórica:** PCH-050 · H / R; PCH-051 · N / R
+**Clasificación geográfica:** GR
+**Deuda:** el maíz que queda todavía no influye en la fase 2 más allá de lo que se dice; el bloque 4.3 lo decide.

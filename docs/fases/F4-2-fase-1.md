@@ -143,7 +143,7 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | 4.2.11 | Memoria y clasificación | Entradas del diario de la fase; fichas históricas que falten | 100 % del contenido nuevo con ID, texto y clasificación | Prueba de catálogo; enlaces |
 | 4.2.12 | Cierre de la fase | Medición, pasada humana **cronometrada** y protocolo | Criterio de paso de §8 | `measure_cusco` en Bajo y Medio; tu partida |
 
-**Estado (2026-12-22):** 4.2.1 a 4.2.8 y `s01_pirca` (4.2.9) implementadas y probadas; `s01_deposito` espera una decisión (§9); el resto, pendiente. La noticia se abre con la llegada del mensajero.
+**Estado (2026-12-22):** 4.2.1 a 4.2.9 implementadas y probadas; el resto, pendiente. La noticia se abre con la llegada del mensajero.
 
 **Orden:** 4.2.1 → 4.2.2 → 4.2.3 y después el contenido. 4.2.8 necesita a la hermana de 4.2.4. 4.2.5 se puede intercalar.
 
@@ -181,13 +181,13 @@ Cada una es una rama y un PR. Ninguna añade arte.
 
 **Fuera del bloque:** arte y audio (4.7), equilibrio y coste de Carmenca (4.3), mapa dibujado (4.8), inventario, clima y viaje rápido.
 
-**Medido el 2026-12-22, mirando en las cuatro direcciones a 960 × 540:** el mercado llega a 419 draw calls y el arrabal a 352 **ya antes de este bloque**. La cifra oficial de 253 sale de una sola cámara fija. Hasta 4.2.8 el bloque suma como máximo 6 en el arrabal y 5 en el mercado, y 4 en la plaza; está dentro de sus 30, pero el sector supera los 350 en esos dos puntos. En las casas del este (POI-21) son 488 antes de `s01_pirca` y 495 después. Se resuelve en 4.2.12, antes del arte.
+**Medido el 2026-12-22, mirando en las cuatro direcciones a 960 × 540:** el mercado llega a 419 draw calls y el arrabal a 352 **ya antes de este bloque**. La cifra oficial de 253 sale de una sola cámara fija. Hasta 4.2.8 el bloque suma como máximo 6 en el arrabal y 5 en el mercado, y 4 en la plaza; está dentro de sus 30, pero el sector supera los 350 en esos dos puntos. En las casas del este (POI-21) son 488 antes de `s01_pirca` y 495 después; junto al almacén, 524 sin los costales y 526 con ellos. Se resuelve en 4.2.12, antes del arte.
 
 **Sin verificar:** la duración de la fase y que treinta y cuatro vecinos con actividad quepan en presupuesto.
 
 **Hueco histórico:** el depósito del Cusco (POI-22) no tiene ficha en el [registro](../../campaigns/01_pachacutec/documentation/registro_historico.md). `s01_deposito` no se escribe hasta tenerla; si no aparece fuente, la secundaria cambia de lugar o se recorta.
 
-**Fuente encontrada (2026-12-22), y contradice la premisa:** en Betanzos los primeros depósitos públicos son **posteriores** a la guerra, y la secundaria ocurre antes. Está en la ficha propuesta PCH-050. Recomendación del agente: contarla como almacén del ayllu (R), cambiar el nombre del POI-22 y dejar los depósitos del Inca para la fase `obra`.
+**Fuente encontrada (2026-12-22), y contradice la premisa:** en Betanzos los primeros depósitos públicos son **posteriores** a la guerra, y la secundaria ocurre antes. Está en la ficha propuesta PCH-050. **Decisión del responsable (2026-12-22):** es el almacén del ayllu (R). Cambia el nombre del POI-22 y del encargo del maíz; los depósitos del Inca quedan para la fase `obra`.
 
 ## 10. Hoja de respuesta
 

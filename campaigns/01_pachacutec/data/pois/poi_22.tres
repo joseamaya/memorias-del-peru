@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_poi")
 id = &"poi_22"
-display_name = "Depósito del Cusco"
-description = "Depósitos de abastecimiento del centro."
+display_name = "Almacén del ayllu"
+description = "Almacén donde el ayllu guarda su maíz."
 sector = &"s1_cusco"
 classification = "GR"
 trigger = 1

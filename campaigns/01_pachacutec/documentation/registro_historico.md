@@ -615,9 +615,18 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 
 ### PCH-050 — Los depósitos del Cusco
 - Tipo: arquitectura / institución
-- Clasificación propuesta: H (tradición) para los depósitos públicos ordenados por Inca Yupanqui, **después** de la guerra; R para un almacén del ayllu antes de ella.
-- Uso en el juego: POI-22, encargo del maíz de M01 y, si se aprueba, la secundaria `s01_deposito`, **sin escribir**.
+- Clasificación: H (tradición) para los depósitos públicos ordenados por Inca Yupanqui, **después** de la guerra; R para un almacén del ayllu antes de ella.
+- Uso en el juego: POI-22, encargo del maíz de M01 y secundaria S01.4 (PCH-051).
 - Fuentes: Betanzos, *Suma y narración de los Incas*, ed. Jiménez de la Espada, 1880, cap. XII, pp. 72–79 (Project Gutenberg n.º 25705, consultado el 2026-12-22): Inca Yupanqui «hizo hacer los primeros depósitos de comidas»; los llenan los caciques de las provincias, en laderas alrededor de la ciudad, y se tardó cinco años. El cap. XIII, p. 88, cuenta un reparto cada cuatro días. Cieza, segunda parte, trad. Markham, 1883, caps. XII y XIX (Project Gutenberg n.º 48785): cuenta con quipus y reparto a pobres y viudas, sin atribuir el sistema a un inca concreto.
-- Discrepancias entre fuentes: el juego enseña el depósito desde la fase `paz`, **antes** de la guerra, y en Betanzos los primeros públicos son posteriores. El propio Betanzos menciona comida guardada en casas de particulares (cap. IX, p. 51). No se encontró ninguna mención de un almacén de barrio o de ayllu. De Cieza no se leyeron los capítulos sobre los incas anteriores.
-- Notas de representación: si se conserva antes de la guerra, debe presentarse como almacén del ayllu y no como depósito del Inca; los públicos pueden aparecer en la fase `obra`.
-- Estado de verificación: **propuesto** por el agente el 2026-12-22; pendiente del responsable.
+- Discrepancias entre fuentes: el juego necesita un almacén **antes** de la guerra, y en Betanzos los primeros públicos son posteriores. El propio Betanzos menciona comida guardada en casas de particulares (cap. IX, p. 51). No se encontró ninguna mención de un almacén de barrio o de ayllu. De Cieza no se leyeron los capítulos sobre los incas anteriores.
+- Notas de representación: hasta la guerra se llama «almacén del ayllu», nunca depósito del Inca. Los públicos quedan para la fase `obra`.
+- Estado de verificación: el responsable del proyecto decidió el 2026-12-22 presentarlo como almacén del ayllu (R). La decisión no añade fuente: no hay cita para un almacén de ayllu.
+
+### PCH-051 — La cuenta del almacén
+- Tipo: evento / diálogo
+- Clasificación: N (el principal, su reclamo, el agricultor y los finales) / R (maíz guardado en común por el ayllu, PCH-050)
+- Uso en el juego: secundaria S01.4; diálogos `s01_almacen_*`; `scripts/world/store_account.gd`; costales en `data/sector_phases/s1_cusco.tres`.
+- Fuentes: ninguna cita para esta escena ni para cómo repartía un ayllu su maíz al marcharse una casa.
+- Discrepancias entre fuentes: —
+- Notas de representación: nadie menciona quipus ni depósitos del Inca. Chanan interviene como autoridad del barrio; lo que dice es ficción.
+- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.
