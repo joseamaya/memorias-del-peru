@@ -223,3 +223,14 @@ Firmadas por el responsable del proyecto al preparar el cierre de la vertical sl
 | PCH-042 | La antorcha de mano | R sobre H/A (fuego doméstico) | Antorcha nocturna del jugador |
 
 Quedan pendientes de firma **PCH-037** (chaquitaclla) y **PCH-038** (manantial, acequia y mirador de la llacta); no son contenido de la slice de F3 y no bloquean su cierre.
+
+## 13. PCH-043 y PCH-045 — Fase 1 de F4 (2026-12-22)
+
+Aprobadas por el responsable del proyecto. Ninguna tiene cita para la escena o el nombre: se aprueban como ficción y reconstrucción, no como hechos documentados.
+
+| Ficha | Contenido | Clasificación | Uso |
+|---|---|---|---|
+| PCH-043 | Yauri y su familia | N (personajes y nombre) / R (molienda y tejido) | Protagonista, madre y hermana |
+| PCH-045 | Los atados y la vigilancia del camino | N (escena) / R (atado de tela) | Fase «noticia» en el arrabal |
+
+PCH-044 queda reservada para la segunda batalla.

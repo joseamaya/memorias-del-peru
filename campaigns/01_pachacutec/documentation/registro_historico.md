@@ -562,7 +562,7 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna cita para esta escena. Se apoya en PCH-010 (textiles) para el atado, y en las fichas de la partida de Viracocha (PCH-001, PCH-002 y PCH-015) para el motivo.
 - Discrepancias entre fuentes: —
 - Notas de representación: bultos de tela sin forma precisa, en blockout. Que hubiera vecinos preparando la marcha o vigilando el camino es ficción necesaria; las crónicas cuentan quién se fue, no cómo lo vivió el barrio.
-- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.
+- Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22.
 
 ---
 
@@ -575,4 +575,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: **ninguna para el nombre**. El agente buscó en la web el 2026-12-22 «Yauri» como nombre de persona incaico o en visitas del siglo XVI, y no encontró ningún registro. Solo aparece como topónimo actual: Yauri, en la provincia de Espinar (Cusco). No se consultaron vocabularios coloniales ni visitas en su edición completa. La molienda se apoya en PCH-006 y el tejido en PCH-010; el ayllu y el arrabal, en PCH-040.
 - Discrepancias entre fuentes: —
 - Notas de representación: se escribe «Yauri», en grafía hispanizada tradicional, como los demás nombres de la campaña. No se da en pantalla ningún significado del nombre. La madre y la hermana aparecen como «Tu madre» y «Tu hermana». La nota del diario dice al jugador que la familia es ficción.
-- Estado de verificación: nombre **elegido por el responsable** el 2026-12-22; el resto de la ficha, **propuesto (N / R)** por el agente ese día y pendiente de su firma.
+- Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22, que eligió el nombre. La aprobación no añade fuente: el nombre sigue siendo ficción.
