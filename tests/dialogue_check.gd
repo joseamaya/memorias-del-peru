@@ -72,16 +72,21 @@ func _run() -> void:
 	ok = ok and not panel.get_text().begins_with("PCH_")
 	ok = ok and not panel.get_speaker().begins_with("PCH_")
 	ok = ok and panel.get_choice_count() == 2
+	# Con opciones a la vista el puntero queda suelto para pulsarlas (F4 4.1.7).
+	ok = ok and player.mouse.is_choosing()
 
 	# «¿Qué hacemos?» lleva a los encargos y fija la bandera.
 	hud.dialogue_choice.emit(0)
 	await process_frame
 	ok = ok and world_state.has_flag(&"m01_encargos")
 	ok = ok and panel.get_text() != ""
+	# La línea siguiente no tiene opciones: el puntero se vuelve a capturar.
+	ok = ok and panel.get_choice_count() == 0 and not player.mouse.is_choosing()
 	hud.dialogue_advanced.emit()
 	await process_frame
 	ok = ok and not presenter.is_active()
 	ok = ok and not hud.is_dialogue_open()
+	ok = ok and not player.mouse.is_choosing()
 
 	# Diario: se abre con J y se cierra con J, y no deja mover al jugador.
 	ok = ok and journal.add_quest(&"m01_diario", &"PCH_M01_DIARIO_TITULO", &"PCH_M01_DIARIO_CUERPO")

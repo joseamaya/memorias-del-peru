@@ -206,7 +206,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_pause` | Pausa y señal `pause_changed` |
 | `test_mouse_mode_for_pause` | Modo de ratón al pausar y reanudar |
 | `test_mouse_capture_requires_focus` | El ratón se captura solo con la ventana enfocada, sin controles bloqueados ni UI con el puntero |
-| `test_player_mouse_unlock` | Al liberar los controles (diálogo, diario o pausa) se vuelve a pedir la captura del ratón |
+| `test_player_mouse_unlock` | Al liberar los controles (diálogo, diario o pausa) se vuelve a pedir la captura del ratón; con opciones de diálogo a la vista el puntero se suelta y se recaptura cuando desaparecen, aunque los controles sigan bloqueados |
 | `test_player_collision_layers` | Capas y máscaras del jugador |
 | `test_player_camera_dialogue` | Bloqueo de controles, encuadre del interlocutor, retorno de la cámara y arma oculta al cerrar el diario sin equipo |
 | `test_jump` | El salto solo se aplica en el suelo y con los controles libres |
@@ -289,7 +289,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `city_population_check.gd` | 24 NPC registrados, 8 nombrados a 0,9 ± 0,10 m del suelo, rutinas de mañana y noche, y 20 min simulados sin atravesar casas |
 | `city_save_round_trip.gd` | Dormir en la casa del jugador, guardado automático y carga en una instancia nueva: hora, NPC, misión, inventario y obras |
 | `manual_save_check.gd` | Guardado manual desde la pausa (F4 4.1.6): tres ranuras manuales, confirmación al pisar una ocupada, rechazo con aviso en batalla, puerta en vez de interior, carga en el mismo sitio, hora y estado con lugar en la pantalla de carga, y una partida con el formato anterior sigue cargando |
-| `dialogue_check.gd` | Conversación y diario en el mundo: interactable de NPC con nombre, grafo traducido, bandera en `WorldState` y diario que abre y cierra con J |
+| `dialogue_check.gd` | Conversación y diario en el mundo: interactable de NPC con nombre, grafo traducido, bandera en `WorldState` y diario que abre y cierra con J; el puntero queda suelto mientras hay opciones y se recaptura en la línea siguiente y al cerrar |
 | `mission_check.gd` | Misión principal: tres etapas, encargos en el mundo, partida de Viracocha, fase de guerra, diario y guardado a mitad |
 | `mission_stage2_check.gd` | Cargar en la etapa 2 conserva la conversación de partida y `m01_queda` se fija recorriendo el grafo real de la curáca; cada paso lleva etiqueta |
 | `side_activities_check.gd` | Secundarias: reparto del agua con sus tres desenlaces y diario, manta tejida en el telar, negativo del telar sin encargo y guardado/carga |
