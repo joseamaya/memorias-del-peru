@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	SaveManagerService.set_save_root("user://test-saves")
+	SaveSandbox.use("npc_lod_check")
 	var packed: PackedScene = load(SCENE_PATH) as PackedScene
 	if packed == null:
 		printerr("NPC_LOD_FAIL no scene")

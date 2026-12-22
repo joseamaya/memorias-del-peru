@@ -9,7 +9,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	SaveManagerService.set_save_root("user://test-saves")
+	SaveSandbox.use("poi_discovery_check")
 	var state: WorldStateService = root.get_node_or_null("WorldState") as WorldStateService
 	if state != null:
 		state.clear()

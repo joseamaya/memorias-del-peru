@@ -25,7 +25,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	SaveManagerService.set_save_root("user://test-saves")
+	SaveSandbox.use("carmenca_check")
 	var manager: SaveManagerService = SaveManagerService.instance()
 	var state: WorldStateService = WorldStateService.instance()
 	var campaign: CampaignStateService = CampaignStateService.instance()
