@@ -115,8 +115,8 @@ Las ediciones y páginas concretas están en las fichas del [registro histórico
 
 | Elemento | Clasificación | Nota |
 |---|---|---|
-| Protagonista | N | Varón de 19–20 años, del ayllu de Chaco/Chacona. La edad se apoya en la de Cusi Yupanqui según Sarmiento («a lad of 20 or 22 years», cap. XXVII); el personaje es ficción. |
-| Su familia y sus vecinos | N | Vínculos y nombres por escribir; el ayllu y el arrabal sí están documentados. |
+| Protagonista | N | Varón de 19–20 años, del ayllu de Chaco/Chacona. La edad se apoya en la de Cusi Yupanqui según Sarmiento («a lad of 20 or 22 years», cap. XXVII); el personaje es ficción. Oficio: pirquero (decisión del 2026-12-21), apoyado en la pirca documentada (PCH-021, PCH-035). Nombre por elegir. |
+| Su familia y sus vecinos | N | Madre viuda y hermana menor (decisión del 2026-12-21); nombres por escribir; el ayllu y el arrabal sí están documentados. |
 | La llacta del valle y su planta | R / N | Construida con modelos documentados; la aldea como tal es ficción. En el rediseño es la comunidad vecina a la que se pide ayuda. |
 | El refugio del paso | R | No es un tambo |
 | La embajada a la llacta y su negativa | H / N | La negativa de los curacas vecinos está en Betanzos y en Rostworowski; la embajada concreta es puesta en escena. |

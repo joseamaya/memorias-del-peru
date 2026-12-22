@@ -6,6 +6,24 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — Decisiones D1–D9 de F4
+
+**Decisión del responsable:** acepta las nueve recomendaciones del bloque 4.0 tal como están («de acuerdo con todas»). El razonamiento y las alternativas de cada una están en [F4-0-arranque.md](fases/F4-0-arranque.md).
+
+| # | Decidido |
+|---|---|
+| D1 | Protagonista pirquero, con madre viuda y hermana menor. **Nombre por elegir.** |
+| D2 | «Xaquixaguana» en mapa y diario; ningún jefe chanca con nombre en pantalla; ficha propia para la segunda batalla antes de diseñarla |
+| D3 | Guía visual de una página y piloto (una casa y un vecino) medido en el arrabal; el responsable aporta referencias |
+| D4 | Terrain3D adoptado, condicionado a la medición del piloto con texturas; Cyclops se retira |
+| D5 | 12 misiones principales (3/2/3/2/2), 15 secundarias y 12 encargos; se cronometra al cerrar la fase 1 |
+| D6 | El coste es el agricultor; cae fuera de la vista y no depende de la habilidad del jugador |
+| D7 | En 4.1: guardado manual, puntero en el diálogo y rumbo de la formación. En 4.3: moral chanca y muerte de aliados. Descartado: guardado en combate |
+| D8 | Cinco estados del mundo como lista cerrada; activación por datos y por sector |
+| D9 | Arte al cierre de cada fase narrativa; S1 primero como piloto |
+
+**Consecuencias:** la [biblia](09_biblia_narrativa.md) §3.3 y el expediente §10 recogen oficio y familia; [docs/11](11_diseno_de_mundo.md) §8.4 pasa de 8 a 12 misiones principales. La retirada de Cyclops y la adopción de Terrain3D **no se ejecutan aquí**: son tareas del piloto de arte, y hasta entonces [AGENTS.md](../AGENTS.md) §4 y [docs/13](13_pipeline_de_escenarios.md) siguen diciendo «provisional». Empieza el bloque 4.1.
+
 ## 2026-12-21 — Ficha de F4 aprobada y propuestas del bloque 4.0
 
 **Decisión del responsable:** aprueba la [ficha de alcance de F4](fases/F4-produccion-campana-01.md) y pide seguir con el bloque 4.0.

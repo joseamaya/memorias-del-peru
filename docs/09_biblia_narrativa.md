@@ -127,7 +127,7 @@ La historia no es la de un gran general. Es la de una persona que se queda cuand
 
 ## 3.3. Protagonista
 
-**Varón de 19–20 años**, del ayllu de Chaco/Chacona, en el arrabal de Chocos-chacona. No es orejón ni capitán; es un vecino con oficio, familia y obligaciones. La edad se apoya en la que Sarmiento atribuye a Cusi Yupanqui en ese momento —«only a lad of 20 or 22 years»—, no en un dato sobre comuneros. Nombre, oficio y familia quedan por escribir y se registrarán como N.
+**Varón de 19–20 años**, del ayllu de Chaco/Chacona, en el arrabal de Chocos-chacona. No es orejón ni capitán; es un vecino con oficio, familia y obligaciones. La edad se apoya en la que Sarmiento atribuye a Cusi Yupanqui en ese momento —«only a lad of 20 or 22 years»—, no en un dato sobre comuneros. **Oficio y familia (decisión del 2026-12-21, N):** es **pirquero** —levanta y repara muros de piedra—, vive con su madre viuda, que muele y teje, y con una hermana menor; el padre murió antes de la campaña y no es motor de venganza. El nombre queda por elegir y tendrá ficha propia.
 
 No es un guerrero excepcional al empezar: su experiencia y sus capacidades evolucionan con lo que vive.
 

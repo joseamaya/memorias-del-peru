@@ -1,9 +1,9 @@
 # F4 · Bloque 4.0 — arranque: propuestas para las decisiones D1–D9
 
-**Estado:** propuestas del agente, **pendientes de veredicto del responsable** · **Fecha:** 2026-12-21.
+**Estado:** **las nueve recomendaciones aceptadas por el responsable el 2026-12-21** («de acuerdo con todas»); queda elegir el nombre del protagonista · **Fecha:** 2026-12-21.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §2 (decisiones) y §3 (bloque 4.0).
 **Qué es:** una propuesta con evidencia por cada decisión, la hoja de respuesta (§10) y el detalle del bloque 4.1 (§11).
-**Qué no es:** canon, dirección artística ni alcance aprobado. Nada de lo que sigue se implementa hasta que el responsable responda ([AGENTS.md](../../AGENTS.md) §9).
+**Veredicto:** el responsable aceptó las recomendaciones tal como están (§10). Las opciones descartadas se conservan como registro de lo que se consideró. Aceptar una recomendación no la ejecuta: cada una se aplica en el bloque que le corresponde.
 
 Cada apartado tiene el mismo orden: qué se sabe, opciones, recomendación y qué queda sin verificar. La evidencia sale del repositorio —registro histórico, código y mediciones—; donde el agente propone algo que no está en una fuente registrada, lo dice.
 
@@ -171,25 +171,27 @@ Cinco puntos del acta §5 piden un sí, un no o un después.
 
 ## 10. Hoja de respuesta
 
-Una línea por decisión basta: «de acuerdo», otra opción o un cambio.
+Respondida el 2026-12-21: «de acuerdo con todas».
 
 | # | Recomendación del agente | Veredicto |
 |---|---|---|
-| D1 | Pirquero; madre y hermana menor; nombre a elegir entre Yauri, Quispe y Guaman, o el que digas, con ficha PCH-043 | |
-| D2 | «Xaquixaguana» en mapa y diario; ningún jefe chanca con nombre en pantalla; ficha PCH-044 para la segunda batalla | |
-| D3 | Guía de una página y piloto (una casa y un vecino) medido en el arrabal; tú aportas referencias | |
-| D4 | Terrain3D adoptado, condicionado a la medición del piloto; Cyclops retirado | |
-| D5 | 12 misiones principales (3/2/3/2/2), 15 secundarias y 12 encargos; se cronometra al cerrar la fase 1 | |
-| D6 | El agricultor; cae fuera de la vista y sin depender de la habilidad del jugador | |
-| D7 | Hacer en 4.1: guardado manual, puntero en diálogo y rumbo de la formación. Aplazar a 4.3: moral y aliados. Descartar: guardado en combate | |
-| D8 | Tabla de §8; estados como lista cerrada; activación por datos y por sector | |
-| D9 | Arte al cierre de cada fase; S1 primero como piloto | |
+| D1 | Pirquero; madre y hermana menor; nombre a elegir entre Yauri, Quispe y Guaman, o el que digas, con ficha PCH-043 | Aceptada; **falta elegir el nombre** |
+| D2 | «Xaquixaguana» en mapa y diario; ningún jefe chanca con nombre en pantalla; ficha PCH-044 para la segunda batalla | Aceptada |
+| D3 | Guía de una página y piloto (una casa y un vecino) medido en el arrabal; tú aportas referencias | Aceptada |
+| D4 | Terrain3D adoptado, condicionado a la medición del piloto; Cyclops retirado | Aceptada |
+| D5 | 12 misiones principales (3/2/3/2/2), 15 secundarias y 12 encargos; se cronometra al cerrar la fase 1 | Aceptada |
+| D6 | El agricultor; cae fuera de la vista y sin depender de la habilidad del jugador | Aceptada |
+| D7 | Hacer en 4.1: guardado manual, puntero en diálogo y rumbo de la formación. Aplazar a 4.3: moral y aliados. Descartar: guardado en combate | Aceptada |
+| D8 | Tabla de §8; estados como lista cerrada; activación por datos y por sector | Aceptada |
+| D9 | Arte al cierre de cada fase; S1 primero como piloto | Aceptada |
+
+**Dónde se aplica cada una:** D1, D5 y D8 en el bloque 4.2 (la [biblia](../09_biblia_narrativa.md) §3.3 y [docs/11](../11_diseno_de_mundo.md) §8.4 ya recogen oficio, familia y cifra); D2 en 4.5, con su ficha antes; D3 y D4 en el piloto de arte de 4.7, que incluye la retirada de Cyclops como tarea propia; D6 en 4.3; D7 en 4.1 y 4.3; D9 fija el orden de la [ficha](F4-produccion-campana-01.md) §5.
 
 Las dos observaciones de la partida siguen abiertas: el texto de la molendera («de la acequia», cuando el punto es la pila del arrabal) y la distancia entre los vecinos de los encargos (160–290 m).
 
 ## 11. Detalle del bloque 4.1 — deuda jugable de la slice
 
-Válido si D7 se acepta como está; si cambia, se ajusta antes de empezar. Cada tarea es una rama y un PR. Ninguna toca arte ni añade contenido de campaña.
+D7 se aceptó como está, así que el detalle queda firme. Cada tarea es una rama y un PR. Ninguna toca arte ni añade contenido de campaña.
 
 | # | Tarea | Qué cambia | Criterio de aceptación | Cómo se prueba |
 |---|---|---|---|---|
@@ -212,6 +214,7 @@ Válido si D7 se acepta como está; si cambia, se ajusta antes de empezar. Cada 
 
 ## 12. Siguiente paso
 
-1. El responsable rellena la hoja de §10.
-2. Las tareas 4.1.1, 4.1.2 y 4.1.3 no dependen de ninguna respuesta y pueden empezar en cuanto el responsable dé el visto bueno al detalle de §11.
-3. Con D3 y D4 resueltas se abre el piloto de arte; con D1, D5 y D8, el detalle del bloque 4.2.
+1. ~~El responsable rellena la hoja de §10~~ — hecho el 2026-12-21.
+2. Bloque 4.1 en curso, en el orden de §11.
+3. El responsable elige el nombre del protagonista y aporta referencias visuales para el piloto de arte.
+4. Con eso se escriben el detalle del piloto (4.7) y el del bloque 4.2.

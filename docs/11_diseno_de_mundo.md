@@ -275,14 +275,14 @@ En fase de guerra, las franjas de campo se sustituyen por refugio o vigilancia. 
 
 | Fase | Principal | Secundarias | Encargos | POI nuevos | Acontecimientos |
 |---|---|---|---|---|---|
-| 1. La ciudad que se queda | 2 | 4 | 6 | 8 | 3 |
+| 1. La ciudad que se queda | 3 | 4 | 6 | 8 | 3 |
 | 2. Carmenca | 1 | 2 | 1 | 3 | 2 |
-| 3. Los emisarios | 2 | 4 | 3 | 5 | 2 |
+| 3. Los emisarios | 3 | 4 | 3 | 5 | 2 |
 | 4. Xaquixaguana | 2 | 3 | 1 | 4 | 2 |
-| Epílogo político | 1 | 2 | 1 | 2 | 1 |
-| **Total** | **8** | **15** | **12** | **22** | **10** |
+| Epílogo político | 2 | 2 | 1 | 2 | 1 |
+| **Total** | **12** | **15** | **12** | **22** | **10** |
 
-Objetivos provisionales del rediseño del 2026-11-20; se confirman o se recortan al escribir la ficha de F3. El catálogo de la campaña 01 tiene 30 POI; la columna «POI nuevos» cuenta los que se activan por primera vez en cada fase. Los números no son una cuota rígida: si una fase no necesita una secundaria, se recorta antes que rellenarla. Los POI se reparten entre los seis sectores y no todos se marcan.
+Objetivos del rediseño del 2026-11-20. **El 2026-12-21 el responsable fijó 12 misiones principales (3/2/3/2/2)**, en lugar de las 8 iniciales, para cumplir las 6–8 h al ritmo medido en la slice; la cifra se revisa con cronómetro al cerrar la fase 1 ([F4-0-arranque.md](fases/F4-0-arranque.md) §5). El catálogo de la campaña 01 tiene 30 POI; la columna «POI nuevos» cuenta los que se activan por primera vez en cada fase. Los números no son una cuota rígida: si una fase no necesita una secundaria, se recorta antes que rellenarla. Los POI se reparten entre los seis sectores y no todos se marcan.
 
 ## 9. Combate
 

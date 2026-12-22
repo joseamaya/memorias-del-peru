@@ -1,12 +1,12 @@
 # F4 · Producción de la campaña 01 — ficha de alcance
 
-**Estado:** **ficha aprobada por el responsable el 2026-12-21**; decisiones D1–D9 pendientes · **Apertura:** 2026-12-21.
+**Estado:** **ficha aprobada por el responsable el 2026-12-21**; decisiones D1–D9 resueltas el mismo día ([veredictos](F4-0-arranque.md) §10) · **Apertura:** 2026-12-21.
 **Precondiciones:** F3 cerrada y firmada ([acta 1.0](F3-acta-de-cierre.md), decisión «continuar»).
 **Objetivo:** convertir la vertical slice en la campaña completa: las cinco fases de la [biblia](../09_biblia_narrativa.md) §3.5 sobre el mismo territorio, con su contenido, su arte y su audio.
 **Alcance:** campaña 01 entera, de «La ciudad que se queda» al epílogo político. Fuera: la validación final cronometrada (F5) y las campañas II–IV (F6).
 **Criterio de fase:** el de [docs/05](../05_plan_de_implementacion.md) §Fase 4.
 
-> **La ficha está aprobada; los bloques, todavía no.** El bloque 4.0 está en curso: las propuestas para D1–D9 y el detalle de 4.1 están en [F4-0-arranque.md](F4-0-arranque.md), a la espera de veredicto. Ningún otro bloque empieza hasta que el responsable resuelva las decisiones que lo bloquean (§2) y apruebe su detalle.
+> **La ficha está aprobada; los bloques, todavía no.** El bloque 4.0 está cerrado: las decisiones D1–D9 y el detalle de 4.1 están en [F4-0-arranque.md](F4-0-arranque.md). **El bloque 4.1 está en curso.** Ningún otro bloque empieza sin su detalle aprobado.
 
 ## 1. Punto de partida
 
@@ -22,7 +22,7 @@ Lo que F3 **no** deja: arte, personajes, audio propio, S3–S6 habitables, las f
 
 ## 2. Decisiones del responsable
 
-Son de dirección artística, canon, alcance o sensación de juego ([AGENTS.md](../../AGENTS.md) §9). El agente propone con evidencia; ninguna se da por tomada.
+Son de dirección artística, canon, alcance o sensación de juego ([AGENTS.md](../../AGENTS.md) §9). **Resueltas el 2026-12-21:** el responsable aceptó las nueve recomendaciones de [F4-0-arranque.md](F4-0-arranque.md); allí está lo decidido y dónde se aplica. Solo queda elegir el nombre del protagonista (D1).
 
 | # | Decisión | Bloquea | Qué hace falta |
 |---|---|---|---|

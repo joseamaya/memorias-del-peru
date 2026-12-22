@@ -12,12 +12,12 @@ La prioridad es que el juego **se juegue bien y se vea bien**. El proceso está 
 
 ## 2. Fase actual
 
-**F3 cerrada (2026-12-21); F4 — producción de la campaña 01, en curso (bloque 4.0).** La vertical slice (la ciudad que se queda y el día de Carmenca) pasó la prueba humana sin incidencias y el responsable firmó «continuar». Terrain3D y Cyclops siguen en adopción provisional hasta su revisión con el sector real. **La ficha de alcance de F4 está aprobada (2026-12-21)** y el bloque 4.0 está en curso: las propuestas para las decisiones D1–D9 esperan veredicto. Ningún bloque empieza hasta que el responsable resuelva las decisiones que lo bloquean y apruebe su detalle. La campaña lineal y su trama inventada se retiraron el 2026-11-20; el punto de partida es el contexto histórico.
+**F3 cerrada (2026-12-21); F4 — producción de la campaña 01, en curso (bloque 4.1).** La vertical slice (la ciudad que se queda y el día de Carmenca) pasó la prueba humana sin incidencias y el responsable firmó «continuar». Terrain3D y Cyclops siguen en adopción provisional hasta su revisión con el sector real. **La ficha de alcance de F4 está aprobada (2026-12-21)** y las decisiones D1–D9 quedaron resueltas ese día. El **bloque 4.1** (deuda jugable de la slice) está en curso. Ningún otro bloque empieza sin su detalle aprobado. La campaña lineal y su trama inventada se retiraron el 2026-11-20; el punto de partida es el contexto histórico.
 
 - Estado y criterios de fase: [docs/05](docs/05_plan_de_implementacion.md).
 - Tareas, dependencias y evidencia de F1: [ficha de F1](docs/fases/F1-spikes-tecnicos.md).
 - Fases cerradas: [ficha de F2](docs/fases/F2-geografia-y-blockout.md) y [ficha de F3](docs/fases/F3-vertical-slice.md), con su [acta](docs/fases/F3-acta-de-cierre.md).
-- Tareas de la fase activa: [ficha de F4](docs/fases/F4-produccion-campana-01.md) y [bloque 4.0](docs/fases/F4-0-arranque.md).
+- Tareas de la fase activa: [ficha de F4](docs/fases/F4-produccion-campana-01.md) y [decisiones y bloque 4.1](docs/fases/F4-0-arranque.md).
 - F0 cerrada: [ficha de F0](docs/fases/F0-redefinicion-mundo-abierto.md).
 - Fases lineales retiradas: 0 (documentación original), 1 (fundación y núcleo RPG), 2 (guion lineal de la campaña 01), 3 (arco jugable I–V lineal), F4-L y F5-L. Su contenido se retira del repositorio y solo queda en el historial de git; no se cita como canon.
 - **F4-L y F5-L (las fases lineales) se retiran**, no se cierran ni se congelan: su contenido sale del repositorio cuando se ejecute la retirada, y se conserva solo en el historial de git. La redefinición las sustituye por F0–F6 y la campaña se repiensa desde el contexto histórico.
