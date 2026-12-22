@@ -224,7 +224,7 @@ Firmadas por el responsable del proyecto al preparar el cierre de la vertical sl
 
 Quedan pendientes de firma **PCH-037** (chaquitaclla) y **PCH-038** (manantial, acequia y mirador de la llacta); no son contenido de la slice de F3 y no bloquean su cierre.
 
-## 13. PCH-043 y PCH-045 — Fase 1 de F4 (2026-12-22)
+## 13. PCH-043, PCH-045 y PCH-046 — Fase 1 de F4 (2026-12-22)
 
 Aprobadas por el responsable del proyecto. Ninguna tiene cita para la escena o el nombre: se aprueban como ficción y reconstrucción, no como hechos documentados.
 
@@ -232,5 +232,6 @@ Aprobadas por el responsable del proyecto. Ninguna tiene cita para la escena o e
 |---|---|---|---|
 | PCH-043 | Yauri y su familia | N (personajes y nombre) / R (molienda y tejido) | Protagonista, madre y hermana |
 | PCH-045 | Los atados y la vigilancia del camino | N (escena) / R (atado de tela) | Fase «noticia» en el arrabal |
+| PCH-046 | La pirca caída | R (levantar el muro por hiladas) / N (este muro y su caída) | Misión M01 |
 
 PCH-044 queda reservada para la segunda batalla.

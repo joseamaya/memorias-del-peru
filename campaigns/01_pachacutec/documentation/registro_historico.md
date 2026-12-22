@@ -584,4 +584,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna cita para esta escena ni para el oficio de pirquero en el arrabal. Se apoya en PCH-007 (muros de piedra tosca en hiladas desiguales), PCH-021 (pirca seca) y PCH-035 (reparar con las mismas técnicas).
 - Discrepancias entre fuentes: —
 - Notas de representación: tres hiladas de blockout; un muro real lleva más. No se muestran herramientas ni mortero.
-- Estado de verificación: **propuesto (R / N)** por el agente el 2026-12-22; pendiente del responsable.
+- Estado de verificación: **aprobado (R / N)** por el responsable del proyecto el 2026-12-22.
