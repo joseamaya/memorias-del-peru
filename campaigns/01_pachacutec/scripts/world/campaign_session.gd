@@ -251,6 +251,10 @@ func _build_side_activities() -> void:
 	_side.name = "SideActivities"
 	add_child(_side)
 	_side.setup(_world, _population)
+	var store: StoreAccount = StoreAccount.new()
+	store.name = "StoreAccount"
+	add_child(store)
+	store.setup(_world, _population)
 
 
 func _build_mission() -> void:

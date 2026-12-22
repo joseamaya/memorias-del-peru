@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.9 (segunda parte): la cuenta del almacén
+
+**Decisión del responsable:** antes de la guerra no hay depósitos del Inca, sino un almacén del ayllu. Se cambia el nombre del POI-22 y los textos del encargo del maíz. La alternativa era recortar la secundaria. Los identificadores `s01_deposito` y `depositos` se conservan: cambiarlos no aporta nada al jugador.
+
+**Qué se hace:** el principal quiere llevarse el maíz antes de irse. Se puede callar, avisar a Chanan o plantarse; no decir nada a tiempo es callar. Quedan ninguno, dos o cuatro costales.
+
+**Quién manda sobre el agricultor:** el turno del agua también le cambia la conversación. Desde la noticia manda el almacén, se decida lo que se decida y cuando se decida del agua.
+
+**Corregido por una captura:** el costal que se sube en M01 seguía junto al almacén «vacío».
+
+**Medido:** el punto peor de S1 es ahora este, con 524 draw calls antes de poner los costales. Suman 2.
+
 ## 2026-12-22 — F4 4.2.9 (primera parte): la pirca entre dos casas
 
 **Qué se hace:** dos vecinos riñen por dónde iba su muro y Yauri lo levanta. No hay menú: decide la primera piedra. El vecino se marcha en M03 en cualquier caso, así que el patio que se le dio queda vacío.

@@ -32,8 +32,14 @@ const WALL_KEY: StringName = &"pirca"
 const WALL_FLAG: StringName = &"s01_pirca"
 const WALL_WEST: int = 1
 const WALL_EAST: int = 2
+## Qué fue del maíz del almacén (S01). 0 = sin decidir: al partir se lo llevan.
+const STORE_KEY: StringName = &"almacen"
+const STORE_FLAG: StringName = &"s01_deposito"
+const STORE_EMPTY: int = 1
+const STORE_HALF: int = 2
+const STORE_FULL: int = 3
 ## Decisiones que cambian la calle o lo que se cuenta en ella.
-const DECISION_FLAGS: Array[StringName] = [NEWS_FLAG, SISTER_FLAG, WALL_FLAG]
+const DECISION_FLAGS: Array[StringName] = [NEWS_FLAG, SISTER_FLAG, WALL_FLAG, STORE_FLAG]
 
 
 ## Índice de la fase, o -1 si el nombre no está en la lista.
@@ -51,6 +57,7 @@ static func conditions_for(index: int, state: WorldStateService) -> Dictionary[S
 		SISTER_KEY: sister,
 		LEFT_KEY: 1 if left else 0,
 		WALL_KEY: state.get_flag(WALL_FLAG),
+		STORE_KEY: state.get_flag(STORE_FLAG),
 	}
 
 

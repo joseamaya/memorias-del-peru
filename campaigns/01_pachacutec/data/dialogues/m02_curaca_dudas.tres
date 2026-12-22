@@ -6,12 +6,45 @@
 [ext_resource type="Script" path="res://core/systems/dialogue/dialogue_effect.gd" id="4_effect"]
 [ext_resource type="Script" path="res://core/systems/dialogue/dialogue_graph.gd" id="5_graph"]
 
+[sub_resource type="Resource" id="visto"]
+script = ExtResource("3_condition")
+key = &"s01_deposito_visto"
+
+[sub_resource type="Resource" id="sin_decidir"]
+script = ExtResource("3_condition")
+key = &"s01_deposito"
+negate = true
+
+[sub_resource type="Resource" id="avisar_efecto"]
+script = ExtResource("4_effect")
+key = &"s01_deposito"
+amount = 2
+
+[sub_resource type="Resource" id="opcion_almacen"]
+script = ExtResource("2_choice")
+text_key = &"PCH_S01_ALMACEN_DECIR"
+next_id = &"almacen"
+conditions = Array[ExtResource("3_condition")]([SubResource("visto"), SubResource("sin_decidir")])
+
+[sub_resource type="Resource" id="opcion_nada"]
+script = ExtResource("2_choice")
+text_key = &"PCH_S01_ALMACEN_NADA_MAS"
+conditions = Array[ExtResource("3_condition")]([SubResource("visto"), SubResource("sin_decidir")])
+
 [sub_resource type="Resource" id="start"]
 script = ExtResource("1_node")
 id = &"start"
 speaker_key = &"PCH_NPC_CURACA"
 text_key = &"PCH_M02_CURACA_DUDAS"
+choices = Array[ExtResource("2_choice")]([SubResource("opcion_almacen"), SubResource("opcion_nada")])
+
+[sub_resource type="Resource" id="almacen"]
+script = ExtResource("1_node")
+id = &"almacen"
+speaker_key = &"PCH_NPC_CURACA"
+text_key = &"PCH_S01_ALMACEN_DECIR_R"
+effects = Array[ExtResource("4_effect")]([SubResource("avisar_efecto")])
 
 [resource]
 script = ExtResource("5_graph")
-nodes = Array[ExtResource("1_node")]([SubResource("start")])
+nodes = Array[ExtResource("1_node")]([SubResource("start"), SubResource("almacen")])

@@ -21,9 +21,9 @@ Los NPC de cada sector se solapan con los de la región; no se suman todos a la 
 
 - **Clasificación:** GD/GR.
 - **Función:** hogar del protagonista, hub urbano y escenario de la defensa; política, comercio, información y autoridad.
-- **Contenido:** plaza, recinto del Coricancha, casas de ayllus, mercado, talleres, depósitos, callejones, acequia urbana.
+- **Contenido:** plaza, recinto del Coricancha, casas de ayllus, mercado, talleres, almacén del ayllu, callejones, acequia urbana.
 - **Vida:** mercado de mañana, talleres, reuniones, mensajeros, guardia.
-- **POI:** Coricancha, plaza, mercado, casa del curaca cusqueño, taller de textil, depósito, arrabal de Chocos-chacona.
+- **POI:** Coricancha, plaza, mercado, casa del curaca cusqueño, taller de textil, almacén del ayllu, arrabal de Chocos-chacona.
 - **Experiencias:** vivir el arrabal, escuchar rumores, comprar/vender, presenciar la partida de Viracocha, defender las entradas, visitar el santuario.
 - **Riesgo:** sector más caro; multitud y sombras. Se mide a mediodía.
 - **Límite:** muralla/pirca y quebrada; no se puede salir por el fondo visual.

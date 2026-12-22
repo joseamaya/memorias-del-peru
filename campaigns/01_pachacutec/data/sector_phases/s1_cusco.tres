@@ -194,21 +194,128 @@ conditions = Dictionary[StringName, int]({
 })
 npcs = Array[StringName]([&"npc_principal", &"npc_vecino_05", &"npc_vecino_10", &"npc_vecino_pirca"])
 
+[sub_resource type="Resource" id="costal_a"]
+script = ExtResource("1_prop")
+id = &"costal_a"
+position = Vector2(107.8, -97.6)
+size = Vector3(1.1, 0.9, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 0
+})
+
+[sub_resource type="Resource" id="costal_a_queda_2"]
+script = ExtResource("1_prop")
+id = &"costal_a_queda_2"
+position = Vector2(107.8, -97.6)
+size = Vector3(1.1, 0.9, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"almacen": 2
+})
+
+[sub_resource type="Resource" id="costal_a_queda_3"]
+script = ExtResource("1_prop")
+id = &"costal_a_queda_3"
+position = Vector2(107.8, -97.6)
+size = Vector3(1.1, 0.9, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"almacen": 3
+})
+
+[sub_resource type="Resource" id="costal_b"]
+script = ExtResource("1_prop")
+id = &"costal_b"
+position = Vector2(107.6, -96.4)
+size = Vector3(1.0, 0.75, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 0
+})
+
+[sub_resource type="Resource" id="costal_b_queda_2"]
+script = ExtResource("1_prop")
+id = &"costal_b_queda_2"
+position = Vector2(107.6, -96.4)
+size = Vector3(1.0, 0.75, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"almacen": 2
+})
+
+[sub_resource type="Resource" id="costal_b_queda_3"]
+script = ExtResource("1_prop")
+id = &"costal_b_queda_3"
+position = Vector2(107.6, -96.4)
+size = Vector3(1.0, 0.75, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"almacen": 3
+})
+
+[sub_resource type="Resource" id="costal_c"]
+script = ExtResource("1_prop")
+id = &"costal_c"
+position = Vector2(107.8, -85.7)
+size = Vector3(1.1, 0.9, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 0
+})
+
+[sub_resource type="Resource" id="costal_c_queda_3"]
+script = ExtResource("1_prop")
+id = &"costal_c_queda_3"
+position = Vector2(107.8, -85.7)
+size = Vector3(1.1, 0.9, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"almacen": 3
+})
+
+[sub_resource type="Resource" id="costal_d"]
+script = ExtResource("1_prop")
+id = &"costal_d"
+position = Vector2(107.6, -84.5)
+size = Vector3(1.0, 0.75, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 0
+})
+
+[sub_resource type="Resource" id="costal_d_queda_3"]
+script = ExtResource("1_prop")
+id = &"costal_d_queda_3"
+position = Vector2(107.6, -84.5)
+size = Vector3(1.0, 0.75, 0.8)
+color = Color(0.74, 0.62, 0.34, 1)
+conditions = Dictionary[StringName, int]({
+&"partida": 1,
+&"almacen": 3
+})
+
 [sub_resource type="Resource" id="fase_paz"]
 script = ExtResource("2_entry")
 phase = &"paz"
 absent_npcs = Array[StringName]([&"npc_mensajero"])
+props = Array[ExtResource("1_prop")]([SubResource("costal_a"), SubResource("costal_b"), SubResource("costal_c"), SubResource("costal_d")])
 
 [sub_resource type="Resource" id="fase_noticia"]
 script = ExtResource("2_entry")
 phase = &"noticia"
 conditional_absences = Array[ExtResource("4_absence")]([SubResource("se_van_avisados"), SubResource("se_van_todos_modos"), SubResource("se_va_la_hermana")])
-props = Array[ExtResource("1_prop")]([SubResource("atado_norte"), SubResource("atado_este"), SubResource("atado_oeste"), SubResource("atado_sur"), SubResource("casa_norte_piedra"), SubResource("casa_norte_tapia"), SubResource("casa_oeste_piedra"), SubResource("casa_oeste_tapia"), SubResource("casa_camino_piedra"), SubResource("casa_camino_tapia"), SubResource("casa_este_piedra"), SubResource("casa_este_tapia"), SubResource("casa_sur_piedra"), SubResource("casa_sur_tapia"), SubResource("casa_ayllu_piedra"), SubResource("casa_ayllu_tapia")])
+props = Array[ExtResource("1_prop")]([SubResource("atado_norte"), SubResource("atado_este"), SubResource("atado_oeste"), SubResource("atado_sur"), SubResource("casa_norte_piedra"), SubResource("casa_norte_tapia"), SubResource("casa_oeste_piedra"), SubResource("casa_oeste_tapia"), SubResource("casa_camino_piedra"), SubResource("casa_camino_tapia"), SubResource("casa_este_piedra"), SubResource("casa_este_tapia"), SubResource("casa_sur_piedra"), SubResource("casa_sur_tapia"), SubResource("casa_ayllu_piedra"), SubResource("casa_ayllu_tapia"), SubResource("costal_a"), SubResource("costal_b"), SubResource("costal_c"), SubResource("costal_d"), SubResource("costal_a_queda_2"), SubResource("costal_a_queda_3"), SubResource("costal_b_queda_2"), SubResource("costal_b_queda_3"), SubResource("costal_c_queda_3"), SubResource("costal_d_queda_3")])
 
 [sub_resource type="Resource" id="fase_guerra"]
 script = ExtResource("2_entry")
 phase = &"guerra"
-props = Array[ExtResource("1_prop")]([SubResource("casa_norte_piedra"), SubResource("casa_norte_tapia"), SubResource("casa_oeste_piedra"), SubResource("casa_oeste_tapia"), SubResource("casa_camino_piedra"), SubResource("casa_camino_tapia"), SubResource("casa_este_piedra"), SubResource("casa_este_tapia"), SubResource("casa_sur_piedra"), SubResource("casa_sur_tapia"), SubResource("casa_ayllu_piedra"), SubResource("casa_ayllu_tapia")])
+props = Array[ExtResource("1_prop")]([SubResource("casa_norte_piedra"), SubResource("casa_norte_tapia"), SubResource("casa_oeste_piedra"), SubResource("casa_oeste_tapia"), SubResource("casa_camino_piedra"), SubResource("casa_camino_tapia"), SubResource("casa_este_piedra"), SubResource("casa_este_tapia"), SubResource("casa_sur_piedra"), SubResource("casa_sur_tapia"), SubResource("casa_ayllu_piedra"), SubResource("casa_ayllu_tapia"), SubResource("costal_a_queda_2"), SubResource("costal_a_queda_3"), SubResource("costal_b_queda_2"), SubResource("costal_b_queda_3"), SubResource("costal_c_queda_3"), SubResource("costal_d_queda_3")])
 conditional_absences = Array[ExtResource("4_absence")]([SubResource("se_van_avisados"), SubResource("se_van_todos_modos"), SubResource("se_va_la_hermana")])
 
 [sub_resource type="Resource" id="fase_posguerra"]

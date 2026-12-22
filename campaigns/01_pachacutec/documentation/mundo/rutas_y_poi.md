@@ -64,7 +64,7 @@
 | POI-19 | Mercado | S1 | GR | Llegada | Trueque, rumores | 0–4 |
 | POI-20 | Taller de textil | S1 | GR | Explorar | Tejer, encargo | 0–4 |
 | POI-21 | Casa de un ayllu | S1 | GR | Misión | Hablar, cuentas | 1–4 |
-| POI-22 | Depósito del Cusco | S1 | GR | Explorar | Abastecer, contar | 1–4 |
+| POI-22 | Almacén del ayllu | S1 | GR | Explorar | Abastecer, contar | 1–4 |
 
 ### 2.4. Historia y conflicto
 

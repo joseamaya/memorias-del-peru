@@ -18,12 +18,12 @@ PCH_HOME_DOOR,Tu casa
 PCH_M01_CURACA_1,"El barrio se levanta antes que el sol, Yauri. Hoy hay trabajo para todos, y para ti más."
 PCH_M01_CURACA_QUE,¿Qué hacemos?
 PCH_M01_CURACA_LUEGO,Tengo que irme.
-PCH_M01_CURACA_2,"Agua para la molendera, lana para la tejedora y maíz en los depósitos. Y la pirca del norte, detrás de tu casa: se vino abajo con la helada. Esa no se la pido a nadie más."
+PCH_M01_CURACA_2,"Agua para la molendera, lana para la tejedora y maíz para el almacén. Y la pirca del norte, detrás de tu casa: se vino abajo con la helada. Esa no se la pido a nadie más."
 PCH_M01_MOLENDERA_1,"No me queda agua y el maíz no se muele solo. ¿Me la traes de la pila del arrabal?"
 PCH_M01_MOLENDERA_SI,Voy a por agua.
 PCH_M01_TEJEDORA_1,"El atado de lana sigue en el taller. Si no lo subo hoy, mañana no hay manta."
 PCH_M01_TEJEDORA_SI,Lo traigo.
-PCH_M01_AGRICULTOR_1,Hay que subir el maíz a los depósitos antes de que anochezca. Solo no puedo.
+PCH_M01_AGRICULTOR_1,Hay que subir el maíz al almacén del ayllu antes de que anochezca. Solo no puedo.
 PCH_M01_AGRICULTOR_SI,Te ayudo.
 PCH_M01_AHORA_NO,Ahora no.
 PCH_M01_ACEPTA,Gracias. Te espero aquí.
@@ -37,7 +37,7 @@ PCH_M01_DIARIO_TITULO,La mañana del arrabal
 PCH_M01_DIARIO_CUERPO,"La curáca pide ayuda antes de que oscurezca: agua, lana y maíz."
 PCH_M01_TITULO,La ciudad que se queda
 PCH_M01_E1_TITULO,La mañana del arrabal
-PCH_M01_E1_CUERPO,"Ayuda a los tuyos antes de que oscurezca: agua para la molendera, lana para la tejedora y maíz en los depósitos. Y levanta el tramo caído de la pirca del norte, detrás de tu casa."
+PCH_M01_E1_CUERPO,"Ayuda a los tuyos antes de que oscurezca: agua para la molendera, lana para la tejedora y maíz para el almacén del ayllu. Y levanta el tramo caído de la pirca del norte, detrás de tu casa."
 PCH_M01_E2_TITULO,La partida
 PCH_M01_E2_CUERPO,El inca abandona la ciudad con los suyos. Habla con Chanan Cury Coca: quedarse también se decide.
 PCH_M01_E3_TITULO,Carmenca
@@ -268,3 +268,27 @@ PCH_S01_PIRCA_SOLA_2,Que quede alguno en pie.
 PCH_S01_PIRCA_SOLA,"Se fueron de noche. Tanto reñir por el muro, y ahora no hay con quién. Si vas a levantarlo, ponlo donde quieras."
 PCH_S01_PIRCA_SOLA_PIERDE,"Le diste el patio y se marchó. Ahí está, vacío, al otro lado del muro. No he querido pisarlo."
 PCH_S01_PIRCA_SOLA_GANA,Me quedé con el patio y sin vecino. Se fue sin despedirse. Lo barro igual.
+PCH_S01_ALMACEN_TITULO,La cuenta del almacén
+PCH_S01_ALMACEN_CUERPO,"El principal cuenta el maíz del almacén del ayllu antes de irse. Lo subimos entre todos. Puedo callar, decírselo a Chanan o plantarme."
+PCH_S01_ALMACEN_PRINCIPAL,"Cuento. Mi casa ha traído maíz aquí más años que nadie. Si me voy, mi parte se va conmigo. ¿Tienes algo que decir?"
+PCH_S01_ALMACEN_PLANTARSE,Es de todos. De aquí no sale.
+PCH_S01_ALMACEN_CALLAR,Yo no he visto nada.
+PCH_S01_ALMACEN_PENSAR,Ahora no.
+PCH_S01_ALMACEN_PLANTARSE_R,"Mira quién cuenta ahora el maíz. Está bien, se queda. Pero me acordaré."
+PCH_S01_ALMACEN_CALLAR_R,Sabes callar. No es poca cosa en estos días.
+PCH_S01_ALMACEN_DECIR,El principal quiere llevarse el maíz del almacén.
+PCH_S01_ALMACEN_NADA_MAS,Nada más.
+PCH_S01_ALMACEN_DECIR_R,Algo trajo él también. Que cargue lo suyo y deje lo demás. Iré yo a contar con él.
+PCH_S01_ALMACEN_MEM_CALLAR_TITULO,El maíz que se fue
+PCH_S01_ALMACEN_MEM_CALLAR_CUERPO,El principal vació el almacén del ayllu y yo no dije nada.
+PCH_S01_ALMACEN_MEM_AVISAR_TITULO,La mitad del maíz
+PCH_S01_ALMACEN_MEM_AVISAR_CUERPO,Se lo dije a Chanan. El principal cargó su parte y dejó la otra.
+PCH_S01_ALMACEN_MEM_PLANTARSE_TITULO,El maíz que se quedó
+PCH_S01_ALMACEN_MEM_PLANTARSE_CUERPO,"Le dije al principal que el maíz era de todos. Se quedó entero, y él no lo olvida."
+PCH_S01_ALMACEN_AGRICULTOR,El principal sube cada mañana al almacén y cuenta. Ese maíz lo subimos tú y yo. Ve a ver qué quiere.
+PCH_S01_ALMACEN_PRINCIPAL_CALLAR,Me voy en cuanto cargue. Tú y yo no hemos hablado.
+PCH_S01_ALMACEN_PRINCIPAL_AVISAR,Ha venido Chanan a contar conmigo. Mazorca por mazorca. Qué casualidad.
+PCH_S01_ALMACEN_PRINCIPAL_PLANTARSE,Quédate con el maíz. Ya veremos quién queda para comerlo.
+PCH_S01_ALMACEN_AGRICULTOR_VACIO,Fui al almacén y sonaba a hueco. Se lo llevó todo. Lo que tenemos es lo que haya en las casas.
+PCH_S01_ALMACEN_AGRICULTOR_MITAD,"Queda la mitad. Si comemos poco, llega. Chanan ya ha dicho a quién le toca primero."
+PCH_S01_ALMACEN_AGRICULTOR_LLENO,El maíz está donde lo dejamos. Me han dicho que fue por ti. Hoy se come en el barrio.
