@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — F4 4.1.3: el catálogo del build se comprueba en CI
+
+**Decisión:** el trabajo de exportación de la CI carga los 11 diálogos y los 31 POI del paquete exportado con `tests/build_catalog_probe.gd`, para Linux y para Windows. Era deuda del acta de F3: hasta ahora se comprobaba a mano en la pasada humana.
+
+**Cambio respecto al plan:** la tarea preveía arrancar el build exportado con un guion. No se puede: la plantilla de exportación ignora `--script` y arranca el juego. Se usa el binario del editor con `--main-pack` sobre el artefacto, que lee los mismos `.tres.remap`. La sonda imprime `origen=build` solo si el directorio de POI contiene archivos `.remap`, y el paso de CI lo exige.
+
+**Evidencia:** sobre la exportación local de Linux y de Windows, `BUILD_CATALOG_OK origen=build dialogos=11/11 poi=31/31`. Con una regresión simulada —`DiscoveryService.load_catalog` leyendo con `DirAccess` y el proyecto reexportado— la sonda da `poi=0/31` y sale con código 1.
+
+**Alternativas consideradas:** (a) un argumento de usuario en el juego que haga la comprobación y salga; se descarta por meter un gancho de pruebas en el código que se publica. (b) Exportar `tests/` en el build; se descarta por lo mismo.
+
+**Consecuencias:** la fila «Build exportado» del protocolo humano deja de depender de la carga del catálogo; hablar y descubrir en el build sigue siendo cosa de una persona. El paso de Windows no ejecuta el `.exe`: abre su paquete.
+
 ## 2026-12-21 — F4 4.1.2: el corral de la llacta sigue el terreno
 
 **Decisión:** las tres paredes del corral de S3 dejan de ser cajas rectas y pasan a `TerrainWall`, el muro que se hizo para la pirca del arrabal. El lado este sigue abierto: es la entrada.

@@ -190,6 +190,8 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 
 **Aislamiento del mundo:** `run_tests.gd` limpia `WorldState` antes de cada archivo de prueba. El catálogo de POI marca los descubrimientos de inicio y, sin esta limpieza, las pruebas siguientes los heredaban.
 
+**Catálogo del build:** `tests/build_catalog_probe.gd` carga los diálogos y los POI con los cargadores del juego sobre el **paquete exportado**, donde los recursos de texto son `.tres.remap`. La plantilla de exportación ignora `--script`, así que se ejecuta con el binario del editor: `godot --headless --main-pack build/linux/memorias-del-peru.x86_64 --script "$PWD/tests/build_catalog_probe.gd"`. Debe imprimir `BUILD_CATALOG_OK origen=build dialogos=11/11 poi=31/31`; `origen=fuente` significa que leyó el proyecto y no un paquete. La CI lo ejecuta en el trabajo de exportación, para Linux y para Windows. Al arrancar así, el editor no encuentra la biblioteca de depuración de Terrain3D y lo avisa por la salida de error: es esperado y no afecta a la carga de recursos. `test_resource_catalog` cubre lo mismo sobre el árbol de origen.
+
 ### 3.1. Motor y jugador
 
 | Archivo | Qué cubre |
