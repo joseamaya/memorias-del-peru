@@ -90,8 +90,9 @@ func _add_site(wall: WallRepair, city: Node3D) -> void:
 	site.rubble = _build_rubble(wall, start, end)
 	site.root.add_child(site.rubble)
 	site.point.highlight_target = site.rubble
-	_sites[wall.id] = site
+	# Antes de apuntarlo: ponerlo al día no es terminarlo, y no se anuncia.
 	_settle(site)
+	_sites[wall.id] = site
 	_show(site)
 
 

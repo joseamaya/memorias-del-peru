@@ -69,8 +69,10 @@ func test_schedules_ask_for_existing_phases() -> bool:
 				conditioned += 1
 				var index: int = entry.conditions[key]
 				var limit: int = WorldPhases.ORDER.size()
-				if key == WorldPhases.NEWS_KEY:
-					limit = WorldPhases.NEWS_CURACA_ONLY + 1
+				if key == WorldPhases.NEWS_KEY or key == WorldPhases.SISTER_KEY:
+					limit = 3
+				elif key == WorldPhases.LEFT_KEY:
+					limit = 2
 				elif key != WorldPhases.CONDITION_KEY:
 					limit = 0
 				if index < 0 or index >= limit:

@@ -202,6 +202,7 @@ func _phase(
 	state.set_flag(&"m01_maiz", 1)
 	state.set_flag(&"m01_pirca", 1)
 	MissionSkip.finish_news()
+	MissionSkip.decide_sister()
 	await _wait_seconds(0.2)
 	state.set_flag(&"m01_queda", 1)
 	await _wait_seconds(0.2)

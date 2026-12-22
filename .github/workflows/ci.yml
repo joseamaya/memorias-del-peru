@@ -257,6 +257,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/news_check.gd 2>&1 | tee /tmp/news.log
           python3 tools/check_output.py /tmp/news.log
 
+      - name: La partida
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/departure_check.gd 2>&1 | tee /tmp/departure.log
+          python3 tools/check_output.py /tmp/departure.log
+
       - name: Migración de partidas
         run: |
           set -o pipefail

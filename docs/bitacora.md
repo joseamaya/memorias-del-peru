@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.8: la partida y la hermana
+
+**Qué se hace:** M03 gana una etapa antes de «Me quedo». La madre pregunta qué hacer con la hermana; según la respuesta se va con los parientes o se queda.
+
+**Nadie desaparece delante del jugador:** el cambio espera a que termine de hablar y salga de casa. Entonces se ve marchar a los parientes.
+
+**La conversación de misión manda sobre la del día:** la madre y la hermana cambian de charla cada mañana. Sin esto, pasar la noche sin decidir habría borrado la pregunta y bloqueado la misión.
+
+**Quién se va:** el principal y dos vecinos, siempre. Con lo decidido en M02 se suman cuatro. Se cierran tres casas o cinco.
+
+**Fallo de 4.2.6 corregido:** al cargar una partida anterior a la pirca salía el aviso de haberla terminado.
+
+**Lo que enseñó la medición:** S1 no mide 253 draw calls en todas partes. Mirando alrededor, el mercado llega a 419 y ya llegaba antes de 4.2. Los objetos de fase se dejan de dibujar a 80 m: sin eso, las casas cerradas sumaban unos 20 desde la plaza y el mercado. Lo demás viene de antes y se propone para 4.2.12.
+
 ## 2026-12-22 — F4 4.2.7: lo que trae el camino
 
 **Qué se hace:** M02 en tres etapas: oír al mensajero, escuchar tres rumores y subir al mirador, y decidir a quién se cuenta. La noticia se abre al empezar M02 y ya no con La partida.

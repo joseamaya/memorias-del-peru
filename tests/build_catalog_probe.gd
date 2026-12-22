@@ -21,11 +21,11 @@ const POPULATION_PATH: String = "res://campaigns/01_pachacutec/data/populations/
 const MISSIONS_PATH: String = "res://campaigns/01_pachacutec/data/missions/catalogo.tres"
 const BARKS_PATH: String = "res://campaigns/01_pachacutec/data/barks/s1_cusco.tres"
 const WALLS_PATH: String = "res://campaigns/01_pachacutec/data/pircas/s1_cusco.tres"
-const DIALOGUE_COUNT: int = 30
+const DIALOGUE_COUNT: int = 37
 const POI_COUNT: int = 31
 const NPC_COUNT: int = 26
 const MISSION_COUNT: int = 4
-const BARK_SET_COUNT: int = 8
+const BARK_SET_COUNT: int = 10
 const WALL_COUNT: int = 1
 
 

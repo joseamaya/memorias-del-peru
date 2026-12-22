@@ -89,6 +89,8 @@ func _check_older_save() -> void:
 	var world: RegionWorld = await _spawn()
 	if world == null:
 		return
+	var hint: String = world.get_player_hud().hint_label.text
+	_steps.check("partida anterior: sin aviso", hint != tr("PCH_PIRCA_NORTE_HECHA"))
 	_steps.check("partida anterior: en pie", _walls(world).get_shown_courses(WALL) == 3)
 	var mission: MissionController = world.get_session().get_mission()
 	_steps.check("partida anterior: no retrocede", mission.get_mission_id() == &"m03")

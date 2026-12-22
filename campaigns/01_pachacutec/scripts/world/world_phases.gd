@@ -19,11 +19,31 @@ const NEWS_KEY: StringName = &"aviso"
 const NEWS_FLAG: StringName = &"m02_aviso"
 const NEWS_EVERYONE: int = 1
 const NEWS_CURACA_ONLY: int = 2
+## Qué fue de la hermana (M03). 0 = sin decidir o partida anterior: está en casa.
+const SISTER_KEY: StringName = &"hermana"
+const SISTER_FLAG: StringName = &"m03_hermana"
+const SISTER_GONE: int = 1
+const SISTER_STAYS: int = 2
+## 1 cuando ya se fueron los que se iban: tras decidir lo de la hermana y en
+## todas las fases siguientes.
+const LEFT_KEY: StringName = &"partida"
 
 
 ## Índice de la fase, o -1 si el nombre no está en la lista.
 static func index_of(phase: StringName) -> int:
 	return ORDER.find(phase)
+
+
+## Lo que los datos pueden preguntar sobre el mundo en la fase [param index].
+static func conditions_for(index: int, state: WorldStateService) -> Dictionary[StringName, int]:
+	var sister: int = state.get_flag(SISTER_FLAG)
+	var left: bool = sister != 0 or index >= index_of(GUERRA)
+	return {
+		CONDITION_KEY: index,
+		NEWS_KEY: state.get_flag(NEWS_FLAG),
+		SISTER_KEY: sister,
+		LEFT_KEY: 1 if left else 0,
+	}
 
 
 ## Lleva el mundo a [param phase]. La historia no retrocede: pedir una fase ya

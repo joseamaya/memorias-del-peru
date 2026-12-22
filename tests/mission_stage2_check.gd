@@ -48,6 +48,7 @@ func _run() -> void:
 	state.set_flag(&"m01_maiz", 1)
 	state.set_flag(&"m01_pirca", 1)
 	MissionSkip.finish_news()
+	MissionSkip.decide_sister()
 	await process_frame
 	steps.check("M03 en vivo", mission.get_mission_id() == &"m03")
 	steps.check(

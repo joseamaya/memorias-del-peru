@@ -102,4 +102,55 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 
 **Ficha histórica:** PCH-039 · H / R; PCH-047 · N / R
 **Clasificación geográfica:** GN (mirador)
-**Deuda:** el reproche a quien calló, que llega después de Carmenca; las casas cerradas, en 4.2.8; sonido de la plaza.
+**Deuda:** el reproche a quien calló, que llega después de Carmenca; sonido de la plaza.
+
+### F1.3 · La partida
+
+**Tipo:** escena de mundo
+**Sector y lugar:** S1, la casa de Yauri y el arrabal
+**Momento:** al terminar M02 · cualquier hora · `noticia` → `guerra`
+**Duración:** sin cronometrar · **Estado:** Implementado
+**Objetivo narrativo:** que quedarse cueste algo antes de decir «Me quedo».
+**Objetivo del jugador:** decidir si su hermana se va con los parientes y después responder a Chanan.
+
+**Presentes y bloqueo:**
+- La madre, en casa o en la calle del arrabal a media mañana. Es quien pregunta.
+- La hermana, que también opina si se le pregunta.
+- Chanan Cury Coca: primero manda a casa; después ofrece quedarse.
+- La columna del inca, que ya existía. El inca no aparece como personaje.
+- Tres parientes, o cuatro si va la hermana, que salen hacia el oeste cuando el jugador deja la casa.
+
+**Cámara y sonido:**
+- Cámara al interlocutor. La despedida ocurre en el mundo, sin quitar el control. Sin sonido propio.
+
+**Textos:**
+- `PCH_M03_*`; `PCH_M01_PARTIDA_*` para «Me quedo», sin cambios.
+- `PCH_CASA_MADRE_SOLA_*` y `PCH_CASA_HERMANA_QUEDA`: la casa después.
+- `PCH_FRASE_GUERRA_AVISADOS_*` y `PCH_FRASE_GUERRA_CALLADOS_*`: lo decidido en M02, ya en la guerra.
+
+**Decisiones:**
+- La hermana se va (`m03_hermana = 1`) o se queda (`m03_hermana = 2`). Se puede dejar para otro día.
+
+**Estado del mundo:**
+- Fija: `m03_hermana`, `m01_queda`.
+- Lee: `m02_aviso`, para saber cuántas casas se cierran.
+
+**Consecuencias:**
+- Si se va: la madre no deja la casa sola, habla de ella y su manta queda enrollada.
+- Si se queda: sigue en casa, con otra conversación.
+- En los dos casos se van el principal y dos vecinos, y se cierran tres casas del arrabal; cinco si M02 avisó al barrio.
+- «Me quedo» cierra la fase 1 y abre Carmenca.
+
+**Persistencia:**
+- Se guarda: las banderas. La despedida no se repite al cargar.
+- Se recupera: quién hay en casa, su manta, las casas cerradas y las conversaciones. Una partida anterior que esperaba en La partida recibe la pregunta; una que ya estaba en Carmenca conserva a la hermana en casa.
+
+**Aceptación:**
+- [x] Las dos decisiones se juegan enteras.
+- [x] La casa cambia y se conserva al cargar, en la noticia y en la guerra.
+- [x] Pasar la noche sin decidir no pierde la pregunta.
+- [ ] Una persona entiende que las casas están cerradas.
+
+**Ficha histórica:** PCH-043 · N / R; PCH-048 · N / R
+**Clasificación geográfica:** GR
+**Deuda:** la vuelta de la hermana, si la hay, se decide en la fase 4; las puertas cerradas son piedra de blockout.

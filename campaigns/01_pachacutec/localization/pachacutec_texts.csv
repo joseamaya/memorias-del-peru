@@ -202,3 +202,36 @@ PCH_FRASE_CHARLA_CALLADOS_2,"Si fuera grave, nos avisarían."
 PCH_FRASE_CHARLA_CALLADOS_2_R,¿Quién?
 PCH_FRASE_CHARLA_CALLADOS_3,Alguien subió a Carmenca y volvió.
 PCH_FRASE_CHARLA_CALLADOS_3_R,Pues que hable.
+PCH_M03_E1_TITULO,Un sitio en el atado
+PCH_M03_E1_CUERPO,"El inca deja la ciudad con los suyos y muchos se van detrás. Los parientes de tu madre ofrecen llevarse a tu hermana. Habla con tu madre: está en casa y, a media mañana, en la calle del arrabal. A tu hermana también puedes preguntarle."
+PCH_M03_CURACA_CASA,"Se están yendo. A tu madre le han venido a hablar de tu hermana. Ve a casa, Yauri; lo de aquí puede esperar."
+PCH_M03_MADRE_1,"Han venido mis primos. Se van con los demás, antes de que oscurezca."
+PCH_M03_MADRE_2,"Dicen que hay sitio para tu hermana. Para ella sola. Yo no sé decirlo, Yauri. Dilo tú."
+PCH_M03_MADRE_VA,Que se vaya con ellos.
+PCH_M03_MADRE_QUEDA,Que se quede con nosotros.
+PCH_M03_MADRE_LUEGO,Déjame pensarlo.
+PCH_M03_MADRE_VA_R,Le doblaré la manta gruesa. No salgas a despedirla con esa cara: tiene que creer que es un viaje.
+PCH_M03_MADRE_QUEDA_R,"Entonces pongo la olla para tres. Y si esto sale mal, lo habremos decidido juntos."
+PCH_M03_HERMANA_1,"Hablan de mí como si fuera una vasija. Si quepo, si peso."
+PCH_M03_HERMANA_P,¿Tú qué quieres?
+PCH_M03_HERMANA_2,"Quedarme. Y que no me pase nada. Las dos cosas no caben en el atado, ya lo sé."
+PCH_CASA_MADRE_SOLA_NOTICIA,Sigo sacando tres cuencos.
+PCH_CASA_MADRE_SOLA_NOTICIA_R,Va con los tuyos. Estará bien.
+PCH_CASA_MADRE_SOLA_NOTICIA_2,Ya lo sé. El cuenco no lo sabe.
+PCH_CASA_MADRE_SOLA_GUERRA_1,Desde aquí no se oye el camino por donde se fue. Mejor.
+PCH_CASA_MADRE_SOLA_GUERRA_1_R,Volverá cuando esto pase.
+PCH_CASA_MADRE_SOLA_GUERRA_1_2,"Pues que pase, Yauri. Haz que pase."
+PCH_CASA_MADRE_SOLA_GUERRA_2,Tu hermana dejó sus piedras redondas en la puerta. Llévatelas tú.
+PCH_CASA_MADRE_SOLA_GUERRA_2_R,Se las devolveré.
+PCH_CASA_MADRE_SOLA_GUERRA_2_2,Gástalas. Ya buscará otras.
+PCH_CASA_HERMANA_QUEDA,Los primos ni se volvieron a mirar. Yo sí los miré.
+PCH_CASA_HERMANA_QUEDA_R,¿Te arrepientes?
+PCH_CASA_HERMANA_QUEDA_2,Pregúntamelo cuando acabe.
+PCH_FRASE_GUERRA_AVISADOS_1,Los que se fueron lo hicieron a tiempo.
+PCH_FRASE_GUERRA_AVISADOS_1_R,Y los que estamos sabíamos a qué.
+PCH_FRASE_GUERRA_AVISADOS_2,Somos menos.
+PCH_FRASE_GUERRA_AVISADOS_2_R,Pero nadie se queda por engaño.
+PCH_FRASE_GUERRA_CALLADOS_1,Chanan lo sabía desde antes.
+PCH_FRASE_GUERRA_CALLADOS_1_R,Y Yauri también. Que me lo digan a la cara.
+PCH_FRASE_GUERRA_CALLADOS_2,Habría sacado a mis hijos.
+PCH_FRASE_GUERRA_CALLADOS_2_R,Ahora ya no hay camino.

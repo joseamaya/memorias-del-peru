@@ -11,19 +11,19 @@ const SETTLE_FRAMES: int = 600
 const EXPECTED: Dictionary[String, Dictionary] = {
 	"etapa_1": {"id": &"m01", "phase": &"paz", "done": [], "open": &"m01_arrabal"},
 	"etapa_2":
-	{"id": &"m03", "phase": &"noticia", "done": [&"m01_arrabal"], "open": &"m03_partida"},
+	{"id": &"m03", "phase": &"noticia", "done": [&"m01_arrabal"], "open": &"m03_hermana"},
 	"etapa_3":
 	{
 		"id": &"m04",
 		"phase": &"guerra",
-		"done": [&"m01_arrabal", &"m03_partida"],
+		"done": [&"m01_arrabal", &"m03_hermana", &"m03_partida"],
 		"open": &"m04_carmenca",
 	},
 	"victoria":
 	{
 		"id": &"m04",
 		"phase": &"guerra",
-		"done": [&"m01_arrabal", &"m03_partida", &"m04_carmenca"],
+		"done": [&"m01_arrabal", &"m03_hermana", &"m03_partida", &"m04_carmenca"],
 		"open": &"",
 	},
 }
@@ -71,7 +71,10 @@ func _check_old_save(name: String) -> void:
 		_steps.check(
 			"%s: %s abierta" % [name, open], journal.has(open) and not journal.is_done(open)
 		)
-	var talk: StringName = &"m01_curaca" if id == &"m01" else &"m01_curaca_partida"
+	var talks: Dictionary[StringName, StringName] = {
+		&"m01": &"m01_curaca", &"m03": &"m03_curaca_casa", &"m04": &"m01_curaca_partida"
+	}
+	var talk: StringName = talks[id]
 	_steps.check(
 		"%s: conversación" % name, world.get_population().get_dialogue_id(&"npc_curaca") == talk
 	)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueGraph" format=3]
+
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_condition.gd" id="3_condition"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_effect.gd" id="4_effect"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_graph.gd" id="5_graph"]
+
+[sub_resource type="Resource" id="start"]
+script = ExtResource("1_node")
+id = &"start"
+speaker_key = &"PCH_NPC_CURACA"
+text_key = &"PCH_M03_CURACA_CASA"
+
+[resource]
+script = ExtResource("5_graph")
+nodes = Array[ExtResource("1_node")]([SubResource("start")])

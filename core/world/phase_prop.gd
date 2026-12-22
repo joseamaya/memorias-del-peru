@@ -10,6 +10,15 @@ extends Resource
 @export var size: Vector3 = Vector3.ONE
 @export var yaw_degrees: float = 0.0
 @export var color: Color = Color.WHITE
+## Igual que en [ScheduleEntry]; vacío = toda la fase.
+@export var conditions: Dictionary[StringName, int] = {}
+
+
+func matches(world_conditions: Dictionary[StringName, int]) -> bool:
+	for key: StringName in conditions:
+		if world_conditions.get(key, 0) != conditions[key]:
+			return false
+	return true
 
 
 func is_valid() -> bool:

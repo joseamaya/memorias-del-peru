@@ -31,6 +31,20 @@ func test_someone_is_always_home() -> bool:
 	return true
 
 
+## Con la hermana lejos, la madre no deja la casa vacía ninguna hora.
+func test_mother_stays_home_when_alone() -> bool:
+	var conditions: Dictionary[StringName, int] = _conditions(WorldPhases.GUERRA)
+	conditions[WorldPhases.SISTER_KEY] = WorldPhases.SISTER_GONE
+	var mother: NpcDefinition = null
+	for npc: NpcDefinition in _family():
+		if npc.id == &"npc_madre":
+			mother = npc
+	for minute: int in 1440:
+		if mother.get_anchor(minute, conditions) != HOME:
+			return false
+	return mother.get_talk(1, conditions) == &"casa_madre_sola_guerra_1"
+
+
 func test_talks_change_with_day_and_phase() -> bool:
 	for npc: NpcDefinition in _family():
 		var seen: Array[StringName] = []
