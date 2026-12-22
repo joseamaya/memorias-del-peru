@@ -318,9 +318,13 @@ Objetivos del rediseño del 2026-11-20. **El 2026-12-21 el responsable fijó 12 
 - Si una partida no se puede cargar por versión, se conserva el archivo y se avisa; nunca se borra en silencio.
 - El guardado no se usa para castigar: morir recarga el último punto seguro, no reinicia la campaña.
 
-**Estado (2026-11-20):** implementados el autoguardado al dormir en la casa del
-jugador y «Continuar» en la portada. El guardado manual desde la pausa y las
-tres ranuras siguen previstos.
+**Estado (2026-12-21):** implementados el autoguardado al dormir en la casa del
+jugador, el guardado manual desde la pausa en tres ranuras (rechazado con aviso
+en combate, con un diálogo abierto o durante el aviso de descanso), «Continuar»
+(la partida más reciente) y «Cargar partida» en la portada, con lugar, día y
+hora por ranura y en el aviso de carga. Siguen previstos el autoguardado al
+cambiar de fase y al cruzar un sector seguro, y el aviso de partida
+incompatible por versión.
 
 ## 11. Interfaz
 

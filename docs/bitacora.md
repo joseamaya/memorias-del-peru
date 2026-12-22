@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-21 — F4 4.1.6: guardado manual desde la pausa
+
+**Decisión (D7):** la pausa ofrece «Guardar partida» en tres ranuras (`manual_1`–`manual_3`) junto a la automática; la portada añade «Cargar partida» y «Continuar» carga la más reciente, sea manual o automática.
+
+**Cómo queda repartido.** El menú de pausa es de Core y no conoce campañas: busca en el árbol un `ManualSaveHost` y le pregunta si se puede guardar ahora. `CampaignSession` hereda de él y decide: rechaza en batalla, con un diálogo abierto o con el aviso de descanso en pantalla, y lo explica con un texto. `SaveSlots` fija los identificadores y lee el resumen de cada ranura; `SaveSlotList` es la lista que comparten la pausa y la portada.
+
+**Qué se guarda.** El formato no cambia de versión. Se añade al payload del jugador un campo opcional, `place`: el nombre del lugar del catálogo más cercano. Una partida anterior no lo tiene y se lista y se carga igual (probado con una partida escrita en el formato anterior). Dentro de una casa se guarda la puerta por la que se entró: el interior es un bolsillo bajo el terreno que no sobrevive al guardado.
+
+**Alternativas consideradas:** (a) guardar también en combate: descartado en D7. (b) Bloquear el guardado dentro de una casa: peor para el jugador que guardar la puerta. (c) Deducir el lugar al cargar a partir de la posición: obligaría a la portada, que es de Core, a conocer el catálogo de la campaña. (d) Pisar una ranura ocupada sin preguntar: se pide una segunda pulsación.
+
+**Consecuencias y límites:** el lugar es «cerca de» el punto de interés más próximo, que puede estar a más de cien metros; cuando los sectores tengan nombre visible convendrá usarlo. El autoguardado al cambiar de fase y al cruzar un sector seguro, y el aviso de partida incompatible, siguen pendientes (docs/11 §10.1). No hay forma de borrar una ranura desde el juego.
+
 ## 2026-12-21 — F4 4.1.5: navmesh con casas y campamento, y la frontera alcanzable
 
 **Decisión:** el navmesh del Cusco recorta las 38 casas, el de S2 llega hasta z = 350 y recorta las doce tiendas del campamento de Carmenca. Era deuda del acta de F3; el intento de F3 se abandonó porque «desconectaba los enlaces entre sectores».
