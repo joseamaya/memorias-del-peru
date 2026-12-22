@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_42gb1"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_r0tb1"]
+
+[sub_resource type="Resource" id="Resource_3blyq"]
+script = ExtResource("1_42gb1")
+end_minute = 360
+anchor_id = &"plaza"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_5twws"]
+script = ExtResource("1_42gb1")
+start_minute = 360
+end_minute = 720
+anchor_id = &"plaza"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_4x8ac"]
+script = ExtResource("1_42gb1")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"mercado"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_hfbxp"]
+script = ExtResource("1_42gb1")
+start_minute = 1020
+anchor_id = &"plaza"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_r0tb1")
+id = &"npc_vecino_01"
+tier = 2
+home_anchor = &"plaza"
+work_anchor = &"plaza"
+schedule = Array[ExtResource("1_42gb1")]([SubResource("Resource_3blyq"), SubResource("Resource_5twws"), SubResource("Resource_4x8ac"), SubResource("Resource_hfbxp")])

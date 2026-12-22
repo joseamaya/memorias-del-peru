@@ -143,6 +143,8 @@ Cada una es una rama y un PR. Ninguna añade arte.
 | 4.2.11 | Memoria y clasificación | Entradas del diario de la fase; fichas históricas que falten | 100 % del contenido nuevo con ID, texto y clasificación | Prueba de catálogo; enlaces |
 | 4.2.12 | Cierre de la fase | Medición, pasada humana **cronometrada** y protocolo | Criterio de paso de §8 | `measure_cusco` en Bajo y Medio; tu partida |
 
+**Estado (2026-12-22):** 4.2.1 implementada y probada; el resto, pendiente.
+
 **Orden:** 4.2.1 → 4.2.2 → 4.2.3 y después el contenido. 4.2.4 espera tu nombre (E6) y puede moverse sin frenar a las demás, salvo a 4.2.8, que necesita a la hermana. 4.2.5 se puede intercalar.
 
 ## 7. Persistencia

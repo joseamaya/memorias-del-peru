@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_p8sdd"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_ld08s"]
+
+[sub_resource type="Resource" id="Resource_tatyr"]
+script = ExtResource("1_p8sdd")
+end_minute = 360
+anchor_id = &"arrabal_calle"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_huahb"]
+script = ExtResource("1_p8sdd")
+start_minute = 360
+end_minute = 720
+anchor_id = &"camino_oeste"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_gnvon"]
+script = ExtResource("1_p8sdd")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"arrabal"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_8teyu"]
+script = ExtResource("1_p8sdd")
+start_minute = 1020
+anchor_id = &"arrabal_calle"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_ld08s")
+id = &"npc_vecino_08"
+tier = 2
+home_anchor = &"arrabal_calle"
+work_anchor = &"camino_oeste"
+schedule = Array[ExtResource("1_p8sdd")]([SubResource("Resource_tatyr"), SubResource("Resource_huahb"), SubResource("Resource_gnvon"), SubResource("Resource_8teyu")])

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_kc1v7"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_oeur0"]
+
+[sub_resource type="Resource" id="Resource_msr4b"]
+script = ExtResource("1_kc1v7")
+end_minute = 360
+anchor_id = &"plaza"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_a730m"]
+script = ExtResource("1_kc1v7")
+start_minute = 360
+end_minute = 720
+anchor_id = &"camino_oeste"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_qdd2s"]
+script = ExtResource("1_kc1v7")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"plaza"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_x6vbw"]
+script = ExtResource("1_kc1v7")
+start_minute = 1020
+anchor_id = &"plaza"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_oeur0")
+id = &"npc_mensajero"
+name_key = &"PCH_NPC_MENSAJERO"
+home_anchor = &"plaza"
+work_anchor = &"camino_oeste"
+schedule = Array[ExtResource("1_kc1v7")]([SubResource("Resource_msr4b"), SubResource("Resource_a730m"), SubResource("Resource_qdd2s"), SubResource("Resource_x6vbw")])
+dialogue_id = &"m01_mensajero"

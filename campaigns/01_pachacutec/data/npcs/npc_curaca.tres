@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_nvrfl"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_dhybm"]
+
+[sub_resource type="Resource" id="Resource_pqann"]
+script = ExtResource("1_nvrfl")
+end_minute = 360
+anchor_id = &"arrabal"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_0ttgf"]
+script = ExtResource("1_nvrfl")
+start_minute = 360
+end_minute = 720
+anchor_id = &"arrabal"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_qeajw"]
+script = ExtResource("1_nvrfl")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"plaza"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_tlxh0"]
+script = ExtResource("1_nvrfl")
+start_minute = 1020
+anchor_id = &"arrabal"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_dhybm")
+id = &"npc_curaca"
+name_key = &"PCH_NPC_CURACA"
+tier = 0
+home_anchor = &"arrabal"
+work_anchor = &"arrabal"
+schedule = Array[ExtResource("1_nvrfl")]([SubResource("Resource_pqann"), SubResource("Resource_0ttgf"), SubResource("Resource_qeajw"), SubResource("Resource_tlxh0")])
+dialogue_id = &"m01_curaca"

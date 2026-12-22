@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_ruyc1"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_s6m8l"]
+
+[sub_resource type="Resource" id="Resource_w5bxv"]
+script = ExtResource("1_ruyc1")
+end_minute = 360
+anchor_id = &"ayllu_oeste"
+activity = &"rest"
+
+[sub_resource type="Resource" id="Resource_u25yg"]
+script = ExtResource("1_ruyc1")
+start_minute = 360
+end_minute = 720
+anchor_id = &"puerta_sur"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_vs1vt"]
+script = ExtResource("1_ruyc1")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"mercado"
+activity = &"work"
+
+[sub_resource type="Resource" id="Resource_b650o"]
+script = ExtResource("1_ruyc1")
+start_minute = 1020
+anchor_id = &"ayllu_oeste"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_s6m8l")
+id = &"npc_agricultor"
+name_key = &"PCH_NPC_AGRICULTOR"
+home_anchor = &"ayllu_oeste"
+work_anchor = &"puerta_sur"
+schedule = Array[ExtResource("1_ruyc1")]([SubResource("Resource_w5bxv"), SubResource("Resource_u25yg"), SubResource("Resource_vs1vt"), SubResource("Resource_b650o")])
+dialogue_id = &"m01_agricultor"

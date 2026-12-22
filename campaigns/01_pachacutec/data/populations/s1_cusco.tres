@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="PopulationDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="1_lx7u2"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_curaca.tres" id="2_a0sge"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_tejedora.tres" id="3_rdcko"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_molendera.tres" id="4_nel5q"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_agricultor.tres" id="5_i8jrr"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_mensajero.tres" id="6_5rn5b"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_nino.tres" id="7_bavia"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_anciano.tres" id="8_tnu5t"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_principal.tres" id="9_stlnx"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_01.tres" id="10_3nomh"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_02.tres" id="11_u6cmy"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_03.tres" id="12_mcopl"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_04.tres" id="13_0ev41"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_05.tres" id="14_eomra"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_06.tres" id="15_nd0i7"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_07.tres" id="16_7aees"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_08.tres" id="17_2ocky"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_09.tres" id="18_qcn56"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_10.tres" id="19_qijtl"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_11.tres" id="20_18k6w"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_12.tres" id="21_j6mk0"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_13.tres" id="22_mmbhy"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_14.tres" id="23_yghl6"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_15.tres" id="24_itl38"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_16.tres" id="25_bh1id"]
+[ext_resource type="Script" path="res://core/npc/population_definition.gd" id="26_571if"]
+
+[resource]
+script = ExtResource("26_571if")
+sector = &"s1_cusco"
+anchors = Dictionary[StringName, Vector2]({
+&"arrabal": Vector2(-112, -106),
+&"arrabal_calle": Vector2(-112, -70),
+&"ayllu_este": Vector2(86, 86),
+&"ayllu_oeste": Vector2(-138, 60),
+&"camino_oeste": Vector2(-145, -100),
+&"coricancha": Vector2(0, 62),
+&"depositos": Vector2(108, -92),
+&"mercado": Vector2(-70, 60),
+&"plaza": Vector2(0, 10),
+&"puerta_sur": Vector2(18, 132),
+&"taller": Vector2(58, -44)
+})
+npcs = Array[ExtResource("1_lx7u2")]([ExtResource("2_a0sge"), ExtResource("3_rdcko"), ExtResource("4_nel5q"), ExtResource("5_i8jrr"), ExtResource("6_5rn5b"), ExtResource("7_bavia"), ExtResource("8_tnu5t"), ExtResource("9_stlnx"), ExtResource("10_3nomh"), ExtResource("11_u6cmy"), ExtResource("12_mcopl"), ExtResource("13_0ev41"), ExtResource("14_eomra"), ExtResource("15_nd0i7"), ExtResource("16_7aees"), ExtResource("17_2ocky"), ExtResource("18_qcn56"), ExtResource("19_qijtl"), ExtResource("20_18k6w"), ExtResource("21_j6mk0"), ExtResource("22_mmbhy"), ExtResource("23_yghl6"), ExtResource("24_itl38"), ExtResource("25_bh1id")])
