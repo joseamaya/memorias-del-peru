@@ -16,7 +16,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Desvío:** se había previsto una figura sencilla para lejos. No hace falta: con una pieza por persona costaría lo mismo. De lejos se congela el gesto y se quita la sombra.
 
-**Pendiente:** el veredicto del responsable y ganar margen de rendimiento antes de vestir a los otros 25.
+**Veredicto:** aprobado por el responsable («me convencen»). Sigue ganar margen de rendimiento y vestir a los otros 25.
 
 ## 2026-12-22 — F4 4.7: piloto de arte en el arrabal
 

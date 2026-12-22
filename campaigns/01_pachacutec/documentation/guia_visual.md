@@ -28,7 +28,7 @@ Todas salen de las mismas texturas CC0 ([licencias](../../../shared_assets/textu
 
 ## Vecinos
 
-**Estado:** piloto de tres, en revisión: la madre, la hermana y el vecino de las pircas. Los otros 25 siguen siendo figuras de colores.
+**Estado:** piloto de tres, aprobado por el responsable (2026-12-22): la madre, la hermana y el vecino de las pircas. Los otros 25 siguen siendo figuras de colores.
 
 | Regla | Valor |
 |---|---|
