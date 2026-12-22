@@ -51,7 +51,8 @@ func _check_news(world: RegionWorld) -> void:
 	var city: Node3D = world.get_streamer().get_loaded_node(CITY)
 	await _visit(world, &"poi_22")
 	_steps.check("paz: POI-22 cerrado al pasar", not discovery.is_discovered(&"poi_22"))
-	_steps.check("paz: POI-21 cerrado", not discovery.discover(&"poi_21"))
+	await _visit(world, &"poi_21")
+	_steps.check("paz: POI-21 cerrado al pasar", not discovery.is_discovered(&"poi_21"))
 	_steps.check("paz: sin atados", phases.get_prop_count(CITY) == PEACE_PROPS)
 	_steps.check("paz: vecino en el mercado", director.get_anchor(&"npc_vecino_03") == &"mercado")
 	_steps.check("paz: calle normal", director.get_anchor(&"npc_vecino_14") == &"arrabal_calle")
@@ -79,8 +80,8 @@ func _check_news(world: RegionWorld) -> void:
 	_steps.check("noticia: corrillo", director.get_anchor(&"npc_vecino_03") == &"plaza")
 	await _visit(world, &"poi_22")
 	_steps.check("noticia: POI-22 descubierto al pasar", discovery.is_discovered(&"poi_22"))
-	# POI-21 se descubre por misión, no por cercanía: aquí solo se abre.
-	_steps.check("noticia: POI-21 abierto", discovery.discover(&"poi_21"))
+	await _visit(world, &"poi_21")
+	_steps.check("noticia: POI-21 descubierto al pasar", discovery.is_discovered(&"poi_21"))
 
 
 func _finish_dialogue(dialogue: DialoguePresenter) -> void:

@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.11: la memoria de la fase 1
+
+**Qué se añade:** doce notas del diario, siete de lugares y cinco de la historia. Cada una lleva su sello (H, A, R o N) y la ficha que la sostiene. No hizo falta ninguna ficha nueva.
+
+**De código a datos:** la única nota de lugar que había estaba escrita en el código. Ahora todas están en `data/memoria/` y se abren con un lugar o con una bandera.
+
+**Corregido, la casa del ayllu:** el POI-21 esperaba que una misión lo descubriera y ninguna lo hacía, así que no se podía descubrir. Ahora basta con llegar.
+
+**Corregido, dos nombres en pantalla:** los textos decían «Coricancha» y «mercado». PCH-027 reserva el primero para después de 1438 y pide no nombrar una institución de mercado. Se dice «santuario» y «puestos de trueque». En la documentación interna los lugares conservan su nombre.
+
+**Para que no se repita:** `test_phase_content` falla si falta un texto, si una ficha citada no existe o espera aprobación, o si vuelve uno de esos dos nombres.
+
+**Límite conocido:** una partida antigua que ya hubiera pasado M02 no recibe la nota de la marcha del inca.
+
 ## 2026-12-22 — F4 4.2.10: los encargos del barrio
 
 **Qué se hace:** seis encargos que se repiten una vez al día. Se coge algo en un sitio y se deja en otro.

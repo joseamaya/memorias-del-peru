@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_poi")
 id = &"poi_19"
-display_name = "Mercado"
+display_name = "Puestos de trueque"
 description = "Puestos de trueque y rumores del Cusco."
 sector = &"s1_cusco"
 classification = "GR"

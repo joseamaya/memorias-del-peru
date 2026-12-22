@@ -1,73 +1,57 @@
 class_name DiscoveryNotes
 extends Node
-## Entradas de diario y aviso para descubrimientos concretos.
+## Entradas de la «Memoria» que se abren al descubrir un lugar o con la historia.
 ##
-## El [DiscoveryService] solo marca el POI en [WorldState]; este nodo de la
-## campaña decide qué se escribe en el diario cuando se descubre un lugar que
-## tiene nota propia. Al cargar se reconstruye desde las banderas de
-## descubrimiento, sin serializar el diario.
+## Qué se escribe, con qué sello y con qué ficha está en `data/memoria/`. Al
+## cargar se reconstruye desde [WorldState], sin serializar el diario.
 
-const BADGE: StringName = &"N"
-const SOURCE: StringName = &"PCH-039"
+const NOTES_PATH: String = "res://campaigns/01_pachacutec/data/memoria/fase_1.tres"
 const HINT_SECONDS: float = 5.0
 
-## POI → nota. Solo los que tienen texto propio; el resto se descubre sin nota.
-const NOTES: Dictionary[StringName, Dictionary] = {
-	&"poi_31":
-	{
-		"memory": &"s01_mirador_memoria",
-		"title": &"PCH_S01_MIRADOR_MEM_TITULO",
-		"body": &"PCH_S01_MIRADOR_MEM_CUERPO",
-		"hint": &"PCH_S01_MIRADOR_AVISO",
-	},
-}
-
 var _world: RegionWorld = null
+var _set: JournalNoteSet = null
 
 
-## Ata el servicio de descubrimiento y reconstruye lo ya descubierto.
+## Ata el servicio de descubrimiento y reconstruye lo ya abierto.
 func setup(world: RegionWorld) -> void:
 	_world = world
-	if world != null:
-		var discovery: DiscoveryService = world.get_discovery()
-		if discovery != null:
-			discovery.poi_discovered.connect(_on_discovered)
-			# La sesión ya restauró WorldState; el catálogo se cargó antes.
-			discovery.sync_discovered()
-	_restore()
+	_set = load(NOTES_PATH) as JournalNoteSet
+	var state: WorldStateService = WorldStateService.instance()
+	if state == null or _set == null or world == null:
+		push_error("No se pudieron cargar las notas del diario: %s" % NOTES_PATH)
+		return
+	var discovery: DiscoveryService = world.get_discovery()
+	if discovery != null:
+		discovery.poi_discovered.connect(_on_discovered)
+		# La sesión ya restauró WorldState; el catálogo se cargó antes.
+		discovery.sync_discovered()
+	state.flag_changed.connect(_on_flag_changed)
+	for note: JournalNote in _set.notes:
+		if note.is_open(state):
+			_open(note, false)
 
 
 func _on_discovered(id: StringName) -> void:
-	if not NOTES.has(id):
+	for note: JournalNote in _set.notes:
+		if note.poi == id:
+			_open(note, true)
+
+
+func _on_flag_changed(key: StringName, value: int) -> void:
+	if value == 0:
 		return
-	_add_note(id)
-	_show_hint(id)
+	for note: JournalNote in _set.notes:
+		if note.flag == key and note.is_open(WorldStateService.instance()):
+			_open(note, true)
 
 
-func _restore() -> void:
-	var state: WorldStateService = WorldStateService.instance()
-	if state == null:
-		return
-	for id: StringName in NOTES.keys():
-		if state.is_discovered(id):
-			_add_note(id)
-
-
-func _add_note(id: StringName) -> void:
-	var journal: Journal = _world.get_journal() if _world != null else null
+func _open(note: JournalNote, live: bool) -> void:
+	var journal: Journal = _world.get_journal()
 	if journal == null:
 		return
-	var note: Dictionary = NOTES[id]
-	var memory: StringName = note["memory"]
-	var title: StringName = note["title"]
-	var body: StringName = note["body"]
-	journal.add_memory(memory, title, body, BADGE, SOURCE)
-
-
-func _show_hint(id: StringName) -> void:
-	var hud: PlayerHud = _world.get_player_hud() if _world != null else null
-	if hud == null:
-		return
-	var note: Dictionary = NOTES[id]
-	var hint: StringName = note["hint"]
-	hud.show_hint(tr(String(hint)), HINT_SECONDS)
+	var added: bool = journal.add_memory(
+		note.id, note.title_key, note.body_key, note.badge, note.source
+	)
+	var hud: PlayerHud = _world.get_player_hud()
+	if live and added and hud != null and note.hint_key != &"":
+		hud.show_hint(tr(String(note.hint_key)), HINT_SECONDS)

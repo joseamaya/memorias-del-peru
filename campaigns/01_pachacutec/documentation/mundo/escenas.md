@@ -253,3 +253,31 @@ Fichas con el formato de [docs/10](../../../../docs/10_plantilla_guion_de_escena
 
 **Ficha histórica:** PCH-052 · R / N
 **Deuda:** la carga no se ve en las manos; los cestos y la olla son cajas de blockout.
+
+### M1 · La memoria de la fase 1
+
+**Tipo:** entradas del diario
+**Dónde está:** `data/memoria/fase_1.tres`; las lee `scripts/world/discovery_notes.gd`
+**Objetivo:** que el jugador distinga lo documentado de lo reconstruido y de lo inventado sin salir del juego.
+
+| Nota | Se abre | Sello | Ficha |
+|---|---|---|---|
+| El mirador de Carmenca | Al llegar (POI-31) | N | PCH-039 |
+| La plaza del Cusco | Al llegar (POI-17) | R | PCH-022 |
+| El Santuario del Sol | Al llegar (POI-18) | R | PCH-027 |
+| Los puestos de trueque | Al llegar (POI-19) | R | PCH-027 |
+| El taller | Al llegar (POI-20) | A | PCH-010 |
+| Una casa del ayllu | Al llegar (POI-21), desde `noticia` | R | PCH-007 |
+| El almacén del ayllu | Al llegar (POI-22), desde `noticia` | R | PCH-050 |
+| Las terrazas de maíz | Al llegar (POI-09) | A | PCH-008 |
+| El inca deja la ciudad | Al terminar M02 | H | PCH-015 |
+| Lo que vi, dicho a todos / a Chanan | Según la decisión de M02 | N | PCH-047 |
+| Mi hermana se fue / se quedó | Según la decisión de M03 | N | PCH-048 |
+
+**Persistencia:** ninguna propia. Las notas se reconstruyen de los lugares descubiertos y de las banderas de la historia.
+
+**Aceptación:**
+- [x] Los ocho lugares de la fase y las dos decisiones escriben su nota, y vuelven al cargar.
+- [ ] Una persona entiende qué significa cada sello.
+
+**Clasificación geográfica:** la de cada lugar

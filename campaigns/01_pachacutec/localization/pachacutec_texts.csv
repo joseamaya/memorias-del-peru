@@ -165,7 +165,7 @@ PCH_M02_E1_TITULO,Lo que trae el camino
 PCH_M02_E1_CUERPO,"Ha llegado un mensajero por el camino del oeste. Por la mañana está allí, a la salida del arrabal; después baja a la plaza. Pregúntale qué ha visto."
 PCH_M02_LLEGADA_AVISO,Llega un mensajero por el camino del oeste
 PCH_M02_E2_TITULO,Lo que dicen y lo que se ve
-PCH_M02_E2_CUERPO,"El barrio no se pone de acuerdo. Escucha qué se dice en el mercado, en la plaza y junto al Coricancha. Y compruébalo tú: sube por el camino del oeste hasta el montón de piedras que hay sobre Carmenca."
+PCH_M02_E2_CUERPO,"El barrio no se pone de acuerdo. Escucha qué se dice en los puestos de trueque, en la plaza y junto al santuario. Y compruébalo tú: sube por el camino del oeste hasta el montón de piedras que hay sobre Carmenca."
 PCH_M02_E3_TITULO,A quién se lo cuentas
 PCH_M02_E3_CUERPO,Has visto las tiendas. Chanan Cury Coca está en la plaza por la tarde y en el arrabal el resto del día. Decide si lo sabe todo el barrio o solo ella.
 PCH_M02_AVISO_AVISO,Ya lo has oído y ya lo has visto. Chanan querrá saberlo.
@@ -296,10 +296,10 @@ PCH_ENCARGO_DEVOLVER,Dejarlo donde estaba
 PCH_ENCARGO_CUENTA,Van %d.
 PCH_ENCARGO_COMIDA,Hay comida en el fuego.
 PCH_MEM_ENCARGOS_TITULO,Lo que hace falta cada día
-PCH_MEM_ENCARGOS_CUERPO,"Agua de la pila del arrabal para la molendera. Lana del taller para la tejedora. Maíz del mercado para el almacén. Leña y grano para casa. Piedra para la pirca del norte. Nadie lo exige, y todos se acuerdan de quién ayuda."
+PCH_MEM_ENCARGOS_CUERPO,"Agua de la pila del arrabal para la molendera. Lana del taller para la tejedora. Maíz de los puestos para el almacén. Leña y grano para casa. Piedra para la pirca del norte. Nadie lo exige, y todos se acuerdan de quién ayuda."
 PCH_ENCARGO_AGUA_COGER,Llenar el cántaro
 PCH_ENCARGO_AGUA_DEJAR,Dejar el agua
-PCH_ENCARGO_AGUA_LLEVA,Llevas agua para la molendera. Ella muele en el mercado.
+PCH_ENCARGO_AGUA_LLEVA,Llevas agua para la molendera. Ella muele junto a los puestos.
 PCH_ENCARGO_AGUA_GRACIAS,La molendera ya tiene agua para hoy.
 PCH_ENCARGO_LANA_COGER,Cargar la lana
 PCH_ENCARGO_LANA_DEJAR,Dejar la lana
@@ -321,3 +321,27 @@ PCH_ENCARGO_GRANO_COGER,Coger el grano
 PCH_ENCARGO_GRANO_DEJAR,Dejar el grano
 PCH_ENCARGO_GRANO_LLEVA,Llevas grano para tu madre.
 PCH_ENCARGO_GRANO_GRACIAS,Tu madre tiene grano para moler.
+PCH_MEM_PLAZA_TITULO,La plaza del Cusco
+PCH_MEM_PLAZA_CUERPO,Aquí se juntan los ayllus. En el siglo XV los incas gobiernan este valle y pactan o pelean con sus vecinos. Todavía no son un imperio.
+PCH_MEM_SANTUARIO_TITULO,El Santuario del Sol
+PCH_MEM_SANTUARIO_CUERPO,"Un recinto pequeño, al sur de la plaza. Dentro se dejan ofrendas. Su forma es una reconstrucción: del Cusco de estos años queda poco a la vista, y la ciudad monumental es posterior."
+PCH_MEM_PUESTOS_TITULO,Los puestos de trueque
+PCH_MEM_PUESTOS_CUERPO,Se cambia maíz por ollas y lana por leña. No hay moneda. Cómo eran estos puestos no lo cuenta ninguna fuente que hayamos leído: es una reconstrucción.
+PCH_MEM_TALLER_TITULO,El taller
+PCH_MEM_TALLER_CUERPO,"Se teje con algodón y con pelo de llama y alpaca, teñido. Se conservan telas y hasta un telar con el tejido a medio hacer."
+PCH_MEM_CASA_AYLLU_TITULO,Una casa del ayllu
+PCH_MEM_CASA_AYLLU_CUERPO,"Piedra y barro, techo de paja y una sola habitación. Un ayllu es una familia grande que comparte tierra y trabajo."
+PCH_MEM_ALMACEN_TITULO,El almacén del ayllu
+PCH_MEM_ALMACEN_CUERPO,"El maíz de todos, guardado para cuando falte. Los grandes depósitos del Inca, según el cronista Betanzos, se hicieron después de la guerra. Este almacén es una reconstrucción."
+PCH_MEM_TERRAZAS_TITULO,Las terrazas de maíz
+PCH_MEM_TERRAZAS_CUERPO,"Muros de piedra seca que sujetan la tierra a nivel en la ladera. Dos siglos después, un cronista todavía veía muchos en pie alrededor del Cusco."
+PCH_MEM_PARTIDA_TITULO,El inca deja la ciudad
+PCH_MEM_PARTIDA_CUERPO,"Dos cronistas, Betanzos y Sarmiento, cuentan que Viracocha dejó el Cusco con su heredero, Inca Urco, al acercarse los chancas. No coinciden en adónde fue. Garcilaso lo cuenta de otro rey."
+PCH_MEM_AVISO_BARRIO_TITULO,"Lo que vi, dicho a todos"
+PCH_MEM_AVISO_BARRIO_CUERPO,Conté en el barrio lo que se veía desde Carmenca. Algunos hicieron el atado esa misma noche.
+PCH_MEM_AVISO_CHANAN_TITULO,"Lo que vi, dicho a Chanan"
+PCH_MEM_AVISO_CHANAN_CUERPO,Solo se lo conté a Chanan. El barrio se enteró tarde y de otra boca.
+PCH_MEM_HERMANA_VA_TITULO,Mi hermana se fue
+PCH_MEM_HERMANA_VA_CUERPO,Se marchó con los parientes por el camino del oeste. Su manta quedó enrollada contra la pared.
+PCH_MEM_HERMANA_QUEDA_TITULO,Mi hermana se quedó
+PCH_MEM_HERMANA_QUEDA_CUERPO,Los parientes se fueron sin ella. En casa seguimos los tres.
