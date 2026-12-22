@@ -17,6 +17,10 @@ const OUTER_RADIUS: float = 34.0
 const INNER_RADIUS: float = 23.0
 const HOUSE_SIZE: Vector3 = Vector3(6.0, 2.6, 4.5)
 const CASA_RUMI_SIZE: Vector3 = Vector3(7.0, 2.8, 5.0)
+const CORRAL_CENTER: Vector2 = Vector2(-55.0, 45.0)
+const CORRAL_SIDE: float = 12.0
+## Grosor y altura de la pirca del corral.
+const CORRAL_WALL: Vector2 = Vector2(0.6, 1.2)
 
 const OUTER_ANGLES: Array[float] = [
 	15.0, 65.0, 80.0, 110.0, 135.0, 170.0, 190.0, 220.0, 250.0, 280.0, 310.0, 340.0
@@ -215,17 +219,22 @@ func _build_acequia() -> void:
 
 
 func _build_corral() -> void:
-	var center: Vector3 = Vector3(-55.0, 0.0, 45.0)
-	var long_size: Vector3 = Vector3(12.0, 1.2, 0.6)
-	var side_size: Vector3 = Vector3(0.6, 1.2, 12.0)
-	# Cada pared se apoya en la altura mínima de su propia huella. Con una sola
-	# altura central, los extremos cuesta abajo quedaban flotando.
-	var north: float = BlockoutKit.min_ground(_ground, -55.0, 39.0, long_size)
-	var south: float = BlockoutKit.min_ground(_ground, -55.0, 51.0, long_size)
-	var west: float = BlockoutKit.min_ground(_ground, -61.0, 45.0, side_size)
-	_add_box(long_size, Vector3(-55.0, north + 0.6, 39.0), STONE, true, Basis.IDENTITY, "Corral")
-	_add_box(long_size, Vector3(-55.0, south + 0.6, 51.0), STONE, true, Basis.IDENTITY, "Corral")
-	_add_box(side_size, Vector3(-61.0, west + 0.6, 45.0), STONE, true, Basis.IDENTITY, "Corral")
+	var center: Vector3 = Vector3(CORRAL_CENTER.x, 0.0, CORRAL_CENTER.y)
+	var half: float = CORRAL_SIDE * 0.5
+	var north_west: Vector2 = CORRAL_CENTER + Vector2(-half, -half)
+	var south_west: Vector2 = CORRAL_CENTER + Vector2(-half, half)
+	var north_east: Vector2 = CORRAL_CENTER + Vector2(half, -half)
+	var south_east: Vector2 = CORRAL_CENTER + Vector2(half, half)
+	# La pirca sigue el terreno: con cajas rectas un extremo de cada pared
+	# quedaba enterrado (hasta 3,8 m) y el otro, alto. El lado este queda
+	# abierto: es la entrada.
+	var no_gaps: Array[Vector2] = []
+	var starts: Array[Vector2] = [north_west, south_west, north_west]
+	var ends: Array[Vector2] = [north_east, south_east, south_west]
+	for index: int in starts.size():
+		TerrainWall.build(
+			self, starts[index], ends[index], CORRAL_WALL, STONE, _ground, no_gaps, "Corral"
+		)
 	_add_label(
 		"POI-05 · Corral de llamas",
 		Vector3(center.x, _ground(center.x, center.z) + 3.0, center.z),
