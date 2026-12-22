@@ -173,7 +173,7 @@
 
 ## Fase 4 — Producción de la campaña 01
 
-**Precondiciones:** F3 aprobada (2026-12-21). **Estado:** **en curso (bloque 4.1).** La [ficha de F4](fases/F4-produccion-campana-01.md) propone el alcance en diez bloques (4.0–4.9), el reparto de la deuda de F3 y nueve decisiones del responsable; se aprobó el 2026-12-21. El bloque 4.0 entrega las [propuestas para D1–D9 y el detalle de 4.1](fases/F4-0-arranque.md); aceptadas el mismo día. Bloque 4.1 en curso.
+**Precondiciones:** F3 aprobada (2026-12-21). **Estado:** **en curso (bloque 4.1).** La [ficha de F4](fases/F4-produccion-campana-01.md) propone el alcance en diez bloques (4.0–4.9), el reparto de la deuda de F3 y nueve decisiones del responsable; se aprobó el 2026-12-21. El bloque 4.0 entrega las [propuestas para D1–D9 y el detalle de 4.1](fases/F4-0-arranque.md); aceptadas el mismo día. Bloque 4.1 en curso; el [detalle de 4.2](fases/F4-2-fase-1.md) se aprobó el 2026-12-22.
 
 **Objetivo:** convertir la vertical slice en la campaña completa, con las cinco fases históricas, el contenido principal y secundario, el arte y el audio.
 

@@ -6,7 +6,7 @@
 **Alcance:** campaña 01 entera, de «La ciudad que se queda» al epílogo político. Fuera: la validación final cronometrada (F5) y las campañas II–IV (F6).
 **Criterio de fase:** el de [docs/05](../05_plan_de_implementacion.md) §Fase 4.
 
-> **La ficha está aprobada; los bloques, todavía no.** El bloque 4.0 está cerrado: las decisiones D1–D9 y el detalle de 4.1 están en [F4-0-arranque.md](F4-0-arranque.md). **El bloque 4.1 está en curso.** Ningún otro bloque empieza sin su detalle aprobado.
+> **La ficha está aprobada; los bloques, todavía no.** El bloque 4.0 está cerrado: las decisiones D1–D9 y el detalle de 4.1 están en [F4-0-arranque.md](F4-0-arranque.md). **El bloque 4.1 está en curso.** El [detalle del 4.2](F4-2-fase-1.md) se aprobó el 2026-12-22. Ningún otro bloque empieza sin su detalle aprobado.
 
 ## 1. Punto de partida
 
@@ -78,6 +78,8 @@ Cada fila del [acta](F3-acta-de-cierre.md) §5 tiene destino.
 | Catálogo del build | 4.1 |
 
 ## 5. Orden de trabajo y dependencias
+
+**Ajuste del 2026-12-22 (E1):** 4.2 empieza en blockout sin esperar al orden 3; el piloto de arte entra cuando haya referencias y, como tarde, antes de cerrar 4.2.
 
 Propuesta sujeta a D9: cada fase narrativa se cierra con su contenido, su arte y su medición antes de abrir la siguiente, para que el arte no se acumule al final y el presupuesto se mida con geometría real.
 

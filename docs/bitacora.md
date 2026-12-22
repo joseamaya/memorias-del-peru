@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4: detalle del bloque 4.2, aprobado
+
+**Qué se entrega:** el [detalle de la fase 1 completa](fases/F4-2-fase-1.md): tres misiones, dos secundarias nuevas, seis encargos, tres acontecimientos, doce tareas y seis decisiones para el responsable (E1–E6). **El responsable aceptó E1–E5 el mismo día**; el nombre del protagonista (E6) queda pendiente.
+
+**Qué se encontró al prepararlo:**
+
+- `DiscoveryService.world_stage` se queda en 0 durante el juego, así que POI-21 y POI-22, que se abren en la fase 1 del mundo, no se pueden descubrir. Se arregla en 4.2.2.
+- La nota de 4.1.5 sobre los vecinos y el navmesh era falsa y se corrige abajo. Una sonda de los 110 trayectos entre las once anclas del Cusco da 110 llegadas y ningún cruce de casa.
+- El depósito del Cusco (POI-22) no tiene ficha en el registro histórico; hace falta antes de escribir su secundaria.
+
+**Alternativa considerada:** esperar al piloto de arte, como ordena la ficha de F4 §5. Se descarta (E1), porque el piloto depende de referencias que aún no están.
+
 ## 2026-12-21 — F4 4.1.8: la formación sigue el movimiento, no la mirada
 
 **Decisión (D7):** por encima de 0,6 m/s el rumbo de la formación es la dirección en que se mueve el jugador. Caminando de espaldas, los puestos quedan delante de sus ojos y no en su camino.
@@ -54,7 +66,7 @@ Además, una huella recortada no se ensancha con el radio del agente y el prisma
 
 **Alternativas consideradas:** (a) recortar solo con la colisión de las casas en tiempo de carga; se descarta porque el navmesh se hornea antes de que el sector exista. (b) Dejar el límite de 4096 y simplificar el navmesh del Cusco; no se exploró a fondo: queda como mejora si el coste de sincronización molesta. (c) Corregir solo el enlace en otra tarea; se descarta porque sin él no se puede exigir llegada en las pruebas.
 
-**Consecuencias:** cambia un contrato de Core: `TerrainNavmesh` hornea por capas y el prisma de un obstáculo cubre el desnivel de su huella. La planta de las casas del Cusco se expone como función estática (`CuscoBlockout.house_footprints`) y las dos casas del taller pasan a una constante. Los NPC de la ciudad siguen moviéndose por anclas; que usen el navmesh para rodear casas es trabajo del bloque 4.2.
+**Consecuencias:** cambia un contrato de Core: `TerrainNavmesh` hornea por capas y el prisma de un obstáculo cubre el desnivel de su huella. La planta de las casas del Cusco se expone como función estática (`CuscoBlockout.house_footprints`) y las dos casas del taller pasan a una constante. Los NPC de la ciudad ya piden sus rutas al navmesh (`NpcDirector._path_for`), así que rodean las casas desde este cambio. *(Corregido el 2026-12-22: esta nota decía lo contrario.)*
 
 ## 2026-12-21 — F4 4.1.4: Bajo deja de pintar más píxeles que Medio
 
