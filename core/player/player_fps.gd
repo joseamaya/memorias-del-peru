@@ -106,7 +106,7 @@ var _step_cycle: float = 0.0
 var _footstep_index: int = 0
 var _controls_locked: bool = false
 var jump: PlayerJump = PlayerJump.new()
-var _mouse: MouseCapture = MouseCapture.new()
+var mouse: MouseCapture = MouseCapture.new()
 var _focus_phase: FocusPhase = FocusPhase.NONE
 var _focus_target: Node3D = null
 var _focus_elapsed: float = 0.0
@@ -140,9 +140,9 @@ func _ready() -> void:
 	# No se captura aquí: durante _ready() la ventana puede no ser visible aún y
 	# X11 rechaza la captura («NO GRAB») aunque declare tener el foco. Se captura
 	# al recibir el foco, con un clic o, como respaldo, poco después de arrancar.
-	_mouse.setup(self, is_controls_locked, Callable(self, "_apply_mouse_mode"))
+	mouse.setup(self, is_controls_locked, Callable(self, "_apply_mouse_mode"))
 	if is_inside_tree():
-		get_tree().create_timer(INITIAL_CAPTURE_DELAY).timeout.connect(_mouse.request)
+		get_tree().create_timer(INITIAL_CAPTURE_DELAY).timeout.connect(mouse.request)
 	if stamina == null:
 		stamina = StaminaComponent.find_in(self)
 	var manager: GameManagerService = GameManagerService.instance()
@@ -154,14 +154,14 @@ func _notification(what: int) -> void:
 	# El sistema solo concede la captura a una ventana con foco. Se captura al
 	# recibirlo (también al arrancar) y se recaptura al recuperarlo.
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_IN or what == NOTIFICATION_APPLICATION_FOCUS_IN:
-		_mouse.request()
+		mouse.request()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var button: InputEventMouseButton = event as InputEventMouseButton
 		if button.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-			_mouse.request()
+			mouse.request()
 			get_viewport().set_input_as_handled()
 			return
 	if event.is_action_pressed("interact"):
@@ -271,12 +271,12 @@ func set_controls_locked(locked: bool) -> void:
 ## Libera los controles y reintenta la captura que la pausa pudo rechazar.
 func _unlock_controls() -> void:
 	_controls_locked = false
-	_mouse.request()
+	mouse.request()
 
 
 ## La pausa la decide `GameManager`; aquí solo se muestra o recupera el puntero.
 func _on_pause_changed(paused: bool) -> void:
-	_mouse.on_pause_changed(paused)
+	mouse.on_pause_changed(paused)
 
 
 ## Indica si el jugador tiene los controles bloqueados.
@@ -288,9 +288,9 @@ func is_controls_locked() -> bool:
 ## Mientras los controles están bloqueados, un clic fuera no lo recaptura.
 func set_pointer_visible(pointer_visible: bool) -> void:
 	if pointer_visible:
-		_mouse.show_pointer()
+		mouse.show_pointer()
 	else:
-		_mouse.request()
+		mouse.request()
 
 
 ## Empieza un diálogo: bloquea los controles y gira la cámara hacia la cara de

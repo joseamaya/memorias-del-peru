@@ -14,6 +14,7 @@ var apply_mode: Callable = Callable()
 
 var _node: Node = null
 var _locked: Callable = Callable()
+var _choosing: bool = false
 
 
 ## Ata el capturador al jugador. `locked` devuelve si los controles están
@@ -32,14 +33,36 @@ func on_pause_changed(paused: bool) -> void:
 	request()
 
 
+## El diálogo ofrece opciones: el puntero se muestra para poder pulsarlas y se
+## vuelve a capturar en cuanto dejan de verse, aunque el diálogo siga abierto y
+## los controles bloqueados.
+func set_choosing(choosing: bool) -> void:
+	if choosing == _choosing:
+		return
+	_choosing = choosing
+	if choosing:
+		show_pointer()
+	else:
+		_capture(false)
+
+
+## Indica si el puntero está suelto para elegir una opción de diálogo.
+func is_choosing() -> bool:
+	return _choosing
+
+
 ## Pide la captura si la política lo permite. Devuelve si se aplicó.
 func request() -> bool:
+	return _capture(_is_locked())
+
+
+func _capture(locked: bool) -> bool:
 	if _node == null or not is_instance_valid(_node) or not _node.is_inside_tree():
 		return false
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if _choosing or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		return false
 	var allowed: bool = MousePolicy.should_capture(
-		MousePolicy.is_paused(), DisplayServer.window_is_focused(), _is_locked()
+		MousePolicy.is_paused(), DisplayServer.window_is_focused(), locked
 	)
 	if not allowed:
 		return false

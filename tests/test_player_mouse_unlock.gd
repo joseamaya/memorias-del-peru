@@ -61,6 +61,34 @@ func test_end_dialogue_requests_capture() -> bool:
 	return ok
 
 
+## Con opciones a la vista el puntero se suelta; al desaparecer se recaptura
+## aunque el diálogo siga y los controles estén bloqueados.
+func test_dialogue_choices_release_the_pointer() -> bool:
+	var player: MouseSpy = _spawn()
+	if player == null:
+		return false
+	player.begin_dialogue()
+	var ok: bool = not player.mouse.is_choosing()
+	player.mouse.set_choosing(true)
+	ok = ok and player.mouse.is_choosing()
+	ok = ok and player.applied[player.applied.size() - 1] == Input.MOUSE_MODE_VISIBLE
+	# Un clic fuera de los botones no recaptura mientras se elige.
+	var before: int = player.applied.size()
+	player.set_controls_locked(false)
+	ok = ok and player.applied.size() == before
+	player.begin_dialogue()
+	player.mouse.set_choosing(false)
+	ok = ok and player.is_controls_locked()
+	ok = ok and player.applied.size() > before
+	ok = ok and player.applied[player.applied.size() - 1] == Input.MOUSE_MODE_CAPTURED
+	# Repetir el mismo estado no vuelve a tocar el puntero.
+	before = player.applied.size()
+	player.mouse.set_choosing(false)
+	ok = ok and player.applied.size() == before
+	player.free()
+	return ok
+
+
 func _spawn() -> MouseSpy:
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree
 	if tree == null:

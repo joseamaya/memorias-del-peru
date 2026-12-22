@@ -133,12 +133,16 @@ func _on_finished() -> void:
 	if hud != null:
 		hud.hide_dialogue()
 	if player != null:
+		player.mouse.set_choosing(false)
 		player.end_dialogue()
 	_dialogue_id = &""
 	finished.emit()
 
 
 func _refresh() -> void:
+	# Las opciones son botones: sin puntero solo se podían elegir con 1–4.
+	if player != null:
+		player.mouse.set_choosing(not _choices.is_empty())
 	if hud == null:
 		return
 	if hud.is_dialogue_open():
