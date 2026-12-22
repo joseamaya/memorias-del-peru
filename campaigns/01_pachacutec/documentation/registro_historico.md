@@ -602,4 +602,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna cita para esta escena ni para la costumbre de tapiar la puerta al marcharse. La salida de Viracocha está en el expediente histórico §3, como hecho referido.
 - Discrepancias entre fuentes: —
 - Notas de representación: el inca no se muestra como personaje. La piedra ante la puerta es una solución del juego para que la casa se lea vacía.
-- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.
+- Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22.
