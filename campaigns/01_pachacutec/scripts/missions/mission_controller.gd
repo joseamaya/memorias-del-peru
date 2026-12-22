@@ -1,63 +1,35 @@
 class_name MissionController
 extends Node
-## Misión principal de la campaña 01, sin motor genérico.
+## Misiones principales de la campaña 01, una detrás de otra.
 ##
-## Lee `data/missions/m01_la_ciudad_que_se_queda.tres` y avanza etapas cuando
-## las banderas de [WorldState] que pide la etapa están puestas. El diario se
-## reconstruye desde la etapa guardada, así que no se serializa aparte.
+## Lee `data/missions/catalogo.tres` y avanza cuando las banderas de
+## [WorldState] que pide la etapa están puestas. Qué pide, qué dice cada vecino,
+## qué fase abre y dónde están los encargos son datos. El diario se reconstruye
+## desde las banderas, así que no se serializa aparte.
 
-const MISSION_DIR: String = "res://campaigns/01_pachacutec/data/missions"
-const MISSION_FILE: String = "m01_la_ciudad_que_se_queda.tres"
-const STAGE_FLAG: StringName = &"m01_etapa"
-const CURACA_ID: StringName = &"npc_curaca"
-const CURACA_DIALOGUE: StringName = &"m01_curaca"
-const CURACA_PARTIDA: StringName = &"m01_curaca_partida"
+const CATALOG_PATH: String = "res://campaigns/01_pachacutec/data/missions/catalogo.tres"
 const SUBTITLE_SECONDS: float = 6.0
-
-## Puntos del mundo que completan los encargos: bandera, requisito, texto,
-## posición local en S1, tamaño y color.
-const SPOTS: Array[Dictionary] = [
-	{
-		"flag": &"m01_agua",
-		"requires": &"m01_agua_pedido",
-		"text_key": &"INTERACT_WATER",
-		"position": Vector2(-118.0, -102.0),
-		"size": Vector3(1.3, 0.55, 1.3),
-		"color": Color(0.60, 0.63, 0.60),
-	},
-	{
-		"flag": &"m01_lana",
-		"requires": &"m01_lana_pedido",
-		"text_key": &"INTERACT_WOOL",
-		"position": Vector2(60.0, -50.6),
-		"size": Vector3(0.8, 0.55, 0.8),
-		"color": Color(0.66, 0.52, 0.36),
-	},
-	{
-		"flag": &"m01_maiz",
-		"requires": &"m01_maiz_pedido",
-		"text_key": &"INTERACT_MAIZE",
-		"position": Vector2(108.0, -90.0),
-		"size": Vector3(1.0, 0.9, 1.0),
-		"color": Color(0.74, 0.62, 0.34),
-	},
-]
+## Escenas que una etapa puede empezar.
+const EVENT_DEPARTURE: StringName = &"partida"
+const EVENTS: Array[StringName] = [EVENT_DEPARTURE]
 
 var _world: RegionWorld = null
 var _population: CityPopulation = null
+var _catalog: MissionCatalog = null
 var _mission: MissionDefinition = null
 var _stage: int = 0
-var _spots: Node3D = null
+var _spots: MissionSpots = null
 var _departure: DepartureColumn = null
 
 
-## Prepara la misión. Debe llamarse con el mundo y la población ya creados.
+## Prepara las misiones. Debe llamarse con el mundo y la población ya creados.
 func setup(world: RegionWorld, population: CityPopulation) -> void:
 	_world = world
 	_population = population
-	_mission = load(MISSION_DIR.path_join(MISSION_FILE)) as MissionDefinition
+	_catalog = load(CATALOG_PATH) as MissionCatalog
 	var world_state: WorldStateService = WorldStateService.instance()
-	if world_state == null:
+	if world_state == null or _catalog == null or _catalog.missions.is_empty():
+		push_error("No se pudieron preparar las misiones: %s" % CATALOG_PATH)
 		return
 	world_state.flag_changed.connect(_on_flag_changed)
 	if population != null:
@@ -65,22 +37,24 @@ func setup(world: RegionWorld, population: CityPopulation) -> void:
 			_place_spots()
 		else:
 			# La población puede construirse después de `_restore()`: al cargar
-			# una partida en la etapa 2, la curáca todavía no existe y el cambio
-			# de conversación se perdería. Se reintenta al construirla.
+			# una partida avanzada los vecinos todavía no existen y su cambio de
+			# conversación se perdería. Se reintenta al construirla.
 			population.built.connect(_on_population_built)
-	_restore()
+	_restore(world_state)
 
 
-func get_stage() -> int:
-	return _stage
-
-
-func get_stage_count() -> int:
-	return _mission.get_stage_count() if _mission != null else 0
-
-
+## Misión en curso, o la última si ya se terminaron todas.
 func get_mission() -> MissionDefinition:
 	return _mission
+
+
+func get_mission_id() -> StringName:
+	return _mission.id if _mission != null else &""
+
+
+## Etapa de la misión en curso (1 = primera).
+func get_stage() -> int:
+	return _stage
 
 
 func has_departure() -> bool:
@@ -91,62 +65,75 @@ func get_spots() -> Node3D:
 	return _spots
 
 
-## Reconstruye el diario desde la etapa guardada. Una partida nueva empieza en
-## la etapa 1; una cargada no repite la escena de la partida.
-func _restore() -> void:
-	var world_state: WorldStateService = WorldStateService.instance()
-	if world_state == null or _mission == null:
-		return
-	_stage = world_state.get_flag(STAGE_FLAG)
+## Retoma la misión donde se guardó. Una partida nueva empieza en la primera.
+func _restore(state: WorldStateService) -> void:
+	var current: int = _find_current(state)
+	for index: int in current:
+		var past: MissionDefinition = _catalog.missions[index]
+		# Una misión añadida después de guardar cuenta como hecha si la partida
+		# ya va por una posterior. Sin haberla jugado no deja diario.
+		var played: bool = state.has_flag(past.stage_flag())
+		state.set_flag(past.done_flag(), 1)
+		if played:
+			_restore_journal(past, past.get_stage_count(), state)
+	_mission = _catalog.missions[current]
+	_stage = mini(state.get_flag(_mission.stage_flag()), _mission.get_stage_count())
 	if _stage < 1:
 		_enter_stage(1, false)
 		return
+	_restore_journal(_mission, _stage, state)
+	_apply_dialogues()
+	_advance_phase()
+
+
+## La misión más avanzada que se empezó; si ya terminó, la siguiente.
+func _find_current(state: WorldStateService) -> int:
+	for index: int in range(_catalog.missions.size() - 1, -1, -1):
+		var mission: MissionDefinition = _catalog.missions[index]
+		if state.has_flag(mission.done_flag()):
+			return mini(index + 1, _catalog.missions.size() - 1)
+		if state.has_flag(mission.stage_flag()):
+			return index
+	return 0
+
+
+func _restore_journal(mission: MissionDefinition, last: int, state: WorldStateService) -> void:
 	var journal: Journal = _world.get_journal()
-	var flags: Dictionary[StringName, int] = world_state.get_flags()
-	for index: int in range(1, mini(_stage, _mission.get_stage_count()) + 1):
-		var stage: MissionStage = _mission.get_stage(index)
-		if stage == null:
-			continue
-		journal.add_quest(stage.journal_id(), stage.title_key, stage.body_key)
+	if journal == null:
+		return
+	for index: int in range(1, last + 1):
+		var stage: MissionStage = mission.get_stage(index)
+		journal.add_quest(mission.journal_id(stage), stage.title_key, stage.body_key)
 		# La etapa actual también puede estar cumplida: al cargar después de
-		# ganar Carmenca, `m01_victoria` ya está puesta y su entrada no debe
-		# volver a aparecer abierta.
-		if index < _stage or stage.is_complete(flags):
-			journal.complete_quest(stage.journal_id())
-	if _stage >= 2:
-		_switch_curaca(true)
-	_apply_phase()
+		# ganar Carmenca su entrada no debe volver a aparecer abierta.
+		if index < last or state.has_flag(mission.done_flag()):
+			journal.complete_quest(mission.journal_id(stage))
 
 
-## La población terminó de construirse: se colocan los puntos y se reaplica la
-## conversación que la etapa necesite.
 func _on_population_built() -> void:
 	_place_spots()
-	if _stage >= 2:
-		_switch_curaca(true)
+	_apply_dialogues()
 
 
 func _enter_stage(index: int, live: bool) -> void:
-	if _mission == null:
-		return
 	var stage: MissionStage = _mission.get_stage(index)
 	if stage == null:
 		return
 	_stage = index
 	var world_state: WorldStateService = WorldStateService.instance()
 	if world_state != null:
-		world_state.set_flag(STAGE_FLAG, index)
+		world_state.set_flag(_mission.stage_flag(), index)
 	var journal: Journal = _world.get_journal()
 	if journal != null:
-		journal.add_quest(stage.journal_id(), stage.title_key, stage.body_key)
-	_apply_phase()
-	if index == 2:
-		_switch_curaca(true)
-		if live:
-			_start_departure()
-			_show_subtitle(&"PCH_M01_PARTIDA_AVISO")
-	if index == 3 and live:
-		_show_subtitle(&"PCH_M01_GUERRA_AVISO")
+		journal.add_quest(_mission.journal_id(stage), stage.title_key, stage.body_key)
+	_advance_phase()
+	_set_dialogues(stage)
+	if not live:
+		return
+	if stage.event == EVENT_DEPARTURE:
+		_start_departure()
+	if stage.notice_key != &"":
+		_show_subtitle(stage.notice_key)
 
 
 func _on_flag_changed(key: StringName, value: int) -> void:
@@ -160,24 +147,41 @@ func _on_flag_changed(key: StringName, value: int) -> void:
 		return
 	var journal: Journal = _world.get_journal()
 	if journal != null:
-		journal.complete_quest(stage.journal_id())
+		journal.complete_quest(_mission.journal_id(stage))
 	if _stage < _mission.get_stage_count():
 		_enter_stage(_stage + 1, true)
+		return
+	world_state.set_flag(_mission.done_flag(), 1)
+	var next: int = _catalog.index_of(_mission.id) + 1
+	if next < _catalog.missions.size():
+		_mission = _catalog.missions[next]
+		_enter_stage(1, true)
 
 
-## La partida abre la fase de la noticia y Carmenca, la de la guerra. Cuando
-## exista M02 (4.2.7), la noticia pasará a la llegada del mensajero.
-func _apply_phase() -> void:
-	if _stage >= 3:
-		WorldPhases.advance_to(WorldPhases.GUERRA)
-	elif _stage == 2:
-		WorldPhases.advance_to(WorldPhases.NOTICIA)
+func _advance_phase() -> void:
+	var stage: MissionStage = _mission.get_stage(_stage)
+	if stage != null and stage.phase != &"":
+		WorldPhases.advance_to(stage.phase)
 
 
-func _switch_curaca(partida: bool) -> void:
+## Deja a cada vecino con la última conversación que le tocó, desde el principio
+## de la campaña hasta la etapa actual.
+func _apply_dialogues() -> void:
+	if _population == null or _mission == null:
+		return
+	var current: int = _catalog.index_of(_mission.id)
+	for index: int in current + 1:
+		var mission: MissionDefinition = _catalog.missions[index]
+		var last: int = _stage if index == current else mission.get_stage_count()
+		for stage_index: int in range(1, last + 1):
+			_set_dialogues(mission.get_stage(stage_index))
+
+
+func _set_dialogues(stage: MissionStage) -> void:
 	if _population == null:
 		return
-	_population.set_dialogue(CURACA_ID, CURACA_PARTIDA if partida else CURACA_DIALOGUE)
+	for npc: StringName in stage.dialogues:
+		_population.set_dialogue(npc, stage.dialogues[npc])
 
 
 func _start_departure() -> void:
@@ -201,44 +205,15 @@ func _show_subtitle(key: StringName) -> void:
 		hud.show_subtitle(tr(String(key)), SUBTITLE_SECONDS)
 
 
-## Coloca los tres puntos de encargo. Se llama cuando el sector está cargado.
+## Coloca los puntos de encargo. Se llama cuando el sector está cargado.
 func _place_spots() -> void:
 	var blockout: CuscoBlockout = _get_blockout()
 	if blockout == null or _spots != null:
 		return
-	_spots = Node3D.new()
+	_spots = MissionSpots.new()
 	_spots.name = "MissionSpots"
 	add_child(_spots)
-	var region: CampaignRegion = _world.get_region()
-	for entry: Dictionary in SPOTS:
-		_add_spot(entry, blockout, region)
-
-
-func _add_spot(entry: Dictionary, blockout: CuscoBlockout, region: CampaignRegion) -> void:
-	var local: Vector2 = entry["position"]
-	var size: Vector3 = entry["size"]
-	var color: Color = entry["color"]
-	var point: Vector3 = blockout.to_global(Vector3(local.x, 0.0, local.y))
-	point.y = region.height_at(point.x, point.z)
-	var root: Node3D = Node3D.new()
-	root.name = "Spot_%s" % entry["flag"]
-	root.position = point
-	_spots.add_child(root)
-	var mesh: MeshInstance3D = MeshInstance3D.new()
-	var box: BoxMesh = BoxMesh.new()
-	box.size = size
-	mesh.mesh = box
-	mesh.material_override = BlockoutKit.material(color)
-	mesh.position = Vector3(0.0, size.y * 0.5, 0.0)
-	root.add_child(mesh)
-	var spot: FlagInteractable = FlagInteractable.new()
-	spot.name = "Interact"
-	spot.flag = entry["flag"]
-	spot.requires_flag = entry["requires"]
-	spot.text_key = entry["text_key"]
-	spot.interact_size = size
-	spot.highlight_target = mesh
-	root.add_child(spot)
+	_spots.build(_catalog, blockout, _world.get_region())
 
 
 func _get_blockout() -> CuscoBlockout:

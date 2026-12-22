@@ -103,7 +103,7 @@ func _run() -> void:
 	await _wait_seconds(0.2)
 	state.set_flag(&"m01_queda", 1)
 	await _wait_seconds(0.2)
-	steps.check("etapa 3", state.get_flag(&"m01_etapa") == 3)
+	steps.check("misión de Carmenca", state.get_flag(&"m04_etapa") == 1)
 	for id: StringName in [&"defensa_1", &"defensa_2"]:
 		var spot: ChangeInteractable = works.get_spot(id)
 		if spot != null and spot.is_available():

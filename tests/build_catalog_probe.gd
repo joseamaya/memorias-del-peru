@@ -1,5 +1,5 @@
 extends SceneTree
-## Carga los catálogos de diálogos, POI y vecinos con los cargadores del juego e imprime
+## Carga los catálogos de diálogos, POI, vecinos y misiones con los cargadores del juego e imprime
 ## cuántos recursos encontró (F4, tarea 4.1.3).
 ##
 ## Está pensada para ejecutarse sobre el **paquete exportado**, que guarda los
@@ -10,7 +10,7 @@ extends SceneTree
 ##
 ## La plantilla de exportación ignora `--script`, así que se usa el binario del
 ## editor con el paquete del build. `tests/` no viaja en el build: el guion se
-## pasa por su ruta en disco y solo usa clases de `core/`.
+## pasa por su ruta en disco y solo usa clases que van en el paquete.
 ## `test_resource_catalog` cubre lo mismo sobre el árbol de origen; esto cubre el
 ## artefacto, que antes se comprobaba a mano. `origen=build` confirma que se
 ## leyó un paquete exportado y no el proyecto.
@@ -18,9 +18,11 @@ extends SceneTree
 const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
 const POI_DIR: String = "res://campaigns/01_pachacutec/data/pois"
 const POPULATION_PATH: String = "res://campaigns/01_pachacutec/data/populations/s1_cusco.tres"
+const MISSIONS_PATH: String = "res://campaigns/01_pachacutec/data/missions/catalogo.tres"
 const DIALOGUE_COUNT: int = 11
 const POI_COUNT: int = 31
 const NPC_COUNT: int = 24
+const MISSION_COUNT: int = 3
 
 
 func _initialize() -> void:
@@ -40,12 +42,16 @@ func _run() -> void:
 	var npcs: int = 0
 	if population != null and population.get_problems().is_empty():
 		npcs = population.npcs.size()
+	var catalog: MissionCatalog = load(MISSIONS_PATH) as MissionCatalog
+	var missions: int = catalog.missions.size() if catalog != null else 0
 	var origin: String = "build" if _is_exported_pack() else "fuente"
 	var ok: bool = dialogues == DIALOGUE_COUNT and pois == POI_COUNT and npcs == NPC_COUNT
 	var summary: String = (
 		"origen=%s dialogos=%d/%d poi=%d/%d vecinos=%d/%d"
 		% [origin, dialogues, DIALOGUE_COUNT, pois, POI_COUNT, npcs, NPC_COUNT]
 	)
+	ok = ok and missions == MISSION_COUNT
+	summary += " misiones=%d/%d" % [missions, MISSION_COUNT]
 	if ok:
 		print("BUILD_CATALOG_OK ", summary)
 	else:

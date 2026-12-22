@@ -1,0 +1,113 @@
+{
+	"campaign": "01_pachacutec",
+	"clock": {
+		"day": 2,
+		"minute": 600.194189833333,
+		"paused": false
+	},
+	"player": {
+		"campaign": {
+			"data": {},
+			"flags": {}
+		},
+		"npcs": {
+			"minute": 600,
+			"npcs": {
+				"npc_agricultor": {
+					"anchor": "puerta_sur",
+					"position": [
+						1220.15991210938,
+						3420.78662109375,
+						534.817260742188
+					]
+				},
+				"npc_anciano": {
+					"anchor": "plaza",
+					"position": [
+						1199.24719238281,
+						3394.69873046875,
+						412.800567626953
+					]
+				},
+				"npc_curaca": {
+					"anchor": "arrabal",
+					"position": [
+						1089.59997558594,
+						3394.2041015625,
+						294.0
+					]
+				},
+				"npc_mensajero": {
+					"anchor": "camino_oeste",
+					"position": [
+						1053.42443847656,
+						3400.43139648438,
+						299.721313476562
+					]
+				},
+				"npc_molendera": {
+					"anchor": "mercado",
+					"position": [
+						1130.25354003906,
+						3412.38256835938,
+						457.111114501953
+					]
+				},
+				"npc_nino": {
+					"anchor": "arrabal",
+					"position": [
+						1089.8984375,
+						3394.12646484375,
+						292.792358398438
+					]
+				},
+				"npc_principal": {
+					"anchor": "coricancha",
+					"position": [
+						1198.36376953125,
+						3402.73852539062,
+						458.849548339844
+					]
+				},
+				"npc_tejedora": {
+					"anchor": "taller",
+					"position": [
+						1256.34094238281,
+						3385.03930664062,
+						357.519866943359
+					]
+				}
+			}
+		},
+		"place": "Plaza del Cusco",
+		"position": [
+			1088.0,
+			3394.34594726562,
+			294.0
+		],
+		"yaw": -2.32826900482178
+	},
+	"saved_at": "2026-12-22T15:14:22",
+	"slot": "auto",
+	"version": 1,
+	"world": {
+		"changes": {},
+		"discoveries": [
+			"poi_01",
+			"poi_02"
+		],
+		"flags": {
+			"m01_agua": 1,
+			"m01_agua_pedido": 1,
+			"m01_encargos": 1,
+			"m01_etapa": 3,
+			"m01_lana": 1,
+			"m01_lana_pedido": 1,
+			"m01_maiz": 1,
+			"m01_maiz_pedido": 1,
+			"m01_queda": 1
+		},
+		"npcs": {},
+		"phase": "guerra"
+	}
+}

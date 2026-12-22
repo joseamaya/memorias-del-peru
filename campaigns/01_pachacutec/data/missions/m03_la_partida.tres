@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MissionDefinition" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_definition.gd" id="1_mission"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_stage.gd" id="2_stage"]
+
+[sub_resource type="Resource" id="etapa_partida"]
+script = ExtResource("2_stage")
+id = &"partida"
+title_key = &"PCH_M01_E2_TITULO"
+body_key = &"PCH_M01_E2_CUERPO"
+required_flags = Array[StringName]([&"m01_queda"])
+phase = &"noticia"
+dialogues = Dictionary[StringName, StringName]({
+&"npc_curaca": &"m01_curaca_partida"
+})
+notice_key = &"PCH_M01_PARTIDA_AVISO"
+event = &"partida"
+
+[resource]
+script = ExtResource("1_mission")
+id = &"m03"
+title_key = &"PCH_M01_E2_TITULO"
+stages = Array[ExtResource("2_stage")]([SubResource("etapa_partida")])

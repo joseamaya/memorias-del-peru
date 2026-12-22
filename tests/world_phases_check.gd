@@ -138,13 +138,8 @@ func _check_manual_load_keeps_auto() -> void:
 	var slot: StringName = SaveSlots.MANUAL[0]
 	state.clear()
 	CampaignStateService.instance().clear()
-	var world: RegionWorld = await _spawn()
-	if world == null:
-		return
-	state.set_flag(&"m01_etapa", 2)
-	_steps.check("partida antigua guardada", world.get_session().save_manual(slot))
-	await _close(world)
-	state.clear()
+	var copied: Error = OldSaves.install("etapa_2", CAMPAIGN, slot)
+	_steps.check("partida antigua copiada", copied == OK)
 	manager.delete_slot(CAMPAIGN, AUTO)
 	manager.request_load(CAMPAIGN, slot)
 	var loaded: RegionWorld = await _spawn()

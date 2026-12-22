@@ -251,6 +251,7 @@ el diccionario del jugador que compone la campaña. Misión e inventario viven e
 - Versión de esquema y migraciones explícitas.
 - Escritura atómica (temporal + rename).
 - IDs estables; nunca rutas de nodo.
+- Esquema de guardado versión 2 (F4 4.2.3). Cada campaña registra en `SaveManager.register_migration` cómo convierte sus partidas; Core solo recorre las versiones en orden.
 - Autoguardado al dormir y al avanzar de fase; más adelante, al entrar o salir de un sector seguro.
 - Guardado manual fuera de combate.
 - Prueba de round-trip (`save → load → save`) y de migración.

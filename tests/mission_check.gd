@@ -1,13 +1,12 @@
 extends SceneTree
 ## Comprueba la misión principal (F3.5.b): tres etapas, diario y persistencia.
 ##
-## Recorre la etapa 1 con sus banderas, entra en la partida, elige quedarse y
-## guarda a mitad de misión; la carga reconstruye etapa y diario.
+## Recorre M01 con sus banderas, entra en La partida, elige quedarse y
+## guarda a mitad de misión; la carga reconstruye misión y diario.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const CAMPAIGN: StringName = &"01_pachacutec"
 const SETTLE_FRAMES: int = 600
-const EXPECTED_STAGES: int = 3
 const EXPECTED_SPOTS: int = 3
 
 
@@ -40,8 +39,8 @@ func _run() -> void:
 		await process_frame
 		quit(1)
 		return
+	ok = ok and mission.get_mission_id() == &"m01"
 	ok = ok and mission.get_stage() == 1
-	ok = ok and mission.get_stage_count() == EXPECTED_STAGES
 	ok = ok and journal.has(&"m01_arrabal") and not journal.is_done(&"m01_arrabal")
 	ok = ok and mission.get_spots() != null
 	ok = ok and mission.get_spots().get_child_count() == EXPECTED_SPOTS
@@ -60,12 +59,12 @@ func _run() -> void:
 	wool.interact(world.get_player())
 	await process_frame
 	ok = ok and world_state.has_flag(&"m01_agua")
-	ok = ok and mission.get_stage() == 1
+	ok = ok and mission.get_mission_id() == &"m01"
 	world_state.set_flag(&"m01_maiz_pedido", 1)
 	maize.interact(world.get_player())
 	await process_frame
-	ok = ok and mission.get_stage() == 2
-	ok = ok and journal.is_done(&"m01_arrabal") and journal.has(&"m01_partida")
+	ok = ok and mission.get_mission_id() == &"m03"
+	ok = ok and journal.is_done(&"m01_arrabal") and journal.has(&"m03_partida")
 	ok = ok and mission.has_departure()
 	ok = ok and world.get_player_hud().is_showing_subtitle()
 	var talk: NpcInteractable = _find_curaca(world)
@@ -81,9 +80,9 @@ func _run() -> void:
 	world.get_player_hud().dialogue_advanced.emit()
 	await process_frame
 	ok = ok and world_state.get_flag(&"m01_queda") == 1
-	ok = ok and mission.get_stage() == 3
+	ok = ok and mission.get_mission_id() == &"m04"
 	ok = ok and world_state.get_phase() == &"guerra"
-	ok = ok and journal.is_done(&"m01_partida") and journal.has(&"m01_carmenca")
+	ok = ok and journal.is_done(&"m03_partida") and journal.has(&"m04_carmenca")
 
 	# Guardar a mitad de la etapa 3 y cargar en otra instancia del mundo.
 	ok = ok and world.get_session().save_auto()
@@ -99,21 +98,21 @@ func _run() -> void:
 	var mission2: MissionController = world2.get_session().get_mission()
 	var journal2: Journal = world2.get_journal()
 	ok = ok and mission2 != null and journal2 != null
-	ok = ok and mission2.get_stage() == 3
-	ok = ok and journal2.is_done(&"m01_arrabal") and journal2.is_done(&"m01_partida")
-	ok = ok and journal2.has(&"m01_carmenca") and not journal2.is_done(&"m01_carmenca")
+	ok = ok and mission2.get_mission_id() == &"m04"
+	ok = ok and journal2.is_done(&"m01_arrabal") and journal2.is_done(&"m03_partida")
+	ok = ok and journal2.has(&"m04_carmenca") and not journal2.is_done(&"m04_carmenca")
 	ok = ok and WorldStateService.instance().get_phase() == &"guerra"
 
 	# La etapa 3 la cierra la batalla (3.9) con su bandera.
 	WorldStateService.instance().set_flag(&"m01_victoria", 1)
 	await process_frame
-	ok = ok and journal2.is_done(&"m01_carmenca")
+	ok = ok and journal2.is_done(&"m04_carmenca")
 
 	print(
-		"MISSION stage=",
+		"MISSION id=",
+		mission2.get_mission_id(),
+		" stage=",
 		mission2.get_stage(),
-		" stage_count=",
-		mission2.get_stage_count(),
 		" journal=",
 		journal2.count(),
 		" phase=",
