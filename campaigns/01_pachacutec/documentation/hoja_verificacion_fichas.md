@@ -224,7 +224,7 @@ Firmadas por el responsable del proyecto al preparar el cierre de la vertical sl
 
 Quedan pendientes de firma **PCH-037** (chaquitaclla) y **PCH-038** (manantial, acequia y mirador de la llacta); no son contenido de la slice de F3 y no bloquean su cierre.
 
-## 13. PCH-043, PCH-045 a PCH-048 y PCH-050 — Fase 1 de F4 (2026-12-22)
+## 13. PCH-043 y PCH-045 a PCH-051 — Fase 1 de F4 (2026-12-22)
 
 Aprobadas por el responsable del proyecto. Ninguna tiene cita para la escena o el nombre: se aprueban como ficción y reconstrucción, no como hechos documentados.
 
@@ -235,6 +235,8 @@ Aprobadas por el responsable del proyecto. Ninguna tiene cita para la escena o e
 | PCH-046 | La pirca caída | R (levantar el muro por hiladas) / N (este muro y su caída) | Misión M01 |
 | PCH-047 | La noticia y los fuegos de Carmenca | N (mensajero, rumores y decisión) / R (fuegos y humo) | Misión M02 |
 | PCH-048 | Los que se van del arrabal | N (parientes, ofrecimiento y quién se marcha) / R (casas tapiadas) | Misión M03 |
+| PCH-049 | La pirca entre dos casas | N (los vecinos, su pleito y los trazos) / R (separar dos patios con una pirca) | Secundaria S01.3 |
 | PCH-050 | Los depósitos del Cusco | H (los públicos, posteriores a la guerra) / R (almacén del ayllu antes de ella) | POI-22 y encargo del maíz |
+| PCH-051 | La cuenta del almacén | N (el principal, su reclamo y los finales) / R (maíz guardado en común) | Secundaria S01.4 |
 
 PCH-044 queda reservada para la segunda batalla.

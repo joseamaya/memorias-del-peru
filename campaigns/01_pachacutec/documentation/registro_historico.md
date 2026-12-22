@@ -611,7 +611,7 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna cita para esta escena ni para cómo se resolvía un pleito así. La técnica se apoya en PCH-046.
 - Discrepancias entre fuentes: —
 - Notas de representación: los vecinos no llevan nombre propio. Nadie presenta la decisión como norma del ayllu.
-- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.
+- Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22.
 
 ### PCH-050 — Los depósitos del Cusco
 - Tipo: arquitectura / institución
@@ -629,4 +629,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna cita para esta escena ni para cómo repartía un ayllu su maíz al marcharse una casa.
 - Discrepancias entre fuentes: —
 - Notas de representación: nadie menciona quipus ni depósitos del Inca. Chanan interviene como autoridad del barrio; lo que dice es ficción.
-- Estado de verificación: **propuesto (N / R)** por el agente el 2026-12-22; pendiente del responsable.
+- Estado de verificación: **aprobado (N / R)** por el responsable del proyecto el 2026-12-22.
