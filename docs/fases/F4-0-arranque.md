@@ -219,4 +219,4 @@ D7 se aceptó como está, así que el detalle queda firme. Cada tarea es una ram
 1. ~~El responsable rellena la hoja de §10~~ — hecho el 2026-12-21.
 2. Bloque 4.1 en curso, en el orden de §11.
 3. El responsable elige el nombre del protagonista y aporta referencias visuales para el piloto de arte.
-4. Con eso se escribe el detalle del piloto (4.7). El del bloque 4.2 está [propuesto](F4-2-fase-1.md) desde el 2026-12-22, sin esperar al nombre.
+4. Con eso se escribe el detalle del piloto (4.7). El [del bloque 4.2](F4-2-fase-1.md) se aprobó el 2026-12-22, sin esperar al nombre.

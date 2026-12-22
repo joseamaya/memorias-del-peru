@@ -1,9 +1,8 @@
 # F4 · Bloque 4.2 — Fase 1 completa: La ciudad que se queda
 
-**Estado:** **propuesta, pendiente de aprobación del responsable** · **Fecha:** 2026-12-22.
+**Estado:** **aprobado por el responsable el 2026-12-22** («de acuerdo con todas»: E1–E5); falta el nombre del protagonista (E6) · **Fecha:** 2026-12-22.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.2) y las decisiones D1, D5 y D8 de [F4-0-arranque.md](F4-0-arranque.md).
-**Qué es:** el detalle que el bloque necesita antes de empezar: qué se juega, qué se construye, en qué orden y cómo se prueba. Las decisiones que faltan están en §2, con hoja de respuesta en §10.
-**Regla:** hasta que se apruebe, no se programa nada de este documento.
+**Qué es:** el detalle que el bloque necesita antes de empezar: qué se juega, qué se construye, en qué orden y cómo se prueba. Las decisiones están en §2 y sus veredictos en §10.
 
 ## 1. Punto de partida
 
@@ -188,11 +187,11 @@ Cada una es una rama y un PR. Ninguna añade arte.
 
 | # | Recomendación del agente | Veredicto |
 |---|---|---|
-| E1 | Empezar 4.2 en blockout; el piloto de arte entra cuando haya referencias | |
-| E2 | M01 «La mañana del arrabal», M02 «Lo que trae el camino», M03 «La partida» | |
-| E3 | La hermana puede marcharse o quedarse; ninguna opción la mata | |
-| E4 | Sin inventario, trueque, clima ni hoja de personaje en este bloque | |
-| E5 | Corregir el texto a la pila; no mover vecinos hasta cronometrar | |
-| E6 | Nombre del protagonista: Yauri, Quispe, Guaman u otro | |
+| E1 | Empezar 4.2 en blockout; el piloto de arte entra cuando haya referencias | Aceptada |
+| E2 | M01 «La mañana del arrabal», M02 «Lo que trae el camino», M03 «La partida» | Aceptada |
+| E3 | La hermana puede marcharse o quedarse; ninguna opción la mata | Aceptada |
+| E4 | Sin inventario, trueque, clima ni hoja de personaje en este bloque | Aceptada |
+| E5 | Corregir el texto a la pila; no mover vecinos hasta cronometrar | Aceptada |
+| E6 | Nombre del protagonista: Yauri, Quispe, Guaman u otro | **Pendiente**; bloquea solo 4.2.4 y lo que depende de ella |
 
-«De acuerdo con todas» vale para E1–E5. E6 necesita un nombre, o un «más tarde».
+Respondida el 2026-12-22.

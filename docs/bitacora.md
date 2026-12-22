@@ -6,9 +6,9 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
-## 2026-12-22 — F4: detalle del bloque 4.2, propuesto
+## 2026-12-22 — F4: detalle del bloque 4.2, aprobado
 
-**Qué se entrega:** el [detalle de la fase 1 completa](fases/F4-2-fase-1.md): tres misiones, dos secundarias nuevas, seis encargos, tres acontecimientos, doce tareas y seis decisiones para el responsable (E1–E6). No se programa nada hasta que se apruebe.
+**Qué se entrega:** el [detalle de la fase 1 completa](fases/F4-2-fase-1.md): tres misiones, dos secundarias nuevas, seis encargos, tres acontecimientos, doce tareas y seis decisiones para el responsable (E1–E6). **El responsable aceptó E1–E5 el mismo día**; el nombre del protagonista (E6) queda pendiente.
 
 **Qué se encontró al prepararlo:**
 
@@ -16,7 +16,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 - La nota de 4.1.5 sobre los vecinos y el navmesh era falsa y se corrige abajo. Una sonda de los 110 trayectos entre las once anclas del Cusco da 110 llegadas y ningún cruce de casa.
 - El depósito del Cusco (POI-22) no tiene ficha en el registro histórico; hace falta antes de escribir su secundaria.
 
-**Alternativa considerada:** esperar al piloto de arte, como ordena la ficha de F4 §5. Se propone no hacerlo (E1), porque el piloto depende de referencias que aún no están; decide el responsable.
+**Alternativa considerada:** esperar al piloto de arte, como ordena la ficha de F4 §5. Se descarta (E1), porque el piloto depende de referencias que aún no están.
 
 ## 2026-12-21 — F4 4.1.8: la formación sigue el movimiento, no la mirada
 
