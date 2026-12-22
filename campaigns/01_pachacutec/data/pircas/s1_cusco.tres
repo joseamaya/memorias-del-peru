@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WallRepairSet" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/wall_repair.gd" id="1_wall"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/wall_repair_set.gd" id="2_set"]
+
+[sub_resource type="Resource" id="pirca_norte"]
+script = ExtResource("1_wall")
+id = &"pirca_norte"
+done_flag = &"m01_pirca"
+implied_by = &"m01_fin"
+from = Vector2(-90, -142)
+to = Vector2(-86.4, -142)
+course_keys = Array[StringName]([&"PCH_PIRCA_HILADA_1", &"PCH_PIRCA_HILADA_2", &"PCH_PIRCA_HILADA_3"])
+done_key = &"PCH_PIRCA_NORTE_HECHA"
+
+[resource]
+script = ExtResource("2_set")
+walls = Array[ExtResource("1_wall")]([SubResource("pirca_norte")])

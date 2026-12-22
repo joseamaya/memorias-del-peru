@@ -56,7 +56,7 @@ func _check_news(world: RegionWorld) -> void:
 	var dialogue: DialoguePresenter = world.get_dialogue()
 	_steps.check("conversación abierta", dialogue.start(&"m01_curaca"))
 	await process_frame
-	for flag: StringName in [&"m01_agua", &"m01_lana", &"m01_maiz"]:
+	for flag: StringName in [&"m01_agua", &"m01_lana", &"m01_maiz", &"m01_pirca"]:
 		state.set_flag(flag, 1)
 	for _i: int in 5:
 		await process_frame

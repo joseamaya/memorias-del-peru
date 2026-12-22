@@ -71,6 +71,7 @@ func _run() -> void:
 	state.set_flag(&"m01_agua", 1)
 	state.set_flag(&"m01_lana", 1)
 	state.set_flag(&"m01_maiz", 1)
+	state.set_flag(&"m01_pirca", 1)
 	await _wait_seconds(0.2)
 	state.set_flag(&"m01_queda", 1)
 	await _wait_seconds(0.2)

@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.6: la pirca caída y el oficio
+
+**Qué se hace:** M01 pide ahora cuatro cosas. La nueva es levantar un tramo caído de la pirca del norte, detrás de la casa de Yauri: tres usos, tres hiladas. Se puede dejar a medias y guardar.
+
+**Por qué ahí:** es un hueco en un muro que ya existía, se explica con una frase («detrás de tu casa») y queda fuera de las rutas de los vecinos. Se descarta un muro suelto en mitad del barrio: el navmesh no conoce las obras del jugador y los vecinos lo atravesarían.
+
+**Sin pedido previo:** es su oficio, así que puede empezarla antes de hablar con Chanan.
+
+**Partidas anteriores:** quien ya pasó de M01 encuentra el muro en pie. Quien la tenga a medias tendrá que levantarlo.
+
+**Textos:** la molendera manda a la pila (E5). Chanan ya no anuncia la guerra en M01: el detalle aprobado la describe como un día corriente, y la noticia es de M02. Hasta 4.2.7, la partida del Inca llega con menos aviso que antes.
+
+**Datos:** las pircas se declaran en `data/pircas/`; la de `s01_pirca` (4.2.9) usará el mismo sistema.
+
 ## 2026-12-22 — F4 4.2.5: vecinos que trabajan y conversan
 
 **Qué se ve:** quien trabaja se inclina sobre la tarea, quien descansa se sienta, quien vigila mira a los lados y quien conversa lo hace cara a cara con otro. Son gestos de blockout: la cápsula de siempre con unos brazos.

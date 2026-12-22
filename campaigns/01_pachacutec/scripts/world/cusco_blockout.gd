@@ -29,6 +29,9 @@ const WORKSHOP_HOUSES: Array[Vector2] = [Vector2(60.0, -55.0), Vector2(75.0, -55
 const ARRABAL_PIRCA_SIZE: Vector2 = Vector2(0.6, 1.2)
 const ARRABAL_PIRCA_WEST_X: float = -164.0
 const ARRABAL_PIRCA_NORTH_Z: float = -142.0
+## Tramo caído de la pirca norte, detrás de la casa de Yauri (inicio y fin en X).
+## Lo levanta el jugador: `data/pircas/s1_cusco.tres`.
+const ARRABAL_PIRCA_BREACH: Vector2 = Vector2(-90.0, -86.4)
 ## Abertura del oeste: el camino principal (R1) cruza la pirca en z = −88,4
 ## camino de Carmenca. Sin ella, la salida al mirador y la vuelta de la batalla
 ## pasaban por encima del muro.
@@ -156,13 +159,16 @@ func _build_arrabal_pirca() -> void:
 		_ground,
 		gaps
 	)
+	var north_start: float = ARRABAL_CENTER.x - 48.0
+	var breach: Array[Vector2] = [ARRABAL_PIRCA_BREACH - Vector2(north_start, north_start)]
 	TerrainWall.build(
 		self,
-		Vector2(ARRABAL_CENTER.x - 48.0, ARRABAL_PIRCA_NORTH_Z),
+		Vector2(north_start, ARRABAL_PIRCA_NORTH_Z),
 		Vector2(ARRABAL_CENTER.x + 48.0, ARRABAL_PIRCA_NORTH_Z),
 		ARRABAL_PIRCA_SIZE,
 		STONE,
-		_ground
+		_ground,
+		breach
 	)
 
 

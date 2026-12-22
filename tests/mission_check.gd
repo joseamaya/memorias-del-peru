@@ -63,6 +63,14 @@ func _run() -> void:
 	world_state.set_flag(&"m01_maiz_pedido", 1)
 	maize.interact(world.get_player())
 	await process_frame
+	ok = ok and mission.get_mission_id() == &"m01"
+	# El oficio: la pirca del norte, hilada a hilada.
+	var pirca: WallRepairPoint = world.get_session().get_wall_repairs().get_point(&"pirca_norte")
+	for _course: int in 3:
+		ok = ok and pirca.is_available()
+		pirca.interact(world.get_player())
+	ok = ok and not pirca.is_available()
+	await process_frame
 	ok = ok and mission.get_mission_id() == &"m03"
 	ok = ok and journal.is_done(&"m01_arrabal") and journal.has(&"m03_partida")
 	ok = ok and mission.has_departure()
