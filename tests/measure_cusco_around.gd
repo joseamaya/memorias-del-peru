@@ -15,6 +15,9 @@ const SPOTS: Dictionary[StringName, Vector2] = {
 	&"arrabal": Vector2(-106.0, -100.0),
 	&"ayllus": Vector2(81.0, 81.0),
 	&"plazuela": Vector2(90.0, 98.0),
+	&"sudoeste": Vector2(-91.5, 60.0),
+	&"nordeste": Vector2(60.0, -91.0),
+	&"este": Vector2(120.6, 60.0),
 	&"almacen": Vector2(121.0, -74.0),
 	&"taller": Vector2(73.0, -49.0),
 }

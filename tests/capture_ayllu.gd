@@ -1,13 +1,17 @@
 extends Node
-## Fotografía el barrio del sudeste desde la altura de los ojos, siempre desde los mismos
+## Fotografía los barrios desde la altura de los ojos, siempre desde los mismos
 ## sitios y a las mismas horas, para comparar el aspecto antes y después.
 ##
 ##   godot --path . --resolution 1280x720 \
-##       res://tests/scenes/capture_ayllu.tscn -- --out=/carpeta
+##       res://tests/scenes/capture_ayllu.tscn -- --out=/carpeta --solo=so_,ne_ --hora=mediodia
+##
+## `--solo` y `--hora` son opcionales: sin ellos salen todas las vistas y horas.
 
 const WORLD_SCENE: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const DEFAULT_OUTPUT: String = "res://build/evidencia/ayllu"
 const OUT_ARG: String = "--out="
+const ONLY_ARG: String = "--solo="
+const HOUR_ARG: String = "--hora="
 const CENTER: Vector2 = Vector2(1200.0, 400.0)
 const EYE: float = 1.65
 const SETTLE_FRAMES: int = 600
@@ -20,6 +24,20 @@ const VIEWS: Dictionary[StringName, Array] = {
 	&"cuesta": [Vector2(60.0, 44.0), Vector2(60.0, 80.0), 1.4],
 	&"desde_plaza": [Vector2(20.0, 14.0), Vector2(75.0, 75.0), 2.0],
 	&"desde_arriba": [Vector2(118.0, 122.0), Vector2(80.0, 80.0), 1.0],
+	&"so_calle": [Vector2(-91.0, 38.0), Vector2(-91.5, 66.0), 1.2],
+	&"so_patio": [Vector2(-128.0, 56.0), Vector2(-136.0, 72.0), 1.0],
+	&"so_plazuela": [Vector2(-60.0, 90.0), Vector2(-60.0, 108.0), 1.2],
+	&"so_desde_plaza": [Vector2(-20.0, 12.0), Vector2(-80.0, 75.0), 2.0],
+	&"so_desde_arriba": [Vector2(-154.0, 124.0), Vector2(-100.0, 75.0), 1.0],
+	&"ne_patio": [Vector2(60.0, -72.0), Vector2(58.0, -100.0), 1.2],
+	&"ne_huerto": [Vector2(68.0, -92.0), Vector2(79.0, -82.0), 0.5],
+	&"ne_fuera": [Vector2(98.0, -62.0), Vector2(70.0, -88.0), 1.4],
+	&"ne_desde_plaza": [Vector2(20.0, -16.0), Vector2(60.0, -85.0), 2.0],
+	&"este_calle": [Vector2(119.5, 36.0), Vector2(122.5, 70.0), 1.2],
+	&"este_patio": [Vector2(127.5, 80.0), Vector2(140.0, 78.0), 1.0],
+	&"este_huerto": [Vector2(132.5, 72.0), Vector2(131.0, 64.0), 0.4],
+	&"ladera_fuera": [Vector2(108.0, -22.0), Vector2(112.0, -46.0), 1.2],
+	&"ladera_desde_plaza": [Vector2(40.0, -18.0), Vector2(115.0, -44.0), 2.0],
 }
 const HOURS: Dictionary[StringName, float] = {&"manana": 7.5, &"mediodia": 12.0, &"tarde": 17.0}
 
@@ -53,9 +71,9 @@ func _run() -> void:
 	cycle.set_process(false)
 	# El mundo devuelve la cámara al jugador en cada fotograma.
 	world.set_process(false)
-	for hour: StringName in HOURS:
+	for hour: StringName in _wanted(HOURS.keys(), HOUR_ARG):
 		cycle.apply_minute(HOURS[hour] * 60.0)
-		for view: StringName in VIEWS:
+		for view: StringName in _wanted(VIEWS.keys(), ONLY_ARG):
 			var from: Vector2 = VIEWS[view][0]
 			var to: Vector2 = VIEWS[view][1]
 			var aim: float = VIEWS[view][2]
@@ -86,3 +104,18 @@ func _output() -> String:
 		if argument.begins_with(OUT_ARG):
 			return argument.substr(OUT_ARG.length())
 	return DEFAULT_OUTPUT
+
+
+## Los nombres que empiezan por alguno de los pedidos en [param key].
+func _wanted(names: Array, key: String) -> Array[StringName]:
+	var result: Array[StringName] = []
+	var starts: PackedStringArray = PackedStringArray([""])
+	for argument: String in OS.get_cmdline_user_args():
+		if argument.begins_with(key):
+			starts = argument.substr(key.length()).split(",")
+	for item: StringName in names:
+		for start: String in starts:
+			if String(item).begins_with(start):
+				result.append(item)
+				break
+	return result
