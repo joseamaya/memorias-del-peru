@@ -157,6 +157,9 @@ func _build_environment() -> void:
 	sky_material.energy_multiplier = 1.5
 	var sky: Sky = Sky.new()
 	sky.sky_material = sky_material
+	# El reflejo del cielo a 128: a 256 ocupaba 29 MB más y en materiales mates y
+	# en el río la imagen es la misma.
+	sky.radiance_size = Sky.RADIANCE_SIZE_128
 
 	var environment: Environment = Environment.new()
 	environment.background_mode = Environment.BG_SKY
@@ -242,6 +245,9 @@ func _build_terrain() -> void:
 	_terrain.vertex_spacing = SPACING
 	_terrain.free_editor_textures = false
 	add_child(_terrain)
+	# Fuera de la región no se dibuja nada: la llanura exterior queda kilómetros
+	# por debajo, no se ve desde ningún sitio y costaba la quinta parte de la imagen.
+	_terrain.material.world_background = Terrain3DMaterial.NONE
 	_build_terrain_assets()
 	var image: Image = Image.create(REGION_SIZE, REGION_SIZE, false, Image.FORMAT_RF)
 	for row: int in REGION_SIZE:
