@@ -190,7 +190,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 
 **Aislamiento del mundo:** `run_tests.gd` limpia `WorldState` antes de cada archivo de prueba. El catálogo de POI marca los descubrimientos de inicio y, sin esta limpieza, las pruebas siguientes los heredaban.
 
-**Catálogo del build:** `tests/build_catalog_probe.gd` carga los diálogos, los POI, los vecinos del Cusco, sus frases, las pircas y las misiones con los cargadores del juego sobre el **paquete exportado**, donde los recursos de texto son `.tres.remap`. La plantilla de exportación ignora `--script`, así que se ejecuta con el binario del editor: `godot --headless --main-pack build/linux/memorias-del-peru.x86_64 --script "$PWD/tests/build_catalog_probe.gd"`. Debe imprimir `BUILD_CATALOG_OK origen=build dialogos=11/11 poi=31/31`; `origen=fuente` significa que leyó el proyecto y no un paquete. La CI lo ejecuta en el trabajo de exportación, para Linux y para Windows. Al arrancar así, el editor no encuentra la biblioteca de depuración de Terrain3D y lo avisa por la salida de error: es esperado y no afecta a la carga de recursos. `test_resource_catalog` cubre lo mismo sobre el árbol de origen.
+**Catálogo del build:** `tests/build_catalog_probe.gd` carga los diálogos, los POI, los vecinos del Cusco, sus frases, las pircas, los encargos, las notas del diario y las misiones con los cargadores del juego sobre el **paquete exportado**, donde los recursos de texto son `.tres.remap`. La plantilla de exportación ignora `--script`, así que se ejecuta con el binario del editor: `godot --headless --main-pack build/linux/memorias-del-peru.x86_64 --script "$PWD/tests/build_catalog_probe.gd"`. Debe imprimir `BUILD_CATALOG_OK origen=build dialogos=11/11 poi=31/31`; `origen=fuente` significa que leyó el proyecto y no un paquete. La CI lo ejecuta en el trabajo de exportación, para Linux y para Windows. Al arrancar así, el editor no encuentra la biblioteca de depuración de Terrain3D y lo avisa por la salida de error: es esperado y no afecta a la carga de recursos. `test_resource_catalog` cubre lo mismo sobre el árbol de origen.
 
 ### 3.1. Motor y jugador
 
@@ -272,6 +272,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_world_state` | Fase, banderas, descubrimientos, estado de NPC, cambios físicos y round-trip |
 | `test_save_round_trip` | Guardado versionado, sobrescritura, nombres inválidos, listado, recuperación del respaldo tras un cierre a medias o con el principal corrupto y ciclo mundo/reloj/jugador |
 | `test_resource_catalog` | Diálogos y POI se cargan con las mismas entradas del juego (`register_directory` y `load_catalog`), que resuelven los `.tres.remap`, y el catálogo completo (11 y 31) está presente |
+| `test_phase_content` | Todo texto que piden los datos y el código existe; cada ficha citada está en el registro y no espera aprobación; las notas del diario son válidas y cubren los ocho lugares de la fase; los lugares tienen clasificación; «Coricancha» y «mercado» no salen en pantalla (PCH-027) |
 | `test_rest_cycle` | Descanso: hora de despertar, salto de día antes y después de la hora y aplicación al reloj |
 | `test_npc_schedule` | Franjas diarias, cruce de medianoche, condiciones, ancla/actividad y validez |
 | `test_sector_streamer` | Celdas, radio de carga, distancia, siempre cargado y registro de definiciones |
@@ -292,6 +293,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `wall_dispute_check.gd` | S01, la pirca entre dos casas (F4 4.2.9): una vez de cada lado y otra cuando el vecino ya se fue; el primer trazo descarta el otro, y el muro, las conversaciones y la casa cerrada siguen igual al cargar y en la guerra |
 | `store_account_check.gd` | S01, la cuenta del almacén (F4 4.2.9): plantarse, callar, avisar a Chanan o no decir nada; costales, conversaciones y recuerdo de cada final, al cargar y en la guerra |
 | `daily_errands_check.gd` | Los seis encargos (F4 4.2.10): se abren con M01 hecha, se alcanzan los doce puntos, una carga a la vez, uno de cada por día, vuelven al dormir, se conservan al cargar y no mueven las misiones |
+| `journal_notes_check.gd` | La «Memoria» de la fase 1 (F4 4.2.11): los ocho lugares escriben su nota al llegar, cada decisión escribe la de su final y no la otra, y al cargar vuelven todas sin repetirse |
 | `day_night_check.gd` | Ciclo día/noche: el reloj mueve sol, ambiente y niebla; cuatro franjas distinguibles y sin saltos de energía |
 | `lantern_check.gd` | Antorcha de mano: apagada de día, encendida de noche, encendido gradual en el atardecer y sin sombras |
 | `city_population_check.gd` | 26 NPC registrados, 10 nombrados a 0,9 ± 0,10 m del suelo, rutinas de mañana y noche, y 20 min simulados sin atravesar casas |

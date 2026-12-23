@@ -281,6 +281,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/daily_errands_check.gd 2>&1 | tee /tmp/errands.log
           python3 tools/check_output.py /tmp/errands.log
 
+      - name: Memoria de la fase
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/journal_notes_check.gd 2>&1 | tee /tmp/notes.log
+          python3 tools/check_output.py /tmp/notes.log
+
       - name: Migración de partidas
         run: |
           set -o pipefail

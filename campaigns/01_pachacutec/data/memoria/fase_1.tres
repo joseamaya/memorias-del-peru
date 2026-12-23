@@ -1,0 +1,137 @@
+[gd_resource type="Resource" script_class="JournalNoteSet" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/journal_note.gd" id="1_note"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/journal_note_set.gd" id="2_set"]
+
+[sub_resource type="Resource" id="mirador"]
+script = ExtResource("1_note")
+id = &"s01_mirador_memoria"
+poi = &"poi_31"
+title_key = &"PCH_S01_MIRADOR_MEM_TITULO"
+body_key = &"PCH_S01_MIRADOR_MEM_CUERPO"
+hint_key = &"PCH_S01_MIRADOR_AVISO"
+badge = &"N"
+source = &"PCH-039"
+
+[sub_resource type="Resource" id="plaza"]
+script = ExtResource("1_note")
+id = &"mem_plaza"
+poi = &"poi_17"
+title_key = &"PCH_MEM_PLAZA_TITULO"
+body_key = &"PCH_MEM_PLAZA_CUERPO"
+hint_key = &"PCH_MEM_PLAZA_TITULO"
+badge = &"R"
+source = &"PCH-022"
+
+[sub_resource type="Resource" id="santuario"]
+script = ExtResource("1_note")
+id = &"mem_santuario"
+poi = &"poi_18"
+title_key = &"PCH_MEM_SANTUARIO_TITULO"
+body_key = &"PCH_MEM_SANTUARIO_CUERPO"
+hint_key = &"PCH_MEM_SANTUARIO_TITULO"
+badge = &"R"
+source = &"PCH-027"
+
+[sub_resource type="Resource" id="puestos"]
+script = ExtResource("1_note")
+id = &"mem_puestos"
+poi = &"poi_19"
+title_key = &"PCH_MEM_PUESTOS_TITULO"
+body_key = &"PCH_MEM_PUESTOS_CUERPO"
+hint_key = &"PCH_MEM_PUESTOS_TITULO"
+badge = &"R"
+source = &"PCH-027"
+
+[sub_resource type="Resource" id="taller"]
+script = ExtResource("1_note")
+id = &"mem_taller"
+poi = &"poi_20"
+title_key = &"PCH_MEM_TALLER_TITULO"
+body_key = &"PCH_MEM_TALLER_CUERPO"
+hint_key = &"PCH_MEM_TALLER_TITULO"
+badge = &"A"
+source = &"PCH-010"
+
+[sub_resource type="Resource" id="casa_ayllu"]
+script = ExtResource("1_note")
+id = &"mem_casa_ayllu"
+poi = &"poi_21"
+title_key = &"PCH_MEM_CASA_AYLLU_TITULO"
+body_key = &"PCH_MEM_CASA_AYLLU_CUERPO"
+hint_key = &"PCH_MEM_CASA_AYLLU_TITULO"
+badge = &"R"
+source = &"PCH-007"
+
+[sub_resource type="Resource" id="almacen"]
+script = ExtResource("1_note")
+id = &"mem_almacen"
+poi = &"poi_22"
+title_key = &"PCH_MEM_ALMACEN_TITULO"
+body_key = &"PCH_MEM_ALMACEN_CUERPO"
+hint_key = &"PCH_MEM_ALMACEN_TITULO"
+badge = &"R"
+source = &"PCH-050"
+
+[sub_resource type="Resource" id="terrazas"]
+script = ExtResource("1_note")
+id = &"mem_terrazas"
+poi = &"poi_09"
+title_key = &"PCH_MEM_TERRAZAS_TITULO"
+body_key = &"PCH_MEM_TERRAZAS_CUERPO"
+hint_key = &"PCH_MEM_TERRAZAS_TITULO"
+badge = &"A"
+source = &"PCH-008"
+
+[sub_resource type="Resource" id="partida"]
+script = ExtResource("1_note")
+id = &"mem_partida"
+flag = &"m02_fin"
+title_key = &"PCH_MEM_PARTIDA_TITULO"
+body_key = &"PCH_MEM_PARTIDA_CUERPO"
+badge = &"H"
+source = &"PCH-015"
+
+[sub_resource type="Resource" id="aviso_barrio"]
+script = ExtResource("1_note")
+id = &"mem_aviso_barrio"
+flag = &"m02_aviso"
+flag_value = 1
+title_key = &"PCH_MEM_AVISO_BARRIO_TITULO"
+body_key = &"PCH_MEM_AVISO_BARRIO_CUERPO"
+badge = &"N"
+source = &"PCH-047"
+
+[sub_resource type="Resource" id="aviso_chanan"]
+script = ExtResource("1_note")
+id = &"mem_aviso_chanan"
+flag = &"m02_aviso"
+flag_value = 2
+title_key = &"PCH_MEM_AVISO_CHANAN_TITULO"
+body_key = &"PCH_MEM_AVISO_CHANAN_CUERPO"
+badge = &"N"
+source = &"PCH-047"
+
+[sub_resource type="Resource" id="hermana_va"]
+script = ExtResource("1_note")
+id = &"mem_hermana_va"
+flag = &"m03_hermana"
+flag_value = 1
+title_key = &"PCH_MEM_HERMANA_VA_TITULO"
+body_key = &"PCH_MEM_HERMANA_VA_CUERPO"
+badge = &"N"
+source = &"PCH-048"
+
+[sub_resource type="Resource" id="hermana_queda"]
+script = ExtResource("1_note")
+id = &"mem_hermana_queda"
+flag = &"m03_hermana"
+flag_value = 2
+title_key = &"PCH_MEM_HERMANA_QUEDA_TITULO"
+body_key = &"PCH_MEM_HERMANA_QUEDA_CUERPO"
+badge = &"N"
+source = &"PCH-048"
+
+[resource]
+script = ExtResource("2_set")
+notes = Array[ExtResource("1_note")]([SubResource("mirador"), SubResource("plaza"), SubResource("santuario"), SubResource("puestos"), SubResource("taller"), SubResource("casa_ayllu"), SubResource("almacen"), SubResource("terrazas"), SubResource("partida"), SubResource("aviso_barrio"), SubResource("aviso_chanan"), SubResource("hermana_va"), SubResource("hermana_queda")])

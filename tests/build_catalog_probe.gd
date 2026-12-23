@@ -29,6 +29,8 @@ const BARK_SET_COUNT: int = 11
 const WALL_COUNT: int = 3
 const ERRANDS_PATH: String = "res://campaigns/01_pachacutec/data/encargos/s1_cusco.tres"
 const ERRAND_COUNT: int = 6
+const NOTES_PATH: String = "res://campaigns/01_pachacutec/data/memoria/fase_1.tres"
+const NOTE_COUNT: int = 13
 
 
 func _initialize() -> void:
@@ -70,6 +72,10 @@ func _run() -> void:
 	var errand_count: int = errands.errands.size() if errands != null else 0
 	ok = ok and errand_count == ERRAND_COUNT
 	summary += " encargos=%d/%d" % [errand_count, ERRAND_COUNT]
+	var notes: JournalNoteSet = load(NOTES_PATH) as JournalNoteSet
+	var note_count: int = notes.notes.size() if notes != null else 0
+	ok = ok and note_count == NOTE_COUNT
+	summary += " notas=%d/%d" % [note_count, NOTE_COUNT]
 	if ok:
 		print("BUILD_CATALOG_OK ", summary)
 	else:
