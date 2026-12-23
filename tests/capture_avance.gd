@@ -125,10 +125,10 @@ const SHOTS: Dictionary[String, Array] = {
 		2,
 		11.0,
 		&"guerra",
-		Vector3(-109.6, 1.6, -67.6),
-		Vector3(-109.8, 1.6, -67.8),
-		Vector3(-112.0, 1.1, -70.0),
-		48.0
+		Vector3(-113.6, 1.6, -86.9),
+		Vector3(-113.4, 1.6, -86.6),
+		Vector3(-111.8, 1.15, -84.0),
+		44.0
 	],
 	"9":
 	[
@@ -279,7 +279,7 @@ func _frame_camera(from: Vector3, aim: Vector3) -> void:
 func _prepare(id: String) -> void:
 	var hud: PlayerHud = _world.get_player_hud()
 	for layer: CanvasLayer in _layers:
-		layer.visible = id == "8" and layer == hud
+		layer.visible = id == "8" and layer.is_ancestor_of(hud)
 	if id == "3":
 		WorldStateService.instance().set_change(WALL, 0)
 	elif id == "8":

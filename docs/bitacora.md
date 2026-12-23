@@ -15,6 +15,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 **Por qué corto y ahora:** la fase 1 ya se puede enseñar; la batalla de Carmenca se va a rehacer. El tráiler completo espera a tenerla.
 
 **Alternativa descartada:** recuperar el tráiler del 2026-11-19. Contaba la trama retirada.
+
 ## 2026-12-23 — Corrección: el resplandor de los fuegos chancas
 
 **Se vio** al probar encuadres para el avance: desde el mirador, de noche, el humo encendido era una mancha roja de bordes verticales.
@@ -22,6 +23,16 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 **Causa:** las cuatro tarjetas de humo están medidas para verse a 300 m, desde el arrabal. A 42 m se suman hasta saturar.
 
 **Hecho:** el humo se atenúa por debajo de 130 m y el brillo cae más suave hacia el borde. Desde el arrabal conserva el efecto. [Antes y después](../campaigns/01_pachacutec/documentation/img/fuegos_chancas/antes_despues.jpg). Mismas dos llamadas de dibujo.
+
+## 2026-12-23 — Corrección: vecinos dentro del río
+
+**Se vio** al probar encuadres para el avance: la madre estaba de pie en el río, en la calle del arrabal.
+
+**Causa:** el puesto `arrabal_calle` caía a 3,4 m del eje del río regional, que mide 9 m de ancho. Lo usan siete vecinos. La corrección de la acequia solo miraba la acequia.
+
+**Hecho:** el puesto pasa 14 m más cerca de las casas. `day_turns_check` comprueba ahora que nadie tenga su sitio en el río, en las tres jornadas y las tres fases; con el dato anterior fallaba con cinco vecinos.
+
+**Sin resolver:** el río separa el arrabal de la plaza sin puente ni vado a la vista, así que quien va de un lado a otro lo cruza andando por el agua. Hace falta decidir cómo se cruza.
 
 ## 2026-12-23 — Quien pide algo lo pide cada día de otra manera
 

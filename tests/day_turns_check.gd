@@ -8,6 +8,8 @@ const WAIT_FRAMES: int = 6000
 const HOURS: Array[int] = [8, 13, 18]
 const MIN_GAP: float = 0.7
 const WATER_HALF: float = 0.45
+## Medio ancho del río regional más un paso de margen.
+const RIVER_HALF: float = CampaignRegion.RIVER_WIDTH * 0.5 + 0.5
 ## Vecinos que de un día al siguiente cambian de sitio o de tarea, como mínimo.
 const MIN_CHANGED: int = 10
 
@@ -98,6 +100,8 @@ func _check_places(title: String) -> void:
 		var flat: Vector2 = Vector2(goal.x - origin.x, goal.z - origin.z)
 		if CuscoCanal.is_wet(flat, WATER_HALF, gates):
 			problems += "%s en el agua; " % npc.id
+		if absf(goal.z - _world.get_region().get_river_z(goal.x)) < RIVER_HALF:
+			problems += "%s en el río; " % npc.id
 		var query: PhysicsPointQueryParameters3D = PhysicsPointQueryParameters3D.new()
 		query.position = goal
 		query.collision_mask = 1
