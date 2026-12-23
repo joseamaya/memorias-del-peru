@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Oficios: todos los vecinos
+
+**Decisión del responsable:** extender la muestra a todos.
+
+**Hecho:** quien trabaja en la calle tiene un puesto con su objeto: telar, batán, cesta, carga o huerto. Hay una labor nueva, escoger grano o lana, y dos chacras junto a la puerta sur, donde se cosechaba sin plantas. En la plaza y el santuario se conversa. El curaca, el mensajero, el principal y el niño ya no se agachan. [Imagen](../campaigns/01_pachacutec/documentation/img/oficios/todos.jpg).
+
+**Cómo:** el objeto se declara en el propio puesto, así que vecino y objeto no pueden separarse. El reparto se calculó con un script que prueba todas las fases, jornadas y horas.
+
+**Se vio al probar:** sin el gesto vacío del curaca, el arrabal quedaba sin nadie trabajando la primera mañana, justo donde empieza la partida. Un vecino que charlaba allí muele ahora.
+
+**Avance:** regrabado. El plano 1 enseña a la tejedora en su telar; los cortes del 4, la cosecha y el batán; en el 5 el mensajero habla con el curaca.
+
 ## 2026-12-23 — Oficios: muestra de tres vecinos
 
 **Lo vio el responsable** en el avance: la gente se agacha y no levanta nada.

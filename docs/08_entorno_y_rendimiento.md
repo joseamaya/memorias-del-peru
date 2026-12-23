@@ -260,6 +260,19 @@ Memoria de vídeo: 230 MB en Medio y 218 en Bajo. La batalla queda en 62,3 FPS y
 
 La primera versión dibujaba 403 órdenes y 2,59 M de primitivas: cada pase de sombra repetía casas de 17.000 triángulos. Ahora la sombra la proyecta una silueta simple. **Quedan 5 órdenes de margen**: el resto del Cusco no puede vestirse igual sin agrupar más. No hay una medida comparable sin arte con el equipo libre.
 
+### Con todos los oficios (4.7, 2026-12-23)
+
+`measure_cusco_around`, 1080p, versión nueva y anterior alternadas con el equipo en calma (carga 1,1–1,7). Chrome abierto.
+
+| Caso | FPS | 1 % peor | Draw calls, peor punto | Memoria de vídeo |
+|---|---|---|---|---|
+| Medio, `noticia`, con oficios | 71,2 / 68,2 / 70,9 | 50,8 / 48,0 / 51,4 | 278 | 228 MB |
+| Medio, `noticia`, sin ellos | 71,0 / 69,9 | 50,8 / 49,2 | 275 | 227 MB |
+| Medio, `guerra`, con oficios (1 pasada) | 67,6 | 47,1 | 279 | 228 MB |
+| Bajo, `noticia`, con oficios (1 pasada) | 71,6 | 49,1 | 277 | 216 MB |
+
+Triángulos: 0,79 millones. Un fotograma aislado de 51 ms en una pasada. Se descartan las pasadas hechas con otra batería de pruebas en marcha o recién terminada: 44,9 y 57,8 FPS en `noticia` y 59,0 en `guerra` con oficios, y 46,0 en `noticia` sin ellos.
+
 ### Con los tres primeros vecinos (4.7, 2026-12-22)
 
 Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.

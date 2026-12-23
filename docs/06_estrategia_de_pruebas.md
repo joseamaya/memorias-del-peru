@@ -339,7 +339,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_mission_catalog` | Misiones por datos (F4 4.2.3): catálogo ordenado, con textos, diálogos, fases, NPC y escenas que existen; referencias rotas detectadas; conversión de las banderas de la versión 1 y tolerancia a datos dañados |
 | `test_family_home` | La casa de Yauri (F4 4.2.4): alguien en casa a cualquier hora de cualquier fase, contando lo que tarda en volver; conversación distinta por día y fase, con grafos y textos que existen |
 | `test_npc_look` | Vecinos con modelo: los 28 lo tienen, una sola pieza por persona, los que tienen nombre no comparten aspecto, clip para cada gesto y figura de blockout si falta |
-| `test_work_spots` | Puestos de oficio (F4 4.7): datos, nadie comparte puesto, sitio exacto, manos sobre la labor y acarreo de ida y vuelta |
+| `test_work_spots` | Puestos de oficio (F4 4.7): datos, nadie trabaja en la calle sin puesto ni comparte el suyo, sitio exacto, manos sobre la labor y acarreo de ida y vuelta |
 | `test_npc_posts` | Quién conversa con quién (F4 4.2.5): parejas por ancla, sin ausentes ni gente en casa, y puestos contiguos |
 | `test_npc_barks` | Frases sueltas (F4 4.2.5): ninguna se repite seguida ni antes de decir las demás; cada fase jugable tiene las suyas, traducidas |
 | `test_dialogue_days` | Conversaciones que duran varios días: la primera línea tiene una forma por jornada, todas distintas y traducidas |
@@ -403,7 +403,7 @@ Se exige cuando una tarea cambia escenarios, personajes, iluminación, materiale
 | `tests/scenes/capture_region.tscn` | Región completa desde el mirador |
 | `tests/scenes/capture_routes.tscn` | Rutas y red de caminos |
 | `tests/scenes/capture_cusco_blockout.tscn` | S1 Cusco preimperial |
-| `tests/scenes/capture_oficios.tscn` | Tejer, moler y acarrear en su puesto del Cusco; con `--seguido`, fotogramas para vídeo |
+| `tests/scenes/capture_oficios.tscn` | Tejer, moler y acarrear en su puesto del Cusco; con `--todos`, una foto de cada puesto; con `--seguido`, fotogramas para vídeo |
 | `tests/scenes/capture_vecinos.tscn` | Vecinos con modelo: retrato, cuerpo entero, espalda, grupos y cinco gestos del elenco en el arrabal |
 | `tests/scenes/capture_arrabal.tscn` | Arrabal a la altura de los ojos: cinco sitios y tres horas, para comparar antes y después |
 | `tests/scenes/capture_ayllu.tscn` | Barrios del Cusco a la altura de los ojos, a tres horas; `--solo=` y `--hora=` eligen vistas |
