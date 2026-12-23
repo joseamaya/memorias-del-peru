@@ -37,7 +37,7 @@ static func dress(blockout: CuscoBlockout, ground: Callable) -> ArrabalArt:
 	art._ground = ground
 	art._houses = CuscoBlockout.ARRABAL_HOUSES.duplicate()
 	blockout.add_child(art)
-	art._hide_boxes(blockout)
+	hide_boxes(blockout, art._houses)
 	art._build_houses()
 	art._build_plinths()
 	art._build_shadows()
@@ -59,12 +59,13 @@ func get_house_model_count() -> int:
 	return find_children("House_*", "Node3D", false, false).size()
 
 
-func _hide_boxes(blockout: CuscoBlockout) -> void:
+## Oculta las cajas de [param houses]; su colisión se conserva.
+static func hide_boxes(blockout: CuscoBlockout, houses: Array[Vector2]) -> void:
 	for node: Node in blockout.get_children():
 		var piece: Node3D = node as Node3D
 		if piece == null or not str(piece.get_meta(&"blockout_kind", "")) in HIDDEN_KINDS:
 			continue
-		if not Vector2(piece.position.x, piece.position.z) in _houses:
+		if not Vector2(piece.position.x, piece.position.z) in houses:
 			continue
 		for mesh: Node in piece.find_children("*", "MeshInstance3D", true, false):
 			(mesh as MeshInstance3D).visible = false

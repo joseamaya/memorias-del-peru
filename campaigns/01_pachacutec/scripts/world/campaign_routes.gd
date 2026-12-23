@@ -31,6 +31,8 @@ const TENT_FOOTPRINT_SIDES: int = 8
 ## Una huella recortada no se ensancha con el radio del agente: se añade aquí
 ## ese radio (0,5 m) más una celda del navmesh (0,5 m).
 const OBSTACLE_MARGIN: float = 1.0
+## Los muros de patio van más justos para no cerrar sus propias entradas.
+const WALL_MARGIN: float = 0.7
 ## Límite de serie de una búsqueda de ruta en Godot.
 const DEFAULT_SEARCH_POLYGONS: int = 4096
 const LINK_POINTS: Array[Vector3] = [
@@ -248,7 +250,13 @@ func _build_navmeshes() -> void:
 ## un agente podía trazar una ruta a través de una casa.
 func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 	if id == &"s1_cusco":
-		return CuscoBlockout.house_footprints(CampaignRegion.SECTORS[id], OBSTACLE_MARGIN)
+		var origin: Vector3 = CampaignRegion.SECTORS[id]
+		var city: Array[PackedVector3Array] = CuscoBlockout.house_footprints(
+			origin, OBSTACLE_MARGIN
+		)
+		for layout: NeighborhoodLayout in NeighborhoodLayout.all():
+			city.append_array(layout.footprints(origin, WALL_MARGIN))
+		return city
 	var result: Array[PackedVector3Array] = []
 	if id == &"s2_afueras":
 		for tent: CampLayout.Tent in CampLayout.tents(CarmencaBattle.CAMP):
