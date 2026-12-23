@@ -23,6 +23,11 @@ Los puestos (`pch_stall_a/b/c.glb`), el cuarto del almacén (`pch_store.glb`), s
 costales (`pch_prop_sacks.glb`) y el tendedero (`pch_prop_rack.glb`) son del 2026-12-23, con el mismo
 generador y la misma licencia propia.
 
+La sala (`pch_room.glb`), los lechos (`pch_bed_*.glb`), los fosos (`pch_pit_*.glb`), la pila
+(`pch_basin.glb`) y los objetos `pch_prop_*` de interiores y encargos (olla, fogón, telas dobladas,
+asiento, esteras, manta, atado, lana, cesta, grano, piedra y puerta tapiada) son del 2026-12-23, con el
+mismo generador y la misma licencia propia.
+
 El recinto del santuario (`pch_sanctuary.glb`) y su silueta lejana son del 2026-12-23, con el mismo
 generador y la misma licencia propia.
 
