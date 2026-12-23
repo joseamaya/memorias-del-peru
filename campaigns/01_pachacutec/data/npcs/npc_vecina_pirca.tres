@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="NpcDefinition" format=3]
 
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_vecina.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_entry"]
 [ext_resource type="Script" path="res://core/npc/npc_talk.gd" id="2_talk"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="3_npc"]
@@ -88,6 +89,7 @@ dialogue_ids = Array[StringName]([&"s01_pirca_vecina"])
 script = ExtResource("3_npc")
 id = &"npc_vecina_pirca"
 name_key = &"PCH_NPC_VECINA_PIRCA"
+look = ExtResource("look")
 home_anchor = &"casa_ayllu"
 work_anchor = &"patio_oeste"
 schedule = Array[ExtResource("1_entry")]([SubResource("franja_0"), SubResource("franja_1"), SubResource("franja_2"), SubResource("franja_3")])

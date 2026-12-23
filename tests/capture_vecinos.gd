@@ -1,13 +1,37 @@
 extends Node
-## Fotografía a los vecinos con modelo en el arrabal: retrato a distancia de
-## conversación, cuerpo entero y todos sus gestos.
+## Fotografía a los vecinos en el arrabal: retrato a distancia de conversación,
+## cuerpo entero, sus gestos y el elenco completo.
 ##
 ##   godot --path . --resolution 1280x720 \
 ##       res://tests/scenes/capture_vecinos.tscn -- --out=/carpeta
 
 const WORLD_SCENE: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const DATA: String = "res://campaigns/01_pachacutec/data/npcs/%s.tres"
-const NPCS: Array[String] = ["npc_madre", "npc_hermana", "npc_vecino_pirca"]
+const NPCS: Array[String] = [
+	"npc_curaca",
+	"npc_tejedora",
+	"npc_molendera",
+	"npc_vecina_pirca",
+	"npc_madre",
+	"npc_hermana",
+	"npc_vecino_pirca",
+	"npc_agricultor",
+	"npc_mensajero",
+	"npc_principal",
+	"npc_anciano",
+	"npc_nino",
+]
+## Vecinos sin nombre, uno por aspecto.
+const STREET: Array[String] = [
+	"npc_vecino_01",
+	"npc_vecino_02",
+	"npc_vecino_03",
+	"npc_vecino_04",
+	"npc_vecino_05",
+	"npc_vecino_06",
+	"npc_vecino_07",
+	"npc_vecino_08",
+]
 const GESTURES: Array[StringName] = [&"idle", &"converse", &"work", &"rest", &"walk"]
 const DEFAULT_OUTPUT: String = "res://build/evidencia/vecinos"
 const OUT_ARG: String = "--out="
@@ -15,7 +39,8 @@ const CENTER: Vector2 = Vector2(1200.0, 400.0)
 const SETTLE_FRAMES: int = 600
 ## Hierba abierta delante de la casa, en coordenadas locales de S1.
 const SPOT: Vector2 = Vector2(-97.0, -106.0)
-const GAP: float = 1.5
+const GAP: float = 1.3
+const PER_ROW: int = 4
 
 var _world: RegionWorld = null
 var _camera: Camera3D = null
@@ -52,8 +77,14 @@ func _run() -> void:
 	_world.set_process(false)
 	cycle.apply_minute(9.5 * 60.0)
 	await _portraits()
+	for start: int in range(0, NPCS.size(), PER_ROW):
+		await _group("elenco_%d" % start, NPCS.slice(start, start + PER_ROW), &"idle")
+	for start: int in range(0, STREET.size(), PER_ROW):
+		await _group("calle_%d" % start, STREET.slice(start, start + PER_ROW), &"idle")
 	for gesture: StringName in GESTURES:
-		await _group(gesture)
+		for start: int in range(0, NPCS.size(), PER_ROW):
+			var who: Array[String] = NPCS.slice(start, start + PER_ROW)
+			await _group("gesto_%s_%d" % [gesture, start], who, gesture)
 	print("VECINOS_CAPTURE_FAIL" if _failed else "VECINOS_CAPTURE_OK %s" % _folder)
 	_world.queue_free()
 	await get_tree().process_frame
@@ -70,12 +101,12 @@ func _portraits() -> void:
 		actor.free()
 
 
-func _group(gesture: StringName) -> void:
+func _group(title: String, who: Array[String], gesture: StringName) -> void:
 	var actors: Array[NpcSimActor] = []
-	for index: int in NPCS.size():
-		actors.append(_place(NPCS[index], GAP * float(index - 1), gesture))
-	var feet: Vector3 = actors[1].position - Vector3.UP * NpcDirector.BODY_OFFSET
-	await _shoot("gesto_" + gesture, feet + Vector3(0.8, 1.5, 4.2), feet + Vector3.UP * 0.75)
+	for index: int in who.size():
+		actors.append(_place(who[index], GAP * (index - (who.size() - 1) * 0.5), gesture))
+	var feet: Vector3 = _ground(SPOT)
+	await _shoot(title, feet + Vector3(0.8, 1.5, 4.4), feet + Vector3.UP * 0.75)
 	for actor: NpcSimActor in actors:
 		actor.free()
 
@@ -101,7 +132,7 @@ func _shoot(title: String, eye: Vector3, target: Vector3) -> void:
 	_camera.global_position = eye
 	_camera.look_at(target)
 	_camera.make_current()
-	for _i: int in 40:
+	for _i: int in 24:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var image: Image = get_viewport().get_texture().get_image()

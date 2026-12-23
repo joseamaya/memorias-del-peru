@@ -65,6 +65,7 @@ func _ready() -> void:
 			sin(deg_to_rad(80.0)) * OUTER_RADIUS
 		)
 	)
+	BlockoutBatch.merge(self)
 
 
 func get_house_count() -> int:

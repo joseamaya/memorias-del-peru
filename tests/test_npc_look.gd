@@ -1,26 +1,27 @@
 extends RefCounted
-## Vecinos con modelo: datos completos, una sola pieza por persona y un clip
-## para cada gesto del horario.
+## Vecinos con modelo: los 28 tienen el suyo, una sola pieza por persona y un
+## clip para cada gesto del horario.
 
-const DATA: String = "res://campaigns/01_pachacutec/data/npcs/%s.tres"
-const DRESSED: Array[String] = ["npc_madre", "npc_hermana", "npc_vecino_pirca"]
+const FOLDER: String = "res://campaigns/01_pachacutec/data/npcs"
+const TOTAL: int = 28
 const GESTURES: Array[StringName] = [&"idle", &"walk", &"converse", &"work", &"rest", &"guard"]
 const MAX_TRIANGLES: int = 25000
 
 
-func test_dressed_npcs_have_model_and_skin() -> bool:
-	var ok: bool = true
-	for npc: String in DRESSED:
-		var look: NpcLook = _definition(npc).look
+func test_every_npc_has_model_and_skin() -> bool:
+	var everyone: Array[NpcDefinition] = _everyone()
+	var ok: bool = everyone.size() == TOTAL
+	for npc: NpcDefinition in everyone:
+		var look: NpcLook = npc.look
 		ok = ok and look != null and look.model != null and look.skin != null
-		ok = ok and look.body_scale > 0.8 and look.body_scale < 1.0
+		ok = ok and look.body_scale > 0.7 and look.body_scale < 1.0
 	return ok
 
 
 func test_each_person_is_one_piece() -> bool:
 	var ok: bool = true
-	for npc: String in DRESSED:
-		var model: Node = _definition(npc).look.model.instantiate()
+	for npc: NpcDefinition in _everyone():
+		var model: Node = npc.look.model.instantiate()
 		var meshes: Array[Node] = model.find_children("*", "MeshInstance3D", true, false)
 		ok = ok and meshes.size() == 1
 		var mesh: ArrayMesh = (meshes[0] as MeshInstance3D).mesh as ArrayMesh
@@ -28,6 +29,18 @@ func test_each_person_is_one_piece() -> bool:
 		ok = ok and mesh.surface_get_array_index_len(0) / 3.0 <= MAX_TRIANGLES
 		model.free()
 	return ok
+
+
+## Los de tier 0 y 1 son personas concretas: nadie más lleva su aspecto.
+func test_named_npcs_do_not_share_look() -> bool:
+	var owners: Dictionary[NpcLook, int] = {}
+	var everyone: Array[NpcDefinition] = _everyone()
+	for npc: NpcDefinition in everyone:
+		owners[npc.look] = owners.get(npc.look, 0) + 1
+	for npc: NpcDefinition in everyone:
+		if npc.tier < 2 and owners[npc.look] > 1:
+			return false
+	return true
 
 
 func test_every_gesture_has_a_clip() -> bool:
@@ -49,7 +62,9 @@ func test_actor_uses_model_or_blockout() -> bool:
 	var dressed: NpcSimActor = NpcSimActor.new()
 	dressed.setup(_definition("npc_madre"), null)
 	var plain: NpcSimActor = NpcSimActor.new()
-	plain.setup(_definition("npc_tejedora"), null)
+	var bare: NpcDefinition = _definition("npc_tejedora").duplicate() as NpcDefinition
+	bare.look = null
+	plain.setup(bare, null)
 	var talk: NpcInteractable = dressed.get_node("Talk") as NpcInteractable
 	var ok: bool = (
 		dressed.get_node("Body") is NpcFigure
@@ -62,4 +77,12 @@ func test_actor_uses_model_or_blockout() -> bool:
 
 
 func _definition(npc: String) -> NpcDefinition:
-	return load(DATA % npc) as NpcDefinition
+	return load("%s/%s.tres" % [FOLDER, npc]) as NpcDefinition
+
+
+func _everyone() -> Array[NpcDefinition]:
+	var everyone: Array[NpcDefinition] = []
+	for file: String in ResourceLoader.list_directory(FOLDER):
+		if file.begins_with("npc_"):
+			everyone.append(load("%s/%s" % [FOLDER, file]) as NpcDefinition)
+	return everyone

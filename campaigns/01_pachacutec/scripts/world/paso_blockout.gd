@@ -24,6 +24,7 @@ func _ready() -> void:
 	_build_mirador()
 	_build_altar()
 	_build_snow()
+	BlockoutBatch.merge(self)
 
 
 func get_poi_count() -> int:

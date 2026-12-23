@@ -77,7 +77,7 @@ func _run() -> void:
 	# Las tiendas se podían atravesar: cada una debe tener su colisión.
 	var tents_with_collision: int = 0
 	if overlook != null:
-		for child: Node in overlook.get_children():
+		for child: Node in overlook.get_node(^"Camp").get_children():
 			if (
 				String(child.name).begins_with("Tent_")
 				and child.get_node_or_null("Collision") != null

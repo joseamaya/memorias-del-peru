@@ -4,6 +4,7 @@ extends SceneTree
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const TIMEOUT_SECONDS: float = 5.0
+const LINKS: int = 5
 
 const ARRIVE_TOLERANCE: float = 3.0
 ## Junto a las tiendas del campamento de Carmenca, fuera del antiguo límite de
@@ -34,6 +35,7 @@ func _run() -> void:
 	for _i: int in 10:
 		await process_frame
 	ok = ok and await _wait_map(map, 6)
+	ok = ok and await _wait_links(routes)
 	ok = ok and routes.get_route_count() == 8
 	ok = ok and routes.get_mesh_count() == 8
 	ok = ok and routes.get_region_count() == 6
@@ -143,6 +145,20 @@ func _wait_map(map: RID, regions: int) -> bool:
 		if NavigationServer3D.map_is_active(map):
 			if NavigationServer3D.map_get_regions(map).size() >= regions:
 				return true
+	return false
+
+
+## Los enlaces se crean cuando todos los sectores están listos, y el mapa los
+## incorpora unos fotogramas después.
+func _wait_links(routes: CampaignRoutes) -> bool:
+	var deadline: int = Time.get_ticks_msec() + int(TIMEOUT_SECONDS * 1000.0)
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		if routes.get_link_count() == LINKS:
+			for _i: int in 10:
+				await physics_frame
+			return true
+	printerr("ROUTES_FAIL faltan enlaces: ", routes.get_link_count())
 	return false
 
 

@@ -12,11 +12,13 @@ const WALK_MINUTES: int = 45
 
 
 func test_someone_is_always_home() -> bool:
+	# Una sola lectura: con modelo, releerlos en cada minuto cuesta minutos.
+	var family: Array[NpcDefinition] = _family()
 	for phase: StringName in WorldPhases.ORDER:
 		var conditions: Dictionary[StringName, int] = _conditions(phase)
 		for minute: int in 1440:
 			var home: bool = false
-			for npc: NpcDefinition in _family():
+			for npc: NpcDefinition in family:
 				var before: int = posmod(minute - WALK_MINUTES, 1440)
 				home = (
 					home

@@ -6,14 +6,14 @@ rostros son retratos ni las medidas de la ropa están documentadas.
 
 La ropa se modela sobre la postura de espera, con los brazos bajados, y luego se
 lleva a la postura de reposo del esqueleto; así cae como tela y no copia la
-musculatura. Cada persona sale como una sola malla con un solo material: el GLB
-no lleva texturas y el atlas se guarda aparte, en `<nombre>.webp`.
+musculatura. Cada persona sale como una sola malla con un solo material; quién es
+cada una está en `pch_elenco.py`. El GLB no lleva texturas y el atlas se guarda aparte, en `<nombre>.webp`.
 
 Uso, desde la raíz del repositorio:
 
     blender --background --factory-startup \
         --python campaigns/01_pachacutec/assets/blender/pch_vecinos.py -- \
-        [--only madre] [--out DIR] [--preview FICHERO.png]
+        [--only madre,calle_a] [--out DIR] [--preview "DIR/{}.png"]
 """
 
 import argparse
@@ -26,22 +26,25 @@ import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from pch_elenco import SPECS, VARIANTS  # noqa: E402
+
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
 SOURCE = os.path.join(REPO, "shared_assets", "characters")
 UBC = os.path.join(SOURCE, "quaternius")
 DEFAULT_OUT = os.path.normpath(os.path.join(HERE, "..", "models"))
 
-ATLAS = 2048
+ATLAS = 1024
 # Celdas del atlas en píxeles: x, y (desde abajo), ancho y alto.
 CELLS = {
-	"body": (0, 1024, 1024, 1024),
-	"head": (1024, 1280, 512, 768),
-	"hair": (1536, 1536, 512, 512),
-	"eyes": (1536, 1280, 256, 256),
-	"flat": (1792, 1280, 256, 256),
-	"belt": (1024, 1024, 1024, 256),
-	"dress": (0, 0, 1024, 1024),
-	"shawl": (1024, 0, 1024, 1024),
+	"head": (0, 512, 352, 512),
+	"body": (352, 512, 384, 384),
+	"belt": (352, 896, 672, 128),
+	"hair": (736, 640, 256, 256),
+	"eyes": (736, 512, 128, 128),
+	"flat": (864, 512, 128, 128),
+	"dress": (0, 0, 512, 512),
+	"shawl": (512, 0, 512, 512),
 }
 # Recorte de la cabeza en el espacio UV de UBC, a la resolución original.
 HEAD_UV = (0.06, 0.31, 0.625, 1.0)
@@ -58,26 +61,6 @@ WOOL = {
 	"blue": (0.21, 0.27, 0.34),
 }
 COPPER, LEATHER = (0.55, 0.33, 0.20), (0.33, 0.22, 0.14)
-
-SPECS = {
-	"madre": dict(
-		gender="Female", hair="Hair_Long", skin=(0.72, 0.70, 0.68), age=1.0, grey=0.30,
-		width=1.0, dress="brown", dress_bands=("cream", "red"), belt=("red", "cream"),
-		shawl="cream", shawl_bands=("red", "brown"), hem=0.13,
-	),
-	"hermana": dict(
-		gender="Female", hair="Hair_Long", skin=(0.78, 0.76, 0.73), age=0.0, grey=0.0,
-		width=0.96, dress="tan", dress_bands=("brown", "ochre"), belt=("ochre", "brown"),
-		shawl="red", shawl_bands=("cream", "ochre"), hem=0.15,
-	),
-	"vecino": dict(
-		gender="Male", hair="Hair_Long", skin=(0.72, 0.70, 0.68), age=0.35, grey=0.0,
-		width=0.88, dress="cream", dress_bands=("brown", "red"), belt=None,
-		shawl=None, shawl_bands=None, hem=0.52,
-	),
-}
-
-FILES = {"madre": "pch_madre", "hermana": "pch_hermana", "vecino": "pch_vecino"}
 
 ARM = ("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")
 FINGERS = ARM[3:]
@@ -122,7 +105,7 @@ class Part:
 
 def cell_uv(cell, u, v):
 	x, y, w, h = CELLS[cell]
-	pad = 3.0
+	pad = 2.0
 	return (
 		(x + pad + min(1.0, max(0.0, u)) * (w - 2 * pad)) / ATLAS,
 		(y + pad + min(1.0, max(0.0, v)) * (h - 2 * pad)) / ATLAS,
@@ -130,7 +113,7 @@ def cell_uv(cell, u, v):
 
 
 def flat_uv(slot):
-	return cell_uv("flat", (slot + 0.5) / 4.0, 0.5)
+	return cell_uv("flat", (slot + 0.5) / 5.0, 0.5)
 
 
 def smoothstep(a, b, x):
@@ -204,7 +187,31 @@ def idle_pose(armature):
 	return result
 
 
-def soften_face(points, gender, age, is_brow=False):
+def shape_head(points, share, spec, joint):
+	"""Rasgos propios sobre la cabeza base; `share` es cuánto manda la cabeza."""
+	eye = 1.656 if spec["gender"] == "Female" else 1.701
+	x, y, z = points[:, 0], points[:, 1], points[:, 2]
+	front = smoothstep(0.02, -0.06, y) * share
+	low = smoothstep(eye - 0.035, eye - 0.085, z) * share
+	z -= (spec["long"] - 1.0) * np.maximum(0.0, eye - 0.015 - z) * share
+	x *= 1.0 + (spec["jaw"] - 1.0) * low
+	cheek = np.exp(-(((z - eye + 0.030) / 0.020) ** 2)) * share
+	x *= 1.0 + (spec["cheek"] - 1.0) * cheek
+	nose = np.exp(-(((z - eye + 0.036) / 0.018) ** 2 + (x / 0.017) ** 2)) * front
+	x *= 1.0 + 1.6 * (spec["nose"] - 1.0) * nose
+	y -= 0.035 * (spec["nose"] - 1.0) * nose
+	mouth = eye - 0.077
+	lips = np.exp(-(((z - mouth) / 0.010) ** 2 + (x / 0.022) ** 2)) * front
+	y -= 0.018 * (spec["lips"] - 1.0) * lips
+	grow_head(points, share, spec, joint)
+
+
+def grow_head(points, share, spec, joint):
+	"""Los niños tienen la cabeza grande para su cuerpo."""
+	points += (points - joint) * ((spec["head"] - 1.0) * share)[:, None]
+
+
+def soften_face(points, gender, age, is_brow=False, thick=1.0):
 	"""Cejas más finas y abiertas, comisuras relajadas y, con la edad, mejillas."""
 	mouth, half = (1.580, 0.022) if gender == "Female" else (1.622, 0.026)
 	x, y, z = points[:, 0], points[:, 1], points[:, 2]
@@ -214,7 +221,7 @@ def soften_face(points, gender, age, is_brow=False):
 			center = points[mask].mean(axis=0)
 			dx, dz = (x[mask] - center[0]) * side, z[mask] - center[2]
 			angle = math.radians(9.0 if gender == "Female" else 7.0)
-			dz *= 0.55 if gender == "Female" else 0.68
+			dz *= (0.55 if gender == "Female" else 0.68) * thick
 			# El extremo interior sube y el exterior baja: se va el ceño.
 			z[mask] = center[2] + 0.001 + dz - math.sin(angle) * dx
 		return
@@ -222,7 +229,7 @@ def soften_face(points, gender, age, is_brow=False):
 	corner = np.exp(-(((np.abs(x) - half) / 0.010) ** 2 + ((z - mouth) / 0.010) ** 2))
 	z += np.where(front, 0.0032 * corner, 0.0)
 	cheek = np.exp(-(((np.abs(x) - 0.045) / 0.016) ** 2 + ((z - mouth - 0.012) / 0.020) ** 2))
-	y += np.where(front, 0.0035 * age * cheek, 0.0)
+	y += np.where(front, (0.0035 * min(age, 1.0) + 0.012 * max(0.0, age - 0.6)) * cheek, 0.0)
 
 
 def slim(points, weights, names, bones, factor):
@@ -364,7 +371,7 @@ def build_sleeves(part, joints):
 		across /= np.linalg.norm(across)
 		up = np.cross(across, axis)
 		rows = []
-		for t, r in ((-0.22, 0.050), (0.0, 0.076), (0.25, 0.080), (0.45, 0.083), (0.66, 0.090)):
+		for t, r in ((-0.24, 0.006), (-0.22, 0.050), (0.0, 0.076), (0.25, 0.080), (0.45, 0.083), (0.66, 0.090)):
 			center = start + (elbow - start) * t
 			ring = [
 				center + (across * math.cos(a) + up * math.sin(a)) * (r + 0.004 * math.sin(a * 5))
@@ -377,14 +384,15 @@ def build_sleeves(part, joints):
 def build_shawl(part, drape, spec, seed, collar):
 	"""Lliclla: paño sobre los hombros, prendido en el pecho y abierto delante."""
 	rows, radius = drape.shoulders(0.092, 1.33, 0.040, collar + 0.020)
-	levels = np.linspace(1.33, 0.93, 13)
-	hulls = [drape.hull(max(z - 0.07 * (1.33 - z) / 0.40, 0.90)) + 0.056 for z in levels]
+	reach = 1.33 - spec["mantle"]
+	levels = np.linspace(1.33, spec["mantle"], 14)
+	hulls = [drape.hull(max(z - 0.07 * (1.33 - z) / reach, 0.80)) + 0.056 for z in levels]
 	profile = [radius] + [np.maximum(h, radius * 0.96) for h in hulls]
 	for _ in range(3):
 		inner = [(a + 2.0 * b + c) / 4.0 for a, b, c in zip(profile, profile[1:], profile[2:])]
 		profile = [profile[0]] + [np.maximum(i, h - 0.014) for i, h in zip(inner, hulls)] + [profile[-1]]
 	for z, hung in zip(levels, profile[1:]):
-		depth = (1.33 - z) / 0.40
+		depth = (1.33 - z) / reach
 		rows.append(drape.ring(hung + folds(drape.angles, seed + 1.7, 0.002 + 0.009 * depth), z))
 	# La tela no hace escalón al pasar del hombro al brazo.
 	sheet = np.array(rows)
@@ -400,14 +408,14 @@ def build_shawl(part, drape, spec, seed, collar):
 		if mean >= pinned:
 			gap = 0.04 + 0.42 * min(1.0, (mean - pinned) / 0.14)
 		else:
-			gap = 0.04 + 1.05 * ((pinned - mean) / 0.34) ** 0.8
+			gap = 0.04 + 1.05 * ((pinned - mean) / (reach - 0.06)) ** 0.8
 		span = np.linspace(gap, 2.0 * math.pi - gap, SEG)
 		closed = np.vstack([row, row[:1]])
 		at = np.append(drape.angles, 2.0 * math.pi)
 		line = np.stack([np.interp(span, at, closed[:, k]) for k in range(3)], axis=1)
 		if mean < pinned:
 			# El borde de atrás cuelga más que las puntas de delante.
-			line[:, 2] -= 0.07 * np.sin((span - gap) / (2 * math.pi - 2 * gap) * math.pi) * (pinned - mean) / 0.34
+			line[:, 2] -= 0.07 * np.sin((span - gap) / (2 * math.pi - 2 * gap) * math.pi) * (pinned - mean) / (reach - 0.06)
 		cut.append(line)
 	part.grid(cut, "shawl", shawl_weights, closed=False)
 	return cut
@@ -439,24 +447,32 @@ def build_blob(part, center, size, weights, uv, segments=12, rings=8):
 			part.faces += [(a, a + segments, b + segments), (a, b + segments, b)]
 
 
-def build_braids(part, surface, head):
-	"""Dos trenzas que apoyan en la espalda, sobre la lliclla."""
+def build_braids(part, surface, head, forward):
+	"""Dos trenzas sobre la lliclla: por la espalda o, si `forward`, por el pecho."""
 	back = np.vstack(surface)
+	sense = -1.0 if forward else 1.0
 	for side in (-1.0, 1.0):
-		steps = 30
+		steps = 24
 		path = []
 		for k in range(steps + 1):
 			t = k / float(steps)
-			z = head[2] + 0.045 - 0.50 * t
+			z = head[2] + (0.090 if forward else 0.045) - (0.56 if forward else 0.50) * t
 			x = side * (0.034 + 0.016 * math.sin(min(1.0, t * 2.0) * math.pi / 2.0))
+			start = head[1] + 0.055
+			if forward:
+				# Nace detrás de la oreja y baja por delante del hombro.
+				x = side * (0.050 + 0.042 * math.sin(min(1.0, t * 1.7) * math.pi))
+				start = head[1] + 0.030 - 0.10 * float(smoothstep(0.16, 0.34, t))
 			near = back[(np.abs(back[:, 2] - z) < 0.035) & (np.abs(back[:, 0] - x) < 0.05)]
-			y = max(head[1] + 0.055, float(near[:, 1].max()) + 0.014 if len(near) else -9.0)
-			path.append([x, y, z])
+			near = near[(near[:, 1] - head[1]) * sense > -0.02]
+			reach = float((near[:, 1] * sense).max()) + 0.014 if len(near) else -9.0
+			path.append([x, max(start * sense, reach) if t > 0.25 or not forward else start * sense, z])
 		path = np.array(path)
 		floor = path[:, 1].copy()
 		for _ in range(6):
 			path[1:-1, 1] = (path[:-2, 1] + 2.0 * path[1:-1, 1] + path[2:, 1]) / 4.0
 			path[:, 1] = np.maximum(path[:, 1], floor - 0.004)
+		path[:, 1] *= sense
 		rows = []
 		for k, (x, y, z) in enumerate(path):
 			t = k / float(steps)
@@ -464,7 +480,7 @@ def build_braids(part, surface, head):
 			radius *= 0.3 if k in (0, steps) else 1.0
 			rows.append([
 				np.array([x + math.cos(a) * radius, y + math.sin(a) * radius, z])
-				for a in np.linspace(0, 2 * math.pi, 10, endpoint=False)
+				for a in np.linspace(0, 2 * math.pi, 8, endpoint=False)
 			])
 
 		def weigh(point):
@@ -484,6 +500,91 @@ def build_headband(part, points, z, colour_slot):
 	start = len(part.uvs)
 	part.grid(rows, "belt", lambda _p: {"Head": 1.0})
 	part.uvs[start:] = [flat_uv(colour_slot)] * (len(part.uvs) - start)
+
+
+def build_headcloth(part, points, top, draped):
+	"""Paño ceñido a la cabeza; el de ellas, más plano, cae hasta la nuca."""
+	low = top - (0.075 if draped else 0.085)
+	near = points[np.abs(points[:, 2] - low) < 0.02]
+	drape = Drape(points, float(near[:, 1].mean()))
+	back = 0.5 - 0.5 * np.cos(drape.angles)
+	brim = drape.hull(low, 0.016) + 0.006
+	rise = top + 0.007 - low
+	power = 2.3 if draped else 2.2
+	rows = []
+	for t in (0.04, 0.25, 0.45, 0.62, 0.76, 0.87, 0.95, 1.0):
+		z = low + rise * (1.0 - t**power) ** (1.0 / power)
+		rows.append(drape.ring(brim * t, z))
+	fall = 0.14 * back**2 if draped else 0.0
+	wave = 0.003 * np.sin(drape.angles * 7.0) if draped else 0.0
+	rows.append(drape.ring(brim + 0.005 + wave, low - 0.004 - 0.4 * fall))
+	rows.append(drape.ring(brim + 0.004 + wave, low - 0.020 - fall))
+	rows.append(drape.ring(brim - 0.006, low - 0.018 - fall))
+	start = len(part.uvs)
+	part.grid(rows, "belt", lambda _p: {"Head": 1.0})
+	part.uvs[start:] = [flat_uv(3)] * (len(part.uvs) - start)
+
+
+def build_strap(part, drape, side, offset):
+	"""Banda de tela: del hombro de un lado, junto al cuello, a la cadera del otro."""
+	levels = np.linspace(0.85, 1.46, 14)
+	table = np.array([drape.hull(z) for z in levels])
+	along = np.array([side * 0.24, 0.0, 0.50])
+	along /= np.linalg.norm(along)
+	normal = np.array([along[2], 0.0, -along[0]])
+	center = np.array([0.0, drape.axis_y, 1.18])
+	turns = np.linspace(0.0, 2.0 * math.pi, SEG, endpoint=False)
+	reach = np.linspace(0.04, 0.45, 206)
+	rows = []
+	for shift, extra in ((-0.026, -0.008), (-0.022, 0.003), (0.022, 0.003), (0.026, -0.008)):
+		ring, radii = [], []
+		for turn in turns:
+			ray = math.sin(turn) * along - math.cos(turn) * np.array([0.0, 1.0, 0.0])
+			line = center + normal * shift + ray * reach[:, None]
+			angle = np.arctan2(line[:, 0], -(line[:, 1] - drape.axis_y)) % (2.0 * math.pi)
+			column = np.round(angle / (2.0 * math.pi) * SEG).astype(int) % SEG
+			row = np.clip((line[:, 2] - 0.85) / (levels[1] - levels[0]), 0, 12.999)
+			whole = row.astype(int)
+			body = table[whole, column] * (1 - row + whole) + table[whole + 1, column] * (row - whole)
+			flat = np.hypot(line[:, 0], line[:, 1] - drape.axis_y)
+			out = (flat > body + offset) | (line[:, 2] > drape.top(line[:, :2], 1.30) + offset * 0.7)
+			radii.append(reach[int(np.argmax(out))] if out.any() else reach[-1])
+			ring.append(ray)
+		radii = np.array(radii)
+		for _ in range(3):
+			radii = np.maximum(radii, (np.roll(radii, 1) + 2.0 * radii + np.roll(radii, -1)) / 4.0)
+		rows.append(center + normal * shift + np.array(ring) * (radii + extra)[:, None])
+	start = len(part.uvs)
+	part.grid(rows, "belt", torso_weights)
+	part.uvs[start:] = [flat_uv(4)] * (len(part.uvs) - start)
+
+
+def build_sack(part, at, size, hold, power):
+	"""Tela llena: cuadrada, con bultos y pliegues, no un huevo."""
+	start = len(part.points)
+	build_blob(part, at, size, hold, flat_uv(4), 20, 12)
+	for k in range(start, len(part.points)):
+		way = (np.array(part.points[k]) - at) / size
+		square = (np.abs(way) ** power).sum() ** (1.0 / power)
+		lump = 1.0 + 0.05 * math.sin(way[0] * 7.0 + way[2] * 4.0) + 0.04 * math.sin(way[2] * 9.0 - way[1] * 5.0)
+		part.points[k] = at + way * np.array(size) * lump / max(square, 0.05)
+
+
+def build_bag(part, drape):
+	"""Chuspa en la cadera izquierda."""
+	column = SEG // 4
+	at = drape.ring(drape.hull(0.96) + 0.055, 0.93)[column]
+	build_sack(part, at, (0.026, 0.070, 0.085), {"pelvis": 0.8, "thigh_l": 0.2}, 4.0)
+
+
+def build_bundle(part, drape, spec):
+	"""Atado de tela a la espalda, sujeto por un paño cruzado."""
+	build_strap(part, drape, -1.0, 0.060 if spec["shawl"] else 0.050)
+	at = drape.ring(drape.hull(1.24) + 0.100, 1.23)[SEG // 2]
+	hold = {"spine_03": 0.7, "spine_02": 0.3}
+	build_sack(part, at, (0.175, 0.115, 0.125), hold, 3.2)
+	for lean in (-0.035, 0.035):
+		build_blob(part, at + [lean, 0.095, 0.045], (0.040, 0.022, 0.016), hold, flat_uv(4), 10, 6)
 
 
 def build_sandals(part, posed, weights, names):
@@ -557,11 +658,11 @@ def weave(rng, width, height, base, bands, dirt):
 		cloth[inside] = WOOL[name]
 	yy, xx = np.mgrid[0:height, 0:width]
 	thread = 0.93 + 0.07 * (((xx // 2 + yy // 2) % 2) * 1.0) + 0.05 * (rng.random((height, width)) - 0.5)
-	slub = 0.90 + 0.20 * noise(rng, height, width, 6) * noise(rng, height, width, 90) ** 0.5
-	stain = 0.88 + 0.20 * noise(rng, height, width, 160)
+	slub = 0.90 + 0.20 * noise(rng, height, width, 4) * noise(rng, height, width, 45) ** 0.5
+	stain = 0.88 + 0.20 * noise(rng, height, width, 80)
 	cloth *= (thread * slub * stain)[..., None]
 	if dirt:
-		mud = np.clip((0.16 - v) / 0.16, 0.0, 1.0) * (0.4 + 0.6 * noise(rng, height, width, 40))
+		mud = np.clip((0.16 - v) / 0.16, 0.0, 1.0) * (0.4 + 0.6 * noise(rng, height, width, 20))
 		cloth += (np.array([0.40, 0.31, 0.22]) - cloth) * (mud * 0.65)[..., None]
 	return cloth
 
@@ -590,6 +691,8 @@ def age_lines(head, age, female):
 		strokes = [
 			([(0.020, 0.790), (0.028, 0.780), (0.032, 0.766)], 0.34, 2.6),
 			([(0.032, 0.815), (0.046, 0.811), (0.060, 0.816)], 0.26, 3.4),
+			([(0.070, 0.830), (0.080, 0.834)], 0.24, 1.6), ([(0.070, 0.825), (0.081, 0.822)], 0.24, 1.6),
+			([(0.000, 0.872), (0.030, 0.875)], 0.18, 2.2), ([(0.000, 0.886), (0.034, 0.889)], 0.15, 2.2),
 		]
 	dark = np.zeros((h, w))
 	for line, strength, size in strokes:
@@ -598,9 +701,9 @@ def age_lines(head, age, female):
 				for t in np.linspace(0.0, 1.0, 14):
 					u = (center + side * (u0 + (u1 - u0) * t) - HEAD_UV[0]) / (HEAD_UV[1] - HEAD_UV[0]) * w
 					v = (v0 + (v1 - v0) * t - HEAD_UV[2]) / (HEAD_UV[3] - HEAD_UV[2]) * h
-					spot = strength * np.exp(-((xx - u) ** 2 + (yy - v) ** 2) / (2.0 * size**2))
+					spot = strength * np.exp(-((xx - u) ** 2 + (yy - v) ** 2) / (2.0 * (size * 0.7) ** 2))
 					dark = np.maximum(dark, spot)
-	return head * (1.0 - age * dark)[..., None]
+	return head * (1.0 - np.minimum(0.62, 1.45 * age * dark))[..., None]
 
 
 def paint_atlas(spec, path, seed):
@@ -610,38 +713,40 @@ def paint_atlas(spec, path, seed):
 	skin_path = os.path.join(UBC, "faces", "source", skin_file)
 	atlas = np.ones((ATLAS, ATLAS, 4), dtype=np.float32)
 	tone = np.array(spec["skin"], dtype=np.float32)
-	put(atlas, "body", load_pixels(skin_path, 1024, 1024) * tone)
-	head = load_pixels(skin_path, 512, 768, HEAD_UV)
+	put(atlas, "body", load_pixels(skin_path, 384, 384) * tone)
+	head = load_pixels(skin_path, 352, 512, HEAD_UV)
 	put(atlas, "head", age_lines(head * tone, spec["age"], female))
-	hair = load_pixels(os.path.join(UBC, "hair", "T_Hair_%d_BaseColor.png" % (2 if female else 1)), 512, 512)
+	hair = load_pixels(os.path.join(UBC, "hair", "T_Hair_%d_BaseColor.png" % 2), 256, 256)
 	light = hair.mean(axis=2, keepdims=True)
 	light = light / max(0.01, float(light.mean()))
 	strands = np.clip(light, 0.4, 1.6) * np.array([0.115, 0.088, 0.072])
 	if spec["grey"]:
-		streak = (0.35 + 0.65 * noise(rng, 512, 512, 4))[..., None] * spec["grey"]
+		streak = (0.35 + 0.65 * noise(rng, 256, 256, 3))[..., None] * spec["grey"]
 		strands = strands + (np.array([0.46, 0.44, 0.41]) - strands) * streak
 	put(atlas, "hair", strands)
-	put(atlas, "eyes", load_pixels(os.path.join(UBC, "base", "T_Eye_Brown.png"), 256, 256))
-	flat = np.ones((256, 256, 3), dtype=np.float32)
-	for slot, colour in enumerate((COPPER, LEATHER, WOOL["red"], WOOL["brown"])):
-		flat[:, slot * 64:(slot + 1) * 64] = colour
-	flat *= (0.88 + 0.24 * noise(rng, 256, 256, 5))[..., None]
+	put(atlas, "eyes", load_pixels(os.path.join(UBC, "base", "T_Eye_Brown.png"), 128, 128))
+	flat = np.ones((128, 128, 3), dtype=np.float32)
+	extra = spec["bundle"] or spec["bag"] or "brown"
+	slots = (COPPER, LEATHER, WOOL[spec["band"] or "red"], WOOL[spec["cloth"] or "brown"], WOOL[extra])
+	for slot, colour in enumerate(slots):
+		flat[:, int(slot * 25.6):int((slot + 1) * 25.6) + 1] = colour
+	flat *= (0.88 + 0.24 * noise(rng, 128, 128, 4))[..., None]
 	put(atlas, "flat", flat)
 	first, second = spec["dress_bands"]
 	bands = [
 		(0.045, 0.062, first, 0), (0.070, 0.105, first, 0), (0.074, 0.101, second, 30),
 		(0.113, 0.130, first, 0),
 	]
-	put(atlas, "dress", weave(rng, 1024, 1024, spec["dress"], bands, True))
+	put(atlas, "dress", weave(rng, 512, 512, spec["dress"], bands, True))
 	if spec["shawl"]:
 		first, second = spec["shawl_bands"]
 		bands = [(0.02, 0.05, second, 0), (0.09, 0.20, first, 0), (0.10, 0.19, spec["shawl"], 26),
 			(0.24, 0.26, second, 0), (0.60, 0.62, second, 0), (0.64, 0.70, first, 0), (0.72, 0.74, second, 0)]
-		put(atlas, "shawl", weave(rng, 1024, 1024, spec["shawl"], bands, False))
+		put(atlas, "shawl", weave(rng, 512, 512, spec["shawl"], bands, False))
 	if spec["belt"]:
 		first, second = spec["belt"]
 		bands = [(0.0, 0.14, second, 0), (0.24, 0.76, second, 22), (0.86, 1.0, second, 0)]
-		put(atlas, "belt", weave(rng, 1024, 256, first, bands, False))
+		put(atlas, "belt", weave(rng, 672, 128, first, bands, False))
 	image = bpy.data.images.new("atlas", ATLAS, ATLAS, alpha=False)
 	image.pixels.foreach_set(np.clip(atlas, 0.0, 1.0).ravel())
 	image.filepath_raw = path
@@ -661,6 +766,23 @@ def body_uv(uv):
 		if u0 < u < u1 and v0 < v < v1 else cell_uv("body", u, v)
 		for u, v in uv
 	]
+
+
+def thin_legs(points, amount, weights, names, bones):
+	"""Bajo la falda la pierna es más fina: así no atraviesa la tela al andar."""
+	target = np.zeros_like(points)
+	total = np.zeros(len(points))
+	for side in ("l", "r"):
+		for bone, following in (("thigh_" + side, "calf_" + side), ("calf_" + side, "foot_" + side)):
+			start, end = bones[bone][0], bones[following][0]
+			axis = end - start
+			t = np.clip(((points - start) @ axis) / (axis @ axis), 0.0, 1.0)
+			share = weights[:, names[bone]]
+			target += (start + t[:, None] * axis) * share[:, None]
+			total += share
+	legs = total > 0.05
+	middle = target[legs] / total[legs, None]
+	points[legs] += (middle - points[legs]) * (amount * np.minimum(total, 1.0))[legs, None]
 
 
 def scale_bones(armature, width):
@@ -696,9 +818,13 @@ def build(name, out_dir, preview):
 	points, weights, uv, faces = next(v for k, v in meshes.items() if k.startswith("superhero"))
 	brows, eyes = meshes["eyebrows"], meshes["eyes"]
 	soften_face(points, spec["gender"], spec["age"])
-	soften_face(brows[0], spec["gender"], spec["age"], True)
+	soften_face(brows[0], spec["gender"], spec["age"], True, spec["brow"])
 	bones = {b.name: (np.array(b.head_local), np.array(b.tail_local)) for b in armature.data.bones}
 	slim(points, weights, names, bones, 0.90 if female else 0.74)
+	joint = np.array(armature.data.bones["Head"].head_local)
+	shape_head(points, weights[:, names["Head"]], spec, joint)
+	for part in (brows[0], eyes[0]):
+		grow_head(part, np.ones(len(part)), spec, joint)
 	# Estrecha hombros y caderas trasladando cada vértice con sus huesos.
 	heads = np.array([b.head_local.x for b in armature.data.bones])
 	points[:, 0] += (weights @ heads) * (spec["width"] - 1.0)
@@ -739,34 +865,53 @@ def build(name, out_dir, preview):
 	build_sandals(cloth, body, weights, names)
 
 	# Cuerpo visible: cabeza, brazos y pies. Lo tapado no se dibuja.
-	# Con falda corta, el muslo entero: al arrodillarse se ve por debajo.
-	ankle = spec["hem"] + (0.16 if female else 0.24)
+	# La pierna sube más que el borde: al agacharse se ve por debajo.
+	ankle = spec["hem"] + (0.42 if female else 0.24)
 	shown = (head_share > 0.02) | (weights[:, names["neck_01"]] > 0.05) | (body[:, 2] < ankle)
 	fore = sum(weights[:, i] for n, i in names.items() if n.startswith(ARM[1:]))
 	shown |= fore > 0.02
 	shown |= (upper_share > 0.5) & (body[:, 2] < (1.30 if spec["shawl"] else 1.36))
 	shown |= (body[:, 2] > 1.38) & (np.abs(body[:, 0]) < (0.11 if female else 0.070))
 	faces = faces[shown[faces].all(axis=1)]
+	thin = smoothstep(spec["hem"] + 0.02, spec["hem"] + 0.12, body[:, 2])
+	thin_legs(points, thin * (0.62 if female else 0.45), weights, names, bones)
 
 	hair_points = hair[0].copy()
 	if not female:
 		# El peinado viene a la medida de la cabeza femenina.
 		hair_points = (hair_points - [0.0, 0.0, 1.70]) * [1.04, 1.02, 1.02] + [0.0, 0.004, 1.746]
+	grow_head(hair_points, np.ones(len(hair_points)), spec, joint)
 	head_only = np.zeros((1, len(names)))
 	head_only[0, names["Head"]] = 1.0
 	rigid = lambda pts: np.repeat(head_only, len(pts), axis=0)  # noqa: E731
-	if spec["shawl"]:
+	if spec["braids"]:
 		# Pelo recogido hacia atrás: las trenzas salen de la nuca.
 		low = np.clip((1.640 - hair_points[:, 2]) / 0.10, 0.0, 1.0)
 		hair_points[:, 0] *= 1.0 - 0.42 * low
 		hair_points[:, 1] += (0.085 - hair_points[:, 1]) * 0.80 * low
 		hair_points[:, 2] += 0.055 * low
+	if spec["band"] or spec["cloth"]:
+		# La cinta y el paño aprietan el pelo.
+		height = hair_points[:, 2].max() - hair_points[:, 2]
+		press = np.exp(-(((height - 0.095 * spec["head"]) / 0.030) ** 2))
+		if spec["cloth"]:
+			press = np.maximum(press, smoothstep(0.13, 0.08, height))
+		middle = hair_points[height < 0.12].mean(axis=0)
+		hair_points[:, :2] += (middle[:2] - hair_points[:, :2]) * (0.09 * press)[:, None]
 	hair_posed = posed(hair_points, rigid(hair_points))
-	if spec["shawl"]:
-		build_braids(cloth, surface, joints["Head"])
-	else:
-		crown = np.vstack([hair_posed, body[head_share > 0.9]])
-		build_headband(cloth, crown, float(crown[:, 2].max()) - 0.095, 2)
+	if spec["braids"]:
+		build_braids(cloth, surface, joints["Head"], spec["braids"] == "front")
+	crown = np.vstack([hair_posed, body[head_share > 0.9]])
+	top = float(crown[:, 2].max())
+	if spec["cloth"]:
+		build_headcloth(cloth, crown, top, female)
+	if spec["band"]:
+		build_headband(cloth, crown, top - 0.095 * spec["head"], 2)
+	if spec["bag"]:
+		build_strap(cloth, Drape(trunk, axis_y), 1.0, 0.052)
+		build_bag(cloth, Drape(trunk, axis_y))
+	if spec["bundle"]:
+		build_bundle(cloth, Drape(draped if spec["shawl"] else trunk, axis_y), spec)
 
 	# Todo junto, en la postura de reposo.
 	cloth_weights = np.zeros((len(cloth.points), len(names)))
@@ -784,7 +929,7 @@ def build(name, out_dir, preview):
 		(rest[:, :3], cloth_weights, cloth.uvs, np.array(cloth.faces)),
 	]
 	mesh_object = assemble(name, armature, names, groups)
-	atlas = paint_atlas(spec, os.path.join(out_dir, FILES[name] + ".webp"), seed)
+	atlas = paint_atlas(spec, os.path.join(out_dir, "pch_" + name + ".webp"), seed)
 	if preview:
 		render(mesh_object, atlas, preview, float(joints["Head"][2]))
 	for bone in armature.pose.bones:
@@ -793,7 +938,7 @@ def build(name, out_dir, preview):
 	armature.rotation_euler[2] = math.pi
 	armature["pch_note"] = "PCH-018, reconstruccion"
 	bpy.ops.export_scene.gltf(
-		filepath=os.path.join(out_dir, FILES[name] + ".glb"), export_format="GLB",
+		filepath=os.path.join(out_dir, "pch_" + name + ".glb"), export_format="GLB",
 		export_animations=False, export_skins=True, export_image_format="NONE",
 		export_extras=True, export_rest_position_armature=True,
 	)
@@ -883,14 +1028,26 @@ def render(obj, atlas, path, head_z):
 		bpy.data.objects.remove(item)
 
 
+def paint_variant(name, out_dir):
+	"""Atlas nuevo para una malla que ya existe."""
+	base, changes = VARIANTS[name]
+	bpy.ops.wm.read_factory_settings(use_empty=True)
+	spec = dict(SPECS[base], **changes)
+	paint_atlas(spec, os.path.join(out_dir, "pch_" + name + ".webp"), sum(map(ord, name)))
+	print("VECINO_OK", name, "malla de", base)
+
+
 def main():
 	parser = argparse.ArgumentParser()
 	parser.add_argument("--only", default="")
 	parser.add_argument("--out", default=DEFAULT_OUT)
 	parser.add_argument("--preview", default="")
 	args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-	for name in [args.only] if args.only else list(SPECS):
-		build(name, args.out, args.preview)
+	for name in args.only.split(",") if args.only else [*SPECS, *VARIANTS]:
+		if name in VARIANTS:
+			paint_variant(name, args.out)
+		else:
+			build(name, args.out, args.preview.replace("{}", name))
 
 
 if __name__ == "__main__":

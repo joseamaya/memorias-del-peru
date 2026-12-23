@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="NpcDefinition" format=3]
 
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_calle_d.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_6t3w3"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_6ijis"]
 
@@ -40,6 +41,7 @@ activity = &"rest"
 script = ExtResource("2_6ijis")
 id = &"npc_vecino_07"
 tier = 2
+look = ExtResource("look")
 home_anchor = &"arrabal"
 work_anchor = &"arrabal"
 schedule = Array[ExtResource("1_6t3w3")]([SubResource("Resource_86e5c"), SubResource("Resource_c7xne"), SubResource("Resource_lrkb7"), SubResource("tarde_charla"), SubResource("Resource_pl0oh")])
