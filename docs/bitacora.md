@@ -6,11 +6,13 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
-## 2026-12-23 — Guion del avance corto
+## 2026-12-23 — Avance corto: guion y primer montaje
 
 **Decisión del responsable:** preparar un vídeo promocional, empezando por el guion.
 
-**Hecho:** [guion de 36 s](avance_corto.md), pendiente de aprobación, con cinco decisiones abiertas (V1–V5). Encuadres y horas probados con capturas; no hay nada grabado.
+**Hecho:** [guion de 36 s](avance_corto.md), aprobado con sus cinco propuestas (V1–V5), y cuatro vídeos: vertical y horizontal, de 36 y 15 s. Se graban y se montan con dos herramientas, sin tocar el juego.
+
+**De paso:** componer los planos destapó dos fallos que ninguna prueba veía, el resplandor de los fuegos y los vecinos en el río. Van corregidos aparte.
 
 **Por qué corto y ahora:** la fase 1 ya se puede enseñar; la batalla de Carmenca se va a rehacer. El tráiler completo espera a tenerla.
 

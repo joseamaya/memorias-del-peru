@@ -32,7 +32,7 @@ LONG = [
     ("5", 90, "«No hay refuerzos.»", "“No help is coming.”"),
     ("6", 120, "Los chancas\nestán al oeste.", "The Chancas are camped to the west."),
     ("7", 90, "El inca se va.\nMuchos se van detrás.", "The Inca leaves. Many follow."),
-    ("8", 150, "", "“They have room for your sister. Only for her.”"),
+    ("8", 150, "«Dicen que hay\nsitio para tu hermana.\nPara ella sola.»", "“They have room for your sister. Only for her.”"),
     ("9", 90, "Me quedo.", "I'm staying."),
     ("10", 150, "", ""),
 ]
@@ -66,6 +66,9 @@ SOUNDS = [
     ("honda_impacto.wav", "9", 0.3, 0.25, 4),
     ("honda_impacto.wav", "10", 0.0, 0.25, 6),
 ]
+# Rótulos verticales fuera de su sitio: altura y cuerpo. El 8 deja libre la cara
+# de la madre; el 9, el techo de la casa.
+TALL_PLACES = {"8": (1190, 86), "9": (235, 112)}
 # El viento calla en la conversación y en la respuesta.
 WIND_OFF = ("8", "9")
 
@@ -93,15 +96,14 @@ def write_lines(canvas: Image.Image, text: str, size: int, top: int, weight: int
     return y
 
 
-def caption(text: str, english: str, tall: bool, target: Path) -> None:
+def caption(shot: str, text: str, english: str, tall: bool, target: Path) -> None:
     size = SIZES["vertical" if tall else "horizontal"]
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
     # En vertical, las redes tapan la franja de abajo y la de arriba.
-    top = 330 if tall else 90
-    if text:
-        write_lines(canvas, text, 112 if tall else 92, top)
+    top, body = TALL_PLACES.get(shot, (330, 112)) if tall else (90, 92)
+    bottom = write_lines(canvas, text, body, top) if text else top
     if tall and english:
-        write_lines(canvas, english, 44, 640 if text else 330, 500)
+        write_lines(canvas, english, 44, bottom + 40, 500)
     canvas.save(target)
 
 
@@ -160,13 +162,16 @@ def build_audio(cut: list[tuple], target: Path) -> None:
 def build(cut: list[tuple], frames_dir: Path, tall: bool, name: str) -> None:
     work = OUT / "trabajo"
     work.mkdir(parents=True, exist_ok=True)
+    (OUT / ".gdignore").touch()
     clips = []
     for shot, frames, text, english in cut:
         overlay = work / f"{name}_{shot}.png"
         if shot == "10":
             end_card(tall, overlay)
         else:
-            caption(text, english, tall, overlay)
+            # En horizontal la caja de diálogo del juego ya se lee.
+            shown = text if tall or shot != "8" else ""
+            caption(shot, shown, english, tall, overlay)
         clip = work / f"{name}_{shot}.mp4"
         # El segundo corte del mismo rótulo no vuelve a aparecer desde cero.
         fade = "" if shot == "4c" else "fade=t=in:st=0.1:d=0.25:alpha=1,"
@@ -190,7 +195,7 @@ def build(cut: list[tuple], frames_dir: Path, tall: bool, name: str) -> None:
     run([
         "-f", "concat", "-safe", "0", "-i", str(listing), "-i", str(sound),
         "-vf", f"fade=t=out:st={seconds - 0.6:.3f}:d=0.6",
-        "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(target),
     ])
     write_subtitles(cut, OUT / f"{name}_en.srt")

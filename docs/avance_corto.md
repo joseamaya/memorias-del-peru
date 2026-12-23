@@ -1,7 +1,7 @@
 # Avance corto — «Me quedo»
 
-- **Versión:** 0.1 — 2026-12-23
-- **Estado:** propuesta, pendiente de aprobación. No hay nada grabado.
+- **Versión:** 1.0 — 2026-12-23
+- **Estado:** guion aprobado el 2026-12-23 con las cinco propuestas (V1–V5). Vídeos montados, pendientes de la revisión del responsable.
 - **Para qué:** ganar seguidores y opiniones mientras se desarrolla la campaña 01. El tráiler completo se hace después de Carmenca.
 - **Duración:** 36 s. **Formatos:** vertical 9:16 (TikTok, Reels, Shorts) y horizontal 16:9 (YouTube y página del juego), de la misma grabación.
 
@@ -17,12 +17,12 @@ El vídeo va de la calma a la decisión: una mañana cualquiera, la noticia, los
 |---|---|---|---|---|
 | 1 | 0–3 s | Una mujer trabaja agachada; detrás, las casas del arrabal. Entra ya en movimiento, sin logotipo | **No eres el Inca.** | Golpe seco del telar y viento |
 | 2 | 3–6 s | El barrio desde la ladera: techos de paja, humo, muro de piedra. 7:20 | **Eres Yauri. Levantas muros.** | Viento |
-| 3 | 6–9 s | Partida real: el muro caído sube hilada a hilada delante del jugador | — | Piedra sobre piedra |
+| 3 | 6–9 s | A la altura de los ojos: el muro caído sube hilada a hilada | — | Piedra sobre piedra |
 | 4 | 9–13 s | Tres cortes: la tejedora, los puestos de trueque y vecinos charlando | **Cusco, siglo XV. Todavía no es un imperio.** | Telar, grano, murmullo |
-| 5 | 13–16 s | El mensajero en la plaza, 16:30 | **«No hay refuerzos.»** | El murmullo se corta; pututu |
-| 6 | 16–20 s | De noche: el resplandor de los fuegos y las tiendas en silueta | **Los chancas están al oeste.** | Tambor, lejano |
+| 5 | 13–16 s | El mensajero en la plaza, de frente, 16:30 | **«No hay refuerzos.»** | El murmullo se corta; pututu |
+| 6 | 16–20 s | Al anochecer, desde el arrabal: una casa y, detrás de la loma, el resplandor de los fuegos | **Los chancas están al oeste.** | Tambor, lejano |
 | 7 | 20–23 s | La plaza casi vacía, 16:30 | **El inca se va. Muchos se van detrás.** | Viento y pasos que se alejan |
-| 8 | 23–28 s | Partida real, con la caja de diálogo del juego: la madre habla de la hermana | La frase del juego: *«Dicen que hay sitio para tu hermana. Para ella sola.»* | Respiración |
+| 8 | 23–28 s | La caja de diálogo del juego: la madre habla de la hermana | La frase del juego: *«Dicen que hay sitio para tu hermana. Para ella sola.»* | Respiración |
 | 9 | 28–31 s | La casa de Yauri al atardecer, con la puerta abierta | **Me quedo.** | Silencio y un golpe de tambor |
 | 10 | 31–36 s | Tarjeta final sobre el valle | **Memorias del Perú / Pachacútec — El despertar del Sol / En desarrollo** y el enlace | Viento |
 
@@ -32,17 +32,17 @@ Los textos van en español. En la versión horizontal, los subtítulos en inglé
 
 ## 3. Reglas de imagen
 
-- **Todo sale del juego**, sin retoques que prometan otra cosa. Los planos 3 y 8 son partida real, con su interfaz.
+- **Todo sale del juego**, sin retoques que prometan otra cosa. El plano 8 enseña la interfaz tal como es. Los planos están compuestos: no son una partida grabada, y no se dice que lo sean.
 - **Luz de 7:20 a 9:00 y hacia las 16:30.** Probado el 2026-12-23: a las 6:36 y a las 17:30 la imagen queda demasiado oscura.
 - **Personas en plano medio y haciendo algo.** Nada de primeros planos de caras.
 - **Pocos cerros vacíos.** De lejos se ven lisos; se tapan con casas, muros o humo.
-- **El campamento chanca, solo de noche.** De día las tiendas son conos lisos.
+- **El campamento chanca, solo el resplandor.** De cerca y de día, las tiendas son conos lisos.
 - **Fuera de cuadro** la mancha blanca que se ve en los cerros del fondo: de lejos parece flotar.
 - **Nada de batalla.** La que hay ahora es la provisional de la vertical slice y se va a rehacer.
 
-![Seis encuadres de prueba: vecinas trabajando, barrio al amanecer, trueque, campamento de noche, plaza y casa](../campaigns/01_pachacutec/documentation/img/avance/encuadres.jpg)
+![Doce fotogramas del montaje horizontal, en orden](../campaigns/01_pachacutec/documentation/img/avance/encuadres.jpg)
 
-*Pruebas en bruto, sin componer: planos 1, 2, 4, 6, 7 y 9.*
+*Montaje horizontal de 36 s, en orden.*
 
 ## 4. Qué es historia y qué no
 
@@ -64,6 +64,8 @@ La descripción de cada publicación lleva esta frase: «Ficción dentro de un t
 
 ## 6. Decisiones del responsable
 
+Aprobadas las cinco el 2026-12-23, tal como se proponían.
+
 | # | Decisión | Propuesta |
 |---|---|---|
 | V1 | Frase central | «No eres el Inca» al abrir y «Me quedo» al cerrar |
@@ -72,21 +74,26 @@ La descripción de cada publicación lleva esta frase: «Ficción dentro de un t
 | V4 | Contar lo de la hermana (plano 8) | Sí: es lo que más lo distingue, y no revela qué se decide |
 | V5 | Dónde se publica | Vertical primero; horizontal para YouTube y la página |
 
-## 7. Si se aprueba
+## 7. Cómo se hace
 
-1. Arreglar el resplandor de los fuegos (ver §8): el plano 6 depende de ello.
-2. Escena de grabación con cámara fija o de movimiento lento, fotograma a fotograma, para que no haya tirones.
-3. Los planos 3 y 8, jugados de verdad.
-4. Montaje, textos y sonido; dos formatos y dos duraciones.
-5. Revisión del responsable en el teléfono, con y sin sonido. El agente no puede oír la mezcla.
+```bash
+godot --path . --disable-vsync --fixed-fps 30 --resolution 320x180 res://tests/scenes/capture_avance.tscn -- --out=$PWD/build/avance/planos_v --tam=1080x1920
+```
 
-Los vídeos quedan en `build/`, fuera de Git. **Publicar es siempre cosa del responsable.**
+```bash
+python3 tools/avance_montar.py --planos build/avance/planos_v --formato vertical
+```
+
+Para el horizontal, `--tam=1920x1080`, otra carpeta y `--formato horizontal`. Salen la versión de 36 s, la de 15 s y los subtítulos en inglés, en `build/avance/`, fuera de Git.
+
+El montaje solo añade textos, sonido y el desenfoque de la tarjeta final. No retoca la imagen.
+
+**Publicar es siempre cosa del responsable.** Antes hace falta la página de itch.io (V3): la tarjeta final todavía no lleva enlace.
 
 **Se da por bueno si** alguien que no conoce el juego lo ve sin sonido y sabe decir quién es el protagonista y qué decide.
 
-## 8. Problemas vistos y cosas sin comprobar
+## 8. Sin comprobar
 
-- **El resplandor de los fuegos tiene los bordes cortados** si se mira de cerca: se ve un rectángulo rojo. Afecta también a quien suba al mirador de noche en el juego.
-- Los planos 3 y 8 no se han probado en cámara.
-- Los planos de personas se probaron en bruto: falta bajar el encuadre y colocar bien la cámara.
+- El sonido no lo ha escuchado nadie: el agente solo mide el volumen.
+- Falta verlo en un teléfono.
 - No se ha comprobado si el nombre está libre en las tiendas.

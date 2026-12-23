@@ -1,7 +1,7 @@
 extends Node
 ## Graba los planos del avance corto, fotograma a fotograma (docs/avance_corto.md).
 ##
-##   godot --path . --fixed-fps 30 --resolution 640x360 \
+##   godot --path . --disable-vsync --fixed-fps 30 --resolution 320x180 \
 ##       res://tests/scenes/capture_avance.tscn -- --out=/carpeta --tam=1080x1920
 ##
 ## `--solo=1,4a` graba solo esos planos y `--prueba` guarda tres fotogramas de
@@ -13,6 +13,7 @@ const DEFAULT_OUTPUT: String = "res://build/avance/planos"
 const CENTER: Vector2 = Vector2(1200.0, 400.0)
 const FPS: int = 30
 const SETTLE_FRAMES: int = 24
+const WARM_FRAMES: int = 5
 ## El vertical necesita más ángulo para que quepa lo mismo a lo ancho.
 const TALL_FOV: float = 1.3
 const WALL: StringName = &"pirca_norte"
@@ -106,7 +107,7 @@ const SHOTS: Dictionary[String, Array] = {
 		Vector3(-109.0, 1.7, -92.2),
 		Vector3(-110.5, 1.7, -92.3),
 		Vector3(-413.0, 6.0, -117.0),
-		40.0
+		36.0
 	],
 	"7":
 	[
@@ -128,7 +129,7 @@ const SHOTS: Dictionary[String, Array] = {
 		Vector3(-113.6, 1.6, -86.9),
 		Vector3(-113.4, 1.6, -86.6),
 		Vector3(-111.8, 1.15, -84.0),
-		44.0
+		30.0
 	],
 	"9":
 	[
@@ -170,8 +171,12 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	# Sin foco, el jugador no captura el ratón de quien esté usando el equipo.
+	get_window().unfocusable = true
 	_read_arguments()
 	DirAccess.make_dir_recursive_absolute(_folder)
+	# Que Godot no importe miles de fotogramas la próxima vez que se abra.
+	FileAccess.open(_folder.path_join(".gdignore"), FileAccess.WRITE)
 	SaveSandbox.use("capture_avance_%s" % "_".join(_only))
 	WorldStateService.instance().clear()
 	CampaignStateService.instance().clear()
@@ -203,7 +208,8 @@ func _open_world() -> void:
 	_view = SubViewport.new()
 	_view.size = _size
 	_view.own_world_3d = true
-	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	# Mientras carga y se coloca, no se dibuja: solo cuestan los fotogramas buenos.
+	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_view.msaa_3d = Viewport.MSAA_4X
 	_view.size_2d_override = Vector2i(1080, 1920) if _is_tall() else Vector2i(1920, 1080)
 	_view.size_2d_override_stretch = true
@@ -249,7 +255,10 @@ func _record(id: String) -> void:
 	for node: Node in _world.find_children("*", "Label3D", true, false):
 		(node as Label3D).visible = false
 	_prepare(id)
-	for _i: int in SETTLE_FRAMES:
+	for step: int in SETTLE_FRAMES:
+		if step == SETTLE_FRAMES - WARM_FRAMES:
+			_pose(id)
+			_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		_frame_camera(from, aim)
 		await get_tree().process_frame
 	var total: int = roundi(seconds * FPS)
@@ -265,6 +274,7 @@ func _record(id: String) -> void:
 		var image: Image = _view.get_texture().get_image()
 		var path: String = "%s/plano_%s_%04d.jpg" % [_folder, id, index]
 		_failed = image.save_jpg(path, 0.94) != OK or _failed
+	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_finish(id)
 	print("AVANCE_PLANO ", id, " ", total)
 
@@ -283,8 +293,20 @@ func _prepare(id: String) -> void:
 	if id == "3":
 		WorldStateService.instance().set_change(WALL, 0)
 	elif id == "8":
+		hud.hint_label.visible = false
 		_world.get_dialogue().start(MOTHER_DIALOGUE)
 		_world.get_dialogue().runner.advance()
+
+
+## Quien da la noticia, de pie y hablando, no en su faena de la plaza.
+func _pose(id: String) -> void:
+	if id != "5":
+		return
+	_world.get_population().get_director().set_process(false)
+	for node: Node in _world.find_children("*", "NpcSimActor", true, false):
+		var actor: NpcSimActor = node as NpcSimActor
+		if actor.id == &"npc_mensajero":
+			actor.set_task(&"converse", _camera.global_position)
 
 
 ## Lo que pasa durante el plano: la pirca sube una hilada por segundo.
@@ -296,6 +318,7 @@ func _act(id: String, index: int) -> void:
 
 
 func _finish(id: String) -> void:
+	_world.get_population().get_director().set_process(true)
 	if id == "8":
 		_world.get_dialogue().runner.choose(2)
 
