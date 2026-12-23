@@ -31,6 +31,9 @@ mismo generador y la misma licencia propia.
 El recinto del santuario (`pch_sanctuary.glb`) y su silueta lejana son del 2026-12-23, con el mismo
 generador y la misma licencia propia.
 
+El batán y su mano (`pch_prop_batan.glb`, `pch_prop_tunawa.glb`) son del 2026-12-23, con el mismo
+script y la misma licencia.
+
 La chaquitaclla (`pch_prop_chaquitaclla.glb`) se añadió el 2026-11-18 con el
 mismo generador y licencia propia. Es un prop de madera con punta endurecida y
 sin metal; su forma y fuentes están en la ficha PCH-037 del

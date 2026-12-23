@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Oficios: muestra de tres vecinos
+
+**Lo vio el responsable** en el avance: la gente se agacha y no levanta nada.
+
+**Causa:** había un solo gesto de trabajar, el de cosechar, para cualquier oficio y sitio.
+
+**Hecho:** una franja del horario puede apuntar a un puesto de oficio (`WorkSpot`), con sitio exacto, gesto y objeto. La tejedora teje en su telar, la molendera muele en un batán nuevo y una vecina lleva costales al almacén y vuelve a por otro. [Imagen](../campaigns/01_pachacutec/documentation/img/oficios/muestra.jpg).
+
+**Cómo:** acarrear usa un clip que ya estaba. Tejer y moler no existían en las bibliotecas: se calculan una vez moviendo las manos sobre la labor. Cuesta unos 6 ms por gesto y altura de cuerpo.
+
+**Alternativa descartada:** cambiar solo la animación. Sin sitio fijo, el gesto caería lejos del objeto.
+
+**Falta:** el resto de vecinos, que siguen con el gesto de cosechar, si la muestra convence. Después se regraban los planos del avance.
+
 ## 2026-12-23 — Avance corto: guion y primer montaje
 
 **Decisión del responsable:** preparar un vídeo promocional, empezando por el guion.

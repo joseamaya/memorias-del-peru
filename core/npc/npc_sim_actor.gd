@@ -23,6 +23,8 @@ var _walking: bool = false
 var _body: Node3D = null
 var _figure: NpcFigure = null
 var _animation: AnimationPlayer = null
+var _spot: WorkSpot = null
+var _haul: NpcHaul = null
 
 
 ## Construye cuerpo y animación de marcador. El nodo queda dormido.
@@ -67,6 +69,8 @@ func focus_point() -> Vector3:
 func advance(delta: float) -> void:
 	if mover == null:
 		return
+	if _haul != null:
+		_advance_haul(delta)
 	var before: Vector3 = position
 	mover.advance(self, delta)
 	var walking: bool = Vector2(position.x - before.x, position.z - before.z).length() > 0.001
@@ -88,9 +92,35 @@ func set_task(activity: StringName, look: Vector3) -> void:
 	_apply_gesture()
 
 
+## Puesto de oficio que ocupa, con las posiciones en el espacio de su padre.
+func set_spot(spot: WorkSpot) -> void:
+	if spot == _spot:
+		return
+	if _haul != null:
+		_haul.release(mover)
+	_spot = spot
+	_haul = NpcHaul.new(spot, mover) if spot != null and spot.hauls and mover != null else null
+	_apply_gesture()
+
+
+## Lleva una carga en brazos.
+func is_loaded() -> bool:
+	return _haul != null and _haul.is_loaded()
+
+
 ## Actividad que se le ve hacer; vacía mientras camina.
 func get_shown_activity() -> StringName:
 	return &"" if _walking else _activity
+
+
+func _advance_haul(delta: float) -> void:
+	var loaded: bool = _haul.is_loaded()
+	var bending: bool = _haul.is_bending()
+	_haul.advance(position, mover, delta)
+	if loaded != _haul.is_loaded() and _figure != null:
+		_figure.hold(_spot if _haul.is_loaded() else null, NpcGestures.CARRY)
+	if bending != _haul.is_bending():
+		_apply_gesture()
 
 
 func _build_body() -> void:
@@ -139,9 +169,23 @@ func _apply_figure() -> void:
 	if _lod == Lod.DORMANT:
 		_figure.stop()
 		return
-	var gesture: StringName = NpcGestures.WALK if _walking else NpcGestures.gesture_for(_activity)
+	if _haul == null:
+		var at_work: bool = _spot != null and not _walking
+		_figure.hold(_spot if at_work else null, _spot.gesture if at_work else &"")
+	var gesture: StringName = _figure_gesture()
 	var speed: float = mover.speed if mover != null else 0.0
-	_figure.play(gesture, _phase(), _lod == Lod.ANIMATED, speed)
+	var phase: float = 0.0 if _haul != null and _haul.is_bending() else _phase()
+	_figure.play(gesture, phase, _lod == Lod.ANIMATED, speed)
+
+
+func _figure_gesture() -> StringName:
+	if _walking:
+		return NpcGestures.CARRY if is_loaded() else NpcGestures.WALK
+	if _spot != null and _spot.gesture != &"":
+		return _spot.gesture
+	if _haul != null and not _haul.is_bending():
+		return NpcGestures.IDLE
+	return NpcGestures.gesture_for(_activity)
 
 
 ## Cada uno empieza en un punto distinto: dos vecinos no se mueven a la vez.

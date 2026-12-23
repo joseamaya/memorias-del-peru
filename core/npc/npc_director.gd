@@ -36,7 +36,8 @@ var _movers: Dictionary[StringName, NpcMover] = {}
 var _positions: Dictionary[StringName, Vector3] = {}
 var _goals: Dictionary[StringName, Vector3] = {}
 var _targets: Dictionary[StringName, StringName] = {}
-var _partners: Dictionary[StringName, StringName] = {}
+## Puesto o pareja con que se calculó cada destino.
+var _marks: Dictionary[StringName, StringName] = {}
 var _indices: Dictionary[StringName, int] = {}
 ## NPC que no están en el sector en la fase actual: no se instancian.
 var _absent: Dictionary[StringName, bool] = {}
@@ -172,6 +173,7 @@ func update_lod() -> void:
 			continue
 		var actor: NpcSimActor = _spawn(id)
 		active += 1
+		actor.set_spot(posts.get_spot(id))
 		actor.set_task(_shown_activity(id), _look_point(id))
 		var wants_animation: bool = distance <= _animate_limit(tier)
 		if wants_animation and animated < max_animated:
@@ -281,8 +283,8 @@ func restore_snapshot(data: Dictionary) -> bool:
 		if _anchors.has(anchor_id):
 			_targets[id] = anchor_id
 			_goals[id] = _anchors.goal_for(_indices[id], anchor_id)
-			# El siguiente repaso del horario lo vuelve a poner con su pareja.
-			_partners.erase(id)
+			# El siguiente repaso del horario lo vuelve a poner con su pareja o en su oficio.
+			_marks.erase(id)
 		var actor: NpcSimActor = _actors.get(id)
 		if actor != null:
 			actor.position = _positions[id]
@@ -294,26 +296,16 @@ func _refresh_schedule() -> void:
 	posts.update(_definitions, _minute, world_conditions, _absent)
 	for definition: NpcDefinition in _definitions:
 		var anchor_id: StringName = posts.get_anchor(definition.id)
-		var partner: StringName = posts.get_partner(definition.id)
-		if (
-			_targets.get(definition.id, &"") == anchor_id
-			and _partners.get(definition.id, &"") == partner
-		):
+		var mark: StringName = posts.get_mark(definition.id)
+		if _targets.get(definition.id, &"") == anchor_id and _marks.get(definition.id, &"") == mark:
 			continue
 		_targets[definition.id] = anchor_id
-		_partners[definition.id] = partner
-		_goals[definition.id] = _goal_for(definition.id, anchor_id, partner)
+		_marks[definition.id] = mark
+		_goals[definition.id] = posts.goal_for(definition.id, anchor_id, _indices)
 		schedule_applied.emit(definition.id, anchor_id)
 		var actor: NpcSimActor = _actors.get(definition.id)
 		if actor != null:
 			actor.mover.set_path(_path_for(actor.position, _goals[definition.id]))
-
-
-## De dos que conversan, el primero guarda su puesto y el otro se le acerca.
-func _goal_for(id: StringName, anchor_id: StringName, partner: StringName) -> Vector3:
-	if partner != &"" and _indices[partner] < _indices[id]:
-		return _anchors.goal_beside(_indices[partner], anchor_id)
-	return _anchors.goal_for(_indices[id], anchor_id)
 
 
 ## Lo que se le ve hacer: sin pareja delante no se gesticula al aire.
@@ -326,6 +318,9 @@ func _shown_activity(id: StringName) -> StringName:
 
 
 func _look_point(id: StringName) -> Vector3:
+	var spot: WorkSpot = posts.get_spot(id)
+	if spot != null:
+		return Vector3(spot.facing.x, 0.0, spot.facing.y)
 	var partner: StringName = posts.get_partner(id)
 	return get_npc_position(partner) if partner != &"" else _anchors.center(_targets[id])
 

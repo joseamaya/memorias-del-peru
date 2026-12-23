@@ -6,10 +6,19 @@ const BLEND: float = 0.35
 ## Grosor de la suela por debajo del pie del modelo.
 const SOLE: float = 0.02
 
+## Hueso que lleva el objeto de cada gesto y su sitio en el espacio del modelo
+## al empezar el gesto: con la mano derecha se mece la piedra, y el torso lleva la carga.
+const HOLDS: Dictionary[StringName, Array] = {
+	&"carry": ["spine_03", Vector3(0.0, 0.98, -0.36)],
+	&"grind": ["hand_r", Vector3(0.0, 0.28, -0.47)],
+}
+
 static var _materials: Dictionary[Texture2D, StandardMaterial3D] = {}
 
 var _player: AnimationPlayer = null
 var _meshes: Array[MeshInstance3D] = []
+var _skeleton: Skeleton3D = null
+var _held: BoneAttachment3D = null
 var _scale: float = 1.0
 
 
@@ -24,11 +33,11 @@ func setup(look: NpcLook, drop: float) -> void:
 		var mesh: MeshInstance3D = node as MeshInstance3D
 		mesh.material_override = _material_for(look.skin)
 		_meshes.append(mesh)
-	var skeleton: Skeleton3D = model.find_child("Skeleton3D", true, false) as Skeleton3D
+	_skeleton = model.find_child("Skeleton3D", true, false) as Skeleton3D
 	_player = AnimationPlayer.new()
 	_player.name = "Animation"
 	model.add_child(_player)
-	_player.add_animation_library(&"", NpcClips.get_library(skeleton))
+	_player.add_animation_library(&"", NpcClips.get_library(_skeleton))
 
 
 ## Reproduce [param gesture] desde [param phase] (0 a 1), para que dos vecinos
@@ -44,6 +53,8 @@ func play(gesture: StringName, phase: float, moving: bool, walk_speed: float) ->
 	var speed: float = 1.0
 	if gesture == NpcGestures.WALK:
 		speed = walk_speed / (NpcClips.WALK_SPEED * _scale)
+	elif gesture == NpcGestures.CARRY:
+		speed = walk_speed / (NpcClips.CARRY_SPEED * _scale)
 	var section: Vector2 = Vector2(0.0, _player.get_animation(gesture).length)
 	if NpcClips.SECTIONS.has(gesture):
 		section = NpcClips.SECTIONS[gesture]
@@ -54,6 +65,27 @@ func play(gesture: StringName, phase: float, moving: bool, walk_speed: float) ->
 		_player.play_section(gesture, section.x, section.y, BLEND, speed)
 	if not moving:
 		_player.pause()
+
+
+## Pone en sus manos lo de [param spot] para [param gesture]; nulo lo quita.
+func hold(spot: WorkSpot, gesture: StringName) -> void:
+	if _held != null:
+		_held.queue_free()
+		_held = null
+	var thing: Node3D = spot.build_held() if spot != null and HOLDS.has(gesture) else null
+	if thing == null:
+		return
+	_held = BoneAttachment3D.new()
+	_skeleton.add_child(_held)
+	_held.bone_name = HOLDS[gesture][0]
+	var bone: int = _skeleton.find_bone(_held.bone_name)
+	NpcClips.pose_at_start(_skeleton, _player.get_animation(gesture))
+	var grip: Transform3D = (
+		NpcCraftClips.model_frame(_skeleton) * NpcCraftClips.bone_frame(_skeleton, bone)
+	)
+	var place: Vector3 = HOLDS[gesture][1]
+	thing.transform = grip.affine_inverse() * Transform3D(Basis.IDENTITY, place)
+	_held.add_child(thing)
 
 
 func stop() -> void:

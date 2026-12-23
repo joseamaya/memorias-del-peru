@@ -7,6 +7,7 @@ extends RefCounted
 ## gesto fija las tres pistas, para que ninguno herede la postura del anterior.
 
 const WALK: StringName = &"walk"
+const CARRY: StringName = &"carry"
 const IDLE: StringName = &"idle"
 
 static var _library: AnimationLibrary = null

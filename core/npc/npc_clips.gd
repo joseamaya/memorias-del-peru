@@ -16,10 +16,12 @@ const SOURCES: Dictionary[StringName, Array] = {
 	&"converse": [UAL1, &"Idle_Talking", true],
 	&"guard": [UAL1, &"Idle", true],
 	&"work": [UAL2, &"Farm_Harvest", false],
+	&"carry": [UAL2, &"Walk_Carry", false],
 	&"rest": [UAL1, &"Fixing_Kneeling", false],
 }
 ## Velocidad a la que el paso del clip no patina, a escala 1.
 const WALK_SPEED: float = 0.98
+const CARRY_SPEED: float = 1.0
 ## Tramo del clip que se repite; los demás se repiten enteros. El de descanso
 ## deja fuera agacharse y levantarse.
 const SECTIONS: Dictionary[StringName, Vector2] = {&"rest": Vector2(1.3, 3.6)}
@@ -39,6 +41,18 @@ static func get_library(skeleton: Skeleton3D) -> AnimationLibrary:
 	return _libraries[key]
 
 
+## Pone a [param skeleton] en el primer instante de [param clip].
+static func pose_at_start(skeleton: Skeleton3D, clip: Animation) -> void:
+	for track: int in clip.get_track_count():
+		var bone: int = skeleton.find_bone(clip.track_get_path(track).get_concatenated_subnames())
+		if bone < 0:
+			continue
+		if clip.track_get_type(track) == Animation.TYPE_ROTATION_3D:
+			skeleton.set_bone_pose_rotation(bone, clip.rotation_track_interpolate(track, 0.0))
+		elif clip.track_get_type(track) == Animation.TYPE_POSITION_3D:
+			skeleton.set_bone_pose_position(bone, clip.position_track_interpolate(track, 0.0))
+
+
 static func _build(skeleton: Skeleton3D, hip: float) -> AnimationLibrary:
 	var library: AnimationLibrary = AnimationLibrary.new()
 	var holders: Dictionary[String, Node] = {}
@@ -56,6 +70,9 @@ static func _build(skeleton: Skeleton3D, hip: float) -> AnimationLibrary:
 		var at_ease: bool = SOURCES[gesture][2]
 		_fit(clip, skeleton, hip / source_hip, at_ease)
 		library.add_animation(gesture, clip)
+	for craft: StringName in NpcCraftClips.ALL:
+		var kneeling: Animation = library.get_animation(&"rest")
+		library.add_animation(craft, NpcCraftClips.build(craft, kneeling, skeleton))
 	for holder: Node in holders.values():
 		holder.free()
 	return library

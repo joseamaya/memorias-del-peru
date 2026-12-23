@@ -60,6 +60,12 @@ func goal_beside(index: int, anchor_id: StringName) -> Vector3:
 	return goal
 
 
+## Centro del cuerpo de quien ocupa el punto [param at] cerca de un ancla.
+func standing_at(at: Vector2, anchor_id: StringName) -> Vector3:
+	var level: float = center(anchor_id).y + NpcDirector.BODY_OFFSET
+	return Vector3(at.x, ground_y(at.x, at.y, level), at.y)
+
+
 ## Centro del ancla: hacia donde mira quien no tiene con quién hablar.
 func center(anchor_id: StringName) -> Vector3:
 	return _points.get(anchor_id, Vector3.ZERO)
