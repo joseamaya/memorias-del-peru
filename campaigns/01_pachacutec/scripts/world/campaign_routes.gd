@@ -47,6 +47,9 @@ const LINK_POINTS: Array[Vector3] = [
 	Vector3(-1400.0, 0.0, 100.0),
 	Vector3(-1520.0, 0.0, 40.0),
 ]
+## Lo más lejos que un extremo puede caer de su punto. Si un sector registrado
+## aún no está listo, el mapa contesta con el borde del vecino, a 92 m.
+const LINK_REACH: float = 10.0
 const RIBBON_STEP: float = 1.5
 ## La cinta es solo visual y no tiene colisión: se apoya en el terreno. Con
 ## 0,8 m quedaba a la altura del pecho y tapaba la vista al caminar.
@@ -292,7 +295,7 @@ func _create_links(map: RID) -> int:
 		var end_hint: Vector3 = _on_terrain(terrain, LINK_POINTS[index + 1], 0.5)
 		var start: Vector3 = NavigationServer3D.map_get_closest_point(map, start_hint)
 		var end: Vector3 = NavigationServer3D.map_get_closest_point(map, end_hint)
-		if start.is_zero_approx() or end.is_zero_approx():
+		if start.distance_to(start_hint) > LINK_REACH or end.distance_to(end_hint) > LINK_REACH:
 			return 0
 		starts.append(start)
 		ends.append(end)
