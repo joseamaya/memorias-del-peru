@@ -668,3 +668,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: PCH-050 ya recoge que no hay cita para un almacén de ayllu.
 - Notas de representación: se cambian cosas por cosas; no se ve moneda ni balanza. Los cuartos son bajos y toscos, sin parecido con los depósitos estatales posteriores. Ningún texto en pantalla nombra una institución de mercado.
 - Estado de verificación: el aspecto lo aprobó el responsable del proyecto el 2026-12-23. El texto de esta ficha espera su visto bueno.
+
+### PCH-056 — Interiores, fosos y cargas del Cusco
+- Tipo: arquitectura / objetos
+- Clasificación: R (sala de piedra y barro con techo de paja, lecho, fogón, olla, esteras, telas dobladas, pila de agua, cestas y atados; borde de tierra, ramas y púas de los fosos) / N (la medida de las salas, qué hay en cada casa y dónde, los colores de cada tela)
+- Uso en el juego: `scripts/world/interior_art.gd`, `scripts/world/defense_works.gd`; `data/encargos/s1_cusco.tres`, `data/missions/m01_la_manana_del_arrabal.tres` y `data/sector_phases/s1_cusco.tres`; modelos `pch_room`, `pch_bed_*`, `pch_pit_*`, `pch_basin` y `pch_prop_*`.
+- Fuentes: **no se buscó ninguna nueva para esta entrega**. Se apoya en PCH-007 (vivienda de piedra y barro), PCH-010 (textil), PCH-019 (cerámica), PCH-039 (fosos con piedra, tapados, y púas de palma) y PCH-041 (lecho).
+- Discrepancias entre fuentes: ninguna registrada. Ninguna de esas fichas describe una pila de agua como la del arrabal.
+- Notas de representación: las salas son más amplias que las casas por fuera, para poder andar y conversar. El foso se levanta sobre el suelo porque el terreno del juego no se cava. No hay muebles de patas ni objetos de metal.
+- Estado de verificación: pendiente del responsable del proyecto, el aspecto y el texto.

@@ -1,6 +1,6 @@
 # F4 · Bloque 4.7 — Arte del resto del Cusco
 
-**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23; Z3 aprobada el 2026-12-23; Z4 aprobada el 2026-12-23; Z5 en curso · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
+**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23; Z3 aprobada el 2026-12-23; Z4 aprobada el 2026-12-23; Z5 entregada, a la espera del veredicto · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.7) y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md).
 **Ya aprobado:** el arrabal y los 28 vecinos.
 
@@ -104,6 +104,23 @@ Seis puestos, taller con dos telares y tendedero, y cuatro filas de almacén. Im
 **Sigue en maqueta, es de Z5:** las cargas de los encargos, como la caja junto al almacén y la de la puerta del taller, y la manta terminada que cuelga del tendedero.
 
 **Margen que queda para Z5:** 72 draw calls, 0,42 millones de triángulos y 27 MB de memoria de vídeo. En `guerra`, solo 2 FPS sobre el objetivo.
+
+### Z5 — resultado (2026-12-23)
+
+Las cuatro salas, los fosos, la pila del agua, las cargas de los encargos, los atados, las casas cerradas y la manta terminada. Imágenes, antes y después: [salas](../../campaigns/01_pachacutec/documentation/img/interiores_objetos/salas.jpg) y [fosos y objetos](../../campaigns/01_pachacutec/documentation/img/interiores_objetos/objetos.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| Entrar, dormir, guardar y cargar funcionan | Sí: `interiors_check`, las pruebas de la casa familiar, los encargos, los fosos y el guardado pasan |
+| Los fosos se leen abiertos y cubiertos | Es cosa del ojo: lo decide el responsable con las imágenes |
+| Medido | Medio 1080p: 71 FPS en `noticia` y 64 en `guerra`, 275 draw calls, 0,83 millones de triángulos, 226 MB |
+| Interiores | Entre 2 y 10 draw calls por sala; el tope es 15 |
+
+**Cambia lo jugable, poco:** el asiento ya no está delante de la puerta de salida. Los fosos siguen la pendiente. Colisiones, puntos de uso, banderas e IDs no cambian.
+
+**Límite del terreno:** no se cava. El hoyo es un borde de tierra removida de medio metro con el fondo oscuro, no un agujero bajo el suelo.
+
+**Sin modelo:** la puerta de salida de cada sala sigue siendo un marco liso.
 
 ## 4. Límites
 

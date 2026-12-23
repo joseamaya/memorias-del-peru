@@ -272,6 +272,19 @@ Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.
 
 Memoria de vídeo: 242 MB en Medio, 12 más. Cada persona es una sola orden más su sombra. **Medio cumple sin holgura:** vestir a los otros 25 pide antes ganar margen en el arrabal o repartir atlas entre vecinos.
 
+### Con interiores y objetos (4.7, 2026-12-23)
+
+`measure_cusco_around`, Medio, 1080p. Chrome abierto, sin otros programas usando la gráfica.
+
+| Caso | FPS | 1 % peor | Draw calls, peor punto | Memoria de vídeo |
+|---|---|---|---|---|
+| `noticia` | 71,4 | 52,5 | 275 | 225,5 MB |
+| `guerra` | 64,0 | 42,0 | 275 | 225,2 MB |
+
+Triángulos: 0,80 y 0,83 millones. Se midió antes de unir los enseres de las salas, que desde fuera no se dibujan.
+
+**Dentro de las salas** (`capture_objects`): entre 2 y 10 draw calls comparando la sala visible y oculta, con sus residentes incluidos. Entrar costó entre 12 y 27 ms, con otras pruebas en marcha.
+
 ### Con trueque, taller y almacén (4.7, 2026-12-23)
 
 `measure_cusco_around`, Medio, 1080p. Chrome abierto.
