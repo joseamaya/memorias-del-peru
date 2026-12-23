@@ -677,3 +677,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: ninguna registrada. Ninguna de esas fichas describe una pila de agua como la del arrabal.
 - Notas de representación: las salas son más amplias que las casas por fuera, para poder andar y conversar. El foso se levanta sobre el suelo porque el terreno del juego no se cava. No hay muebles de patas ni objetos de metal.
 - Estado de verificación: el aspecto lo aprobó el responsable del proyecto el 2026-12-23. El texto de esta ficha espera su visto bueno.
+
+### PCH-057 — Las jornadas del barrio
+- Tipo: vida cotidiana
+- Clasificación: N (el reparto de tareas por días y todas las frases que se oyen al pasar)
+- Uso en el juego: condición `jornada` en `data/npcs/` y `data/barks/s1_cusco.tres`; textos `PCH_FRASE_TRABAJO_*` y `PCH_FRASE_CHARLA_*`.
+- Fuentes: ninguna cita, y no se buscó una nueva para esta entrega.
+- Discrepancias entre fuentes: —
+- Notas de representación: que se alternen tres días es una regla del juego, no un calendario de la época. Las frases no nombran instituciones ni dan datos históricos.
+- Estado de verificación: pendiente del visto bueno del responsable del proyecto.

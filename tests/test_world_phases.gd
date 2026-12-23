@@ -75,6 +75,8 @@ func test_schedules_ask_for_existing_phases() -> bool:
 					limit = 2
 				elif key == WorldPhases.STORE_KEY:
 					limit = WorldPhases.STORE_FULL + 1
+				elif key == WorldPhases.DAY_KEY:
+					limit = WorldPhases.DAY_TURNS
 				elif key != WorldPhases.CONDITION_KEY:
 					limit = 0
 				if index < 0 or index >= limit:

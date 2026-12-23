@@ -185,6 +185,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/canal_check.gd 2>&1 | tee /tmp/canal.log
           python3 tools/check_output.py /tmp/canal.log
 
+      - name: Cada día los vecinos hacen y dicen otra cosa
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/day_turns_check.gd 2>&1 | tee /tmp/day-turns.log
+          python3 tools/check_output.py /tmp/day-turns.log
+
       - name: Puestos de trueque y almacén
         run: |
           set -o pipefail

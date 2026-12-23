@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Corrección: todos los días eran el mismo
+
+**Lo vio el responsable jugando la fase 1:** al despertar, los vecinos hacen y dicen lo mismo que el día anterior.
+
+**Causa:** el horario dependía de la hora y de la fase, nunca del día, y siempre se despierta a las 8:00. Medido: los 28 vecinos, en tres horas del día, repetían 84 de 84 puestos. Solo la madre y la hermana cambiaban de conversación. Había además entre 3 y 5 frases de ambiente por fase y actividad. docs/11 §7.2 ya pedía la condición de día.
+
+**Hecho:** una condición nueva, `jornada`, que alterna tres días. Dieciocho vecinos cambian de sitio o de tarea; la guardia del camino y el corrillo de la plaza se mantienen, pero no siempre con la misma gente. 42 frases nuevas y 18 respuestas (PCH-057). De un día al siguiente cambian ahora 18 vecinos en paz, 13–15 con la noticia y 16–17 en guerra. Prueba nueva: `day_turns_check.gd`.
+
+**Se queda igual a propósito:** quien da un encargo o un rumor sigue donde el diario dice, y repite su petición hasta que se cumple.
+
+**Alternativa descartada:** sortear el sitio cada día. No se podría probar que nadie acaba encima de otro ni en un muro.
+
 ## 2026-12-23 — Corrección: vecinos dentro de la acequia
 
 **Lo vio el responsable jugando la fase 1:** una persona metida en el canal del Cusco.
