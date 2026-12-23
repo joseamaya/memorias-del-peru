@@ -24,7 +24,23 @@ Todas salen de las mismas texturas CC0 ([licencias](../../../shared_assets/textu
 | Casa | 15 000–20 000 | una malla y un material; la sombra la da una silueta simple |
 | Mata de ichu | 260–340 | repetida, sin sombra, hasta 52 m |
 | Queñua | 2 650 | repetida |
-| Piedra de pirca | menos de 60 | repetida por tramos de 24 m |
+| Piedra de pirca | menos de 60 | repetida por tramos de 40 m |
+
+## Vecinos
+
+**Estado:** piloto de tres, aprobado por el responsable (2026-12-22): la madre, la hermana y el vecino de las pircas. Los otros 25 siguen siendo figuras de colores.
+
+| Regla | Valor |
+|---|---|
+| Piezas por persona | una malla y un material |
+| Triángulos | menos de 25 000 |
+| Atlas | 2048 × 2048, con la cabeza a la resolución original |
+| Colores | lana natural y rojo, ocre y azul apagados |
+| Sombra | solo a menos de 40 m, la distancia a la que se mueven |
+
+Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga del cuerpo, no copia la musculatura. Imágenes: [de cerca](img/piloto_vecinos/retratos.jpg) y [gestos](img/piloto_vecinos/gestos.jpg); se repiten con `tests/scenes/capture_vecinos.tscn`.
+
+**Límites conocidos:** madre e hermana comparten la misma cabeza base; la boca no se mueve al hablar; no hay cuerpo de niño; descansar y trabajar son gestos genéricos.
 
 ## Lo que no se hace
 
@@ -42,4 +58,4 @@ Mismo sitio y misma hora; a la izquierda, la maqueta.
 | 12:00 | [mediodía](img/piloto_arrabal/mediodia.jpg) |
 | 17:00 | [tarde](img/piloto_arrabal/tarde.jpg) |
 
-Se repiten con `tests/scenes/capture_arrabal.tscn`. **Fuera del piloto:** personajes, interiores, fosos, la pila del agua y el resto del Cusco, que siguen en maqueta.
+Se repiten con `tests/scenes/capture_arrabal.tscn`. **Fuera del piloto:** el resto de los vecinos, interiores, fosos, la pila del agua y el resto del Cusco, que siguen en maqueta.

@@ -21,6 +21,8 @@ enum Tier {
 @export var schedule: Array[ScheduleEntry] = []
 @export var faction: StringName = &""
 @export var appearance: StringName = &""
+## Modelo del vecino; vacío = figura de blockout.
+@export var look: NpcLook = null
 @export var dialogue_id: StringName = &""
 ## Conversaciones que cambian con el día y la fase; vacío = siempre la misma.
 @export var talks: Array[NpcTalk] = []

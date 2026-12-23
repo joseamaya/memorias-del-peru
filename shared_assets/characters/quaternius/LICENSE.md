@@ -27,3 +27,15 @@ cuerpo UAL1 de `shared_assets/characters/mannequin/` sigue disponible como
 herramienta para los personajes que diseñe la campaña nueva; el elenco que lo
 usaba se retiró con la campaña lineal. El documento histórico del elenco UBC
 queda en el historial de git.
+
+## Base recuperada para los vecinos (2026-12-22)
+
+Los cuerpos, los ojos y el peinado largo vuelven al repositorio como material de
+trabajo de `pch_vecinos.py`. El juego no los carga: las tres carpetas llevan
+`.gdignore`.
+
+- **Archivos:** `base/`, `hair/Hair_Long` y `faces/source/`
+- **Pack:** Universal Base Characters, versión **Standard gratuita**, Quaternius
+- **Origen:** https://quaternius.com/packs/universalbasecharacters.html
+- **Descarga original:** 2026-11-16; recuperado del historial de git, sin descarga nueva
+- **Licencia:** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)

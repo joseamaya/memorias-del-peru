@@ -259,3 +259,15 @@ Con el equipo libre (carga 1,2–2,1), a 1080p y tres pasadas por perfil en `not
 Memoria de vídeo: 230 MB en Medio y 218 en Bajo. La batalla queda en 62,3 FPS y 325 draw calls, en una pasada.
 
 La primera versión dibujaba 403 órdenes y 2,59 M de primitivas: cada pase de sombra repetía casas de 17.000 triángulos. Ahora la sombra la proyecta una silueta simple. **Quedan 5 órdenes de margen**: el resto del Cusco no puede vestirse igual sin agrupar más. No hay una medida comparable sin arte con el equipo libre.
+
+### Con los tres primeros vecinos (4.7, 2026-12-22)
+
+Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.
+
+| Caso | FPS | 1 % peor | Draw calls, peor punto |
+|---|---|---|---|
+| Medio, `noticia` (3 pasadas) | **61,6** (61,2–62,6) | 34–40 | 338 |
+| Medio, `guerra` (1 pasada) | 60,0 | 36 | **347** |
+| Bajo, `noticia` (1 pasada) | 75,2 | 43 | 338 |
+
+Memoria de vídeo: 242 MB en Medio, 12 más. Cada persona es una sola orden más su sombra. **Medio cumple sin holgura:** vestir a los otros 25 pide antes ganar margen en el arrabal o repartir atlas entre vecinos.

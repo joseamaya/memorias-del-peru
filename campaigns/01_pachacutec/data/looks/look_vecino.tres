@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NpcLook" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://core/npc/npc_look.gd" id="1_look"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_vecino.glb" id="2_model"]
+[ext_resource type="Texture2D" path="res://campaigns/01_pachacutec/assets/models/pch_vecino.webp" id="3_skin"]
+
+[resource]
+script = ExtResource("1_look")
+model = ExtResource("2_model")
+skin = ExtResource("3_skin")
+body_scale = 0.89
