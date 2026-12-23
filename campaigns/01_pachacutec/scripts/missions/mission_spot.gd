@@ -1,7 +1,7 @@
 class_name MissionSpot
 extends Resource
-## Punto del Cusco que cumple un encargo de la misión: un objeto de blockout que
-## al usarlo pone una bandera.
+## Punto del Cusco que cumple un encargo de la misión: un objeto que al usarlo pone
+## una bandera.
 
 ## Bandera que pone, y la que debe estar puesta para poder usarlo.
 @export var flag: StringName = &""
@@ -11,6 +11,8 @@ extends Resource
 @export var position: Vector2 = Vector2.ZERO
 @export var size: Vector3 = Vector3.ONE
 @export var color: Color = Color.WHITE
+## Modelo a escala de [member size]; sin él se dibuja una caja de [member color].
+@export var model: PackedScene = null
 
 
 func is_valid() -> bool:

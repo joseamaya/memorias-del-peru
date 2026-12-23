@@ -157,13 +157,11 @@ func _add_prop(prop: PhaseProp, root: Node3D) -> void:
 
 
 func _add_model(prop: PhaseProp, root: Node3D) -> void:
-	var model: Node3D = prop.scene.instantiate() as Node3D
-	model.name = String(prop.id)
-	SurfaceMaterials.apply_to_model(model)
-	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
-		(node as MeshInstance3D).visibility_range_end = PROP_VISIBLE_DISTANCE
-	root.add_child(model)
+	var piece: MeshInstance3D = PropModel.fitted(prop.scene, prop.size)
+	piece.name = String(prop.id)
+	piece.visibility_range_end = PROP_VISIBLE_DISTANCE
+	root.add_child(piece)
 	var point: Vector3 = root.to_global(Vector3(prop.position.x, 0.0, prop.position.y))
-	point.y = _world.get_region().height_at(point.x, point.z) - 0.03
-	model.global_position = point
-	model.rotation_degrees.y = prop.yaw_degrees
+	point.y = _world.get_region().height_at(point.x, point.z) - PropModel.SINK
+	piece.global_position = point
+	piece.rotation_degrees.y = prop.yaw_degrees

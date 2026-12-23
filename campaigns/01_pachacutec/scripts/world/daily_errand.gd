@@ -15,6 +15,8 @@ extends Resource
 @export var to: Vector2 = Vector2.ZERO
 @export var size: Vector3 = Vector3(0.9, 0.6, 0.6)
 @export var color: Color = Color.WHITE
+## Modelo a escala de [member size]; sin él se dibuja una caja de [member color].
+@export var model: PackedScene = null
 ## Se entrega en casa de Yauri: ese día hay comida en el fuego.
 @export var is_for_home: bool = false
 

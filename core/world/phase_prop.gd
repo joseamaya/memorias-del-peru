@@ -10,8 +10,8 @@ extends Resource
 @export var size: Vector3 = Vector3.ONE
 @export var yaw_degrees: float = 0.0
 @export var color: Color = Color.WHITE
-## Modelo apoyado en el suelo; sin él se dibuja una caja de [member size] y
-## [member color].
+## Modelo a escala de [member size], apoyado en el suelo; sin él se dibuja una caja
+## de [member color].
 @export var scene: PackedScene = null
 ## Igual que en [ScheduleEntry]; vacío = toda la fase.
 @export var conditions: Dictionary[StringName, int] = {}
