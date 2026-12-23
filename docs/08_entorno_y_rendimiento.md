@@ -293,6 +293,8 @@ Con ventana, 1280×720 y sin vsync: el objetivo salta de la frontera a 760 m de 
 | Mallas unidas en memoria | 556 y 559 ms |
 | Además, repartido en fotogramas | 29 y 33 ms |
 
+Con la plaza y el santuario puestos, en primera persona y en seis llegadas, el peor fotograma es de **29 ms**. `city_dressing_check` con ventana da 100–120 ms, con y sin esa zona: usa la cámara aérea de revisión, no la del jugador.
+
 Sustituye a la medida de montaje de la sección siguiente, hecha sin ventana. La memoria de vídeo baja de 239 a **216 MB** en Medio, porque todos los muros comparten la misma piedra; FPS (75,0) y draw calls (258), sin cambio.
 
 ### Con los cinco barrios (4.7, 2026-12-23)
