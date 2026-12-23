@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Guion del avance corto
+
+**Decisión del responsable:** preparar un vídeo promocional, empezando por el guion.
+
+**Hecho:** [guion de 36 s](avance_corto.md), pendiente de aprobación, con cinco decisiones abiertas (V1–V5). Encuadres y horas probados con capturas; no hay nada grabado.
+
+**Por qué corto y ahora:** la fase 1 ya se puede enseñar; la batalla de Carmenca se va a rehacer. El tráiler completo espera a tenerla.
+
+**Alternativa descartada:** recuperar el tráiler del 2026-11-19. Contaba la trama retirada.
+
 ## 2026-12-23 — Quien pide algo lo pide cada día de otra manera
 
 **Decisión del responsable:** extender las jornadas a quienes dan encargos y pistas.
