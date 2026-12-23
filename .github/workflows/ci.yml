@@ -179,6 +179,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/sanctuary_check.gd 2>&1 | tee /tmp/sanctuary.log
           python3 tools/check_output.py /tmp/sanctuary.log
 
+      - name: Los vecinos cruzan la acequia por las losas
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/canal_check.gd 2>&1 | tee /tmp/canal.log
+          python3 tools/check_output.py /tmp/canal.log
+
       - name: Puestos de trueque y almacén
         run: |
           set -o pipefail

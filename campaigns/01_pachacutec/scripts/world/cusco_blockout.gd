@@ -281,17 +281,9 @@ func _build_workshop() -> void:
 
 
 func _build_acequia() -> void:
-	# Va por el corredor entre la plaza y la fila de casas de z = 45. Con
-	# z ≈ 35–45 la cinta pasaba bajo la casa de (45, 45).
-	var points: PackedVector3Array = PackedVector3Array(
-		[
-			Vector3(-140.0, 0.0, 30.0),
-			Vector3(-80.0, 0.0, 34.0),
-			Vector3(0.0, 0.0, 36.0),
-			Vector3(80.0, 0.0, 34.0),
-			Vector3(140.0, 0.0, 30.0),
-		]
-	)
+	var points: PackedVector3Array = PackedVector3Array()
+	for point: Vector2 in CuscoCanal.AXIS:
+		points.append(Vector3(point.x, 0.0, point.y))
 	_acequia_points = points
 	var mesh: MeshInstance3D = BlockoutKit.add_ribbon(self, points, _ground, 2.4, WATER, 0.10)
 	mesh.name = "AcequiaUrbana"

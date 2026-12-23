@@ -653,8 +653,8 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 
 ### PCH-054 — La plaza y la acequia del Cusco
 - Tipo: lugar / obra de agua
-- Clasificación: R (plaza de tierra pisada, canal con borde de piedra, pasos de losa) / N (el trazado de la acequia, las losas gastadas, el borde de piedras y el camino al santuario)
-- Uso en el juego: `scripts/world/plaza_art.gd`; POI-17.
+- Clasificación: R (plaza de tierra pisada, canal con borde de piedra, pasos de losa) / N (el trazado de la acequia, el sitio de sus tres pasos, las losas gastadas, el borde de piedras y el camino al santuario)
+- Uso en el juego: `scripts/world/plaza_art.gd` y `scripts/world/cusco_canal.gd`; POI-17.
 - Fuentes: ninguna cita para esta plaza ni para este canal. Se apoya en PCH-016 (plaza y caminos), PCH-027 (el Cusco de 1438) y PCH-038 (acequia de la llacta).
 - Discrepancias entre fuentes: el Cusco posterior tuvo ríos canalizados; no se ha contrastado qué había antes de 1438.
 - Notas de representación: piedra tosca, sin sillería ni canal labrado. Las dos mitades de la acequia bajan hacia el eje del valle y se juntan ahí **sin desagüe a la vista**: es una simplificación, no una propuesta de cómo era.
