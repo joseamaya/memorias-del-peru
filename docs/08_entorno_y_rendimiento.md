@@ -271,3 +271,24 @@ Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.
 | Bajo, `noticia` (1 pasada) | 75,2 | 43 | 338 |
 
 Memoria de vídeo: 242 MB en Medio, 12 más. Cada persona es una sola orden más su sombra. **Medio cumple sin holgura:** vestir a los otros 25 pide antes ganar margen en el arrabal o repartir atlas entre vecinos.
+
+### Con los 28 vecinos (4.7, 2026-12-22)
+
+Mismo protocolo, carga 3,7–7,1 por otros programas abiertos.
+
+| Caso | FPS | 1 % peor | Draw calls, peor punto |
+|---|---|---|---|
+| Medio, `noticia` (3 pasadas) | **85,9** (82,3–89,0) | 49–51 | 172 |
+| Medio, `guerra` (1 pasada) | 76,2 | 44 | 164 |
+| Bajo, `noticia` (1 pasada) | 102,2 | 54 | 172 |
+
+Memoria de vídeo: 230 MB en Medio y 218 en Bajo. De dónde sale el margen:
+
+| Cambio | Efecto |
+|---|---|
+| Los sectores lejanos y el campamento también se fusionan; sombra en dos tramos y no cuatro | 351 → 165 draw calls en el arrabal |
+| Terrain3D ya no dibuja la llanura de fuera de la región | 4,7 ms menos de 22 por imagen |
+| Reflejo del cielo a 128 y no 256 | 29 MB menos |
+| Atlas de 1024 y no 2048 | un cuarto por persona |
+
+Comparadas 48 vistas, 32 sin la llanura y 16 con el cielo a 128, desde cimas, bordes, el arrabal y el río: a ojo no cambia nada. Los vecinos cuestan 0,2 ms de GPU con ocho a la vista. El terreno sigue siendo lo más caro.

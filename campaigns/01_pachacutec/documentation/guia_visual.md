@@ -28,19 +28,21 @@ Todas salen de las mismas texturas CC0 ([licencias](../../../shared_assets/textu
 
 ## Vecinos
 
-**Estado:** piloto de tres, aprobado por el responsable (2026-12-22): la madre, la hermana y el vecino de las pircas. Los otros 25 siguen siendo figuras de colores.
+**Estado:** el piloto de tres quedó aprobado por el responsable (2026-12-22). Los 28 vecinos del Cusco llevan ya modelo; **los 25 nuevos esperan su veredicto**.
+
+Doce personas tienen cuerpo y ropa propios. Los 16 vecinos sin nombre se reparten ocho variantes: misma malla que otro vecino, con otra piel, otro pelo y otras telas. Quién es quién está en `pch_elenco.py`.
 
 | Regla | Valor |
 |---|---|
 | Piezas por persona | una malla y un material |
 | Triángulos | menos de 25 000 |
-| Atlas | 2048 × 2048, con la cabeza a la resolución original |
+| Atlas | 1024 × 1024; a distancia de conversación se ve igual que el de 2048 del piloto |
 | Colores | lana natural y rojo, ocre y azul apagados |
 | Sombra | solo a menos de 40 m, la distancia a la que se mueven |
 
-Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga del cuerpo, no copia la musculatura. Imágenes: [de cerca](img/piloto_vecinos/retratos.jpg) y [gestos](img/piloto_vecinos/gestos.jpg); se repiten con `tests/scenes/capture_vecinos.tscn`.
+Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga del cuerpo, no copia la musculatura. Imágenes: [de cerca](img/piloto_vecinos/retratos.jpg) y [gestos](img/piloto_vecinos/gestos.jpg) del piloto, y del elenco los [retratos](img/piloto_vecinos/elenco_retratos.jpg) y los [grupos](img/piloto_vecinos/elenco_grupo.jpg); se repiten con `tests/scenes/capture_vecinos.tscn`.
 
-**Límites conocidos:** madre e hermana comparten la misma cabeza base; la boca no se mueve al hablar; no hay cuerpo de niño; descansar y trabajar son gestos genéricos.
+**Límites conocidos:** solo hay una cabeza base por sexo, con rasgos variados, así que persiste un aire de familia; la boca no se mueve al hablar; el muchacho es un cuerpo adulto a escala, con la cabeza mayor; descansar y trabajar son gestos genéricos.
 
 ## Lo que no se hace
 
@@ -58,4 +60,4 @@ Mismo sitio y misma hora; a la izquierda, la maqueta.
 | 12:00 | [mediodía](img/piloto_arrabal/mediodia.jpg) |
 | 17:00 | [tarde](img/piloto_arrabal/tarde.jpg) |
 
-Se repiten con `tests/scenes/capture_arrabal.tscn`. **Fuera del piloto:** el resto de los vecinos, interiores, fosos, la pila del agua y el resto del Cusco, que siguen en maqueta.
+Se repiten con `tests/scenes/capture_arrabal.tscn`. **Fuera del piloto:** interiores, fosos, la pila del agua y el resto del Cusco, que siguen en maqueta.

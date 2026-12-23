@@ -233,6 +233,7 @@ Las fichas en estado “pendiente” tienen clasificación definitiva pero citas
   Las medidas, la forma de anudar y la caída son reconstrucción (R). El unku del juego mide unos 55 cm de ancho, menos que la túnica del Met (75,6 cm), para que los brazos bajados no atraviesen la tela; es una desviación declarada.
 - **Actualización 2026-11-17:** el elenco vigente es Quaternius; los modelos MakeHuman/Rocketbox citados en esta ficha son históricos. La chaquitaclla del Agricultor se documenta en PCH-037.
 - **Actualización 2026-12-22 (F4 4.7):** modelos vigentes `pch_madre.glb`, `pch_hermana.glb` y `pch_vecino.glb` (R): anacu con faja, lliclla con tupu y trenzas; unku hasta la rodilla y cinta de lana en la cabeza; ojotas en los tres. Los rombos y franjas, los colores y los rostros son reconstrucción, no copia de una pieza ni retratos. Los modelos citados arriba ya no están en el repositorio.
+- **Elenco (F4 4.7, 2026-12-22):** se suman `pch_tejedora`, `pch_molendera`, `pch_vecina`, `pch_agricultor`, `pch_mensajero`, `pch_principal`, `pch_anciano` y `pch_muchacho`, más ocho variantes `pch_calle_*` (R). Prendas nuevas: paño en la cabeza, gorro de lana, chuspa cruzada, atado a la espalda y manto de hombre. Ninguna lleva t'oqapu ni insignia de rango; el reparto de colores no significa nada.
 - Fuentes en que se basa (A, consultadas el 2026-11-11):
   - Dumbarton Oaks, *All T'oqapu Tunic*, PC.B.518: túnica (unku) tejida como un rectángulo doblado con abertura para el cuello y los lados cosidos hasta las sisas; algodón y fibra de camélido teñida. Según la ficha, el t'oqapu estaba reservado a personas de alto rango.
   - The Met, *Tunic*, inca, 1460–1540, 33.149.100 (https://www.metmuseum.org/art/collection/search/308120): pelo de camélido y algodón, 75,6 × 94 cm.
@@ -518,7 +519,7 @@ Fichas nuevas del rediseño de la campaña (2026-11-20): la ciudad como hogar, l
   - H: Sarmiento de Gamboa, *Historia de los Incas* (1572), cap. XXVII, trad. Markham (1907), p. 92: «a woman named Chanan-ccuri-coca here fought like a man, and so valiantly opposed the Chancas that they were obliged to retire». El pasaje la sitúa en el arrabal de Chocos-chacona, adonde los chancas entraron y fueron rechazados.
   - Síntesis moderna: María Rostworowski, *Historia del Tahuantinsuyu* (1988), capítulo de la guerra chanca: la presenta como curaca al frente de los ayllus de Chaco y Chacona.
 - Discrepancias entre fuentes: Sarmiento la llama «woman»; Rostworowski la llama curaca. El mando sobre los ayllus es interpretación (R) a partir del pasaje, no una frase literal. El nombre aparece con variantes: Chanan-ccuri-coca, Chanan Cury Coca.
-- Notas de representación: sin retrato «auténtico»; apariencia R. No se la convierte en excepción maravillosa ni en guerrera mítica: manda un ayllu y defiende su barrio. Su presencia no cambia el resultado de la batalla.
+- Notas de representación: sin retrato «auténtico»; apariencia R. No se la convierte en excepción maravillosa ni en guerrera mítica: manda un ayllu y defiende su barrio. Su presencia no cambia el resultado de la batalla. Modelo vigente `pch_chanan.glb` (R, 2026-12-22): ropa del común, sin insignias incas.
 - Estado de verificación: **verificado (H)** por el responsable del proyecto el 2026-11-21.
 
 ---

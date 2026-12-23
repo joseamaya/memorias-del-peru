@@ -6,6 +6,22 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.7: el elenco completo del Cusco
+
+**Qué se hizo:** los 28 vecinos llevan modelo. Doce personas propias y ocho variantes de tela, piel y pelo para los 16 sin nombre. El generador suma rasgos de la cara, trenzas por delante, gorros, paños, chuspas y atados.
+
+**Primero, el margen:** el piloto dejaba 3 órdenes de dibujo libres. Al medir por partes, los vecinos resultaron baratos y el terreno caro: dibujaba una llanura infinita fuera de la región que no se ve desde ningún sitio. Sin ella, y con los sectores lejanos agrupados, el juego va más rápido con 28 personas que antes con tres.
+
+**Alternativas:** repartir un atlas entre varios vecinos ahorraba menos y obligaba a repetir ropa.
+
+**Defectos corregidos por el camino:** faltaba la pantorrilla bajo la falda al agacharse, también en la madre y la hermana del piloto; la rodilla atravesaba la tela al andar.
+
+**Una carrera que ya estaba:** los enlaces entre sectores se colocaban a veces antes de que el Cusco estuviera listo; el suyo caía a 92 m y la ruta del Cusco a la frontera se cortaba. Salió al cargar más rápido. Ahora un enlace solo se acepta a menos de 10 m de su punto; si no, se reintenta. Ocho ejecuciones seguidas correctas, cuando antes fallaban tres de cuatro.
+
+**Prueba lenta:** `test_someone_is_always_home` releía a la familia del disco en cada minuto del día; con modelos tardaba cuatro minutos. Ahora la lee una vez y comprueba lo mismo.
+
+**Pendiente:** el veredicto del responsable sobre los 25 nuevos.
+
 ## 2026-12-22 — F4 4.7: piloto de tres vecinos
 
 **Decisión del responsable:** personas con cara, partiendo de los cuerpos de Quaternius retirados el 2026-11-18, corregidas. Se le ofrecieron también los maniquíes vestidos y buscar otra base.
