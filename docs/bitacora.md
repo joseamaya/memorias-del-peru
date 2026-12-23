@@ -6,6 +6,24 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — F4 4.7: los demás barrios del Cusco (Z2)
+
+**Decisión del responsable:** la muestra del sudeste convence.
+
+**Qué se hizo:** las 17 casas restantes, en cuatro barrios con trazados distintos: tres recintos escalonados y una plazuela al sudoeste; un solo patio grande para cuatro familias al nordeste; tres casas en fila al este; y dos corrales redondeados en la ladera. Una segunda cocina, enlucida, alterna con la primera. En las laderas que caen al este los surcos siguen la curva de nivel.
+
+**Los senderos brillaban con el sol bajo:** el suelo pisado se iluminaba como si fuera horizontal y además reflejaba. Ahora usa la inclinación real y no refleja. Cambia también los caminos del arrabal y de la región.
+
+**De lejos, cada barrio es una sola pieza** (`visibility_parent`), y sus suelos pisados, una malla. Sin eso se llegaba a 341 draw calls de 350, y faltan la plaza y el santuario; queda en 261.
+
+**Carga:** montar la ciudad pasó de 89 a 563 ms, porque cada mata de hierba recalculaba todos los muros. Con esas plantas guardadas baja a unos 310 ms. Sigue siendo un tirón al entrar en el sector: repartirlo en varios fotogramas queda **pendiente**.
+
+**Prueba intermitente corregida:** `region_walkthrough_check` pedía la ruta antes de que se unieran las regiones y fallaba 2 de cada 8 veces con el equipo cargado. Ahora espera a los cinco enlaces.
+
+**Descartado:** dar 40 cm de margen a los huertos en el navmesh. Cerraba el paso alrededor de tres casas.
+
+**Pendiente:** el veredicto del responsable. Z3 (plaza, acequia y santuario) no empieza antes.
+
 ## 2026-12-23 — F4 4.7: muestra del barrio del sudeste (Z1)
 
 **Decisión del responsable:** aprobadas las tres recomendaciones del [plan](fases/F4-7-arte-del-cusco.md): agrupar las casas en patios (K1), santuario de piedra y barro sin oro (K2) y empezar por el sudeste (K3).
@@ -18,7 +36,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Partidas anteriores:** quien guardó donde ahora hay un muro o una cocina aparece al lado.
 
-**Pendiente:** el veredicto del responsable sobre las imágenes. Los demás barrios no empiezan antes.
+**Veredicto:** aprobado el 2026-12-23.
 
 ## 2026-12-22 — F4 4.7: plan de arte del resto del Cusco (propuesta)
 
