@@ -60,7 +60,7 @@ Lo que PCH-039 deja abierto es la fase 4:
 
 **Lo que el responsable tiene que aportar:** referencias (fotos, ilustraciones, juegos) de lo que quiere que parezca y de lo que no. Sin eso, el piloto es una apuesta del agente.
 
-**Piloto (2026-12-22):** arrabal hecho y aprobado; tres vecinos hechos y aprobados; los otros 25, vestidos y aprobados; el resto del Cusco, con [plan propuesto](F4-7-arte-del-cusco.md): [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md). S1 aguanta texturas y vegetación en ese rincón ([medición](../08_entorno_y_rendimiento.md)).
+**Piloto (2026-12-22):** arrabal hecho y aprobado; tres vecinos hechos y aprobados; los otros 25, vestidos y aprobados; el resto del Cusco, con [plan aprobado](F4-7-arte-del-cusco.md): [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md). S1 aguanta texturas y vegetación en ese rincón ([medición](../08_entorno_y_rendimiento.md)).
 
 ## 4. D4 — Terrain3D y Cyclops
 

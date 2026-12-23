@@ -272,6 +272,26 @@ Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.
 
 Memoria de vídeo: 242 MB en Medio, 12 más. Cada persona es una sola orden más su sombra. **Medio cumple sin holgura:** vestir a los otros 25 pide antes ganar margen en el arrabal o repartir atlas entre vecinos.
 
+### Con el barrio del sudeste (4.7, 2026-12-23)
+
+`measure_cusco_around` suma la plazuela del barrio y el tiempo medio de cada punto. Chrome estaba abierto y usa la misma gráfica: de tres pasadas en Medio `noticia` con esta versión, dos salieron bajas (69,7 y 55,8 FPS) en todos los puntos, también lejos del barrio. La tabla da la tercera; con el equipo libre está **sin repetir**.
+
+| Caso (1 pasada) | FPS | 1 % peor | Draw calls, peor punto |
+|---|---|---|---|
+| Medio, `noticia` | 82,5 | 52,5 | 216 |
+| Medio, `guerra` | 82,9 | 49,1 | 216 |
+| Bajo, `noticia` | 96,6 | 59,8 | 216 |
+
+Triángulos: 0,78 millones, igual que antes. Memoria de vídeo: 233 MB en Medio y 221 en Bajo.
+
+| Dentro del barrio, tiempo de gráfica | ms por imagen |
+|---|---|
+| Sin el barrio | 10,0 |
+| Primera versión | 16,1 |
+| Versión entregada | 12,0–13,7 |
+
+El arrabal sigue siendo el punto más caro: 16,1 ms de gráfica.
+
 ### Con los 28 vecinos (4.7, 2026-12-22)
 
 Mismo protocolo, carga 3,7–7,1 por otros programas abiertos.

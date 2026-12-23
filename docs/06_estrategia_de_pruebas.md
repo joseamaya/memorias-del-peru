@@ -292,6 +292,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `route_network_check.gd` | Ocho rutas dibujadas, seis navmeshes con enlaces, rutas continuas a Cusco/frontera y R7 como acequia que termina en el río; las rutas **llegan** a su destino (≤ 3 m): llacta → Cusco, llacta → frontera, Cusco → frontera y afueras → campamento de Carmenca; cruzar de lado a lado cada una de las 38 casas del Cusco da una ruta que la rodea |
 | `llacta_blockout_check.gd` | S3 con 17 casas, 9 POI, 20 colisiones, plaza despejada, acequia sin cruzar casas y rutas al manantial y a las afueras; las tres paredes del corral siguen el terreno (coronación a 1,2 m ± 0,35 m en todo el recorrido) |
 | `cusco_blockout_check.gd` | S1 con 38 casas (28 de ayllu y 10 del arrabal), 7 POI, Coricancha, mercado, talleres, depósitos, acequia entre calles y rutas a afueras y llacta; la planta estática que recorta el navmesh coincide con las 38 casas construidas |
+| `neighborhood_check.gd` | Barrios del Cusco (F4 4.7): desde la plaza se llega a cada casa, cocina y ancla sin atravesar un muro; muros y cocinas con colisión; una partida guardada dentro de un muro sale al lado |
 | `city_check.gd` | Ciudad habitable: aparición en el arrabal de Chocos-chacona, 10 casas de barrio, plaza del Cusco a 154 m y jugador sobre el terreno; la abertura oeste de la pirca cae sobre el camino principal y se cruza andando, sin saltar |
 | `interiors_check.gd` | Tres interiores transitables: sala instanciada fuera del terreno, vestidos distintos, lecho bajo andino solo en la casa del jugador, leyendas visibles y vuelta exacta a la puerta |
 | `family_home_check.gd` | Volver a casa (F4 4.2.4): quién está dentro por hora y fase, qué dice cada día, vuelta andando a la vista del jugador, casa ajena vacía y guardado/carga |
@@ -323,6 +324,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_allied_cluster` | Salida agrupada de los seis aliados (0,15–0,75 m) en ocho orientaciones y junto a la tienda 7, sin recorrido ni reversos; la separación al seguir no cancela el avance, ningún aliado se queda atrás cuando el jugador se aleja 19 m y el rumbo de la formación se conserva al mirar en reposo pero sigue al jugador cuando se mueve; el rumbo de la formación sigue el movimiento en planta y no la mirada, ignora velocidades por debajo del umbral y solo usa la mirada sin rumbo previo |
 | `test_carmenca_spawn` | Anillo de aparición: ningún hueco cae a menos de 6 m del jugador ni dentro de una tienda; el que cae encima se refleja al otro lado, los aliados nacen libres, el respaldo nunca devuelve un punto dentro de una huella, la guardia de la oleada es el campamento (50 m dentro, 120 m fuera), la histéresis sale a 60 m y no vuelve hasta 55 m, y los puestos del estandarte se resuelven contra las tiendas y quedan separados en oleadas de 2, 4, 6 y 8 |
 | `test_camp_avoidance` | Layout de las doce tiendas, evitación tangencial de un cono y simulación de cada hueco de oleada hasta el centro sin entrar en una tienda |
+| `test_neighborhood_layout` | Trazado de los barrios: viste casas que existen y deja libres anclas, encargos, pircas de misión, puertas y senderos |
 | `test_terrain_wall` | Muro de blockout que sigue el terreno: tramos sin aberturas, con una y con varias solapadas; coronación a 1,2 m sobre una ladera del 15 %, base que no flota, abertura sin malla ni colisión, una malla y un cuerpo, y colisionadores que siguen la pendiente |
 | `test_save_sandbox` | Raíz de guardado por prueba: cada nombre recibe su carpeta bajo `user://test-saves`, dos raíces no comparten ranuras, `use` borra lo que dejó una ejecución anterior y un nombre con `..` o barras no sale de la base |
 | `test_save_slots` | Ranuras de guardado: identificadores estables (`auto`, `manual_1`–`manual_3`), resumen con lugar, día y hora, partida sin lugar (formato anterior), partida más reciente, y la lista de ranuras describe cada una y pide confirmación antes de pisar una ocupada |
@@ -395,6 +397,7 @@ Se exige cuando una tarea cambia escenarios, personajes, iluminación, materiale
 | `tests/scenes/capture_cusco_blockout.tscn` | S1 Cusco preimperial |
 | `tests/scenes/capture_vecinos.tscn` | Vecinos con modelo: retrato, cuerpo entero, espalda, grupos y cinco gestos del elenco en el arrabal |
 | `tests/scenes/capture_arrabal.tscn` | Arrabal a la altura de los ojos: cinco sitios y tres horas, para comparar antes y después |
+| `tests/scenes/capture_ayllu.tscn` | Barrio del sudeste a la altura de los ojos: siete sitios y tres horas |
 | `tests/scenes/capture_llacta_blockout.tscn` | S3 Llacta del valle |
 | `tests/scenes/capture_west.tscn` | Quebrada, paso y frontera |
 
