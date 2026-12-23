@@ -1,6 +1,6 @@
 # F4 · Bloque 4.7 — Arte del resto del Cusco
 
-**Estado:** **propuesta**, a la espera de las tres decisiones de §2 · **Fecha:** 2026-12-22.
+**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 hecha y a la espera de veredicto · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.7) y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md).
 **Ya aprobado:** el arrabal y los 28 vecinos.
 
@@ -66,6 +66,10 @@ Una zona es una rama y un PR. Ninguna empieza sin el visto bueno de la anterior 
 | **Z3. Plaza, acequia y santuario** | Suelo de tierra y piedra, canal con borde, terraza y recinto | La escalinata apoya en el suelo y se sube andando; medido |
 | **Z4. Trueque, taller y almacén** | Puestos con techo de paja y género, telares, depósitos y costales | Misiones y encargos de esos sitios se completan igual |
 | **Z5. Interiores y objetos** | Las cuatro salas, sus residentes a la vista, fosos, pila del agua y cargas de los encargos | Entrar, dormir, guardar y cargar funcionan; los fosos se leen abiertos y cubiertos |
+
+### Z1 — resultado (2026-12-23)
+
+Nueve casas, de (45, 45) a (105, 105), en siete patios. Imágenes: [antes y después](../../campaigns/01_pachacutec/documentation/img/barrio_sudeste/antes_despues.jpg) y [recorrido](../../campaigns/01_pachacutec/documentation/img/barrio_sudeste/recorrido.jpg). Medición en [docs/08](../08_entorno_y_rendimiento.md).
 
 ## 4. Límites
 

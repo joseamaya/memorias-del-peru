@@ -44,6 +44,17 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 
 **Límites conocidos:** solo hay una cabeza base por sexo, con rasgos variados, así que persiste un aire de familia; la boca no se mueve al hablar; el muchacho es un cuerpo adulto a escala, con la cabeza mayor; descansar y trabajar son gestos genéricos.
 
+## Barrios
+
+**Estado:** muestra del sudeste hecha (2026-12-23), a la espera de veredicto. El trazado de cada barrio es un dato en `data/barrios/`.
+
+| Pieza | Regla |
+|---|---|
+| Pirca de patio | 1,15 m; piedras sueltas a menos de 34 m, muro liso con textura de piedra más lejos |
+| Casa y cocina | modelo detallado a menos de 58 m; silueta de 114–126 triángulos más lejos |
+| Huerto | surcos que siguen la ladera; plantas a menos de 38 m |
+| Entradas | huecos de unos 4 m, para que pasen los vecinos |
+
 ## Lo que no se hace
 
 1. Bordes rectos entre camino y hierba.

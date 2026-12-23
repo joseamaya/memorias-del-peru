@@ -1,0 +1,102 @@
+class_name NeighborhoodGardens
+extends Node3D
+## Huertos de patio: surcos de tierra que siguen la ladera, con papa y quinua.
+
+const MODEL_DIR: String = "res://campaigns/01_pachacutec/assets/models/"
+const CROPS: Array[String] = ["pch_crop_potato.glb", "pch_crop_quinoa.glb"]
+## Separación entre plantas de cada cultivo a lo largo del surco.
+const SPACING: Array[float] = [0.55, 0.48]
+const FURROW: float = 0.8
+const RIDGE: float = 0.2
+const STEP: float = 0.7
+const VISIBLE_TO: float = 38.0
+const SOIL_TINT: Color = Color(0.36, 0.28, 0.20)
+const BEND: float = 0.05
+
+var _ground: Callable = Callable()
+
+
+func build(gardens: Array[Rect2], ground: Callable) -> void:
+	_ground = ground
+	var soil: SurfaceTool = SurfaceTool.new()
+	soil.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 23
+	for index: int in gardens.size():
+		_till(soil, gardens[index])
+		# Un grupo por huerto: los que quedan a la espalda no se dibujan.
+		var crop: int = index % CROPS.size()
+		_plant(CROPS[crop], _sow(gardens[index], SPACING[crop], rng))
+	soil.generate_normals()
+	var beds: MeshInstance3D = MeshInstance3D.new()
+	beds.name = "Beds"
+	beds.set_meta(&"blockout_kind", BlockoutBatch.KIND)
+	beds.mesh = soil.commit()
+	beds.material_override = SurfaceMaterials.layer_material(SurfaceMaterials.Layer.SOIL, SOIL_TINT)
+	beds.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(beds)
+
+
+## Surcos a lo largo de X: lomo, valle, lomo. El borde baja bajo el suelo.
+func _till(soil: SurfaceTool, garden: Rect2) -> void:
+	var rows: int = maxi(roundi(garden.size.y / FURROW), 1) * 2
+	var columns: int = maxi(ceili(garden.size.x / STEP), 1)
+	for row: int in rows:
+		for column: int in columns:
+			var corners: Array[Vector3] = []
+			for offset: Vector2i in [
+				Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)
+			]:
+				var at: Vector2i = Vector2i(column, row) + offset
+				corners.append(_bed_point(garden, at, Vector2i(columns, rows)))
+			for index: int in [0, 1, 2, 0, 2, 3]:
+				soil.add_vertex(corners[index])
+
+
+func _bed_point(garden: Rect2, at: Vector2i, count: Vector2i) -> Vector3:
+	var share: Vector2 = Vector2(at) / Vector2(count)
+	var flat: Vector2 = garden.position + garden.size * share
+	var lift: float = RIDGE if at.y % 2 == 1 else 0.03
+	if at.x == 0 or at.x == count.x or at.y == 0 or at.y == count.y:
+		lift = -0.08
+	return Vector3(flat.x, _height(flat) + lift, flat.y)
+
+
+func _sow(garden: Rect2, spacing: float, rng: RandomNumberGenerator) -> Array[Transform3D]:
+	var result: Array[Transform3D] = []
+	var furrows: int = maxi(roundi(garden.size.y / FURROW), 1)
+	for furrow: int in furrows:
+		var z: float = garden.position.y + garden.size.y * (float(furrow) + 0.5) / float(furrows)
+		var x: float = garden.position.x + 0.5
+		while x < garden.end.x - 0.4:
+			var flat: Vector2 = Vector2(x, z + rng.randf_range(-0.06, 0.06))
+			var at: Vector3 = Vector3(flat.x, _height(flat) + RIDGE - 0.04, flat.y)
+			var turn: Basis = Basis(Vector3.UP, rng.randf_range(0.0, TAU))
+			result.append(Transform3D(turn.scaled(Vector3.ONE * rng.randf_range(0.8, 1.25)), at))
+			x += spacing * rng.randf_range(0.85, 1.2)
+	return result
+
+
+func _plant(file: String, spots: Array[Transform3D]) -> void:
+	var model: Node = (load(MODEL_DIR + file) as PackedScene).instantiate()
+	var source: MeshInstance3D = model.find_children("*", "MeshInstance3D", true, false)[0]
+	var crop: MultiMesh = MultiMesh.new()
+	crop.transform_format = MultiMesh.TRANSFORM_3D
+	crop.mesh = source.mesh
+	crop.instance_count = spots.size()
+	for index: int in spots.size():
+		crop.set_instance_transform(index, spots[index])
+	model.free()
+	var patch: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	patch.multimesh = crop
+	var material: ShaderMaterial = SurfaceMaterials.vegetation_material(BEND)
+	material.set_shader_parameter("upward_normal", 0.6)
+	patch.material_override = material
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	patch.visibility_range_end = VISIBLE_TO
+	add_child(patch)
+
+
+func _height(at: Vector2) -> float:
+	var height: float = _ground.call(at.x, at.y)
+	return height - global_position.y

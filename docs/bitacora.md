@@ -6,13 +6,27 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — F4 4.7: muestra del barrio del sudeste (Z1)
+
+**Decisión del responsable:** aprobadas las tres recomendaciones del [plan](fases/F4-7-arte-del-cusco.md): agrupar las casas en patios (K1), santuario de piedra y barro sin oro (K2) y empezar por el sudeste (K3).
+
+**Qué se hizo:** nueve casas en siete patios de pirca, con nueve cocinas, nueve huertos, senderos y una plazuela. Las casas, las puertas y las misiones no se mueven. La disputa de la pirca queda dentro de un patio que comparten las dos casas enfrentadas.
+
+**El trazado es un dato** (`data/barrios/`) que leen el arte, la colisión y el navmesh: un muro no puede verse en un sitio y chocar en otro.
+
+**Rendimiento:** la primera versión gastaba 6 ms de gráfica más que el prado. El detalle de pircas, huertos e ichu se corta ahora antes, y a distancia las casas son siluetas de 124 triángulos: queda en 2–4 ms.
+
+**Partidas anteriores:** quien guardó donde ahora hay un muro o una cocina aparece al lado.
+
+**Pendiente:** el veredicto del responsable sobre las imágenes. Los demás barrios no empiezan antes.
+
 ## 2026-12-22 — F4 4.7: plan de arte del resto del Cusco (propuesta)
 
 **Qué se hizo:** se fotografió y midió lo que sigue en maqueta y se escribió el [plan por zonas](fases/F4-7-arte-del-cusco.md). No se construyó nada.
 
 **Lo que cambió el plan:** las fotos a pie de calle muestran una ciudad vacía, con casas sueltas cada 30 m sobre la hierba. Vestir las cajas no lo arregla; la primera decisión es si se agrupan en patios.
 
-**Pendiente:** las tres decisiones del responsable.
+**Veredicto:** aprobadas las tres recomendaciones.
 
 ## 2026-12-22 — F4 4.7: el elenco completo del Cusco
 

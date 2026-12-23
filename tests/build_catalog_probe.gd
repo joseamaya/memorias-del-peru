@@ -76,6 +76,9 @@ func _run() -> void:
 	var note_count: int = notes.notes.size() if notes != null else 0
 	ok = ok and note_count == NOTE_COUNT
 	summary += " notas=%d/%d" % [note_count, NOTE_COUNT]
+	var layouts: int = NeighborhoodLayout.all().size()
+	ok = ok and layouts == NeighborhoodLayout.PATHS.size()
+	summary += " barrios=%d/%d" % [layouts, NeighborhoodLayout.PATHS.size()]
 	if ok:
 		print("BUILD_CATALOG_OK ", summary)
 	else:

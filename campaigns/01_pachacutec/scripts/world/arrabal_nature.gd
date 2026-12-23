@@ -1,6 +1,7 @@
 class_name ArrabalNature
 extends Node3D
-## Ichu, piedras sueltas y queñuas del arrabal (PCH-013, reconstrucción).
+## Ichu, piedras sueltas y queñuas de un barrio (PCH-013, reconstrucción). De
+## serie, el arrabal; [method use_layout] lo cambia por otro.
 ##
 ## El reparto es determinista. Deja libres plazas, casas, caminos, río y pircas;
 ## cada mancha es un `MultiMesh` que se oculta a distancia.
@@ -13,6 +14,8 @@ const AREA: Rect2 = Rect2(-186.0, -166.0, 140.0, 156.0)
 const CHUNK: float = 40.0
 const ICHU_SPACING: float = 1.15
 const ICHU_VISIBLE_TO: float = 52.0
+const LAYOUT_ICHU_SPACING: float = 1.6
+const LAYOUT_ICHU_VISIBLE_TO: float = 38.0
 const ICHU_TINT: Color = Color(0.72, 0.71, 0.62)
 const ICHU_BEND: float = 0.17
 const ROCK_SPACING: float = 4.6
@@ -40,6 +43,13 @@ const RIVER_CLEARANCE: float = 6.5
 var _ground: Callable = Callable()
 var _houses: Array[Vector2] = []
 var _trails: Array[PackedVector2Array] = []
+var _area: Rect2 = AREA
+var _trees: Array[Vector2] = QUENUAS.duplicate()
+## Plazas: centro y radio libre.
+var _plazas: Array[Vector3] = [
+	Vector3(CuscoBlockout.ARRABAL_CENTER.x, CuscoBlockout.ARRABAL_CENTER.y, PLAZA_CLEARANCE)
+]
+var _layout: NeighborhoodLayout = null
 
 
 func build(ground: Callable, houses: Array[Vector2]) -> void:
@@ -47,12 +57,25 @@ func build(ground: Callable, houses: Array[Vector2]) -> void:
 	var ichu: ShaderMaterial = SurfaceMaterials.vegetation_material(ICHU_BEND)
 	ichu.set_shader_parameter("upward_normal", 0.8)
 	ichu.set_shader_parameter("tint", ICHU_TINT)
-	_scatter(_meshes(ICHU_FILES), ichu, ICHU_SPACING, ICHU_VISIBLE_TO, 13)
+	# Entre casas el suelo está pisado: menos ichu, y solo cerca.
+	var walled: bool = _layout != null
+	var spacing: float = LAYOUT_ICHU_SPACING if walled else ICHU_SPACING
+	var visible_to: float = LAYOUT_ICHU_VISIBLE_TO if walled else ICHU_VISIBLE_TO
+	_scatter(_meshes(ICHU_FILES), ichu, spacing, visible_to, 13)
 	var rock: ShaderMaterial = SurfaceMaterials.layer_material(
 		SurfaceMaterials.Layer.ROCK, Color(0.46, 0.43, 0.38)
 	)
 	_scatter([DryStone.stone_mesh(3, 1.0)], rock, ROCK_SPACING, ROCK_VISIBLE_TO, 31)
 	_plant_quenuas()
+
+
+## Cambia el arrabal por el barrio de [param layout]. Se llama antes de
+## [method build].
+func use_layout(layout: NeighborhoodLayout) -> void:
+	_layout = layout
+	_area = layout.area
+	_trees.assign(layout.trees)
+	_plazas.assign(layout.yards)
 
 
 func configure(ground: Callable, houses: Array[Vector2], trails: Array[PackedVector2Array]) -> void:
@@ -64,8 +87,9 @@ func configure(ground: Callable, houses: Array[Vector2], trails: Array[PackedVec
 ## Verdadero si en [param point] puede crecer algo. [param extra] ensancha los
 ## márgenes de caminos y casas.
 func is_free(point: Vector2, extra: float = 0.0) -> bool:
-	if point.distance_to(CuscoBlockout.ARRABAL_CENTER) < PLAZA_CLEARANCE + extra:
-		return false
+	for plaza: Vector3 in _plazas:
+		if point.distance_to(Vector2(plaza.x, plaza.y)) < plaza.z + extra:
+			return false
 	for house: Vector2 in _houses:
 		var away: Vector2 = (point - house).abs()
 		if away.x < HOUSE_CLEARANCE.x + extra and away.y < HOUSE_CLEARANCE.y + extra:
@@ -77,6 +101,8 @@ func is_free(point: Vector2, extra: float = 0.0) -> bool:
 			)
 			if near.distance_to(point) < TRAIL_CLEARANCE + extra:
 				return false
+	if _layout != null:
+		return not _layout.is_built_on(point, 0.35 + extra)
 	for line: Array in CuscoBlockout.arrabal_pircas():
 		var from: Vector2 = line[0]
 		var to: Vector2 = line[1]
@@ -95,6 +121,9 @@ func _region_trails() -> Array[PackedVector2Array]:
 		for point: Vector3 in route.points:
 			flat.append(Vector2(point.x, point.z) - origin)
 		result.append(flat)
+	if _layout != null:
+		result.append_array(_layout.trails)
+		return result
 	result.append(PackedVector2Array([Vector2(-112.0, -58.0), Vector2(-112.0, -92.0)]))
 	return result
 
@@ -111,20 +140,20 @@ func _scatter(
 	var rocks: bool = spacing == ROCK_SPACING
 	var region: CampaignRegion = get_tree().get_first_node_in_group(&"campaign_region")
 	var chunks: Dictionary[Vector2i, Array] = {}
-	for row: int in ceili(AREA.size.y / spacing):
-		for column: int in ceili(AREA.size.x / spacing):
+	for row: int in ceili(_area.size.y / spacing):
+		for column: int in ceili(_area.size.x / spacing):
 			# Siempre se gastan los mismos números: el reparto no depende de los huecos.
 			var jitter: Vector2 = Vector2(rng.randf(), rng.randf())
 			var roll: float = rng.randf()
 			var turn: float = rng.randf_range(0.0, TAU)
 			var size: float = rng.randf()
-			var point: Vector2 = AREA.position + (Vector2(column, row) + jitter) * spacing
+			var point: Vector2 = _area.position + (Vector2(column, row) + jitter) * spacing
 			if roll > _density(point, rocks) or not is_free(point):
 				continue
 			var world: Vector2 = point + Vector2(global_position.x, global_position.z)
 			if region != null and absf(world.y - region.get_river_z(world.x)) < RIVER_CLEARANCE:
 				continue
-			var key: Vector2i = Vector2i(((point - AREA.position) / CHUNK).floor())
+			var key: Vector2i = Vector2i(((point - _area.position) / CHUNK).floor())
 			if not chunks.has(key):
 				chunks[key] = []
 			chunks[key].append(_placement(point, turn, size, rocks))
@@ -163,16 +192,16 @@ func _plant_quenuas() -> void:
 	material.set_shader_parameter("upward_normal", 0.35)
 	for variant: int in meshes.size():
 		var transforms: Array[Transform3D] = []
-		for index: int in QUENUAS.size():
+		for index: int in _trees.size():
 			if index % meshes.size() != variant:
 				continue
-			var at: Vector2 = QUENUAS[index]
+			var at: Vector2 = _trees[index]
 			var size: float = 0.85 + 0.12 * float(index % 4)
 			var turned: Basis = Basis(Vector3.UP, float(index) * 2.1).scaled(Vector3.ONE * size)
 			transforms.append(Transform3D(turned, Vector3(at.x, _height(at) - 0.05, at.y)))
 		var trees: MultiMeshInstance3D = _repeat(meshes[variant], material, transforms)
 		trees.name = "Quenuas_%d" % variant
-	for at: Vector2 in QUENUAS:
+	for at: Vector2 in _trees:
 		var body: StaticBody3D = StaticBody3D.new()
 		var collision: CollisionShape3D = CollisionShape3D.new()
 		var trunk: CylinderShape3D = CylinderShape3D.new()

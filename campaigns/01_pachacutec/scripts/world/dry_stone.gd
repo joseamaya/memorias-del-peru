@@ -89,16 +89,69 @@ func _face(from: Vector2, along: Vector2, run: Vector2, size: Vector2) -> void:
 
 
 func _add_chunk(from: Vector2, along: Vector2, run: Vector2, size: Vector2) -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash([from, snappedf(run.x, 0.01)])
+	var center: Vector2 = from + along * (run.x + run.y) * 0.5
+	var origin: Vector3 = Vector3(center.x, _height(center), center.y)
+	add_child(_multimesh(_lay(from, along, run, size, origin, rng), origin, rng))
+
+
+## Cubre varios muros con una sola malla repetida. [param grain] agranda las
+## piedras: con 1,35 una pirca de patio gasta la mitad.
+func cover_lines(
+	lines: Array[PackedVector2Array], size: Vector2, ground: Callable, origin: Vector3, grain: float
+) -> MultiMeshInstance3D:
+	_ground = ground
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = hash(lines)
+	var transforms: Array[Transform3D] = []
+	for line: PackedVector2Array in lines:
+		var run: Vector2 = Vector2(0.0, line[0].distance_to(line[1]))
+		var along: Vector2 = line[0].direction_to(line[1])
+		transforms.append_array(_lay(line[0], along, run, size, origin, rng, grain))
+		for end: Vector2 in line:
+			transforms.append_array(_cap_end(end, along, size, origin, rng, grain))
+	var stones: MultiMeshInstance3D = _multimesh(transforms, origin, rng)
+	add_child(stones)
+	return stones
+
+
+## Piedras atravesadas que cierran un extremo o una esquina.
+func _cap_end(
+	at: Vector2,
+	along: Vector2,
+	size: Vector2,
+	origin: Vector3,
+	rng: RandomNumberGenerator,
+	grain: float
+) -> Array[Transform3D]:
+	var result: Array[Transform3D] = []
+	var rise: float = COURSE * grain
+	for course: int in ceili(size.y / rise) + 1:
+		var turn: float = -along.angle() + PI * 0.5 + rng.randf_range(-0.15, 0.15)
+		var shape: Vector3 = Vector3(size.x * rng.randf_range(1.25, 1.5), rise * 1.15, 0.36)
+		var spot: Vector3 = Vector3(at.x, _height(at) + rise * (float(course) + 0.35), at.y)
+		result.append(Transform3D(Basis(Vector3.UP, turn) * Basis.from_scale(shape), spot - origin))
+	return result
+
+
+## Piedras de un tramo, en posiciones relativas a [param origin].
+func _lay(
+	from: Vector2,
+	along: Vector2,
+	run: Vector2,
+	size: Vector2,
+	origin: Vector3,
+	rng: RandomNumberGenerator,
+	grain: float = 1.0
+) -> Array[Transform3D]:
 	var start: float = run.x
 	var end: float = run.y
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = hash([from, snappedf(start, 0.01)])
 	var side: Vector2 = Vector2(-along.y, along.x)
 	var heading: float = -along.angle()
-	var center: Vector2 = from + along * (start + end) * 0.5
-	var origin: Vector3 = Vector3(center.x, _height(center), center.y)
 	var transforms: Array[Transform3D] = []
-	var courses: int = ceili(size.y / COURSE) + 1
+	var rise: float = COURSE * grain
+	var courses: int = ceili(size.y / rise) + 1
 	for course: int in courses:
 		# La última hilada va al centro y remata el muro.
 		var cap: bool = course == courses - 1
@@ -108,14 +161,14 @@ func _add_chunk(from: Vector2, along: Vector2, run: Vector2, size: Vector2) -> v
 		for face: float in faces:
 			var at: float = start + rng.randf_range(0.0, LENGTH * 0.5)
 			while at < end:
-				var length: float = LENGTH * rng.randf_range(0.75, 1.5)
+				var length: float = LENGTH * grain * rng.randf_range(0.75, 1.5)
 				var batter: float = 1.0 - 0.18 * float(course) / float(courses)
 				var spot: Vector2 = (
 					from + along * (at + length * 0.5) + side * face * size.x * batter
 				)
 				var deep: float = size.x * 0.85 if cap else 0.30
-				var tall: float = COURSE * rng.randf_range(0.95, 1.3)
-				var lift: float = COURSE * (float(course) + 0.35) + rng.randf_range(-0.03, 0.03)
+				var tall: float = rise * rng.randf_range(0.95, 1.3)
+				var lift: float = rise * (float(course) + 0.35) + rng.randf_range(-0.03, 0.03)
 				var turn: Basis = Basis.from_euler(
 					Vector3(
 						rng.randf_range(-0.12, 0.12),
@@ -128,7 +181,7 @@ func _add_chunk(from: Vector2, along: Vector2, run: Vector2, size: Vector2) -> v
 					Transform3D(turn, Vector3(spot.x, _height(spot) + lift, spot.y) - origin)
 				)
 				at += length
-	add_child(_multimesh(transforms, origin, rng))
+	return transforms
 
 
 func _multimesh(

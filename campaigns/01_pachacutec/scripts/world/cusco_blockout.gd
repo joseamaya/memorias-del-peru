@@ -72,6 +72,8 @@ func _ready() -> void:
 	_build_deposits()
 	_build_acequia()
 	ArrabalArt.dress(self, _ground)
+	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
+		NeighborhoodArt.dress(self, layout, _ground)
 	var doors: Array[Node] = []
 	doors.assign(_interior_doors)
 	BlockoutBatch.merge(self, doors)

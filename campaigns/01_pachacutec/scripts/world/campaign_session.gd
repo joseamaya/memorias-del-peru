@@ -331,7 +331,8 @@ func _apply_player(payload: Dictionary) -> void:
 		return
 	var point: Vector3 = Vector3(_to_float(points[0]), _to_float(points[1]), _to_float(points[2]))
 	var yaw: float = _to_float(payload.get("yaw", 0.0))
-	_world.place_player(point, yaw)
+	# Una partida anterior a los barrios pudo quedar donde ahora hay un muro.
+	_world.place_player(NeighborhoodLayout.step_out(point, _world.get_region()), yaw)
 
 
 ## Despierta a la ciudad: los NPC vuelven a su ancla de la nueva hora.

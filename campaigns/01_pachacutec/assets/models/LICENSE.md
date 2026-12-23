@@ -15,6 +15,10 @@ Las viviendas del arrabal (`pch_house_arrabal_a.glb`, `_b` y `_c`) y la nueva
 versión de `pch_quenua_*` y `pch_ichu_*` son del 2026-12-22, con el mismo generador
 y la misma licencia propia.
 
+La cocina de patio (`pch_kitchen.glb`), las siluetas lejanas (`*_far.glb`) y las
+matas de papa y quinua (`pch_crop_*.glb`) son del 2026-12-23, con el mismo
+generador y la misma licencia propia.
+
 La chaquitaclla (`pch_prop_chaquitaclla.glb`) se añadió el 2026-11-18 con el
 mismo generador y licencia propia. Es un prop de madera con punta endurecida y
 sin metal; su forma y fuentes están en la ficha PCH-037 del
