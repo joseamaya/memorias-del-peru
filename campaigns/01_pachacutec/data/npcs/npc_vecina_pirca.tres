@@ -18,6 +18,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"patio_oeste"
 activity = &"work"
+spot_id = &"patio_oeste_huerto"
 
 [sub_resource type="Resource" id="franja_2"]
 script = ExtResource("1_entry")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WorkSpot" format=3]
+
+[ext_resource type="Script" path="res://core/npc/work_spot.gd" id="spot"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_grain.glb" id="grain"]
+
+[resource]
+script = ExtResource("spot")
+id = &"casa_grano"
+anchor_id = &"casa"
+facing = Vector2(0, 0.57)
+gesture = &"sort"
+prop = ExtResource("grain")
+prop_scale = 0.72

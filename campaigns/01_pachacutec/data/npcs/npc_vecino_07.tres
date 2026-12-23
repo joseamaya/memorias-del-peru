@@ -15,7 +15,8 @@ script = ExtResource("1_6t3w3")
 start_minute = 360
 end_minute = 720
 anchor_id = &"arrabal"
-activity = &"converse"
+activity = &"work"
+spot_id = &"arrabal_batan"
 
 [sub_resource type="Resource" id="Resource_lrkb7"]
 script = ExtResource("1_6t3w3")
@@ -43,6 +44,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"camino_oeste"
 activity = &"work"
+spot_id = &"camino_lena"
 conditions = Dictionary[StringName, int]({
 &"jornada": 1
 })
@@ -73,6 +75,7 @@ start_minute = 720
 end_minute = 1020
 anchor_id = &"arrabal"
 activity = &"work"
+spot_id = &"arrabal_lena"
 conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })

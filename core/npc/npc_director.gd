@@ -12,6 +12,7 @@ signal npc_despawned(id: StringName)
 signal schedule_applied(id: StringName, anchor_id: StringName)
 
 const BODY_OFFSET: float = 0.9
+const LAST_STEP: float = 1.2
 
 @export var simulate_distance: float = 90.0
 @export var animate_distance: float = 40.0
@@ -367,6 +368,9 @@ func _path_for(origin: Vector3, goal: Vector3) -> PackedVector3Array:
 	var path: PackedVector3Array = NavigationServer3D.map_get_path(map, from, ground_goal, true)
 	if path.size() < 2:
 		return fallback
+	# El navmesh acaba antes de un huerto o un muro; el último paso es a mano.
+	if path[-1].distance_to(ground_goal) < LAST_STEP:
+		path.append(ground_goal)
 	return path
 
 

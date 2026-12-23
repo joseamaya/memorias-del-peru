@@ -1,13 +1,15 @@
 class_name NpcCraftClips
 extends RefCounted
-## Gestos de oficio que no traen las bibliotecas: tejer y moler.
+## Gestos de oficio que no traen las bibliotecas: tejer, moler y escoger.
 ##
 ## Parten del cuerpo arrodillado del descanso y llevan las manos por un recorrido
 ## sobre la labor. El hombro y el codo se resuelven aquí, una vez por altura.
 
 const WEAVE: StringName = &"weave"
 const GRIND: StringName = &"grind"
-const ALL: Array[StringName] = [WEAVE, GRIND]
+## Escoger grano o lana: de la cesta al regazo, puñado a puñado.
+const SORT: StringName = &"sort"
+const ALL: Array[StringName] = [WEAVE, GRIND, SORT]
 ## Instante del descanso que sirve de postura.
 const HOLD_TIME: float = 2.0
 ## Baja el cuerpo para que la falda asiente también en cuesta.
@@ -17,7 +19,7 @@ const ITERATIONS: int = 14
 ## Por gesto: duración y, en cada instante (0 a 1), dónde va la muñeca derecha
 ## (x hacia fuera, altura, distancia delante) y cuánto se inclina el tronco. La
 ## izquierda es su espejo.
-const LENGTHS: Dictionary[StringName, float] = {WEAVE: 3.6, GRIND: 1.5}
+const LENGTHS: Dictionary[StringName, float] = {WEAVE: 3.6, GRIND: 1.5, SORT: 2.8}
 const PATHS: Dictionary[StringName, Dictionary] = {
 	WEAVE:
 	{
@@ -28,6 +30,15 @@ const PATHS: Dictionary[StringName, Dictionary] = {
 		0.7: [Vector3(0.2, 0.47, 0.38), -0.06],
 		0.85: [Vector3(0.2, 0.51, 0.58), 0.06],
 		1.0: [Vector3(0.22, 0.51, 0.48), 0.0],
+	},
+	SORT:
+	{
+		0.0: [Vector3(0.11, 0.45, 0.6), 0.08],
+		0.2: [Vector3(0.07, 0.41, 0.62), 0.1],
+		0.5: [Vector3(0.11, 0.42, 0.42), -0.02],
+		0.65: [Vector3(0.07, 0.4, 0.42), -0.02],
+		0.8: [Vector3(0.12, 0.41, 0.44), 0.0],
+		1.0: [Vector3(0.11, 0.45, 0.6), 0.08],
 	},
 	GRIND:
 	{

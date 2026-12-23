@@ -16,6 +16,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"mercado"
 activity = &"work"
+spot_id = &"mercado_grano"
 
 [sub_resource type="Resource" id="Resource_n6olc"]
 script = ExtResource("1_4wuq0")
@@ -23,6 +24,7 @@ start_minute = 720
 end_minute = 1020
 anchor_id = &"ayllu_oeste"
 activity = &"work"
+spot_id = &"oeste_huerto_a"
 
 [sub_resource type="Resource" id="Resource_40x3p"]
 script = ExtResource("1_4wuq0")
@@ -46,6 +48,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"ayllu_oeste"
 activity = &"work"
+spot_id = &"oeste_huerto_a"
 conditions = Dictionary[StringName, int]({
 &"jornada": 1
 })
@@ -76,6 +79,7 @@ start_minute = 720
 end_minute = 1020
 anchor_id = &"mercado"
 activity = &"work"
+spot_id = &"mercado_batan_sur"
 conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })

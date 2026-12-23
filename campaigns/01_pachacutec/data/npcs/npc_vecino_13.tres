@@ -16,6 +16,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"camino_oeste"
 activity = &"work"
+spot_id = &"camino_costales"
 
 [sub_resource type="Resource" id="Resource_mwt5a"]
 script = ExtResource("1_6mypc")
@@ -47,6 +48,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"puerta_sur"
 activity = &"work"
+spot_id = &"sur_chacra_c"
 conditions = Dictionary[StringName, int]({
 &"jornada": 1
 })
@@ -77,6 +79,7 @@ start_minute = 720
 end_minute = 1020
 anchor_id = &"puerta_sur"
 activity = &"work"
+spot_id = &"sur_chacra_a"
 conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })

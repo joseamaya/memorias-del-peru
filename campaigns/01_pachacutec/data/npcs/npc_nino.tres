@@ -22,7 +22,7 @@ script = ExtResource("1_3ncsi")
 start_minute = 720
 end_minute = 1020
 anchor_id = &"plaza"
-activity = &"work"
+activity = &"converse"
 
 [sub_resource type="Resource" id="tarde_charla"]
 script = ExtResource("1_3ncsi")
@@ -62,7 +62,7 @@ script = ExtResource("1_3ncsi")
 start_minute = 360
 end_minute = 720
 anchor_id = &"arrabal"
-activity = &"work"
+activity = &"converse"
 conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })

@@ -31,8 +31,13 @@
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_pirca.tres" id="30_vecino"]
 [ext_resource type="Script" path="res://core/npc/population_definition.gd" id="26_571if"]
 [ext_resource type="Script" path="res://core/npc/work_spot.gd" id="spot"]
-[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_tunawa.glb" id="tunawa"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_batan.glb" id="batan"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_firewood.glb" id="firewood"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_grain.glb" id="grain"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_jar.glb" id="jar"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_sacks.glb" id="sacks"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_tunawa.glb" id="tunawa"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_wool.glb" id="wool"]
 
 [sub_resource type="Resource" id="telar_oeste"]
 script = ExtResource("spot")
@@ -42,24 +47,233 @@ at = Vector2(60.349, -39.509)
 facing = Vector2(61.245, -37.587)
 gesture = &"weave"
 
+[sub_resource type="Resource" id="telar_este"]
+script = ExtResource("spot")
+id = &"telar_este"
+anchor_id = &"taller"
+at = Vector2(70.441, -41.513)
+facing = Vector2(69.716, -39.521)
+gesture = &"weave"
+
+[sub_resource type="Resource" id="taller_lana"]
+script = ExtResource("spot")
+id = &"taller_lana"
+anchor_id = &"taller"
+at = Vector2(66.5, -46.2)
+facing = Vector2(66.5, -45.62)
+gesture = &"sort"
+prop = ExtResource("wool")
+prop_scale = 0.8
+
 [sub_resource type="Resource" id="batan_mercado"]
 script = ExtResource("spot")
 id = &"batan_mercado"
 anchor_id = &"mercado"
 at = Vector2(-65.2, 56.8)
-facing = Vector2(-65.2, 54.7)
+facing = Vector2(-65.2, 56.3)
 gesture = &"grind"
 held = ExtResource("tunawa")
+prop = ExtResource("batan")
+
+[sub_resource type="Resource" id="mercado_grano"]
+script = ExtResource("spot")
+id = &"mercado_grano"
+anchor_id = &"mercado"
+at = Vector2(-75.4, 55.4)
+facing = Vector2(-75.4, 54.83)
+gesture = &"sort"
+prop = ExtResource("grain")
+prop_scale = 0.72
+
+[sub_resource type="Resource" id="mercado_cantaros"]
+script = ExtResource("spot")
+id = &"mercado_cantaros"
+anchor_id = &"mercado"
+at = Vector2(-64.6, 74)
+facing = Vector2(-64.6, 74.7)
+held = ExtResource("jar")
+prop = ExtResource("jar")
+prop_scale = 1.5
+hauls = true
+haul_to = Vector2(-64.9, 64.6)
+
+[sub_resource type="Resource" id="mercado_batan_sur"]
+script = ExtResource("spot")
+id = &"mercado_batan_sur"
+anchor_id = &"mercado"
+at = Vector2(-75.6, 65.4)
+facing = Vector2(-75.6, 65.9)
+gesture = &"grind"
+held = ExtResource("tunawa")
+prop = ExtResource("batan")
 
 [sub_resource type="Resource" id="acarreo_almacen"]
 script = ExtResource("spot")
 id = &"acarreo_almacen"
 anchor_id = &"depositos"
-at = Vector2(103.600, -80.400)
-facing = Vector2(103.000, -80.300)
+at = Vector2(103.6, -80.4)
+facing = Vector2(102.9, -80.2)
 held = ExtResource("grain")
+prop = ExtResource("sacks")
 hauls = true
 haul_to = Vector2(110.6, -81.6)
+
+[sub_resource type="Resource" id="almacen_bajo"]
+script = ExtResource("spot")
+id = &"almacen_bajo"
+anchor_id = &"depositos"
+at = Vector2(103.6, -100.6)
+facing = Vector2(102.9, -100.4)
+held = ExtResource("grain")
+prop = ExtResource("sacks")
+hauls = true
+haul_to = Vector2(110.6, -101.6)
+
+[sub_resource type="Resource" id="almacen_grano"]
+script = ExtResource("spot")
+id = &"almacen_grano"
+anchor_id = &"depositos"
+at = Vector2(104.4, -84.4)
+facing = Vector2(103.83, -84.4)
+gesture = &"sort"
+prop = ExtResource("grain")
+prop_scale = 0.72
+
+[sub_resource type="Resource" id="este_huerto_a"]
+script = ExtResource("spot")
+id = &"este_huerto_a"
+anchor_id = &"ayllu_este"
+at = Vector2(100, 110.75)
+facing = Vector2(100, 111.4)
+
+[sub_resource type="Resource" id="este_huerto_b"]
+script = ExtResource("spot")
+id = &"este_huerto_b"
+anchor_id = &"ayllu_este"
+at = Vector2(81, 110.75)
+facing = Vector2(81, 111.4)
+
+[sub_resource type="Resource" id="este_batan"]
+script = ExtResource("spot")
+id = &"este_batan"
+anchor_id = &"ayllu_este"
+at = Vector2(80.5, 92.5)
+facing = Vector2(80, 92.5)
+gesture = &"grind"
+held = ExtResource("tunawa")
+prop = ExtResource("batan")
+
+[sub_resource type="Resource" id="este_grano"]
+script = ExtResource("spot")
+id = &"este_grano"
+anchor_id = &"ayllu_este"
+at = Vector2(94.5, 97)
+facing = Vector2(95.07, 97)
+gesture = &"sort"
+prop = ExtResource("grain")
+prop_scale = 0.72
+
+[sub_resource type="Resource" id="oeste_huerto_a"]
+script = ExtResource("spot")
+id = &"oeste_huerto_a"
+anchor_id = &"ayllu_oeste"
+at = Vector2(-138.95, 68)
+facing = Vector2(-139.6, 68)
+
+[sub_resource type="Resource" id="oeste_huerto_b"]
+script = ExtResource("spot")
+id = &"oeste_huerto_b"
+anchor_id = &"ayllu_oeste"
+at = Vector2(-129.85, 50)
+facing = Vector2(-129.2, 50)
+
+[sub_resource type="Resource" id="arrabal_lena"]
+script = ExtResource("spot")
+id = &"arrabal_lena"
+anchor_id = &"arrabal"
+at = Vector2(-121, -98)
+facing = Vector2(-121.2, -97.2)
+held = ExtResource("firewood")
+prop = ExtResource("firewood")
+hauls = true
+haul_to = Vector2(-114.6, -121.8)
+
+[sub_resource type="Resource" id="arrabal_grano"]
+script = ExtResource("spot")
+id = &"arrabal_grano"
+anchor_id = &"arrabal"
+at = Vector2(-94, -112)
+facing = Vector2(-94, -112.57)
+gesture = &"sort"
+prop = ExtResource("grain")
+prop_scale = 0.72
+
+[sub_resource type="Resource" id="arrabal_batan"]
+script = ExtResource("spot")
+id = &"arrabal_batan"
+anchor_id = &"arrabal"
+at = Vector2(-104, -114)
+facing = Vector2(-104, -114.5)
+gesture = &"grind"
+held = ExtResource("tunawa")
+prop = ExtResource("batan")
+
+[sub_resource type="Resource" id="camino_lena"]
+script = ExtResource("spot")
+id = &"camino_lena"
+anchor_id = &"camino_oeste"
+at = Vector2(-154, -97)
+facing = Vector2(-154.8, -97.1)
+held = ExtResource("firewood")
+prop = ExtResource("firewood")
+hauls = true
+haul_to = Vector2(-142.4, -94.2)
+
+[sub_resource type="Resource" id="camino_costales"]
+script = ExtResource("spot")
+id = &"camino_costales"
+anchor_id = &"camino_oeste"
+at = Vector2(-151, -107)
+facing = Vector2(-151.8, -106.7)
+held = ExtResource("grain")
+prop = ExtResource("sacks")
+hauls = true
+haul_to = Vector2(-140.8, -113)
+
+[sub_resource type="Resource" id="sur_chacra_a"]
+script = ExtResource("spot")
+id = &"sur_chacra_a"
+anchor_id = &"puerta_sur"
+at = Vector2(23.95, 130)
+facing = Vector2(24.6, 130)
+
+[sub_resource type="Resource" id="sur_chacra_b"]
+script = ExtResource("spot")
+id = &"sur_chacra_b"
+anchor_id = &"puerta_sur"
+at = Vector2(23.95, 134.4)
+facing = Vector2(24.6, 134.4)
+
+[sub_resource type="Resource" id="sur_chacra_c"]
+script = ExtResource("spot")
+id = &"sur_chacra_c"
+anchor_id = &"puerta_sur"
+at = Vector2(28.5, 127.9)
+facing = Vector2(28.5, 128.6)
+
+[sub_resource type="Resource" id="patio_oeste_huerto"]
+script = ExtResource("spot")
+id = &"patio_oeste_huerto"
+anchor_id = &"patio_oeste"
+at = Vector2(78.35, 69)
+facing = Vector2(77.7, 69)
+
+[sub_resource type="Resource" id="patio_este_huerto"]
+script = ExtResource("spot")
+id = &"patio_este_huerto"
+anchor_id = &"patio_este"
+at = Vector2(101.45, 69.5)
+facing = Vector2(102.1, 69.5)
 
 [resource]
 script = ExtResource("26_571if")
@@ -82,5 +296,5 @@ anchors = Dictionary[StringName, Vector2]({
 &"taller": Vector2(58, -44)
 })
 indoor_anchors = Array[StringName]([&"casa", &"casa_ayllu"])
-spots = Array[ExtResource("spot")]([SubResource("telar_oeste"), SubResource("batan_mercado"), SubResource("acarreo_almacen")])
+spots = Array[ExtResource("spot")]([SubResource("telar_oeste"), SubResource("telar_este"), SubResource("taller_lana"), SubResource("batan_mercado"), SubResource("mercado_grano"), SubResource("mercado_cantaros"), SubResource("mercado_batan_sur"), SubResource("acarreo_almacen"), SubResource("almacen_bajo"), SubResource("almacen_grano"), SubResource("este_huerto_a"), SubResource("este_huerto_b"), SubResource("este_batan"), SubResource("este_grano"), SubResource("oeste_huerto_a"), SubResource("oeste_huerto_b"), SubResource("arrabal_lena"), SubResource("arrabal_grano"), SubResource("arrabal_batan"), SubResource("camino_lena"), SubResource("camino_costales"), SubResource("sur_chacra_a"), SubResource("sur_chacra_b"), SubResource("sur_chacra_c"), SubResource("patio_oeste_huerto"), SubResource("patio_este_huerto")])
 npcs = Array[ExtResource("1_lx7u2")]([ExtResource("2_a0sge"), ExtResource("3_rdcko"), ExtResource("4_nel5q"), ExtResource("5_i8jrr"), ExtResource("6_5rn5b"), ExtResource("7_bavia"), ExtResource("8_tnu5t"), ExtResource("9_stlnx"), ExtResource("10_3nomh"), ExtResource("11_u6cmy"), ExtResource("12_mcopl"), ExtResource("13_0ev41"), ExtResource("14_eomra"), ExtResource("15_nd0i7"), ExtResource("16_7aees"), ExtResource("17_2ocky"), ExtResource("18_qcn56"), ExtResource("19_qijtl"), ExtResource("20_18k6w"), ExtResource("21_j6mk0"), ExtResource("22_mmbhy"), ExtResource("23_yghl6"), ExtResource("24_itl38"), ExtResource("25_bh1id"), ExtResource("27_madre"), ExtResource("28_hermana"), ExtResource("29_vecina"), ExtResource("30_vecino")])
