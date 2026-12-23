@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="NpcDefinition" format=3]
 
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_muchacho.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_3ncsi"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_2lb48"]
 
@@ -40,6 +41,7 @@ activity = &"rest"
 script = ExtResource("2_2lb48")
 id = &"npc_nino"
 name_key = &"PCH_NPC_NINO"
+look = ExtResource("look")
 home_anchor = &"arrabal_calle"
 work_anchor = &"arrabal"
 schedule = Array[ExtResource("1_3ncsi")]([SubResource("Resource_h54lg"), SubResource("Resource_8ssl2"), SubResource("Resource_y71dv"), SubResource("tarde_charla"), SubResource("Resource_o4pmq")])

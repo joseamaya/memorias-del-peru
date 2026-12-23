@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="NpcDefinition" format=3]
 
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_tejedora.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_br3bq"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_8hp4n"]
 
@@ -33,6 +34,7 @@ activity = &"rest"
 script = ExtResource("2_8hp4n")
 id = &"npc_tejedora"
 name_key = &"PCH_NPC_TEJEDORA"
+look = ExtResource("look")
 home_anchor = &"ayllu_este"
 work_anchor = &"taller"
 schedule = Array[ExtResource("1_br3bq")]([SubResource("Resource_wi8ja"), SubResource("Resource_bhdsb"), SubResource("Resource_2og25"), SubResource("Resource_jmu2o")])

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="NpcDefinition" format=3]
 
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_chanan.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_nvrfl"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_dhybm"]
 
@@ -34,6 +35,7 @@ script = ExtResource("2_dhybm")
 id = &"npc_curaca"
 name_key = &"PCH_NPC_CURACA"
 tier = 0
+look = ExtResource("look")
 home_anchor = &"arrabal"
 work_anchor = &"arrabal"
 schedule = Array[ExtResource("1_nvrfl")]([SubResource("Resource_pqann"), SubResource("Resource_0ttgf"), SubResource("Resource_qeajw"), SubResource("Resource_tlxh0")])

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="NpcDefinition" format=3]
 
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_calle_b.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_4wuq0"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_5811n"]
 
@@ -43,6 +44,7 @@ conditions = Dictionary[StringName, int]({
 script = ExtResource("2_5811n")
 id = &"npc_vecino_03"
 tier = 2
+look = ExtResource("look")
 home_anchor = &"mercado"
 work_anchor = &"mercado"
 schedule = Array[ExtResource("1_4wuq0")]([SubResource("Resource_fase1_0"), SubResource("Resource_0aw3d"), SubResource("Resource_6q6bd"), SubResource("Resource_n6olc"), SubResource("Resource_40x3p")])

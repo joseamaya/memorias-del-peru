@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="NpcDefinition" format=3]
 
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_mensajero.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_kc1v7"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_oeur0"]
 
@@ -33,6 +34,7 @@ activity = &"rest"
 script = ExtResource("2_oeur0")
 id = &"npc_mensajero"
 name_key = &"PCH_NPC_MENSAJERO"
+look = ExtResource("look")
 home_anchor = &"plaza"
 work_anchor = &"camino_oeste"
 schedule = Array[ExtResource("1_kc1v7")]([SubResource("Resource_msr4b"), SubResource("Resource_a730m"), SubResource("Resource_qdd2s"), SubResource("Resource_x6vbw")])

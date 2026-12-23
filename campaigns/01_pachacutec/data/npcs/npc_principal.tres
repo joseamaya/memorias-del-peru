@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="NpcDefinition" format=3]
 
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_principal.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_560ku"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_b57ew"]
 
@@ -78,6 +79,7 @@ dialogue_ids = Array[StringName]([&"s01_almacen_principal_plantarse"])
 script = ExtResource("2_b57ew")
 id = &"npc_principal"
 name_key = &"PCH_NPC_PRINCIPAL"
+look = ExtResource("look")
 home_anchor = &"ayllu_este"
 work_anchor = &"coricancha"
 schedule = Array[ExtResource("1_560ku")]([SubResource("cuenta_maiz"), SubResource("Resource_hpojc"), SubResource("Resource_qdtnt"), SubResource("Resource_tho7m"), SubResource("Resource_q0mhm")])
