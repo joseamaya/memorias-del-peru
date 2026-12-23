@@ -8,10 +8,14 @@ extends RefCounted
 
 const CONVERSE: StringName = &"converse"
 
+## Puestos de oficio del sector, ya en el mundo.
+var spots: Dictionary[StringName, WorkSpot] = {}
+
 var _anchors: NpcAnchors = null
 var _targets: Dictionary[StringName, StringName] = {}
 var _activities: Dictionary[StringName, StringName] = {}
 var _partners: Dictionary[StringName, StringName] = {}
+var _taken: Dictionary[StringName, WorkSpot] = {}
 ## Con qué se calculó lo anterior: el director pregunta cada fotograma.
 var _count: int = 0
 var _minute: int = -1
@@ -41,6 +45,7 @@ func update(
 	_conditions = conditions.duplicate()
 	_absent = absent.duplicate()
 	_partners.clear()
+	_taken.clear()
 	var waiting: Dictionary[StringName, StringName] = {}
 	for definition: NpcDefinition in definitions:
 		var id: StringName = definition.id
@@ -49,6 +54,9 @@ func update(
 		)
 		_targets[id] = anchor
 		_activities[id] = definition.get_activity(minute, conditions)
+		var entry: ScheduleEntry = definition.get_entry(minute, conditions)
+		if entry != null and spots.has(entry.spot_id):
+			_taken[id] = spots[entry.spot_id]
 		if _activities[id] != CONVERSE or absent.has(id) or _anchors.is_indoor(anchor):
 			continue
 		if waiting.has(anchor):
@@ -70,3 +78,26 @@ func get_activity(id: StringName) -> StringName:
 ## Con quién conversa, o vacío.
 func get_partner(id: StringName) -> StringName:
 	return _partners.get(id, &"")
+
+
+## Puesto de oficio que ocupa, o `null`.
+func get_spot(id: StringName) -> WorkSpot:
+	return _taken.get(id)
+
+
+## Lo que fija su sitio dentro del ancla: el puesto o la pareja; vacío, el anillo.
+func get_mark(id: StringName) -> StringName:
+	var spot: WorkSpot = get_spot(id)
+	return spot.id if spot != null else get_partner(id)
+
+
+## Sitio de un NPC en [param anchor_id]. De dos que conversan, el primero de
+## [param order] guarda el suyo y el otro se le acerca.
+func goal_for(id: StringName, anchor_id: StringName, order: Dictionary[StringName, int]) -> Vector3:
+	var spot: WorkSpot = get_spot(id)
+	if spot != null and spot.anchor_id == anchor_id:
+		return _anchors.standing_at(spot.at, anchor_id)
+	var partner: StringName = get_partner(id)
+	if partner != &"" and order[partner] < order[id]:
+		return _anchors.goal_beside(order[partner], anchor_id)
+	return _anchors.goal_for(order[id], anchor_id)

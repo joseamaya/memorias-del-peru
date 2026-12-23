@@ -193,7 +193,8 @@ extends Resource
 @export var appearance: StringName
 ```
 
-`ScheduleEntry`: inicio, fin, ancla, actividad, condiciones.
+`ScheduleEntry`: inicio, fin, ancla, actividad, condiciones y, si es un oficio,
+el puesto (`WorkSpot`): sitio exacto, gesto, objeto en las manos y acarreo.
 
 ### 8.2. Simulación por niveles
 
@@ -304,7 +305,8 @@ el diccionario del jugador que compone la campaña. Misión e inventario viven e
 | `QuestDefinition` | Id, título, etapas, objetivos, condiciones, consecuencias, fichas |
 | `LocationDefinition` | Id, sector, posición, radio, nombre, descripción, mapa |
 | `ItemDefinition` | Id, nombre, descripción, uso, icono, trueque |
-| `ScheduleEntry` | Inicio, fin, ancla, actividad, condiciones |
+| `ScheduleEntry` | Inicio, fin, ancla, actividad, condiciones, puesto |
+| `WorkSpot` | Id, ancla, sitio, hacia dónde mira, gesto, objeto y destino del acarreo |
 | `EventDefinition` | Id, disparador, secuencia, condiciones, una vez |
 
 Validación obligatoria: todos los IDs referenciados existen; todos los textos tienen clave; todas las fichas históricas están clasificadas.

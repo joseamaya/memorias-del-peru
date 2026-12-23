@@ -18,6 +18,10 @@ const PLINTH_MARGIN: float = 0.2
 const RACK: Vector2 = Vector2(65.0, -40.0)
 ## Telares de cintura: x, z y giro en grados.
 const LOOMS: Array[Vector3] = [Vector3(60.4, -39.4, 25.0), Vector3(70.4, -41.4, -20.0)]
+## Donde muele la molendera: x, z y giro. Su puesto está en `s1_cusco.tres`.
+const BATAN: Vector3 = Vector3(-65.2, 56.3, 0.0)
+## Costales del acarreo: el montón y lo ya dejado a la puerta del cuarto.
+const HAUL_SACKS: Array[Vector3] = [Vector3(102.9, -80.2, 20.0), Vector3(111.4, -81.9, 160.0)]
 ## Enseres sueltos: x, z y tamaño.
 const JARS: Array[Vector3] = [
 	Vector3(-67.4, 47.2, 1.7),
@@ -158,6 +162,11 @@ func _build_props() -> void:
 	_put("pch_prop_rack", Vector3(RACK.x, RACK.y, 0.0), 1.0)
 	for loom: Vector3 in LOOMS:
 		_put("pch_loom", loom, 1.0)
+	_put("pch_prop_batan", BATAN, 1.0)
+	_put("pch_prop_grain", BATAN + Vector3(0.62, 0.1, 40.0), 0.8)
+	_put("pch_prop_pot", BATAN + Vector3(-0.6, 0.0, 0.0), 0.8)
+	for sacks: Vector3 in HAUL_SACKS:
+		_put("pch_prop_sacks", sacks, 1.0)
 	for index: int in JARS.size():
 		var jar: Vector3 = JARS[index]
 		_put("pch_prop_jar", Vector3(jar.x, jar.y, 47.0 * float(index)), jar.z)
