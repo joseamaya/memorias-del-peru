@@ -12,6 +12,8 @@ extends Resource
 @export var anchors: Dictionary[StringName, Vector2] = {}
 ## Anclas que son la puerta de una casa: quien llega, entra.
 @export var indoor_anchors: Array[StringName] = []
+## Puestos de oficio a los que apuntan las franjas de los horarios.
+@export var spots: Array[WorkSpot] = []
 @export var npcs: Array[NpcDefinition] = []
 
 
@@ -36,6 +38,12 @@ func get_problems() -> PackedStringArray:
 	for anchor: StringName in indoor_anchors:
 		if not anchors.has(anchor):
 			problems.append("puerta desconocida «%s»" % anchor)
+	var places: Dictionary[StringName, WorkSpot] = {}
+	for spot: WorkSpot in spots:
+		if spot == null or not spot.is_valid() or places.has(spot.id):
+			problems.append("puesto nulo, no válido o repetido")
+			continue
+		places[spot.id] = spot
 	var seen: Dictionary[StringName, bool] = {}
 	for npc: NpcDefinition in npcs:
 		if npc == null or not npc.is_valid():
@@ -49,6 +57,11 @@ func get_problems() -> PackedStringArray:
 		var used: Array[StringName] = [npc.home_anchor, npc.work_anchor]
 		for entry: ScheduleEntry in npc.schedule:
 			used.append(entry.anchor_id)
+			if entry.spot_id == &"":
+				continue
+			var spot: WorkSpot = places.get(entry.spot_id)
+			if spot == null or spot.anchor_id != entry.anchor_id:
+				problems.append("%s: puesto ajeno al ancla «%s»" % [npc.id, entry.spot_id])
 		for anchor: StringName in used:
 			if not anchors.has(anchor):
 				problems.append("%s: ancla desconocida «%s»" % [npc.id, anchor])

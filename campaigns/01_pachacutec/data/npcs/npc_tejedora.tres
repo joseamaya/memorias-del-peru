@@ -16,6 +16,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"taller"
 activity = &"work"
+spot_id = &"telar_oeste"
 
 [sub_resource type="Resource" id="Resource_2og25"]
 script = ExtResource("1_br3bq")
@@ -23,6 +24,7 @@ start_minute = 720
 end_minute = 1020
 anchor_id = &"taller"
 activity = &"work"
+spot_id = &"telar_oeste"
 
 [sub_resource type="Resource" id="Resource_jmu2o"]
 script = ExtResource("1_br3bq")

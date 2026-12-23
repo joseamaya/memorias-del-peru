@@ -69,6 +69,7 @@ Los argumentos `--profile=0..3` eligen perfil gráfico (0 Bajo, 1 Medio, 2 Alto,
 | [docs/13_pipeline_de_escenarios.md](docs/13_pipeline_de_escenarios.md) | Terrain3D, Cyclops, Blender, Godot y validación |
 | [docs/14_auditoria_y_migracion.md](docs/14_auditoria_y_migracion.md) | Estado del repositorio, clasificación de sistemas y migración |
 | [docs/15_resumen_de_la_redefinicion.md](docs/15_resumen_de_la_redefinicion.md) | Mapa de entregables, decisiones pendientes y siguiente paso |
+| [docs/avance_corto.md](docs/avance_corto.md) | Guion del avance promocional y cómo se monta |
 | [docs/bitacora.md](docs/bitacora.md) | Registro cronológico de cambios y decisiones |
 | [campaigns/01_pachacutec/documentation/](campaigns/01_pachacutec/documentation/) | Expediente histórico, registro de fichas y dossier de la región |
 

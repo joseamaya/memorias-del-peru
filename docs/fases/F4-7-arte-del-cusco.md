@@ -122,6 +122,16 @@ Las cuatro salas, los fosos, la pila del agua, las cargas de los encargos, los a
 
 **Sin modelo:** la puerta de salida de cada sala sigue siendo un marco liso.
 
+### Oficios — muestra (2026-12-23)
+
+Pedida por el responsable al ver que los vecinos se agachan sin nada delante. Tres puestos: telar, batán y acarreo. [Imagen](../../campaigns/01_pachacutec/documentation/img/oficios/muestra.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| Se entiende qué hace cada uno | Espera el juicio del responsable |
+| Nadie comparte puesto y las manos caen sobre la labor | Sí: `test_work_spots` |
+| Medido | Solo llamadas de dibujo: entre 73 y 120 junto a los tres puestos. FPS sin medir |
+
 ## 4. Límites
 
 - **Se para y se consulta** si una zona rompe cualquiera de los límites de §1.

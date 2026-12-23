@@ -14,6 +14,8 @@ extends Resource
 @export_range(0, 1440, 1) var end_minute: int = 1440
 @export var anchor_id: StringName = &""
 @export var activity: StringName = &"idle"
+## Puesto de oficio ([WorkSpot]) que ocupa; vacío = su sitio alrededor del ancla.
+@export var spot_id: StringName = &""
 @export var conditions: Dictionary[StringName, int] = {}
 
 

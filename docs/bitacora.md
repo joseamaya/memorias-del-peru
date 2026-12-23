@@ -6,6 +6,50 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Oficios: muestra de tres vecinos
+
+**Lo vio el responsable** en el avance: la gente se agacha y no levanta nada.
+
+**Causa:** había un solo gesto de trabajar, el de cosechar, para cualquier oficio y sitio.
+
+**Hecho:** una franja del horario puede apuntar a un puesto de oficio (`WorkSpot`), con sitio exacto, gesto y objeto. La tejedora teje en su telar, la molendera muele en un batán nuevo y una vecina lleva costales al almacén y vuelve a por otro. [Imagen](../campaigns/01_pachacutec/documentation/img/oficios/muestra.jpg).
+
+**Cómo:** acarrear usa un clip que ya estaba. Tejer y moler no existían en las bibliotecas: se calculan una vez moviendo las manos sobre la labor. Cuesta unos 6 ms por gesto y altura de cuerpo.
+
+**Alternativa descartada:** cambiar solo la animación. Sin sitio fijo, el gesto caería lejos del objeto.
+
+**Falta:** el resto de vecinos, que siguen con el gesto de cosechar, si la muestra convence. Después se regraban los planos del avance.
+
+## 2026-12-23 — Avance corto: guion y primer montaje
+
+**Decisión del responsable:** preparar un vídeo promocional, empezando por el guion.
+
+**Hecho:** [guion de 36 s](avance_corto.md), aprobado con sus cinco propuestas (V1–V5), y cuatro vídeos: vertical y horizontal, de 36 y 15 s. Se graban y se montan con dos herramientas, sin tocar el juego.
+
+**De paso:** componer los planos destapó dos fallos que ninguna prueba veía, el resplandor de los fuegos y los vecinos en el río. Van corregidos aparte.
+
+**Por qué corto y ahora:** la fase 1 ya se puede enseñar; la batalla de Carmenca se va a rehacer. El tráiler completo espera a tenerla.
+
+**Alternativa descartada:** recuperar el tráiler del 2026-11-19. Contaba la trama retirada.
+
+## 2026-12-23 — Corrección: el resplandor de los fuegos chancas
+
+**Se vio** al probar encuadres para el avance: desde el mirador, de noche, el humo encendido era una mancha roja de bordes verticales.
+
+**Causa:** las cuatro tarjetas de humo están medidas para verse a 300 m, desde el arrabal. A 42 m se suman hasta saturar.
+
+**Hecho:** el humo se atenúa por debajo de 130 m y el brillo cae más suave hacia el borde. Desde el arrabal conserva el efecto. [Antes y después](../campaigns/01_pachacutec/documentation/img/fuegos_chancas/antes_despues.jpg). Mismas dos llamadas de dibujo.
+
+## 2026-12-23 — Corrección: vecinos dentro del río
+
+**Se vio** al probar encuadres para el avance: la madre estaba de pie en el río, en la calle del arrabal.
+
+**Causa:** el puesto `arrabal_calle` caía a 3,4 m del eje del río regional, que mide 9 m de ancho. Lo usan siete vecinos. La corrección de la acequia solo miraba la acequia.
+
+**Hecho:** el puesto pasa 14 m más cerca de las casas. `day_turns_check` comprueba ahora que nadie tenga su sitio en el río, en las tres jornadas y las tres fases; con el dato anterior fallaba con cinco vecinos.
+
+**Sin resolver:** el río separa el arrabal de la plaza sin puente ni vado a la vista, así que quien va de un lado a otro lo cruza andando por el agua. Hace falta decidir cómo se cruza.
+
 ## 2026-12-23 — Corrección: el navmesh no se apoyaba en el suelo
 
 **Se vio** al revisar cómo se usan los addons.

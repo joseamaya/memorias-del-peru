@@ -686,3 +686,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: —
 - Notas de representación: que se alternen tres días es una regla del juego, no un calendario de la época. Las frases no nombran instituciones ni añaden datos históricos: las de cada día repiten la información de la primera.
 - Estado de verificación: pendiente del visto bueno del responsable del proyecto.
+
+### PCH-058 — Piedra de moler y acarreo
+- Tipo: herramienta / vida cotidiana
+- Clasificación: R (losa de moler y mano de piedra que se mece con las dos manos) / N (su forma y medida, que se muela en el mercado, el recorrido de quien acarrea y la carga en brazos)
+- Uso en el juego: `pch_prop_batan` y `pch_prop_tunawa`; puestos `batan_mercado` y `acarreo_almacen` en `data/populations/s1_cusco.tres`.
+- Fuentes: **ninguna contrastada**. Localizada por búsqueda automática, sin consultar: conjunto de datos de Zenodo 10244554 (https://zenodo.org/records/10244554), que llama *maray* o *maran* a la piedra base y *tunay* a la de arriba. No se encontró un dibujo de Guamán Poma con una mujer moliendo.
+- Discrepancias entre fuentes: el nombre de la piedra de arriba varía (*tuna*, *tunay*, *urcun*). Ningún texto del juego la nombra.
+- Notas de representación: moler de rodillas y llevar la carga en brazos son reconstrucción del juego.
+- Estado de verificación: pendiente del visto bueno del responsable del proyecto.

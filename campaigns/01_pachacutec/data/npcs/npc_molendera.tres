@@ -16,6 +16,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"mercado"
 activity = &"work"
+spot_id = &"batan_mercado"
 
 [sub_resource type="Resource" id="Resource_ryld2"]
 script = ExtResource("1_8nkw3")
@@ -23,6 +24,7 @@ start_minute = 720
 end_minute = 1020
 anchor_id = &"mercado"
 activity = &"work"
+spot_id = &"batan_mercado"
 
 [sub_resource type="Resource" id="Resource_78gob"]
 script = ExtResource("1_8nkw3")

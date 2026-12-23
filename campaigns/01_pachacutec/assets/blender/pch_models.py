@@ -1836,6 +1836,35 @@ def build_chaquitaclla(rng):
 	b.to_object("pch_prop_chaquitaclla", collection)
 
 
+def build_batan(rng):
+	"""Batán: losa de moler con la cara algo hundida y maíz a medio moler (PCH-058, R)."""
+	b = MeshBuilder()
+	ring = [(math.cos(2 * math.pi * i / 14), math.sin(2 * math.pi * i / 14)) for i in range(14)]
+	rough = [rng.uniform(0.93, 1.05) for _ in ring]
+	def loop(reach, z):
+		return [Vector((x * 0.34 * reach * k, y * 0.27 * reach * k, z)) for (x, y), k in zip(ring, rough)]
+	loops = [loop(0.9, 0.0), loop(1.04, 0.07), loop(1.0, 0.17), loop(0.86, 0.19), loop(0.45, 0.165)]
+	for low, high in zip(loops, loops[1:]):
+		for i in range(14):
+			j = (i + 1) % 14
+			b.face([low[i], low[j], high[j], high[i]], "stone_b" if low is not loops[2] else "stone_a")
+	b.face(loops[-1], "stone_c")
+	for _ in range(60):
+		angle, reach = rng.uniform(0, 2 * math.pi), rng.uniform(0.0, 0.8)
+		at = Vector((math.cos(angle) * reach * 0.27, math.sin(angle) * reach * 0.21, 0.172 + 0.012 * reach))
+		b.blob(at, (0.012, 0.01, 0.008), rng.choice(["maize", "maize", "wool_cream"]), rng, rows=3, segments=5)
+	b.to_object("pch_prop_batan", bpy.context.scene.collection)
+
+
+def build_tunawa(rng):
+	"""Mano del batán: piedra de canto curvo que se mece con las dos manos (PCH-058, R)."""
+	b = MeshBuilder()
+	profile = [(0.0, -0.17), (0.035, -0.165), (0.052, -0.1), (0.056, 0.0), (0.052, 0.1), (0.035, 0.165), (0.0, 0.17)]
+	b.lathe(profile, 12, lambda s_, r: "stone_c" if (s_ + r) % 3 else "stone_a",
+		axis_frame=Matrix.Rotation(math.pi / 2, 4, "Y"), radial_fn=lambda s_, r: 1.0 + 0.04 * math.sin(s_ * 2.3 + r))
+	b.to_object("pch_prop_tunawa", bpy.context.scene.collection, smooth=True)
+
+
 # --- Personajes ----------------------------------------------------------
 #
 # Los personajes no salen de aquí: se montan en Godot con `MannequinLooks` y
@@ -1917,6 +1946,8 @@ MODELS = {
 	"pch_prop_jar": build_jar,
 	"pch_prop_firewood": build_firewood,
 	"pch_prop_chaquitaclla": build_chaquitaclla,
+	"pch_prop_batan": build_batan,
+	"pch_prop_tunawa": build_tunawa,
 	"pch_ichu_a": build_ichu_a,
 	"pch_ichu_b": build_ichu_b,
 	"pch_quenua_a": build_quenua,

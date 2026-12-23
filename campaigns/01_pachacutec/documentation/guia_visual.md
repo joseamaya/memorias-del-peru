@@ -42,7 +42,9 @@ Doce personas tienen cuerpo y ropa propios. Los 16 vecinos sin nombre se reparte
 
 Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga del cuerpo, no copia la musculatura. Imágenes: [de cerca](img/piloto_vecinos/retratos.jpg) y [gestos](img/piloto_vecinos/gestos.jpg) del piloto, y del elenco los [retratos](img/piloto_vecinos/elenco_retratos.jpg) y los [grupos](img/piloto_vecinos/elenco_grupo.jpg); se repiten con `tests/scenes/capture_vecinos.tscn`.
 
-**Límites conocidos:** solo hay una cabeza base por sexo, con rasgos variados, así que persiste un aire de familia; la boca no se mueve al hablar; el muchacho es un cuerpo adulto a escala, con la cabeza mayor; descansar y trabajar son gestos genéricos.
+**Límites conocidos:** solo hay una cabeza base por sexo, con rasgos variados, así que persiste un aire de familia; la boca no se mueve al hablar; el muchacho es un cuerpo adulto a escala, con la cabeza mayor; descansar es un gesto genérico, y trabajar también para quien aún no tiene puesto de oficio.
+
+**Oficios:** quien trabaja con un objeto tiene su puesto (`WorkSpot`), su gesto y lo que lleva en las manos. Hay una [muestra de tres](img/oficios/muestra.jpg): tejer, moler y acarrear.
 
 ## Barrios
 

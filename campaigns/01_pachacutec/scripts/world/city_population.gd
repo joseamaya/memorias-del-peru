@@ -154,6 +154,13 @@ func _try_build() -> void:
 		var world_point: Vector3 = blockout.to_global(Vector3(local.x, 0.0, local.y))
 		world_point.y = region.height_at(world_point.x, world_point.z)
 		anchors[id] = world_point
+	var to_world: Callable = func(local: Vector2) -> Vector2:
+		var point: Vector3 = blockout.to_global(Vector3(local.x, 0.0, local.y))
+		return Vector2(point.x, point.z)
+	for spot: WorkSpot in population.spots:
+		var place: WorkSpot = spot.placed(to_world)
+		place.finish = SurfaceMaterials.apply_to_model
+		_director.posts.spots[spot.id] = place
 	_definitions = population.instantiate_npcs()
 	# Las anclas son puntos del suelo; el director desplaza a cada NPC por el
 	# anillo y necesita la altura del terreno en el punto desplazado.
