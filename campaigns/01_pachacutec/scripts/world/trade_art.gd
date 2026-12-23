@@ -29,6 +29,8 @@ const JARS: Array[Vector3] = [
 ]
 
 var _ground: Callable = Callable()
+var _room_near: ArrayMesh = null
+var _room_far: ArrayMesh = null
 
 
 ## Prepara el vestido de [param blockout] y deja el trabajo en [param queue].
@@ -54,15 +56,43 @@ func _build_stalls() -> void:
 	_add_pair("Stalls", near, far, STALLS_NEAR)
 
 
+## Una fila son tres copias del mismo cuarto: la malla se guarda una sola vez.
 func _build_store_row(z: float) -> void:
-	var near: MeshPile = MeshPile.new()
-	var far: MeshPile = MeshPile.new()
-	for x: float in CuscoTrade.STORE_ROOMS:
+	if _room_near == null:
+		_room_near = _room_mesh(STORE)
+		_room_far = _room_mesh(STORE_FAR)
+	var close: MultiMeshInstance3D = _repeat("Store", _room_near, z)
+	close.visibility_range_end = STORE_NEAR
+	var silhouette: MultiMeshInstance3D = _repeat("StoreFar", _room_far, z)
+	silhouette.visibility_range_begin = STORE_NEAR
+
+
+func _room_mesh(file: String) -> ArrayMesh:
+	var pile: MeshPile = MeshPile.new()
+	_add_model(pile, file, Transform3D.IDENTITY)
+	return pile.to_mesh()
+
+
+func _repeat(title: String, mesh: ArrayMesh, z: float) -> MultiMeshInstance3D:
+	var rooms: MultiMesh = MultiMesh.new()
+	rooms.transform_format = MultiMesh.TRANSFORM_3D
+	rooms.mesh = mesh
+	rooms.instance_count = CuscoTrade.STORE_ROOMS.size()
+	var middle: Vector3 = _room_place(CuscoTrade.STORE_ROOMS[1], z).origin
+	for index: int in CuscoTrade.STORE_ROOMS.size():
 		# El modelo mira a −Z; las puertas, ladera arriba.
-		var at: Transform3D = _room_place(x, z) * Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
-		_add_model(near, STORE, at)
-		_add_model(far, STORE_FAR, at)
-	_add_pair("Store", near, far, STORE_NEAR)
+		var at: Transform3D = _room_place(CuscoTrade.STORE_ROOMS[index], z)
+		at = at * Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+		at.origin -= middle
+		rooms.set_instance_transform(index, at)
+	var row: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	row.name = title
+	row.multimesh = rooms
+	row.position = middle
+	row.material_override = SurfaceMaterials.model_material()
+	row.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(row, true)
+	return row
 
 
 ## Tarimas de los puestos y zócalos del almacén, en una malla.
