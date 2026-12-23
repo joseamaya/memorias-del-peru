@@ -10,7 +10,7 @@ uniform sampler2DArray detail_array : filter_linear_mipmap_anisotropic, repeat_e
 uniform sampler2DArray normal_array : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float layer = 6.0;
 uniform float scale = 0.55;
-uniform vec4 tint : source_color = vec4(0.45, 0.36, 0.26, 1.0);
+uniform vec4 tint : source_color = vec4(0.44, 0.375, 0.295, 1.0);
 // Centro en el mundo (x, z) y radio de la plaza; radio 0 = cinta.
 uniform vec3 disk = vec3(0.0);
 uniform float ribbon_width = 4.0;
@@ -20,9 +20,6 @@ varying vec3 world_pos;
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	NORMAL = vec3(0.0, 1.0, 0.0);
-	TANGENT = vec3(1.0, 0.0, 0.0);
-	BINORMAL = vec3(0.0, 0.0, 1.0);
 }
 
 void fragment() {
@@ -36,6 +33,15 @@ void fragment() {
 	float ragged = edge / fade + (broad - 1.0) * 1.6 + (medium - 1.0) * 1.2;
 	ALBEDO = tint.rgb * detail.rgb * 2.0 * mix(1.0, broad, 0.5);
 	ROUGHNESS = max(detail.a, 0.85);
+	// La tierra seca no refleja: a contraluz el sendero brillaba.
+	SPECULAR = 0.0;
+	// Inclinación real del suelo. Con la normal vertical, un sendero en ladera
+	// recibía más sol bajo que la hierba de al lado y se veía blanco.
+	vec3 slope = normalize(cross(dFdx(world_pos), dFdy(world_pos)));
+	slope *= sign(slope.y);
+	NORMAL = normalize((VIEW_MATRIX * vec4(slope, 0.0)).xyz);
+	TANGENT = normalize((VIEW_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz);
+	BINORMAL = normalize((VIEW_MATRIX * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
 	NORMAL_MAP = texture(normal_array, vec3(p * scale, layer)).rgb;
 	NORMAL_MAP_DEPTH = 0.8;
 	ALPHA = smoothstep(0.1, 0.9, ragged) * smoothstep(0.0, 0.35, edge);
