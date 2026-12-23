@@ -28,14 +28,14 @@ static func arrays_of(mesh: Mesh) -> Array:
 	return _model_arrays[path]
 
 
-## Añade una superficie. Todas las de un montón llevan los mismos atributos; el
-## giro de [param placed] no debe incluir escala.
+## Añade una superficie. Todas las de un montón llevan los mismos atributos; si
+## [param placed] escala, lo hace igual en los tres ejes.
 func add(arrays: Array, placed: Transform3D = Transform3D.IDENTITY) -> void:
 	var first: int = _vertices.size()
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	_vertices.append_array(placed * points)
-	_normals.append_array(Transform3D(placed.basis, Vector3.ZERO) * normals)
+	_normals.append_array(Transform3D(placed.basis.orthonormalized(), Vector3.ZERO) * normals)
 	if arrays[Mesh.ARRAY_COLOR] != null:
 		var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
 		_colors.append_array(colors)

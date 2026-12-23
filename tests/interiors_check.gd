@@ -5,6 +5,7 @@ extends SceneTree
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const SETTLE_FRAMES: int = 240
 const EXPECTED_DOORS: int = 4
+const MIN_ROOM_MODELS: int = 1
 const MIN_ROOM_MESHES: int = 8
 const MAX_RETURN_DISTANCE: float = 2.0
 ## El lecho es un poyo bajo, no una cama con patas (PCH-041).
@@ -48,6 +49,7 @@ func _run() -> void:
 			ok = ok and (label as Label3D).is_visible_in_tree()
 	var visited: Array[StringName] = []
 	var room_meshes: int = 0
+	var dressed: bool = true
 	for door: InteriorDoor in doors:
 		await physics_frame
 		var before: Vector3 = door.global_position + Vector3(0.0, 1.0, 2.4)
@@ -68,6 +70,8 @@ func _run() -> void:
 				var spot: SleepSpotInteractable = spots[0] as SleepSpotInteractable
 				ok = ok and spot.get_collider_size().y <= MAX_SLEEP_HEIGHT
 				ok = ok and not spot.get_interaction_text().begins_with("UI_")
+				ok = ok and _is_model(spot.highlight_target as MeshInstance3D)
+			dressed = dressed and _is_dressed(room)
 		ok = ok and controller.exit()
 		ok = ok and not controller.is_inside()
 		ok = ok and player.global_position.distance_to(before) <= MAX_RETURN_DISTANCE
@@ -75,10 +79,20 @@ func _run() -> void:
 	ok = ok and doors[0].player_home and doors[0].get_caption_text() != ""
 	ok = ok and not doors[1].player_home and doors[1].get_caption_text().is_empty()
 	ok = ok and not doors[2].player_home and doors[2].get_caption_text().is_empty()
+	ok = ok and dressed
 	ok = ok and visited.size() == EXPECTED_DOORS
 	ok = ok and visited[0] == &"home" and visited[1] == &"authority"
 	ok = ok and visited[2] == &"workshop" and visited[3] == &"home"
-	print("INTERIORS doors=", doors.size(), " visited=", visited, " room_meshes=", room_meshes)
+	print(
+		"INTERIORS doors=",
+		doors.size(),
+		" visited=",
+		visited,
+		" room_meshes=",
+		room_meshes,
+		" dressed=",
+		dressed
+	)
 	world.queue_free()
 	await process_frame
 	if ok:
@@ -86,3 +100,21 @@ func _run() -> void:
 	else:
 		printerr("INTERIORS_FAIL")
 	quit(0 if ok else 1)
+
+
+## La sala se ve con sus modelos: ninguna caja de maqueta queda a la vista.
+func _is_dressed(room: InteriorRoom) -> bool:
+	var models: int = 0
+	for node: Node in room.get_children():
+		var mesh: MeshInstance3D = node as MeshInstance3D
+		if mesh == null or not mesh.visible:
+			continue
+		if mesh.mesh is BoxMesh:
+			return false
+		if _is_model(mesh):
+			models += 1
+	return models >= MIN_ROOM_MODELS
+
+
+func _is_model(mesh: MeshInstance3D) -> bool:
+	return mesh != null and mesh.visible and mesh.mesh is ArrayMesh
