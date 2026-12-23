@@ -72,7 +72,7 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 
 ## Trueque, taller y almacén
 
-**Estado:** hechos (2026-12-23), a la espera de veredicto. [Antes y después](img/trueque_taller_almacen/antes_despues.jpg) y [otras horas](img/trueque_taller_almacen/horas.jpg).
+**Estado:** aprobados por el responsable (2026-12-23). [Antes y después](img/trueque_taller_almacen/antes_despues.jpg) y [otras horas](img/trueque_taller_almacen/horas.jpg).
 
 | Pieza | Regla |
 |---|---|

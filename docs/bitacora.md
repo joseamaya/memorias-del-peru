@@ -16,7 +16,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Rendimiento:** 71 FPS en `noticia` y 62 en `guerra`. La primera versión copiaba el cuarto del almacén en cada fila y gastaba 13 MB; repetir una sola malla lo deja en 5. Tres pasadas dieron entre 45 y 58 FPS con otros programas usando la gráfica; la versión anterior también bajó, a 48 y 52. Detalle en [docs/08](08_entorno_y_rendimiento.md).
 
-**Pendiente:** el veredicto del responsable y la ficha PCH-055. Z5 no empieza antes.
+**Veredicto del responsable (2026-12-23):** convence. **Pendiente:** el texto de la ficha PCH-055.
 
 ## 2026-12-23 — F4 4.7: plaza, acequia y santuario (Z3)
 

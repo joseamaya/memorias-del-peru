@@ -667,4 +667,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: **ninguna cita para un puesto de trueque, un costal ni un tendedero del Cusco de 1438**, y no se buscó una nueva para esta entrega. Se apoya en PCH-010 (telar y textil), PCH-019 (cerámica), PCH-027 (el Cusco de 1438) y PCH-050 (almacén del ayllu).
 - Discrepancias entre fuentes: PCH-050 ya recoge que no hay cita para un almacén de ayllu.
 - Notas de representación: se cambian cosas por cosas; no se ve moneda ni balanza. Los cuartos son bajos y toscos, sin parecido con los depósitos estatales posteriores. Ningún texto en pantalla nombra una institución de mercado.
-- Estado de verificación: **pendiente** del visto bueno del responsable.
+- Estado de verificación: el aspecto lo aprobó el responsable del proyecto el 2026-12-23. El texto de esta ficha espera su visto bueno.
