@@ -7,9 +7,12 @@ extends Node
 
 const WORLD_SCENE: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const DEFAULT_OUTPUT: String = "res://build/evidencia/oficios"
+const MODEL_NPC: String = "res://campaigns/01_pachacutec/data/npcs/npc_vecino_03.tres"
 const OUT_ARG: String = "--out="
 ## Con esta opción guarda fotogramas seguidos, para montar un vídeo.
 const MOVIE_ARG: String = "--seguido"
+## Con esta, una foto de cada puesto con un vecino puesto en él.
+const ALL_ARG: String = "--todos"
 const MOVIE_FRAMES: Dictionary[int, int] = {1: 130, 3: 110, 4: 420}
 const SETTLE_FRAMES: int = 600
 const MINUTE: int = 570
@@ -57,12 +60,53 @@ func _run() -> void:
 	add_child(_camera)
 	_folder = ProjectSettings.globalize_path(_output())
 	DirAccess.make_dir_recursive_absolute(_folder)
-	for index: int in SHOTS.size():
-		await _shoot(index)
+	if OS.get_cmdline_user_args().has(ALL_ARG):
+		await _shoot_all()
+	else:
+		for index: int in SHOTS.size():
+			await _shoot(index)
 	print("OFICIOS_CAPTURE_FAIL" if _failed else "OFICIOS_CAPTURE_OK %s" % _folder)
 	_world.queue_free()
 	await get_tree().process_frame
 	get_tree().quit(1 if _failed else 0)
+
+
+## Un vecino de prueba por puesto: no depende de la hora ni de la jornada.
+func _shoot_all() -> void:
+	_director.set_process(false)
+	_world.get_population().set_process(false)
+	for spot: WorkSpot in _director.posts.spots.values():
+		var actor: NpcSimActor = NpcSimActor.new()
+		actor.setup(load(MODEL_NPC) as NpcDefinition, NpcMover.new(_height))
+		add_child(actor)
+		var way: Vector2 = spot.at.direction_to(spot.haul_to if spot.hauls else spot.facing)
+		var place: Vector2 = spot.at + way * 2.4 if spot.hauls else spot.at
+		actor.position = _body_at(spot.at)
+		var look: Vector2 = place + way * 0.5
+		var eye: Vector2 = look + way.orthogonal() * (4.2 if spot.hauls else 2.0) + way * 1.1
+		_world.get_player().global_position = _body_at(eye) + Vector3.UP
+		_camera.global_position = _body_at(eye) + Vector3.UP * 0.6
+		_camera.look_at(_body_at(look) - Vector3.UP * 0.4)
+		actor.set_spot(spot)
+		actor.set_task(&"work", Vector3(spot.facing.x, 0.0, spot.facing.y))
+		actor.set_lod(NpcSimActor.Lod.ANIMATED)
+		for _i: int in 165 if spot.hauls else 40:
+			actor.advance(1.0 / 30.0)
+			await get_tree().process_frame
+		_camera.make_current()
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var image: Image = get_viewport().get_texture().get_image()
+		_failed = image.save_jpg("%s/todos_%s.jpg" % [_folder, spot.id]) != OK or _failed
+		actor.queue_free()
+
+
+func _height(x: float, z: float) -> float:
+	return _world.get_region().height_at(x, z)
+
+
+func _body_at(point: Vector2) -> Vector3:
+	return Vector3(point.x, _height(point.x, point.y) + NpcDirector.BODY_OFFSET, point.y)
 
 
 func _shoot(index: int) -> void:

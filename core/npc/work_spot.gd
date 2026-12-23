@@ -15,6 +15,9 @@ extends Resource
 @export var gesture: StringName = &""
 ## Lo que tiene en las manos mientras trabaja o mientras acarrea.
 @export var held: PackedScene = null
+## Lo que tiene delante, en [member facing]; en un acarreo, también al otro extremo.
+@export var prop: PackedScene = null
+@export var prop_scale: float = 1.0
 ## Con acarreo, lleva la carga de [member at] a [member haul_to] y vuelve a por otra.
 @export var hauls: bool = false
 @export var haul_to: Vector2 = Vector2.ZERO
@@ -31,9 +34,21 @@ func is_valid() -> bool:
 
 ## Lo que lleva en las manos, ya con su acabado, o `null`.
 func build_held() -> Node3D:
-	if held == null:
+	return _build(held)
+
+
+## Lo que tiene delante, a su tamaño, para ponerlo en una sala; o `null`.
+func build_prop() -> Node3D:
+	var thing: Node3D = _build(prop)
+	if thing != null:
+		thing.scale = Vector3.ONE * prop_scale
+	return thing
+
+
+func _build(scene: PackedScene) -> Node3D:
+	if scene == null:
 		return null
-	var thing: Node3D = held.instantiate() as Node3D
+	var thing: Node3D = scene.instantiate() as Node3D
 	if finish.is_valid():
 		finish.call(thing)
 	return thing

@@ -77,6 +77,7 @@ func _ready() -> void:
 	PlazaArt.dress(self, _ground, _dressing)
 	SanctuaryArt.dress(self, _ground, _dressing)
 	TradeArt.dress(self, _ground, _dressing)
+	WorkSiteArt.dress(self, _ground, _dressing)
 	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
 		NeighborhoodArt.dress(self, layout, _ground, _dressing)
 	# Las pircas del arrabal se visten después: no entran en el lote.

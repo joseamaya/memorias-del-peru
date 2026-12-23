@@ -1,7 +1,7 @@
 # Avance corto — «Me quedo»
 
 - **Versión:** 1.0 — 2026-12-23
-- **Estado:** guion aprobado el 2026-12-23 con las cinco propuestas (V1–V5). Vídeos montados, pendientes de la revisión del responsable.
+- **Estado:** guion aprobado el 2026-12-23 con las cinco propuestas (V1–V5). Vídeos regrabados con los oficios y aprobados por el responsable ese mismo día. Sin publicar.
 - **Para qué:** ganar seguidores y opiniones mientras se desarrolla la campaña 01. El tráiler completo se hace después de Carmenca.
 - **Duración:** 36 s. **Formatos:** vertical 9:16 (TikTok, Reels, Shorts) y horizontal 16:9 (YouTube y página del juego), de la misma grabación.
 
@@ -15,11 +15,11 @@ El vídeo va de la calma a la decisión: una mañana cualquiera, la noticia, los
 
 | # | Tiempo | Plano | Texto en pantalla | Sonido |
 |---|---|---|---|---|
-| 1 | 0–3 s | Una mujer trabaja agachada; detrás, las casas del arrabal. Entra ya en movimiento, sin logotipo | **No eres el Inca.** | Golpe seco del telar y viento |
+| 1 | 0–3 s | La tejedora en su telar; detrás, las casas del taller. Entra ya en movimiento, sin logotipo | **No eres el Inca.** | Golpe seco del telar y viento |
 | 2 | 3–6 s | El barrio desde la ladera: techos de paja, humo, muro de piedra. 7:20 | **Eres Yauri. Levantas muros.** | Viento |
 | 3 | 6–9 s | A la altura de los ojos: el muro caído sube hilada a hilada | — | Piedra sobre piedra |
-| 4 | 9–13 s | Tres cortes: la tejedora, los puestos de trueque y vecinos charlando | **Cusco, siglo XV. Todavía no es un imperio.** | Telar, grano, murmullo |
-| 5 | 13–16 s | El mensajero en la plaza, de frente, 16:30 | **«No hay refuerzos.»** | El murmullo se corta; pututu |
+| 4 | 9–13 s | Tres cortes: la cosecha, el batán y los puestos de trueque | **Cusco, siglo XV. Todavía no es un imperio.** | Telar, grano, murmullo |
+| 5 | 13–16 s | El mensajero en la plaza, de frente, junto al curaca, 16:30 | **«No hay refuerzos.»** | El murmullo se corta; pututu |
 | 6 | 16–20 s | Al anochecer, desde el arrabal: una casa y, detrás de la loma, el resplandor de los fuegos | **Los chancas están al oeste.** | Tambor, lejano |
 | 7 | 20–23 s | La plaza casi vacía, 16:30 | **El inca se va. Muchos se van detrás.** | Viento y pasos que se alejan |
 | 8 | 23–28 s | La caja de diálogo del juego: la madre habla de la hermana | La frase del juego: *«Dicen que hay sitio para tu hermana. Para ella sola.»* | Respiración |

@@ -194,7 +194,8 @@ extends Resource
 ```
 
 `ScheduleEntry`: inicio, fin, ancla, actividad, condiciones y, si es un oficio,
-el puesto (`WorkSpot`): sitio exacto, gesto, objeto en las manos y acarreo.
+el puesto (`WorkSpot`): sitio exacto, gesto, objeto delante y en las manos, y
+acarreo. Fuera de casa, trabajar exige puesto.
 
 ### 8.2. Simulación por niveles
 

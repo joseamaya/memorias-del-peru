@@ -16,6 +16,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"taller"
 activity = &"work"
+spot_id = &"taller_lana"
 
 [sub_resource type="Resource" id="Resource_16uxh"]
 script = ExtResource("1_q8wqc")
@@ -47,6 +48,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"ayllu_este"
 activity = &"work"
+spot_id = &"este_huerto_a"
 conditions = Dictionary[StringName, int]({
 &"jornada": 1
 })
@@ -77,6 +79,7 @@ start_minute = 720
 end_minute = 1020
 anchor_id = &"taller"
 activity = &"work"
+spot_id = &"telar_este"
 conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })

@@ -15,14 +15,14 @@ script = ExtResource("1_jhnic")
 start_minute = 360
 end_minute = 720
 anchor_id = &"coricancha"
-activity = &"work"
+activity = &"converse"
 
 [sub_resource type="Resource" id="Resource_yuwf1"]
 script = ExtResource("1_jhnic")
 start_minute = 720
 end_minute = 1020
 anchor_id = &"plaza"
-activity = &"work"
+activity = &"converse"
 
 [sub_resource type="Resource" id="Resource_8gp7q"]
 script = ExtResource("1_jhnic")
@@ -45,7 +45,7 @@ script = ExtResource("1_jhnic")
 start_minute = 360
 end_minute = 720
 anchor_id = &"plaza"
-activity = &"work"
+activity = &"converse"
 conditions = Dictionary[StringName, int]({
 &"jornada": 1
 })
@@ -55,7 +55,7 @@ script = ExtResource("1_jhnic")
 start_minute = 720
 end_minute = 1020
 anchor_id = &"coricancha"
-activity = &"work"
+activity = &"converse"
 conditions = Dictionary[StringName, int]({
 &"jornada": 1
 })
@@ -75,7 +75,7 @@ script = ExtResource("1_jhnic")
 start_minute = 720
 end_minute = 1020
 anchor_id = &"coricancha"
-activity = &"work"
+activity = &"converse"
 conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })

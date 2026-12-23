@@ -17,6 +17,7 @@ const RELATIVES_START: Vector2 = Vector2(-94.0, -112.0)
 ## Manta de la hermana, extendida o enrollada junto a la pared.
 const MAT_SPOT: Vector3 = Vector3(2.8, 0.0, -2.2)
 const MAT_OPEN: String = "pch_prop_mat_open"
+const HOME_WORK: String = "res://campaigns/01_pachacutec/data/puestos/casa.tres"
 const MAT_ROLLED: String = "pch_prop_mat_rolled"
 
 var _world: RegionWorld = null
@@ -37,6 +38,8 @@ func setup(world: RegionWorld, population: CityPopulation) -> void:
 	var residents: InteriorResidents = InteriorResidents.new()
 	residents.name = "Residents"
 	add_child(residents)
+	residents.work = (load(HOME_WORK) as WorkSpot).duplicate() as WorkSpot
+	residents.work.finish = SurfaceMaterials.apply_to_model
 	residents.setup(world.get_interiors(), population.get_director())
 	world.get_interiors().entered.connect(_on_entered)
 	WorldStateService.instance().flag_changed.connect(_on_flag_changed)

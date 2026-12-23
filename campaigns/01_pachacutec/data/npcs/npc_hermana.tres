@@ -38,6 +38,7 @@ start_minute = 420
 end_minute = 540
 anchor_id = &"arrabal"
 activity = &"work"
+spot_id = &"arrabal_grano"
 
 [sub_resource type="Resource" id="franja_4"]
 script = ExtResource("1_entry")

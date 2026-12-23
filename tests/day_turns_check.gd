@@ -37,6 +37,7 @@ func _run() -> void:
 	for phase: StringName in [WorldPhases.PAZ, WorldPhases.NOTICIA, WorldPhases.GUERRA]:
 		WorldPhases.advance_to(phase)
 		await _check_phase(phase)
+	_check_hauls()
 	await _check_talks()
 	await _check_wake()
 	_world.queue_free()
@@ -108,6 +109,27 @@ func _check_places(title: String) -> void:
 		if not space.intersect_point(query, 1).is_empty():
 			problems += "%s dentro de algo; " % npc.id
 	_steps.check("%s: sitios libres %s" % [title, problems], problems == "")
+
+
+## Entre los dos extremos de un acarreo no hay muros ni agua.
+func _check_hauls() -> void:
+	var space: PhysicsDirectSpaceState3D = _world.get_world_3d().direct_space_state
+	var region: CampaignRegion = _world.get_region()
+	var origin: Vector3 = CampaignRegion.SECTORS[&"s1_cusco"]
+	var problems: String = ""
+	for spot: WorkSpot in _director.posts.spots.values():
+		for share: int in 11 if spot.hauls else 1:
+			var flat: Vector2 = spot.at.lerp(spot.haul_to, float(share) * 0.1)
+			var query: PhysicsPointQueryParameters3D = PhysicsPointQueryParameters3D.new()
+			var height: float = region.height_at(flat.x, flat.y)
+			query.position = Vector3(flat.x, height + 0.6, flat.y)
+			query.collision_mask = 1
+			var wet: bool = CuscoCanal.is_wet(
+				flat - Vector2(origin.x, origin.z), WATER_HALF, CuscoCanal.crossings()
+			)
+			if wet or not space.intersect_point(query, 1).is_empty():
+				problems += "%s al %d0 %%; " % [spot.id, share]
+	_steps.check("puestos y acarreos despejados %s" % problems, problems == "")
 
 
 ## Con lo mismo pendiente, quien tiene un encargo lo pide cada día de otra manera.

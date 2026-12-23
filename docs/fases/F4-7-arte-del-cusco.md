@@ -128,9 +128,31 @@ Pedida por el responsable al ver que los vecinos se agachan sin nada delante. Tr
 
 | Criterio | Resultado |
 |---|---|
-| Se entiende qué hace cada uno | Espera el juicio del responsable |
+| Se entiende qué hace cada uno | Sí, a juicio del responsable (2026-12-23) |
 | Nadie comparte puesto y las manos caen sobre la labor | Sí: `test_work_spots` |
 | Medido | Solo llamadas de dibujo: entre 73 y 120 junto a los tres puestos. FPS sin medir |
+
+### Oficios — todos (2026-12-23)
+
+Tras la muestra, el responsable pidió seguir con todos. Son 26 puestos en la calle y uno para la casa de Yauri. [Imagen](../../campaigns/01_pachacutec/documentation/img/oficios/todos.jpg).
+
+| Dónde | Qué se hace |
+|---|---|
+| Taller | Tejer en dos telares y escoger lana |
+| Mercado | Moler, escoger grano y llevar cántaros |
+| Almacén | Llevar costales y escoger grano |
+| Ayllus, patios y puerta sur | Cosechar delante de las matas; en el ayllu este, también moler y escoger grano |
+| Arrabal y camino del oeste | Llevar leña y costales, moler y escoger grano |
+| Casa de Yauri | Escoger grano |
+| Plaza y santuario | Conversar: nadie trabaja la tierra |
+
+| Criterio | Resultado |
+|---|---|
+| El aspecto convence | Sí, a juicio del responsable sobre la imagen y los vídeos (2026-12-23) |
+| Nadie se agacha sin nada delante | Sí: `test_work_spots` exige puesto a todo trabajo en la calle |
+| Nadie comparte puesto | Sí, en cada fase, jornada y media hora: `test_work_spots` |
+| Los puestos y los recorridos de carga están despejados | Sí: `day_turns_check` |
+| Medido | Medio, `noticia`: 71,2 / 68,2 / 70,9 FPS, igual que sin los oficios. 67,6 en `guerra`. Hasta 279 llamadas de dibujo de 350. [Detalle](../08_entorno_y_rendimiento.md) |
 
 ## 4. Límites
 

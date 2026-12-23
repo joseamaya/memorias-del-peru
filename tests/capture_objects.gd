@@ -12,6 +12,8 @@ const SETTLE_FRAMES: int = 900
 ## De noche están en casa los que viven en ella.
 const NIGHT: int = 1300
 const NOON: int = 720
+## De mañana, en casa se trabaja.
+const MORNING: int = 540
 ## Sala (número de puerta), ojo y punto al que mira, en coordenadas de la sala.
 const ROOMS: Dictionary[StringName, Array] = {
 	&"sala_yauri_entrada": [0, Vector3(0.3, 1.6, 2.4), Vector3(-0.6, 0.8, -1.5)],
@@ -20,6 +22,10 @@ const ROOMS: Dictionary[StringName, Array] = {
 	&"sala_chanan": [1, Vector3(0.3, 1.6, 2.4), Vector3(0.2, 0.8, -1.5)],
 	&"sala_taller": [2, Vector3(0.3, 1.6, 2.4), Vector3(-0.2, 0.8, -1.5)],
 	&"sala_ayllu": [3, Vector3(0.3, 1.6, 2.4), Vector3(-0.6, 0.8, -1.5)],
+}
+const WORK_ROOMS: Dictionary[StringName, Array] = {
+	&"labor_yauri": [0, Vector3(-2.6, 1.5, 1.6), Vector3(0.9, 0.4, -0.8)],
+	&"labor_yauri_puerta": [0, Vector3(0.3, 1.6, 2.4), Vector3(0.6, 0.5, -1.2)],
 }
 ## Ojo y punto al que mira, en coordenadas del sector, y altura de ese punto.
 const OBJECTS: Dictionary[StringName, Array] = {
@@ -71,13 +77,34 @@ func _run() -> void:
 	world.set_process(false)
 	var folder: String = _output()
 	DirAccess.make_dir_recursive_absolute(folder)
-	WorldClockService.instance().set_time(1, NIGHT)
+	await _shoot_rooms(world, camera, ROOMS, folder, NIGHT)
+	await _shoot_rooms(world, camera, WORK_ROOMS, folder, MORNING)
+	WorldClockService.instance().set_time(1, NOON)
+	await _shoot_all(world, camera, OBJECTS, folder)
+	state.set_flag(&"partida", 1)
+	state.set_change(&"partida", 1)
+	WorldPhases.advance_to(WorldPhases.GUERRA)
+	await _shoot_all(world, camera, CLOSED, folder)
+	print("OBJECTS_CAPTURE_OK ", folder)
+	world.queue_free()
+	await get_tree().process_frame
+	get_tree().quit(0)
+
+
+func _shoot_rooms(
+	world: RegionWorld,
+	camera: Camera3D,
+	views: Dictionary[StringName, Array],
+	folder: String,
+	minute: int
+) -> void:
+	WorldClockService.instance().set_time(1, minute)
 	for _i: int in 5:
 		await get_tree().process_frame
 	world.get_population().get_director().teleport_to_goal()
 	var doors: Array[InteriorDoor] = _city(world).get_interior_doors()
-	for view: StringName in ROOMS:
-		var door: InteriorDoor = doors[ROOMS[view][0]]
+	for view: StringName in views:
+		var door: InteriorDoor = doors[views[view][0]]
 		world.get_player().global_position = door.global_position + Vector3(0.0, 1.0, 2.4)
 		var start: int = Time.get_ticks_usec()
 		world.get_interiors().enter(door)
@@ -92,8 +119,8 @@ func _run() -> void:
 			)
 		)
 		var room: Vector3 = world.get_interiors().get_room().global_position
-		var eye: Vector3 = ROOMS[view][1]
-		var to: Vector3 = ROOMS[view][2]
+		var eye: Vector3 = views[view][1]
+		var to: Vector3 = views[view][2]
 		await _shoot(world, camera, room + eye, room + to, "%s/%s.png" % [folder, view])
 		var calls: int = _draw_calls()
 		world.get_interiors().get_room().visible = false
@@ -101,16 +128,6 @@ func _run() -> void:
 			await get_tree().process_frame
 		print("ROOM %s draw_calls=%d sin_sala=%d" % [view, calls, _draw_calls()])
 		world.get_interiors().exit()
-	WorldClockService.instance().set_time(1, NOON)
-	await _shoot_all(world, camera, OBJECTS, folder)
-	state.set_flag(&"partida", 1)
-	state.set_change(&"partida", 1)
-	WorldPhases.advance_to(WorldPhases.GUERRA)
-	await _shoot_all(world, camera, CLOSED, folder)
-	print("OBJECTS_CAPTURE_OK ", folder)
-	world.queue_free()
-	await get_tree().process_frame
-	get_tree().quit(0)
 
 
 func _shoot_all(

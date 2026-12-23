@@ -47,6 +47,7 @@ start_minute = 360
 end_minute = 720
 anchor_id = &"taller"
 activity = &"work"
+spot_id = &"taller_lana"
 conditions = Dictionary[StringName, int]({
 &"jornada": 1
 })
@@ -77,6 +78,7 @@ start_minute = 720
 end_minute = 1020
 anchor_id = &"taller"
 activity = &"work"
+spot_id = &"taller_lana"
 conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })

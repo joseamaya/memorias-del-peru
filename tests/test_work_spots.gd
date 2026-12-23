@@ -17,6 +17,19 @@ func test_every_spot_is_used() -> bool:
 	return population.spots.size() >= 3 and population.get_problems().is_empty()
 
 
+## Quien trabaja en la calle tiene su labor: nadie se agacha sin nada delante. En
+## la plaza y el santuario no se trabaja la tierra.
+func test_outdoor_work_has_a_spot() -> bool:
+	var population: PopulationDefinition = load(POPULATION) as PopulationDefinition
+	for npc: NpcDefinition in population.npcs:
+		for entry: ScheduleEntry in npc.schedule:
+			if entry.activity != &"work" or population.indoor_anchors.has(entry.anchor_id):
+				continue
+			if entry.spot_id == &"" or entry.anchor_id in [&"plaza", &"coricancha"]:
+				return false
+	return true
+
+
 ## En ninguna jornada, fase ni hora ocupan dos el mismo puesto.
 func test_nobody_shares_a_spot() -> bool:
 	var population: PopulationDefinition = load(POPULATION) as PopulationDefinition
