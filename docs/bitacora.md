@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — F4 4.3: propuesta de detalle de Carmenca
+
+**Hecho:** [detalle del bloque](fases/F4-3-carmenca.md), con nueve decisiones para el responsable. No se ha tocado código.
+
+**Lo que mostró la revisión de la batalla actual:** el jugador ataca el campamento, cuando las crónicas y la biblia cuentan que se defiende el arrabal; los fosos quedan a unos 300 m del combate y solo cuentan dos de los cuatro; con el jugador quieto, los aliados ganan solos en 50–70 s; y ganar no cambia nada en la ciudad. Que los aliados ganen solos lo exigía la propia prueba de la slice, para descartar atascos.
+
+**Riesgo señalado:** el arrabal ya está por debajo de 60 FPS en `guerra` sin batalla. La primera tarea es medirlo.
+
+**Veredicto del responsable (2026-12-23):** de acuerdo con las nueve. Lo que más cambia: se defiende el arrabal en vez de asaltar el campamento, los chancas huyen, los vecinos caen heridos y desaparece el estandarte. El bloque no empieza hasta que juegue la fase 1.
+
+**Corrección:** la tabla de docs/11 §8.4 daba una misión a la fase 2 y sumaba 11; D5 fijó dos.
+
 ## 2026-12-23 — F4 4.7: interiores y objetos (Z5)
 
 **Hecho:** las cuatro salas tienen muros de piedra y barro, techo de paja y enseres propios. Fosos, pila del agua, cargas de los encargos, atados, casas cerradas y manta terminada dejan de ser cajas.

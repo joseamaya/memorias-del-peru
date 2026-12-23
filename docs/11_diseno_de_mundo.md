@@ -276,7 +276,7 @@ En fase de guerra, las franjas de campo se sustituyen por refugio o vigilancia. 
 | Fase | Principal | Secundarias | Encargos | POI nuevos | Acontecimientos |
 |---|---|---|---|---|---|
 | 1. La ciudad que se queda | 3 | 4 | 6 | 8 | 3 |
-| 2. Carmenca | 1 | 2 | 1 | 3 | 2 |
+| 2. Carmenca | 2 | 2 | 1 | 3 | 2 |
 | 3. Los emisarios | 3 | 4 | 3 | 5 | 2 |
 | 4. Xaquixaguana | 2 | 3 | 1 | 4 | 2 |
 | Epílogo político | 2 | 2 | 1 | 2 | 1 |
