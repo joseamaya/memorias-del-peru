@@ -36,7 +36,7 @@ script = ExtResource("26_571if")
 sector = &"s1_cusco"
 anchors = Dictionary[StringName, Vector2]({
 &"arrabal": Vector2(-112, -106),
-&"arrabal_calle": Vector2(-112, -70),
+&"arrabal_calle": Vector2(-112, -84),
 &"ayllu_este": Vector2(86, 86),
 &"ayllu_oeste": Vector2(-138, 60),
 &"camino_oeste": Vector2(-145, -100),

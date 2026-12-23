@@ -405,6 +405,7 @@ Se exige cuando una tarea cambia escenarios, personajes, iluminación, materiale
 | `tests/scenes/capture_vecinos.tscn` | Vecinos con modelo: retrato, cuerpo entero, espalda, grupos y cinco gestos del elenco en el arrabal |
 | `tests/scenes/capture_arrabal.tscn` | Arrabal a la altura de los ojos: cinco sitios y tres horas, para comparar antes y después |
 | `tests/scenes/capture_ayllu.tscn` | Barrios del Cusco a la altura de los ojos, a tres horas; `--solo=` y `--hora=` eligen vistas |
+| `tests/scenes/capture_avance.tscn` | Planos del [avance corto](avance_corto.md), fotograma a fotograma; `--tam=`, `--solo=` y `--prueba` |
 | `tests/scenes/capture_objects.tscn` | Cuatro salas, fosos, pila, cargas y manta; escribe lo que cuesta entrar y las draw calls de cada sala |
 | `tests/scenes/capture_llacta_blockout.tscn` | S3 Llacta del valle |
 | `tests/scenes/capture_west.tscn` | Quebrada, paso y frontera |
