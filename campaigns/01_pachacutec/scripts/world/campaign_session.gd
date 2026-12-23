@@ -84,7 +84,7 @@ func rest_until_morning() -> bool:
 	var rest: Vector2i = RestCycle.apply(WorldClockService.instance())
 	if rest == Vector2i.ZERO:
 		return false
-	_refresh_population(rest.y)
+	_refresh_population()
 	_last_save_ok = save_auto()
 	if _overlay != null:
 		_overlay.show_rest(rest.x, rest.y, _last_save_ok)
@@ -336,11 +336,11 @@ func _apply_player(payload: Dictionary) -> void:
 
 
 ## Despierta a la ciudad: los NPC vuelven a su ancla de la nueva hora.
-func _refresh_population(minute: int) -> void:
+func _refresh_population() -> void:
 	var director: NpcDirector = _director()
 	if director == null:
 		return
-	director.set_time(minute)
+	_population.sync_clock(WorldClockService.instance())
 	director.teleport_to_goal()
 	director.update_lod()
 

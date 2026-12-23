@@ -104,6 +104,230 @@ conditions = Dictionary[StringName, int]({
 lines = Array[StringName]([&"PCH_FRASE_CHARLA_PIRCA", &"PCH_FRASE_CHARLA_NOTICIA_1", &"PCH_FRASE_CHARLA_NOTICIA_2", &"PCH_FRASE_CHARLA_NOTICIA_3", &"PCH_FRASE_CHARLA_NOTICIA_4"])
 replies = Array[StringName]([&"PCH_FRASE_CHARLA_PIRCA_R", &"PCH_FRASE_CHARLA_NOTICIA_1_R", &"PCH_FRASE_CHARLA_NOTICIA_2_R", &"PCH_FRASE_CHARLA_NOTICIA_3_R", &"PCH_FRASE_CHARLA_NOTICIA_4_R"])
 
+[sub_resource type="Resource" id="jornada1_fase2_avisados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"aviso": 1,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_GUERRA_AVISADOS_1", &"PCH_FRASE_CHARLA_GUERRA_4", &"PCH_FRASE_CHARLA_GUERRA_5", &"PCH_FRASE_CHARLA_GUERRA_6"])
+replies = Array[StringName]([&"PCH_FRASE_GUERRA_AVISADOS_1_R", &"PCH_FRASE_CHARLA_GUERRA_4_R", &"PCH_FRASE_CHARLA_GUERRA_5_R", &"PCH_FRASE_CHARLA_GUERRA_6_R"])
+
+[sub_resource type="Resource" id="jornada1_fase2_callados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"aviso": 2,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_GUERRA_CALLADOS_1", &"PCH_FRASE_CHARLA_GUERRA_4", &"PCH_FRASE_CHARLA_GUERRA_5", &"PCH_FRASE_CHARLA_GUERRA_6"])
+replies = Array[StringName]([&"PCH_FRASE_GUERRA_CALLADOS_1_R", &"PCH_FRASE_CHARLA_GUERRA_4_R", &"PCH_FRASE_CHARLA_GUERRA_5_R", &"PCH_FRASE_CHARLA_GUERRA_6_R"])
+
+[sub_resource type="Resource" id="jornada1_fase1_avisados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"aviso": 1,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_AVISADOS_2", &"PCH_FRASE_CHARLA_NOTICIA_5", &"PCH_FRASE_CHARLA_NOTICIA_6", &"PCH_FRASE_CHARLA_NOTICIA_7"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_AVISADOS_2_R", &"PCH_FRASE_CHARLA_NOTICIA_5_R", &"PCH_FRASE_CHARLA_NOTICIA_6_R", &"PCH_FRASE_CHARLA_NOTICIA_7_R"])
+
+[sub_resource type="Resource" id="jornada1_fase1_callados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"aviso": 2,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_CALLADOS_2", &"PCH_FRASE_CHARLA_NOTICIA_5", &"PCH_FRASE_CHARLA_NOTICIA_6", &"PCH_FRASE_CHARLA_NOTICIA_7"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_CALLADOS_2_R", &"PCH_FRASE_CHARLA_NOTICIA_5_R", &"PCH_FRASE_CHARLA_NOTICIA_6_R", &"PCH_FRASE_CHARLA_NOTICIA_7_R"])
+
+[sub_resource type="Resource" id="jornada1_pirca"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"pirca": 0,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_PIRCA", &"PCH_FRASE_CHARLA_NOTICIA_5", &"PCH_FRASE_CHARLA_NOTICIA_6", &"PCH_FRASE_CHARLA_NOTICIA_7"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_PIRCA_R", &"PCH_FRASE_CHARLA_NOTICIA_5_R", &"PCH_FRASE_CHARLA_NOTICIA_6_R", &"PCH_FRASE_CHARLA_NOTICIA_7_R"])
+
+[sub_resource type="Resource" id="jornada1_fase0_trabajo"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 0,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_PAZ_6", &"PCH_FRASE_TRABAJO_PAZ_7", &"PCH_FRASE_TRABAJO_PAZ_8", &"PCH_FRASE_TRABAJO_PAZ_9"])
+
+[sub_resource type="Resource" id="jornada1_fase0_charla"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 0,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_PAZ_5", &"PCH_FRASE_CHARLA_PAZ_6", &"PCH_FRASE_CHARLA_PAZ_7"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_PAZ_5_R", &"PCH_FRASE_CHARLA_PAZ_6_R", &"PCH_FRASE_CHARLA_PAZ_7_R"])
+
+[sub_resource type="Resource" id="jornada1_fase1_trabajo"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_NOTICIA_5", &"PCH_FRASE_TRABAJO_NOTICIA_6", &"PCH_FRASE_TRABAJO_NOTICIA_7", &"PCH_FRASE_TRABAJO_NOTICIA_8"])
+
+[sub_resource type="Resource" id="jornada1_fase1_charla"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_NOTICIA_5", &"PCH_FRASE_CHARLA_NOTICIA_6", &"PCH_FRASE_CHARLA_NOTICIA_7"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_NOTICIA_5_R", &"PCH_FRASE_CHARLA_NOTICIA_6_R", &"PCH_FRASE_CHARLA_NOTICIA_7_R"])
+
+[sub_resource type="Resource" id="jornada1_fase2_trabajo"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_GUERRA_5", &"PCH_FRASE_TRABAJO_GUERRA_6", &"PCH_FRASE_TRABAJO_GUERRA_7", &"PCH_FRASE_TRABAJO_GUERRA_8"])
+
+[sub_resource type="Resource" id="jornada1_fase2_charla"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"jornada": 1
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_GUERRA_4", &"PCH_FRASE_CHARLA_GUERRA_5", &"PCH_FRASE_CHARLA_GUERRA_6"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_GUERRA_4_R", &"PCH_FRASE_CHARLA_GUERRA_5_R", &"PCH_FRASE_CHARLA_GUERRA_6_R"])
+
+[sub_resource type="Resource" id="jornada2_fase2_avisados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"aviso": 1,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_GUERRA_AVISADOS_2", &"PCH_FRASE_CHARLA_GUERRA_7", &"PCH_FRASE_CHARLA_GUERRA_8", &"PCH_FRASE_CHARLA_GUERRA_9"])
+replies = Array[StringName]([&"PCH_FRASE_GUERRA_AVISADOS_2_R", &"PCH_FRASE_CHARLA_GUERRA_7_R", &"PCH_FRASE_CHARLA_GUERRA_8_R", &"PCH_FRASE_CHARLA_GUERRA_9_R"])
+
+[sub_resource type="Resource" id="jornada2_fase2_callados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"aviso": 2,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_GUERRA_CALLADOS_2", &"PCH_FRASE_CHARLA_GUERRA_7", &"PCH_FRASE_CHARLA_GUERRA_8", &"PCH_FRASE_CHARLA_GUERRA_9"])
+replies = Array[StringName]([&"PCH_FRASE_GUERRA_CALLADOS_2_R", &"PCH_FRASE_CHARLA_GUERRA_7_R", &"PCH_FRASE_CHARLA_GUERRA_8_R", &"PCH_FRASE_CHARLA_GUERRA_9_R"])
+
+[sub_resource type="Resource" id="jornada2_fase1_avisados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"aviso": 1,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_AVISADOS_3", &"PCH_FRASE_CHARLA_NOTICIA_8", &"PCH_FRASE_CHARLA_NOTICIA_9", &"PCH_FRASE_CHARLA_NOTICIA_10"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_AVISADOS_3_R", &"PCH_FRASE_CHARLA_NOTICIA_8_R", &"PCH_FRASE_CHARLA_NOTICIA_9_R", &"PCH_FRASE_CHARLA_NOTICIA_10_R"])
+
+[sub_resource type="Resource" id="jornada2_fase1_callados"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"aviso": 2,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_CALLADOS_3", &"PCH_FRASE_CHARLA_NOTICIA_8", &"PCH_FRASE_CHARLA_NOTICIA_9", &"PCH_FRASE_CHARLA_NOTICIA_10"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_CALLADOS_3_R", &"PCH_FRASE_CHARLA_NOTICIA_8_R", &"PCH_FRASE_CHARLA_NOTICIA_9_R", &"PCH_FRASE_CHARLA_NOTICIA_10_R"])
+
+[sub_resource type="Resource" id="jornada2_pirca"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"pirca": 0,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_PIRCA", &"PCH_FRASE_CHARLA_NOTICIA_8", &"PCH_FRASE_CHARLA_NOTICIA_9", &"PCH_FRASE_CHARLA_NOTICIA_10"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_PIRCA_R", &"PCH_FRASE_CHARLA_NOTICIA_8_R", &"PCH_FRASE_CHARLA_NOTICIA_9_R", &"PCH_FRASE_CHARLA_NOTICIA_10_R"])
+
+[sub_resource type="Resource" id="jornada2_fase0_trabajo"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 0,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_PAZ_10", &"PCH_FRASE_TRABAJO_PAZ_11", &"PCH_FRASE_TRABAJO_PAZ_12", &"PCH_FRASE_TRABAJO_PAZ_13"])
+
+[sub_resource type="Resource" id="jornada2_fase0_charla"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 0,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_PAZ_8", &"PCH_FRASE_CHARLA_PAZ_9", &"PCH_FRASE_CHARLA_PAZ_10"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_PAZ_8_R", &"PCH_FRASE_CHARLA_PAZ_9_R", &"PCH_FRASE_CHARLA_PAZ_10_R"])
+
+[sub_resource type="Resource" id="jornada2_fase1_trabajo"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_NOTICIA_9", &"PCH_FRASE_TRABAJO_NOTICIA_10", &"PCH_FRASE_TRABAJO_NOTICIA_11", &"PCH_FRASE_TRABAJO_NOTICIA_12"])
+
+[sub_resource type="Resource" id="jornada2_fase1_charla"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_NOTICIA_8", &"PCH_FRASE_CHARLA_NOTICIA_9", &"PCH_FRASE_CHARLA_NOTICIA_10"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_NOTICIA_8_R", &"PCH_FRASE_CHARLA_NOTICIA_9_R", &"PCH_FRASE_CHARLA_NOTICIA_10_R"])
+
+[sub_resource type="Resource" id="jornada2_fase2_trabajo"]
+script = ExtResource("1_set")
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_TRABAJO_GUERRA_9", &"PCH_FRASE_TRABAJO_GUERRA_10", &"PCH_FRASE_TRABAJO_GUERRA_11", &"PCH_FRASE_TRABAJO_GUERRA_12"])
+
+[sub_resource type="Resource" id="jornada2_fase2_charla"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"jornada": 2
+})
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_GUERRA_7", &"PCH_FRASE_CHARLA_GUERRA_8", &"PCH_FRASE_CHARLA_GUERRA_9"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_GUERRA_7_R", &"PCH_FRASE_CHARLA_GUERRA_8_R", &"PCH_FRASE_CHARLA_GUERRA_9_R"])
+
 [resource]
 script = ExtResource("2_catalog")
-sets = Array[ExtResource("1_set")]([SubResource("guerra_avisados"), SubResource("guerra_callados"), SubResource("converse_avisados"), SubResource("converse_callados"), SubResource("converse_pirca"), SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])
+sets = Array[ExtResource("1_set")]([SubResource("jornada1_fase2_avisados"), SubResource("jornada1_fase2_callados"), SubResource("jornada1_fase1_avisados"), SubResource("jornada1_fase1_callados"), SubResource("jornada1_pirca"), SubResource("jornada1_fase0_trabajo"), SubResource("jornada1_fase0_charla"), SubResource("jornada1_fase1_trabajo"), SubResource("jornada1_fase1_charla"), SubResource("jornada1_fase2_trabajo"), SubResource("jornada1_fase2_charla"), SubResource("jornada2_fase2_avisados"), SubResource("jornada2_fase2_callados"), SubResource("jornada2_fase1_avisados"), SubResource("jornada2_fase1_callados"), SubResource("jornada2_pirca"), SubResource("jornada2_fase0_trabajo"), SubResource("jornada2_fase0_charla"), SubResource("jornada2_fase1_trabajo"), SubResource("jornada2_fase1_charla"), SubResource("jornada2_fase2_trabajo"), SubResource("jornada2_fase2_charla"), SubResource("guerra_avisados"), SubResource("guerra_callados"), SubResource("converse_avisados"), SubResource("converse_callados"), SubResource("converse_pirca"), SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])

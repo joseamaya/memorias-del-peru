@@ -37,6 +37,68 @@ start_minute = 1020
 anchor_id = &"plaza"
 activity = &"rest"
 
+[sub_resource type="Resource" id="jornada1_m"]
+script = ExtResource("1_42gb1")
+start_minute = 360
+end_minute = 720
+anchor_id = &"depositos"
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"jornada": 1
+})
+
+[sub_resource type="Resource" id="jornada1_t"]
+script = ExtResource("1_42gb1")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"arrabal_calle"
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"jornada": 1
+})
+
+[sub_resource type="Resource" id="jornada2_m"]
+script = ExtResource("1_42gb1")
+start_minute = 360
+end_minute = 720
+anchor_id = &"mercado"
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"jornada": 2
+})
+
+[sub_resource type="Resource" id="jornada2_t"]
+script = ExtResource("1_42gb1")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"depositos"
+activity = &"work"
+conditions = Dictionary[StringName, int]({
+&"jornada": 2
+})
+
+[sub_resource type="Resource" id="relevo_fase1"]
+script = ExtResource("1_42gb1")
+start_minute = 360
+end_minute = 1020
+anchor_id = &"camino_oeste"
+activity = &"guard"
+conditions = Dictionary[StringName, int]({
+&"fase": 1,
+&"jornada": 2
+})
+
+[sub_resource type="Resource" id="relevo_fase2"]
+script = ExtResource("1_42gb1")
+start_minute = 360
+end_minute = 1020
+anchor_id = &"camino_oeste"
+activity = &"guard"
+conditions = Dictionary[StringName, int]({
+&"fase": 2,
+&"jornada": 2
+})
+
 [resource]
 script = ExtResource("2_r0tb1")
 id = &"npc_vecino_01"
@@ -44,4 +106,4 @@ tier = 2
 look = ExtResource("look")
 home_anchor = &"plaza"
 work_anchor = &"plaza"
-schedule = Array[ExtResource("1_42gb1")]([SubResource("Resource_3blyq"), SubResource("Resource_5twws"), SubResource("Resource_4x8ac"), SubResource("tarde_charla"), SubResource("Resource_hfbxp")])
+schedule = Array[ExtResource("1_42gb1")]([SubResource("relevo_fase1"), SubResource("relevo_fase2"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_3blyq"), SubResource("Resource_5twws"), SubResource("Resource_4x8ac"), SubResource("tarde_charla"), SubResource("Resource_hfbxp")])

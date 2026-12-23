@@ -38,6 +38,10 @@ const STORE_FLAG: StringName = &"s01_deposito"
 const STORE_EMPTY: int = 1
 const STORE_HALF: int = 2
 const STORE_FULL: int = 3
+## Qué jornada toca: los vecinos alternan [constant DAY_TURNS] días distintos. La
+## primera, 0, es la de la rutina sin condición.
+const DAY_KEY: StringName = &"jornada"
+const DAY_TURNS: int = 3
 ## Decisiones que cambian la calle o lo que se cuenta en ella.
 const DECISION_FLAGS: Array[StringName] = [NEWS_FLAG, SISTER_FLAG, WALL_FLAG, STORE_FLAG]
 
@@ -59,6 +63,11 @@ static func conditions_for(index: int, state: WorldStateService) -> Dictionary[S
 		WALL_KEY: state.get_flag(WALL_FLAG),
 		STORE_KEY: state.get_flag(STORE_FLAG),
 	}
+
+
+## Jornada que corresponde al día [param day] (el primero es 1).
+static func turn_of(day: int) -> int:
+	return maxi(day - 1, 0) % DAY_TURNS
 
 
 ## Lleva el mundo a [param phase]. La historia no retrocede: pedir una fase ya

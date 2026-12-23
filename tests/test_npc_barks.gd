@@ -39,6 +39,29 @@ func test_every_played_phase_has_lines() -> bool:
 	return true
 
 
+## Cada jornada tiene frases propias; las del día anterior no vuelven al siguiente.
+func test_every_day_turn_has_its_own_lines() -> bool:
+	var catalog: BarkCatalog = load(CATALOG_PATH) as BarkCatalog
+	for phase: StringName in PLAYED_PHASES:
+		for activity: StringName in [&"work", &"converse"]:
+			var heard: Array[StringName] = []
+			for turn: int in WorldPhases.DAY_TURNS:
+				var conditions: Dictionary[StringName, int] = {
+					WorldPhases.CONDITION_KEY: WorldPhases.index_of(phase),
+					WorldPhases.WALL_KEY: WorldPhases.WALL_WEST,
+					WorldPhases.DAY_KEY: turn,
+				}
+				var found: BarkSet = catalog.find_set(activity, conditions)
+				if found.lines.size() < 3:
+					return false
+				for line: StringName in found.lines:
+					if heard.has(line):
+						printerr("FRASES repetida entre jornadas: ", line)
+						return false
+					heard.append(line)
+	return true
+
+
 func test_lines_are_translated() -> bool:
 	var catalog: BarkCatalog = load(CATALOG_PATH) as BarkCatalog
 	for bark_set: BarkSet in catalog.sets:

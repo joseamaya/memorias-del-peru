@@ -43,8 +43,14 @@ func _process(_delta: float) -> void:
 	var clock: WorldClockService = WorldClockService.instance()
 	if clock == null:
 		return
-	_director.set_time(clock.get_minute_of_day())
+	sync_clock(clock)
 	_refresh_talks(clock)
+
+
+## Hora y jornada: de las dos dependen el sitio de cada vecino y lo que dice.
+func sync_clock(clock: WorldClockService) -> void:
+	_director.world_conditions[WorldPhases.DAY_KEY] = WorldPhases.turn_of(clock.get_day())
+	_director.set_time(clock.get_minute_of_day())
 
 
 func get_director() -> NpcDirector:
@@ -156,7 +162,7 @@ func _try_build() -> void:
 	# noche, los NPC no deben aparecer en su casa de día antes de corregirse.
 	var clock: WorldClockService = WorldClockService.instance()
 	if clock != null:
-		_director.set_time(clock.get_minute_of_day())
+		sync_clock(clock)
 	_refresh_talks(clock)
 	_director.teleport_to_goal()
 	_director.update_lod()
