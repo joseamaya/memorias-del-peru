@@ -281,6 +281,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_resource_catalog` | Diálogos y POI se cargan con las mismas entradas del juego (`register_directory` y `load_catalog`), que resuelven los `.tres.remap`, y el catálogo completo (11 y 31) está presente |
 | `test_phase_content` | Todo texto que piden los datos y el código existe; cada ficha citada está en el registro y no espera aprobación; las notas del diario son válidas y cubren los ocho lugares de la fase; los lugares tienen clasificación; «Coricancha» y «mercado» no salen en pantalla (PCH-027) |
 | `test_blockout_batch` | Fusión de la estática: una malla por zona, misma forma, color y colisiones; lo lejano y los materiales especiales siguen aparte |
+| `test_arrabal_art` | Arte del arrabal: plantas fuera de plazas, casas, puertas y caminos; pircas con sus aberturas; tamaño de la piedra |
 | `test_rest_cycle` | Descanso: hora de despertar, salto de día antes y después de la hora y aplicación al reloj |
 | `test_npc_schedule` | Franjas diarias, cruce de medianoche, condiciones, ancla/actividad y validez |
 | `test_sector_streamer` | Celdas, radio de carga, distancia, siempre cargado y registro de definiciones |
@@ -391,6 +392,7 @@ Se exige cuando una tarea cambia escenarios, personajes, iluminación, materiale
 | `tests/scenes/capture_region.tscn` | Región completa desde el mirador |
 | `tests/scenes/capture_routes.tscn` | Rutas y red de caminos |
 | `tests/scenes/capture_cusco_blockout.tscn` | S1 Cusco preimperial |
+| `tests/scenes/capture_arrabal.tscn` | Arrabal a la altura de los ojos: cinco sitios y tres horas, para comparar antes y después |
 | `tests/scenes/capture_llacta_blockout.tscn` | S3 Llacta del valle |
 | `tests/scenes/capture_west.tscn` | Quebrada, paso y frontera |
 

@@ -139,17 +139,16 @@ func _show(site: Site) -> void:
 	site.masonry = TerrainWall.build(
 		site.root, from, to, Vector2(site.wall.size.x, height), CuscoBlockout.STONE, _ground
 	)
+	DryStone.dress(site.masonry, from, to, Vector2(site.wall.size.x, height), _ground)
 	site.masonry.set_meta(&"courses", courses)
 
 
 ## Piedras caídas al pie del muro, en una sola malla repetida. Las últimas de la
 ## lista son las primeras que se colocan.
 func _build_rubble(wall: WallRepair, start: Vector3, end: Vector3) -> MultiMeshInstance3D:
-	var box: BoxMesh = BoxMesh.new()
-	box.size = STONE_SIZE
 	var stones: MultiMesh = MultiMesh.new()
 	stones.transform_format = MultiMesh.TRANSFORM_3D
-	stones.mesh = box
+	stones.mesh = DryStone.stone_mesh()
 	stones.instance_count = wall.get_course_count() * STONES_PER_COURSE
 	var along: Vector3 = (end - start).normalized()
 	var side: Vector3 = Vector3(-along.z, 0.0, along.x)
@@ -164,11 +163,13 @@ func _build_rubble(wall: WallRepair, start: Vector3, end: Vector3) -> MultiMeshI
 				rng.randf_range(-0.3, 0.3), rng.randf_range(0.0, TAU), rng.randf_range(-0.3, 0.3)
 			)
 		)
-		stones.set_instance_transform(index, Transform3D(turn, at))
+		stones.set_instance_transform(index, Transform3D(turn * Basis.from_scale(STONE_SIZE), at))
 	var rubble: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	rubble.name = "Rubble"
 	rubble.multimesh = stones
-	rubble.material_override = BlockoutKit.material(CuscoBlockout.STONE)
+	rubble.material_override = SurfaceMaterials.layer_material(
+		SurfaceMaterials.Layer.STONE, DryStone.TINTS[0]
+	)
 	return rubble
 
 

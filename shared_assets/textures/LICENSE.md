@@ -27,6 +27,8 @@ Los originales (mapas *Diffuse*, *nor_gl* y *Rough* a 1K, JPG) se descargaron de
 
 La capa 4 se sustituyó el 2026-11-12 (ADR-0020, histórico; registro en la [bitácora](../../docs/bitacora.md)) por Fabric031 de ambientCG, descargada con permiso del responsable del proyecto (paquete *2K-JPG*, SHA-256 `64c3fb14…82f9`, no se versiona). Licencia CC0 1.0 según https://docs.ambientcg.com/license/. Se procesó con la misma receta, reduciendo los mapas *Color*, *Roughness* y *NormalGL* a 1024 × 1024.
 
+`terreno_hierba*.webp` y `terreno_roca*.webp` (2026-12-22) derivan de las capas 5 y 7, CC0 1.0. Las genera `tools/build_terrain_textures.py`: color teñido con la altura en alfa y normal con la rugosidad en alfa, el formato que pide Terrain3D.
+
 ## Criterios
 
 - Se prefieren obras propias, CC0 o de dominio público. Poly Haven publica todo su catálogo en CC0.

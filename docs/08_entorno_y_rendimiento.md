@@ -240,3 +240,22 @@ La cámara fija de `measure_cusco` daba 253 draw calls y ocultaba que el jugador
 La cámara fija baja de 253 a 133 y la batalla queda en 243–245. Comparadas cuatro vistas antes y después, ningún píxel cambia de forma apreciable.
 
 **Los FPS no son concluyentes.** Se midieron con otros programas ocupando el equipo (carga 11–13, cuando el protocolo pide el equipo libre): Medio 58,4 (38,0–61,0) y Bajo 76,5 (75,9–77,6) en tres pasadas. Sin fusionar, una sola pasada dio 66,6 y 45,0: la dispersión es mayor que cualquier diferencia. **No verificado:** 60 FPS en Medio con el equipo libre, y si la fusión mejora los FPS.
+
+### El arrabal con arte (piloto de 4.7, 2026-12-22)
+
+Con el equipo libre (carga 1,2–2,1), a 1080p y tres pasadas por perfil en `noticia`:
+
+| Perfil | FPS, mediana (rango) | 1 % peor | Objetivo |
+|---|---|---|---|
+| Medio | **65,2** (65,0–67,8) | 38–42 | 60 |
+| Bajo | **77,7** (77,6–78,8) | 46–48 | 30 |
+
+| Fase | Peor punto (draw calls) | Primitivas |
+|---|---|---|
+| `paz` | 298, antes de agrandar las manchas de plantas | 0,97 M |
+| `noticia` | 336 (arrabal) | 0,99 M |
+| `guerra` | **345** (arrabal) | 0,99 M |
+
+Memoria de vídeo: 230 MB en Medio y 218 en Bajo. La batalla queda en 62,3 FPS y 325 draw calls, en una pasada.
+
+La primera versión dibujaba 403 órdenes y 2,59 M de primitivas: cada pase de sombra repetía casas de 17.000 triángulos. Ahora la sombra la proyecta una silueta simple. **Quedan 5 órdenes de margen**: el resto del Cusco no puede vestirse igual sin agrupar más. No hay una medida comparable sin arte con el equipo libre.

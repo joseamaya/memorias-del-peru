@@ -60,6 +60,9 @@ uniform vec2 steep_height_range = vec2(1.0, 4.0);
 uniform float wind_bend = 0.0;
 uniform vec2 wind_direction = vec2(0.8, -0.6);
 uniform float wind_gust = 0.0;
+// Hojas finas: la normal se inclina hacia arriba para que la mata reciba la luz
+// del suelo que la rodea y no salga negra por el canto.
+uniform float upward_normal : hint_range(0.0, 1.0) = 0.0;
 
 uniform int overlay_layer = -1;
 uniform vec4 overlay_tint : source_color = vec4(1.0);
@@ -87,6 +90,7 @@ void vertex() {
 		// De mundo a objeto (las plantas solo giran y escalan).
 		VERTEX += (vec4(world_offset, 0.0) * MODEL_MATRIX).xyz / max(dot(MODEL_MATRIX[0].xyz, MODEL_MATRIX[0].xyz), 0.0001);
 	}
+	NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), upward_normal));
 	vec3 n = NORMAL;
 	// Base tangente aproximada para cada eje de proyección (como el modo
 	// triplanar de StandardMaterial3D).

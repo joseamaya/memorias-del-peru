@@ -200,6 +200,7 @@ static func add_ribbon(
 ) -> MeshInstance3D:
 	var vertices: PackedVector3Array = PackedVector3Array()
 	var normals: PackedVector3Array = PackedVector3Array()
+	var uvs: PackedVector2Array = PackedVector2Array()
 	var indices: PackedInt32Array = PackedInt32Array()
 	var centers: PackedVector3Array = PackedVector3Array()
 	for index: int in range(points.size() - 1):
@@ -220,6 +221,8 @@ static func add_ribbon(
 		vertices.append(_on_height(centers[index] - side, height_at, lift))
 		normals.append(Vector3.UP)
 		normals.append(Vector3.UP)
+		uvs.append(Vector2(0.0, float(index)))
+		uvs.append(Vector2(1.0, float(index)))
 	for index: int in range(centers.size() - 1):
 		var base: int = index * 2
 		indices.append_array([base, base + 1, base + 2])
@@ -228,6 +231,7 @@ static func add_ribbon(
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
 	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh: ArrayMesh = ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

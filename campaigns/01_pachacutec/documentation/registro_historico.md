@@ -89,7 +89,7 @@ Las fichas en estado “pendiente” tienen clasificación definitiva pero citas
 ### PCH-007 — Vivienda rural de piedra y barro
 - Tipo: arquitectura
 - Clasificación: A / R
-- Uso en el juego: casas de `LlactaBlockout` en S3 (F2); modelos `pch_house_a.glb`, `pch_house_b.glb` y `pch_house_c.glb` (R: planta rectangular de pirka con mortero de barro, puerta trapezoidal en el muro largo, hastiales de piedra y techo de ichu a dos aguas). En la versión actual, la puerta lleva tablones de madera cerrados, un pasador de cuerda y un escalón de piedra (R). En la versión actual:
+- Uso en el juego: casas del arrabal del Cusco (`ArrabalArt`, modelos `pch_house_arrabal_a.glb`, `_b` y `_c`, con la planta de 5,5 × 4 m de la maqueta; R); casas de `LlactaBlockout` en S3 (F2); modelos `pch_house_a.glb`, `pch_house_b.glb` y `pch_house_c.glb` (R: planta rectangular de pirka con mortero de barro, puerta trapezoidal en el muro largo, hastiales de piedra y techo de ichu a dos aguas). En la versión actual, la puerta lleva tablones de madera cerrados, un pasador de cuerda y un escalón de piedra (R). En la versión actual:
   - los muros son de piedra tosca de contorno irregular asentada en barro, en hiladas desiguales, como describe Cobo (a partir de H);
   - la puerta es más baja (1,55 m), según Cobo;
   - se añade una tercera variante, `pch_house_c.glb`;
@@ -169,7 +169,7 @@ Las fichas en estado “pendiente” tienen clasificación definitiva pero citas
 ### PCH-013 — Ichu y queñua
 - Tipo: flora
 - Clasificación: A
-- Uso en el juego: vegetación del terreno; modelos `pch_ichu_a.glb`, `pch_ichu_b.glb` (R: matas de hojas finas y pajizas) y `pch_quenua_a.glb`, `pch_quenua_b.glb` (R: varios troncos retorcidos de corteza rojiza y follaje menudo), repartidos por `vegetation.gd`. Las terrazas quedan sin vegetación por ahora
+- Uso en el juego: vegetación del terreno; modelos `pch_ichu_a.glb`, `pch_ichu_b.glb` (R: matas de hojas finas y pajizas) y `pch_quenua_a.glb`, `pch_quenua_b.glb` (R: varios troncos retorcidos de corteza rojiza y follaje menudo), repartidos por `arrabal_nature.gd` en el arrabal del Cusco
 - Fuentes:
   - Queñua: B. B. Simpson, *A revision of the genus Polylepis (Rosaceae: Sanguisorbeae)*, Smithsonian Contributions to Botany 43 (Smithsonian Institution Press, 1979), p. 52, especie 13, *Polylepis incana* (texto abierto: https://archive.org/details/revisionofgenus431979simp). Se distribuye del centro de Ecuador al departamento del Cusco. Nombres comunes: quihuar, quihual, quenuina, cceuna, qqueuna. Según la obra, los indígenas usan su madera para herramientas de cultivo, construcción y leña.
   - Ichu: *Jarava ichu* Ruiz & Pav. (sinónimo *Stipa ichu*; IPNI 326284-2). Distribución según la World Checklist of Vascular Plants (Kew) y el Catalogue of Life, consultada vía GBIF el 2026-11-11 (https://api.gbif.org/v1/species/5678417/distributions): Perú, Bolivia, Ecuador, Colombia, Venezuela, noroeste de Argentina, México y Centroamérica; introducida solo en España. GBIF registra 31 ejemplares recogidos en el Cusco.

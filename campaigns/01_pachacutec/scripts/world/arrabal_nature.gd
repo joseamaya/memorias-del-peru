@@ -1,0 +1,222 @@
+class_name ArrabalNature
+extends Node3D
+## Ichu, piedras sueltas y queñuas del arrabal (PCH-013, reconstrucción).
+##
+## El reparto es determinista. Deja libres plazas, casas, caminos, río y pircas;
+## cada mancha es un `MultiMesh` que se oculta a distancia.
+
+const MODEL_DIR: String = "res://campaigns/01_pachacutec/assets/models/"
+const ICHU_FILES: Array[String] = ["pch_ichu_a.glb", "pch_ichu_b.glb"]
+const QUENUA_FILES: Array[String] = ["pch_quenua_a.glb", "pch_quenua_b.glb"]
+## Zona vestida, en coordenadas del sector.
+const AREA: Rect2 = Rect2(-186.0, -166.0, 140.0, 156.0)
+const CHUNK: float = 40.0
+const ICHU_SPACING: float = 1.15
+const ICHU_VISIBLE_TO: float = 52.0
+const ICHU_TINT: Color = Color(0.72, 0.71, 0.62)
+const ICHU_BEND: float = 0.17
+const ROCK_SPACING: float = 4.6
+const ROCK_VISIBLE_TO: float = 85.0
+const ROCK_SINK: float = 0.3
+const QUENUA_BEND: float = 0.008
+const TRUNK_RADIUS: float = 0.35
+## Queñuas elegidas a mano: contra la pirca y detrás de las casas, fuera del paso.
+const QUENUAS: Array[Vector2] = [
+	Vector2(-124.0, -137.0),
+	Vector2(-120.5, -139.5),
+	Vector2(-100.0, -139.0),
+	Vector2(-158.0, -127.0),
+	Vector2(-159.5, -122.5),
+	Vector2(-76.0, -112.0),
+	Vector2(-73.5, -108.5),
+	Vector2(-159.0, -58.0),
+	Vector2(-64.0, -57.0),
+]
+const HOUSE_CLEARANCE: Vector2 = Vector2(3.6, 3.4)
+const PLAZA_CLEARANCE: float = 12.0
+const TRAIL_CLEARANCE: float = 2.4
+const RIVER_CLEARANCE: float = 6.5
+
+var _ground: Callable = Callable()
+var _houses: Array[Vector2] = []
+var _trails: Array[PackedVector2Array] = []
+
+
+func build(ground: Callable, houses: Array[Vector2]) -> void:
+	configure(ground, houses, _region_trails())
+	var ichu: ShaderMaterial = SurfaceMaterials.vegetation_material(ICHU_BEND)
+	ichu.set_shader_parameter("upward_normal", 0.8)
+	ichu.set_shader_parameter("tint", ICHU_TINT)
+	_scatter(_meshes(ICHU_FILES), ichu, ICHU_SPACING, ICHU_VISIBLE_TO, 13)
+	var rock: ShaderMaterial = SurfaceMaterials.layer_material(
+		SurfaceMaterials.Layer.ROCK, Color(0.46, 0.43, 0.38)
+	)
+	_scatter([DryStone.stone_mesh(3, 1.0)], rock, ROCK_SPACING, ROCK_VISIBLE_TO, 31)
+	_plant_quenuas()
+
+
+func configure(ground: Callable, houses: Array[Vector2], trails: Array[PackedVector2Array]) -> void:
+	_ground = ground
+	_houses = houses
+	_trails = trails
+
+
+## Verdadero si en [param point] puede crecer algo. [param extra] ensancha los
+## márgenes de caminos y casas.
+func is_free(point: Vector2, extra: float = 0.0) -> bool:
+	if point.distance_to(CuscoBlockout.ARRABAL_CENTER) < PLAZA_CLEARANCE + extra:
+		return false
+	for house: Vector2 in _houses:
+		var away: Vector2 = (point - house).abs()
+		if away.x < HOUSE_CLEARANCE.x + extra and away.y < HOUSE_CLEARANCE.y + extra:
+			return false
+	for trail: PackedVector2Array in _trails:
+		for index: int in range(trail.size() - 1):
+			var near: Vector2 = Geometry2D.get_closest_point_to_segment(
+				point, trail[index], trail[index + 1]
+			)
+			if near.distance_to(point) < TRAIL_CLEARANCE + extra:
+				return false
+	for line: Array in CuscoBlockout.arrabal_pircas():
+		var from: Vector2 = line[0]
+		var to: Vector2 = line[1]
+		if Geometry2D.get_closest_point_to_segment(point, from, to).distance_to(point) < 0.7:
+			return false
+	return true
+
+
+## Caminos que cruzan el arrabal y el cauce del río, en coordenadas del sector.
+func _region_trails() -> Array[PackedVector2Array]:
+	var origin: Vector2 = Vector2(global_position.x, global_position.z)
+	var result: Array[PackedVector2Array] = []
+	for path: String in CampaignRoutes.ROUTE_PATHS:
+		var route: CampaignRoute = load(path) as CampaignRoute
+		var flat: PackedVector2Array = PackedVector2Array()
+		for point: Vector3 in route.points:
+			flat.append(Vector2(point.x, point.z) - origin)
+		result.append(flat)
+	result.append(PackedVector2Array([Vector2(-112.0, -58.0), Vector2(-112.0, -92.0)]))
+	return result
+
+
+func _scatter(
+	meshes: Array[Mesh],
+	material: ShaderMaterial,
+	spacing: float,
+	visible_to: float,
+	seed_value: int
+) -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var rocks: bool = spacing == ROCK_SPACING
+	var region: CampaignRegion = get_tree().get_first_node_in_group(&"campaign_region")
+	var chunks: Dictionary[Vector2i, Array] = {}
+	for row: int in ceili(AREA.size.y / spacing):
+		for column: int in ceili(AREA.size.x / spacing):
+			# Siempre se gastan los mismos números: el reparto no depende de los huecos.
+			var jitter: Vector2 = Vector2(rng.randf(), rng.randf())
+			var roll: float = rng.randf()
+			var turn: float = rng.randf_range(0.0, TAU)
+			var size: float = rng.randf()
+			var point: Vector2 = AREA.position + (Vector2(column, row) + jitter) * spacing
+			if roll > _density(point, rocks) or not is_free(point):
+				continue
+			var world: Vector2 = point + Vector2(global_position.x, global_position.z)
+			if region != null and absf(world.y - region.get_river_z(world.x)) < RIVER_CLEARANCE:
+				continue
+			var key: Vector2i = Vector2i(((point - AREA.position) / CHUNK).floor())
+			if not chunks.has(key):
+				chunks[key] = []
+			chunks[key].append(_placement(point, turn, size, rocks))
+	for key: Vector2i in chunks:
+		var transforms: Array[Transform3D] = []
+		transforms.assign(chunks[key])
+		var mesh: Mesh = meshes[(key.x + key.y) % meshes.size()]
+		var patch: MultiMeshInstance3D = _repeat(mesh, material, transforms)
+		patch.visibility_range_end = visible_to
+		patch.visibility_range_end_margin = 8.0
+		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Manchas: el ichu crece a corros y las piedras asoman donde escasea.
+func _density(point: Vector2, rocks: bool) -> float:
+	var wave: float = sin(point.x * 0.11 + 1.3) * cos(point.y * 0.13) + 0.4 * sin(point.y * 0.31)
+	var patch: float = clampf(0.5 + wave * 0.5, 0.0, 1.0)
+	return lerpf(0.55, 0.2, patch) if rocks else lerpf(0.22, 0.95, patch)
+
+
+func _placement(point: Vector2, turn: float, size: float, rocks: bool) -> Transform3D:
+	var at: Vector3 = Vector3(point.x, _height(point), point.y)
+	if not rocks:
+		at.y -= 0.04
+		return Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * lerpf(0.7, 1.35, size)), at)
+	# Muchas piedras chicas y alguna grande.
+	var width: float = lerpf(0.14, 0.7, pow(size, 4.0))
+	at.y += width * (0.35 - ROCK_SINK)
+	var shape: Vector3 = Vector3(width * 1.3, width * 0.75, width)
+	return Transform3D(Basis(Vector3.UP, turn) * Basis.from_scale(shape), at)
+
+
+func _plant_quenuas() -> void:
+	var meshes: Array[Mesh] = _meshes(QUENUA_FILES)
+	var material: ShaderMaterial = SurfaceMaterials.vegetation_material(QUENUA_BEND)
+	material.set_shader_parameter("upward_normal", 0.35)
+	for variant: int in meshes.size():
+		var transforms: Array[Transform3D] = []
+		for index: int in QUENUAS.size():
+			if index % meshes.size() != variant:
+				continue
+			var at: Vector2 = QUENUAS[index]
+			var size: float = 0.85 + 0.12 * float(index % 4)
+			var turned: Basis = Basis(Vector3.UP, float(index) * 2.1).scaled(Vector3.ONE * size)
+			transforms.append(Transform3D(turned, Vector3(at.x, _height(at) - 0.05, at.y)))
+		var trees: MultiMeshInstance3D = _repeat(meshes[variant], material, transforms)
+		trees.name = "Quenuas_%d" % variant
+	for at: Vector2 in QUENUAS:
+		var body: StaticBody3D = StaticBody3D.new()
+		var collision: CollisionShape3D = CollisionShape3D.new()
+		var trunk: CylinderShape3D = CylinderShape3D.new()
+		trunk.radius = TRUNK_RADIUS
+		trunk.height = 2.4
+		collision.shape = trunk
+		body.add_child(collision)
+		body.position = Vector3(at.x, _height(at) + 1.2, at.y)
+		add_child(body)
+
+
+func _repeat(
+	mesh: Mesh, material: ShaderMaterial, transforms: Array[Transform3D]
+) -> MultiMeshInstance3D:
+	var center: Vector3 = Vector3.ZERO
+	for item: Transform3D in transforms:
+		center += item.origin / float(transforms.size())
+	var multimesh: MultiMesh = MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = transforms.size()
+	for index: int in transforms.size():
+		var item: Transform3D = transforms[index]
+		item.origin -= center
+		multimesh.set_instance_transform(index, item)
+	var instance: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	instance.multimesh = multimesh
+	instance.position = center
+	instance.material_override = material
+	add_child(instance)
+	return instance
+
+
+static func _meshes(files: Array[String]) -> Array[Mesh]:
+	var result: Array[Mesh] = []
+	for file: String in files:
+		var model: Node = (load(MODEL_DIR + file) as PackedScene).instantiate()
+		for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+			result.append((node as MeshInstance3D).mesh)
+			break
+		model.free()
+	return result
+
+
+func _height(at: Vector2) -> float:
+	var height: float = _ground.call(at.x, at.y)
+	return height - global_position.y

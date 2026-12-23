@@ -71,6 +71,7 @@ func _ready() -> void:
 	_build_workshop()
 	_build_deposits()
 	_build_acequia()
+	ArrabalArt.dress(self, _ground)
 	var doors: Array[Node] = []
 	doors.assign(_interior_doors)
 	BlockoutBatch.merge(self, doors)
@@ -145,34 +146,27 @@ func get_collision_count() -> int:
 	return find_children("*", "StaticBody3D", true, false).size()
 
 
-## Pirca de borde al norte y al oeste. Sigue el terreno por tramos: como caja
-## recta quedaba enterrada en un extremo y a casi 3 m (oeste) y 4,6 m (norte)
-## en el otro.
+## Pircas de borde: inicio, fin y aberturas en metros desde el inicio.
+static func arrabal_pircas() -> Array[Array]:
+	var west: Vector2 = Vector2(ARRABAL_PIRCA_WEST_X, ARRABAL_CENTER.y - 42.0)
+	var gate: float = ARRABAL_GATE.y - west.y
+	var gates: Array[Vector2] = [Vector2(gate, gate) + Vector2(-0.5, 0.5) * ARRABAL_GATE_WIDTH]
+	var north: Vector2 = Vector2(ARRABAL_CENTER.x - 48.0, ARRABAL_PIRCA_NORTH_Z)
+	var breach: Array[Vector2] = [ARRABAL_PIRCA_BREACH - Vector2(north.x, north.x)]
+	return [
+		[west, west + Vector2(0.0, 84.0), gates],
+		[north, north + Vector2(96.0, 0.0), breach],
+	]
+
+
+## Siguen el terreno por tramos: como caja recta quedaban enterradas en un
+## extremo y a casi 3 m (oeste) y 4,6 m (norte) en el otro.
 func _build_arrabal_pirca() -> void:
-	var west_start: float = ARRABAL_CENTER.y - 42.0
-	var gate: float = ARRABAL_GATE.y - west_start
-	var half: float = ARRABAL_GATE_WIDTH * 0.5
-	var gaps: Array[Vector2] = [Vector2(gate - half, gate + half)]
-	TerrainWall.build(
-		self,
-		Vector2(ARRABAL_PIRCA_WEST_X, west_start),
-		Vector2(ARRABAL_PIRCA_WEST_X, ARRABAL_CENTER.y + 42.0),
-		ARRABAL_PIRCA_SIZE,
-		STONE,
-		_ground,
-		gaps
-	)
-	var north_start: float = ARRABAL_CENTER.x - 48.0
-	var breach: Array[Vector2] = [ARRABAL_PIRCA_BREACH - Vector2(north_start, north_start)]
-	TerrainWall.build(
-		self,
-		Vector2(north_start, ARRABAL_PIRCA_NORTH_Z),
-		Vector2(ARRABAL_CENTER.x + 48.0, ARRABAL_PIRCA_NORTH_Z),
-		ARRABAL_PIRCA_SIZE,
-		STONE,
-		_ground,
-		breach
-	)
+	for line: Array in arrabal_pircas():
+		var from: Vector2 = line[0]
+		var to: Vector2 = line[1]
+		var gaps: Array[Vector2] = line[2]
+		TerrainWall.build(self, from, to, ARRABAL_PIRCA_SIZE, STONE, _ground, gaps)
 
 
 func _build_plaza() -> void:
@@ -352,6 +346,7 @@ func _build_acequia() -> void:
 	_acequia_points = points
 	var mesh: MeshInstance3D = BlockoutKit.add_ribbon(self, points, _ground, 2.4, WATER, 0.10)
 	mesh.name = "AcequiaUrbana"
+	mesh.material_override = SurfaceMaterials.water_material()
 
 
 static func _skip_cell(x: float, z: float) -> bool:
