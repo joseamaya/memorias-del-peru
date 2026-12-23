@@ -91,3 +91,16 @@ func test_saved_position_leaves_the_wall() -> bool:
 		var yard: Vector2 = Vector2(layout.yards[0].x, layout.yards[0].y)
 		ok = ok and layout.nearest_free(yard) == yard
 	return ok
+
+
+## Estos puntos están a 170 m de la pirca del taller y salían como metidos en ella.
+func test_far_points_are_not_inside_a_wall() -> bool:
+	var ok: bool = true
+	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
+		for point: Vector2 in [
+			Vector2(-100.052040, -89.060944),
+			Vector2(-100.047653, -89.060242),
+			Vector2(-100.051208, -89.060806)
+		]:
+			ok = ok and not layout.is_built_on(point, 0.2)
+	return ok
