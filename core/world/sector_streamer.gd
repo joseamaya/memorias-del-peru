@@ -207,6 +207,8 @@ func _poll_pending() -> void:
 		match status:
 			ResourceLoader.THREAD_LOAD_LOADED:
 				_finish_load(id, path)
+				# Uno por fotograma: montar varios a la vez se nota como un tirón.
+				return
 			ResourceLoader.THREAD_LOAD_FAILED:
 				_forget_pending(id)
 				sector_load_failed.emit(id, ERR_FILE_CORRUPT)

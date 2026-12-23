@@ -16,28 +16,33 @@ const BEND: float = 0.05
 var _ground: Callable = Callable()
 ## Los surcos corren a lo largo de Z.
 var _turned: bool = false
+var _soil: SurfaceTool = SurfaceTool.new()
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
-func build(layout: NeighborhoodLayout, ground: Callable) -> void:
+## Deja en [param queue] un huerto por tarea y, al final, la tierra de todos.
+func enqueue(layout: NeighborhoodLayout, ground: Callable, queue: DressingQueue) -> void:
 	_ground = ground
 	_turned = layout.furrows_along_z
-	var gardens: Array[Rect2] = []
-	for garden: Rect2 in layout.gardens:
-		gardens.append(_flip(garden))
-	var soil: SurfaceTool = SurfaceTool.new()
-	soil.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = 23
-	for index: int in gardens.size():
-		_till(soil, gardens[index])
-		# Un grupo por huerto: los que quedan a la espalda no se dibujan.
-		var crop: int = index % CROPS.size()
-		_plant(CROPS[crop], _sow(gardens[index], SPACING[crop], rng))
-	soil.generate_normals()
+	_soil.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_rng.seed = 23
+	for index: int in layout.gardens.size():
+		queue.add(_add_garden.bind(_flip(layout.gardens[index]), index % CROPS.size()))
+	queue.add(_add_beds)
+
+
+## Un grupo de matas por huerto: los que quedan a la espalda no se dibujan.
+func _add_garden(garden: Rect2, crop: int) -> void:
+	_till(_soil, garden)
+	_plant(CROPS[crop], _sow(garden, SPACING[crop], _rng))
+
+
+func _add_beds() -> void:
+	_soil.generate_normals()
 	var beds: MeshInstance3D = MeshInstance3D.new()
 	beds.name = "Beds"
 	beds.set_meta(&"blockout_kind", BlockoutBatch.KIND)
-	beds.mesh = soil.commit()
+	beds.mesh = _soil.commit()
 	beds.material_override = SurfaceMaterials.layer_material(SurfaceMaterials.Layer.SOIL, SOIL_TINT)
 	beds.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(beds)

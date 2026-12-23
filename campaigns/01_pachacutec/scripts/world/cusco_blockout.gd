@@ -55,6 +55,7 @@ var _acequia_points: PackedVector3Array = PackedVector3Array()
 var _house_count: int = 0
 var _arrabal_count: int = 0
 var _interior_doors: Array[InteriorDoor] = []
+var _dressing: DressingQueue = null
 
 
 func _ready() -> void:
@@ -71,12 +72,17 @@ func _ready() -> void:
 	_build_workshop()
 	_build_deposits()
 	_build_acequia()
-	ArrabalArt.dress(self, _ground)
+	_dressing = DressingQueue.new()
+	_dressing.name = "Dressing"
+	add_child(_dressing)
+	ArrabalArt.dress(self, _ground, _dressing)
 	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
-		NeighborhoodArt.dress(self, layout, _ground)
-	var doors: Array[Node] = []
-	doors.assign(_interior_doors)
-	BlockoutBatch.merge(self, doors)
+		NeighborhoodArt.dress(self, layout, _ground, _dressing)
+	# Las pircas del arrabal se visten después: no entran en el lote.
+	var keep: Array[Node] = find_children("Pirca*", "Node3D", false, false)
+	keep.append_array(_interior_doors)
+	_dressing.add(BlockoutBatch.merge.bind(self, keep))
+	_dressing.start()
 
 
 func get_house_count() -> int:

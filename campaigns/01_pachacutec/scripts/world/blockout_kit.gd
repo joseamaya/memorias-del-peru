@@ -114,6 +114,27 @@ static func add_terrain_disk(
 	center: Vector2 = Vector2.ZERO,
 	name_hint: String = "TerrainDisk",
 ) -> MeshInstance3D:
+	var mesh: ArrayMesh = ArrayMesh.new()
+	mesh.add_surface_from_arrays(
+		Mesh.PRIMITIVE_TRIANGLES, disk_arrays(radius, lift, height_at, segments, rings, center)
+	)
+	var mesh_instance: MeshInstance3D = MeshInstance3D.new()
+	mesh_instance.name = name_hint
+	mesh_instance.set_meta(&"blockout_kind", name_hint)
+	mesh_instance.mesh = mesh
+	var disk_material: StandardMaterial3D = material(color)
+	disk_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mesh_instance.material_override = disk_material
+	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mesh_instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	parent.add_child(mesh_instance)
+	return mesh_instance
+
+
+## Datos de la malla de un disco que sigue el terreno, para unirlo con otras.
+static func disk_arrays(
+	radius: float, lift: float, height_at: Callable, segments: int, rings: int, center: Vector2
+) -> Array:
 	var surface: SurfaceTool = SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var middle: Vector3 = _disk_point(0.0, 0.0, height_at, lift, center)
@@ -135,17 +156,7 @@ static func add_terrain_disk(
 			var p10: Vector3 = _disk_point(radius0, angle1, height_at, lift, center)
 			_add_disk_triangle(surface, p00, p01, p11)
 			_add_disk_triangle(surface, p00, p11, p10)
-	var mesh_instance: MeshInstance3D = MeshInstance3D.new()
-	mesh_instance.name = name_hint
-	mesh_instance.set_meta(&"blockout_kind", name_hint)
-	mesh_instance.mesh = surface.commit()
-	var disk_material: StandardMaterial3D = material(color)
-	disk_material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mesh_instance.material_override = disk_material
-	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mesh_instance.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	parent.add_child(mesh_instance)
-	return mesh_instance
+	return surface.commit_to_arrays()
 
 
 static func _disk_point(
@@ -157,8 +168,7 @@ static func _disk_point(
 ) -> Vector3:
 	var x: float = center.x + cos(angle) * radius
 	var z: float = center.y + sin(angle) * radius
-	var value: Variant = height_at.call(x, z)
-	var height: float = str(value).to_float()
+	var height: float = height_at.call(x, z)
 	return Vector3(x, height + lift, z)
 
 
@@ -198,6 +208,23 @@ static func add_ribbon(
 	lift: float,
 	step: float = 1.5,
 ) -> MeshInstance3D:
+	var mesh: ArrayMesh = ArrayMesh.new()
+	mesh.add_surface_from_arrays(
+		Mesh.PRIMITIVE_TRIANGLES, ribbon_arrays(points, height_at, width, lift, step)
+	)
+	var instance: MeshInstance3D = MeshInstance3D.new()
+	instance.name = "Ribbon"
+	instance.set_meta(&"blockout_kind", "Ribbon")
+	instance.mesh = mesh
+	instance.material_override = material(color)
+	parent.add_child(instance)
+	return instance
+
+
+## Datos de la malla de una cinta, para unirla con otras.
+static func ribbon_arrays(
+	points: PackedVector3Array, height_at: Callable, width: float, lift: float, step: float = 1.5
+) -> Array:
 	var vertices: PackedVector3Array = PackedVector3Array()
 	var normals: PackedVector3Array = PackedVector3Array()
 	var uvs: PackedVector2Array = PackedVector2Array()
@@ -233,15 +260,7 @@ static func add_ribbon(
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
 	arrays[Mesh.ARRAY_INDEX] = indices
-	var mesh: ArrayMesh = ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var instance: MeshInstance3D = MeshInstance3D.new()
-	instance.name = "Ribbon"
-	instance.set_meta(&"blockout_kind", "Ribbon")
-	instance.mesh = mesh
-	instance.material_override = material(color)
-	parent.add_child(instance)
-	return instance
+	return arrays
 
 
 ## Cinta plana a lo ancho y apoyada en el cauce a lo largo. Es agua de
@@ -262,8 +281,8 @@ static func add_flat_ribbon(
 	var indices: PackedInt32Array = PackedInt32Array()
 	var centers: PackedVector3Array = PackedVector3Array()
 	for point: Vector3 in points:
-		var value: Variant = height_at.call(point.x, point.z)
-		centers.append(Vector3(point.x, str(value).to_float() + rise, point.z))
+		var height: float = height_at.call(point.x, point.z)
+		centers.append(Vector3(point.x, height + rise, point.z))
 	for index: int in centers.size():
 		var flat_direction: Vector3 = direction(centers, index)
 		var side: Vector3 = Vector3(-flat_direction.z, 0.0, flat_direction.x) * (width * 0.5)
@@ -335,8 +354,7 @@ static func direction(points: PackedVector3Array, index: int) -> Vector3:
 
 
 static func _on_height(point: Vector3, height_at: Callable, lift: float) -> Vector3:
-	var value: Variant = height_at.call(point.x, point.z)
-	var height: float = str(value).to_float()
+	var height: float = height_at.call(point.x, point.z)
 	return Vector3(point.x, height + lift, point.z)
 
 
@@ -358,7 +376,6 @@ static func min_ground(
 				(float(iz) - 1.0) * size.z * 0.5,
 			)
 			var rotated: Vector3 = orientation * offset
-			var value: Variant = height_at.call(x + rotated.x, z + rotated.z)
-			var height: float = str(value).to_float()
+			var height: float = height_at.call(x + rotated.x, z + rotated.z)
 			minimum = minf(minimum, height)
 	return minimum if minimum < INF else 0.0

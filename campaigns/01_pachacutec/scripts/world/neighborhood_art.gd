@@ -41,9 +41,10 @@ var _buildings: Array[Building] = []
 var _far_houses: Array[MeshInstance3D] = []
 
 
-## Viste [param layout]. Se llama antes de fusionar la maqueta.
+## Viste [param layout]: oculta ya sus cajas y deja el resto en [param queue]. Se
+## llama antes de fusionar la maqueta.
 static func dress(
-	blockout: CuscoBlockout, layout: NeighborhoodLayout, ground: Callable
+	blockout: CuscoBlockout, layout: NeighborhoodLayout, ground: Callable, queue: DressingQueue
 ) -> NeighborhoodArt:
 	var art: NeighborhoodArt = NeighborhoodArt.new()
 	art.name = "Barrio_%s" % layout.id
@@ -53,27 +54,32 @@ static func dress(
 	houses.assign(layout.houses)
 	ArrabalArt.hide_boxes(blockout, houses)
 	art._list_buildings(layout)
-	art._build_models()
-	art._build_plinths()
-	art._build_shadows()
-	art._build_hut_bodies(layout.huts.size())
-	art._build_floor(layout)
-	art._build_props()
-	art._build_smoke(layout.smoke)
+	queue.add(art._build_hut_bodies.bind(layout.huts.size()))
+	for building: Building in art._buildings:
+		queue.add(art._build_model.bind(building))
+	for task: Callable in [
+		art._build_plinths,
+		art._build_shadows,
+		art._build_trails.bind(layout.trails),
+		art._build_yards.bind(layout.yards),
+		art._build_props,
+		art._build_smoke.bind(layout.smoke),
+	]:
+		queue.add(task)
 	var walls: NeighborhoodWalls = NeighborhoodWalls.new()
 	walls.name = "Walls"
 	art.add_child(walls)
-	walls.build(layout, ground)
-	art._build_distant(layout, walls)
+	walls.enqueue(layout, ground, queue)
+	queue.add(art._build_distant.bind(layout, walls))
 	var gardens: NeighborhoodGardens = NeighborhoodGardens.new()
 	gardens.name = "Gardens"
 	art.add_child(gardens)
-	gardens.build(layout, ground)
+	gardens.enqueue(layout, ground, queue)
 	var nature: ArrabalNature = ArrabalNature.new()
 	nature.name = "Nature"
 	art.add_child(nature)
 	nature.use_layout(layout)
-	nature.build(ground, houses)
+	nature.enqueue(ground, houses, queue)
 	return art
 
 
@@ -96,15 +102,14 @@ func _list_buildings(layout: NeighborhoodLayout) -> void:
 		_buildings.append(hut)
 
 
-func _build_models() -> void:
-	for building: Building in _buildings:
-		var near: Node3D = _model(building.file, building)
-		var far: Node3D = _model(building.file + "_far", building)
-		for mesh: MeshInstance3D in _meshes(near):
-			mesh.visibility_range_end = NEAR
-		for mesh: MeshInstance3D in _meshes(far):
-			mesh.visibility_range_begin = NEAR
-			_far_houses.append(mesh)
+func _build_model(building: Building) -> void:
+	var near: Node3D = _model(building.file, building)
+	var far: Node3D = _model(building.file + "_far", building)
+	for mesh: MeshInstance3D in _meshes(near):
+		mesh.visibility_range_end = NEAR
+	for mesh: MeshInstance3D in _meshes(far):
+		mesh.visibility_range_begin = NEAR
+		_far_houses.append(mesh)
 
 
 func _model(file: String, building: Building) -> Node3D:
@@ -126,14 +131,13 @@ func _model(file: String, building: Building) -> Node3D:
 ## Una sola pieza con las siluetas y los muros. Aparece cuando ninguna casa puede
 ## estar ya a menos de [constant NEAR] metros, y entonces oculta las sueltas.
 func _build_distant(layout: NeighborhoodLayout, walls: NeighborhoodWalls) -> void:
-	var houses: SurfaceTool = SurfaceTool.new()
-	houses.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var houses: MeshPile = MeshPile.new()
 	for house: MeshInstance3D in _far_houses:
 		var placed: Transform3D = global_transform.affine_inverse() * house.global_transform
-		houses.append_from(house.mesh, 0, placed)
+		houses.add(MeshPile.arrays_of(house.mesh), placed)
 	var distant: MeshInstance3D = _merged("Distant", houses)
 	(distant.mesh as ArrayMesh).add_surface_from_arrays(
-		Mesh.PRIMITIVE_TRIANGLES, walls.whole.surface_get_arrays(0)
+		Mesh.PRIMITIVE_TRIANGLES, walls.whole.to_arrays()
 	)
 	distant.set_surface_override_material(0, SurfaceMaterials.model_material())
 	distant.set_surface_override_material(1, NeighborhoodWalls.far_wall_material())
@@ -145,15 +149,14 @@ func _build_distant(layout: NeighborhoodLayout, walls: NeighborhoodWalls) -> voi
 
 ## Zócalos de piedra que salvan el desnivel, todos en una malla.
 func _build_plinths() -> void:
-	var surface: SurfaceTool = SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var surface: MeshPile = MeshPile.new()
 	var box: BoxMesh = BoxMesh.new()
 	for building: Building in _buildings:
 		var size: Vector3 = building.size + Vector3.ONE * PLINTH_MARGIN
 		var heights: Vector2 = _span(building, PLINTH_MARGIN)
 		var height: float = heights.y + LIFT + 0.02 - heights.x + 0.3
 		box.size = Vector3(size.x, height, size.z)
-		surface.append_from(box, 0, _placed(building, 0.02 - height * 0.5))
+		surface.add(box.get_mesh_arrays(), _placed(building, 0.02 - height * 0.5))
 	var plinths: MeshInstance3D = _merged("Plinths", surface)
 	plinths.material_override = SurfaceMaterials.layer_material(
 		SurfaceMaterials.Layer.ROCK, PLINTH_TINT
@@ -162,8 +165,7 @@ func _build_plinths() -> void:
 
 ## Siluetas que solo proyectan sombra, como en [ArrabalArt].
 func _build_shadows() -> void:
-	var surface: SurfaceTool = SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var surface: MeshPile = MeshPile.new()
 	var wall: BoxMesh = BoxMesh.new()
 	var roof: PrismMesh = PrismMesh.new()
 	# El prisma tiene el triángulo en XY: el fondo de la casa es su ancho.
@@ -171,9 +173,9 @@ func _build_shadows() -> void:
 	for building: Building in _buildings:
 		wall.size = building.size
 		roof.size = Vector3(building.size.z + 1.2, building.rise, building.size.x + 0.9)
-		surface.append_from(wall, 0, _placed(building, building.size.y * 0.5))
+		surface.add(wall.get_mesh_arrays(), _placed(building, building.size.y * 0.5))
 		var eave: float = building.size.y - 0.3 + building.rise * 0.5
-		surface.append_from(roof, 0, _placed(building, eave) * along)
+		surface.add(roof.get_mesh_arrays(), _placed(building, eave) * along)
 	var shadows: MeshInstance3D = _merged("HouseShadows", surface)
 	shadows.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
@@ -210,20 +212,13 @@ func _build_hidden_base(building: Building, depth: float) -> void:
 	add_child(base, true)
 
 
-func _build_floor(layout: NeighborhoodLayout) -> void:
-	_build_yards(layout.yards)
-	var surface: SurfaceTool = SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for trail: PackedVector2Array in layout.trails:
+func _build_trails(paths: Array[PackedVector2Array]) -> void:
+	var surface: MeshPile = MeshPile.new()
+	for trail: PackedVector2Array in paths:
 		var points: PackedVector3Array = PackedVector3Array()
 		for point: Vector2 in trail:
 			points.append(Vector3(point.x, 0.0, point.y))
-		var ribbon: MeshInstance3D = BlockoutKit.add_ribbon(
-			self, points, _ground, TRAIL_WIDTH, CuscoBlockout.SOIL, TRAIL_LIFT
-		)
-		surface.append_from(ribbon.mesh, 0, Transform3D.IDENTITY)
-		remove_child(ribbon)
-		ribbon.free()
+		surface.add(BlockoutKit.ribbon_arrays(points, _ground, TRAIL_WIDTH, TRAIL_LIFT))
 	var trails: MeshInstance3D = _merged("Trails", surface)
 	trails.material_override = SurfaceMaterials.trail_material(TRAIL_WIDTH)
 	trails.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -231,26 +226,17 @@ func _build_floor(layout: NeighborhoodLayout) -> void:
 
 ## Suelos pisados en una malla. La distancia al borde va en U, como en las cintas.
 func _build_yards(yards: PackedVector3Array) -> void:
-	var surface: SurfaceTool = SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var surface: MeshPile = MeshPile.new()
 	for yard: Vector3 in yards:
 		var center: Vector2 = Vector2(yard.x, yard.y)
-		var disk: MeshInstance3D = BlockoutKit.add_terrain_disk(
-			self, yard.z, YARD_LIFT, CuscoBlockout.SOIL, _ground, 32, 5, center, "Yard"
-		)
-		var arrays: Array = disk.mesh.surface_get_arrays(0)
+		var arrays: Array = BlockoutKit.disk_arrays(yard.z, YARD_LIFT, _ground, 32, 5, center)
 		var edges: PackedVector2Array = PackedVector2Array()
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		for vertex: Vector3 in vertices:
-			var at: Vector3 = disk.transform * vertex
-			var edge: float = yard.z - Vector2(at.x, at.z).distance_to(center)
+			var edge: float = yard.z - Vector2(vertex.x, vertex.z).distance_to(center)
 			edges.append(Vector2(maxf(edge, 0.0) / YARD_SPAN, 0.0))
 		arrays[Mesh.ARRAY_TEX_UV] = edges
-		var marked: ArrayMesh = ArrayMesh.new()
-		marked.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		surface.append_from(marked, 0, disk.transform)
-		remove_child(disk)
-		disk.free()
+		surface.add(arrays)
 	var ground: MeshInstance3D = _merged("Yards", surface)
 	var material: ShaderMaterial = SurfaceMaterials.trail_material(YARD_SPAN)
 	material.set_shader_parameter("fade", YARD_FADE)
@@ -291,11 +277,11 @@ func _build_smoke(indices: PackedInt32Array) -> void:
 		add_child(smoke, true)
 
 
-func _merged(title: String, surface: SurfaceTool) -> MeshInstance3D:
+func _merged(title: String, surface: MeshPile) -> MeshInstance3D:
 	var piece: MeshInstance3D = MeshInstance3D.new()
 	piece.name = title
 	piece.set_meta(&"blockout_kind", BlockoutBatch.KIND)
-	piece.mesh = surface.commit()
+	piece.mesh = surface.to_mesh()
 	add_child(piece)
 	return piece
 

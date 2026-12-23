@@ -272,6 +272,18 @@ Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.
 
 Memoria de vídeo: 242 MB en Medio, 12 más. Cada persona es una sola orden más su sombra. **Medio cumple sin holgura:** vestir a los otros 25 pide antes ganar margen en el arrabal o repartir atlas entre vecinos.
 
+### Llegada al Cusco desde lejos (4.7, 2026-12-23)
+
+Con ventana, 1280×720 y sin vsync: el objetivo salta de la frontera a 760 m de la ciudad, dos veces.
+
+| Versión | Peor fotograma |
+|---|---|
+| Z2 | 1.248 y 1.329 ms |
+| Mallas unidas en memoria | 556 y 559 ms |
+| Además, repartido en fotogramas | 29 y 33 ms |
+
+Sustituye a la medida de montaje de la sección siguiente, hecha sin ventana. La memoria de vídeo baja de 239 a **216 MB** en Medio, porque todos los muros comparten la misma piedra; FPS (75,0) y draw calls (258), sin cambio.
+
 ### Con los cinco barrios (4.7, 2026-12-23)
 
 `measure_cusco_around` suma un punto en el sudoeste, el nordeste y el este: la media ya no se compara directamente con las tablas de abajo. Chrome abierto, como en la anterior.

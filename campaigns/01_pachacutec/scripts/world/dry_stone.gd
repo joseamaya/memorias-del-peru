@@ -18,6 +18,9 @@ const TINTS: Array[Color] = [
 ]
 const VISIBLE_TO: float = 160.0
 
+## La misma piedra sirve para todos los muros.
+static var _stones: Dictionary[Vector2, ArrayMesh] = {}
+
 var _ground: Callable = Callable()
 
 
@@ -48,12 +51,19 @@ static func dress(
 ## Piedra de una unidad: esfera baja con bultos. Con [param blockiness] alto se
 ## aplana hacia un bloque de muro; con 1 queda un canto suelto.
 static func stone_mesh(seed_value: int = 5, blockiness: float = 1.45) -> ArrayMesh:
+	var key: Vector2 = Vector2(float(seed_value), blockiness)
+	if not _stones.has(key):
+		_stones[key] = _carve(seed_value, blockiness)
+	return _stones[key]
+
+
+static func _carve(seed_value: int, blockiness: float) -> ArrayMesh:
 	var sphere: SphereMesh = SphereMesh.new()
 	sphere.radius = 0.5
 	sphere.height = 1.0
 	sphere.radial_segments = 7
 	sphere.rings = 3
-	var arrays: Array = sphere.surface_get_arrays(0)
+	var arrays: Array = sphere.get_mesh_arrays()
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var order: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	var surface: SurfaceTool = SurfaceTool.new()

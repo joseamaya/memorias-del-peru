@@ -14,72 +14,88 @@ const GRAIN: float = 1.35
 ## Lineal, como el color de las piedras sueltas.
 const FAR_TINT: Color = Color(0.20, 0.175, 0.14)
 
-## Todos los muros en una malla, para la pieza lejana del barrio.
-var whole: ArrayMesh = null
+## Todos los muros unidos, para la pieza lejana del barrio.
+var whole: MeshPile = MeshPile.new()
 var far_pieces: Array[MeshInstance3D] = []
 
+var _ground: Callable = Callable()
+var _cells: Dictionary[Vector2i, Array] = {}
+var _fills: Dictionary[Vector2i, MeshPile] = {}
+## Cerca y lejos.
+var _materials: Array[ShaderMaterial] = []
 
-func build(layout: NeighborhoodLayout, ground: Callable) -> void:
-	var cells: Dictionary[Vector2i, Array] = {}
-	var fills: Dictionary[Vector2i, SurfaceTool] = {}
-	var shade: SurfaceTool = SurfaceTool.new()
-	shade.begin(Mesh.PRIMITIVE_TRIANGLES)
+
+## Deja en [param queue] los muros, tramo a tramo y después celda a celda.
+func enqueue(layout: NeighborhoodLayout, ground: Callable, queue: DressingQueue) -> void:
+	_ground = ground
+	var cells: Array[Vector2i] = []
 	for segment: PackedVector2Array in layout.wall_segments():
-		var wall: Node3D = TerrainWall.build(
-			self,
-			segment[0],
-			segment[1],
-			NeighborhoodLayout.WALL_SIZE,
-			CuscoBlockout.STONE,
-			ground,
-			[],
-			"PircaPatio"
-		)
-		var piece: MeshInstance3D = wall.get_node("Mesh") as MeshInstance3D
-		piece.visible = false
-		var cell: Vector2i = Vector2i(((segment[0] + segment[1]) * 0.5 / CELL).round())
-		if not cells.has(cell):
-			cells[cell] = []
-			fills[cell] = SurfaceTool.new()
-			fills[cell].begin(Mesh.PRIMITIVE_TRIANGLES)
-		cells[cell].append(segment)
-		fills[cell].append_from(piece.mesh, 0, Transform3D.IDENTITY)
-		shade.append_from(piece.mesh, 0, Transform3D.IDENTITY)
-	whole = shade.commit()
-	var shadow: MeshInstance3D = _piece("WallShadows", whole)
-	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	var near_material: ShaderMaterial = SurfaceMaterials.layer_material(
-		SurfaceMaterials.Layer.PLASTER, DryStone.FILL_TINT
-	)
-	var far_material: ShaderMaterial = far_wall_material()
+		var cell: Vector2i = _cell_of(segment)
+		if not cell in cells:
+			cells.append(cell)
+		queue.add(_add_segment.bind(segment))
+	queue.add(_add_shadow)
 	for cell: Vector2i in cells:
-		var lines: Array[PackedVector2Array] = []
-		lines.assign(cells[cell])
-		_add_cell(fills[cell].commit(), lines, ground, [near_material, far_material])
+		queue.add(_add_cell.bind(cell))
+
+
+func _cell_of(segment: PackedVector2Array) -> Vector2i:
+	return Vector2i(((segment[0] + segment[1]) * 0.5 / CELL).round())
+
+
+## Colisión y datos de un tramo.
+func _add_segment(segment: PackedVector2Array) -> void:
+	var copies: Array[Array] = []
+	var wall: Node3D = TerrainWall.build(
+		self,
+		segment[0],
+		segment[1],
+		NeighborhoodLayout.WALL_SIZE,
+		CuscoBlockout.STONE,
+		_ground,
+		[],
+		"PircaPatio",
+		copies
+	)
+	(wall.get_node("Mesh") as MeshInstance3D).visible = false
+	var cell: Vector2i = _cell_of(segment)
+	if not _cells.has(cell):
+		_cells[cell] = []
+		_fills[cell] = MeshPile.new()
+	_cells[cell].append(segment)
+	_fills[cell].add(copies[0])
+	whole.add(copies[0])
+
+
+func _add_shadow() -> void:
+	var shadow: MeshInstance3D = _piece("WallShadows", whole.to_mesh())
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	_materials = [
+		SurfaceMaterials.layer_material(SurfaceMaterials.Layer.PLASTER, DryStone.FILL_TINT),
+		far_wall_material()
+	]
 
 
 static func far_wall_material() -> ShaderMaterial:
 	return SurfaceMaterials.layer_material(SurfaceMaterials.Layer.STONE, FAR_TINT)
 
 
-func _add_cell(
-	fill: ArrayMesh,
-	lines: Array[PackedVector2Array],
-	ground: Callable,
-	materials: Array[ShaderMaterial]
-) -> void:
+func _add_cell(cell: Vector2i) -> void:
+	var fill: ArrayMesh = _fills[cell].to_mesh()
+	var lines: Array[PackedVector2Array] = []
+	lines.assign(_cells[cell])
 	var near: MeshInstance3D = _piece("Fill", fill)
-	near.material_override = materials[0]
+	near.material_override = _materials[0]
 	near.visibility_range_end = NEAR
 	var far: MeshInstance3D = _piece("FarWall", fill)
-	far.material_override = materials[1]
+	far.material_override = _materials[1]
 	far.visibility_range_begin = NEAR - OVERLAP
 	far_pieces.append(far)
 	var stones: DryStone = DryStone.new()
 	stones.name = "Stones"
 	add_child(stones)
 	var cover: MultiMeshInstance3D = stones.cover_lines(
-		lines, NeighborhoodLayout.WALL_SIZE, ground, fill.get_aabb().get_center(), GRAIN
+		lines, NeighborhoodLayout.WALL_SIZE, _ground, fill.get_aabb().get_center(), GRAIN
 	)
 	cover.visibility_range_end = NEAR
 

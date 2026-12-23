@@ -1,6 +1,6 @@
 # F4 · Bloque 4.7 — Arte del resto del Cusco
 
-**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 hecha y a la espera de veredicto · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
+**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23 · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.7) y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md).
 **Ya aprobado:** el arrabal y los 28 vecinos.
 
@@ -75,7 +75,7 @@ Nueve casas, de (45, 45) a (105, 105), en siete patios. Imágenes: [antes y desp
 
 Diecisiete casas en cuatro barrios: sudoeste (8), nordeste (4), este (3) y ladera del este (2). Con esto están vestidas todas las viviendas de los ayllus. [Recorrido](../../campaigns/01_pachacutec/documentation/img/barrios_cusco/recorrido.jpg).
 
-**Margen que queda para Z3–Z5:** 89 draw calls, 0,42 millones de triángulos y 11 MB de memoria de vídeo. La memoria es ahora lo más justo: la plaza y el santuario tienen que reutilizar las texturas que ya hay.
+**Margen que queda para Z3–Z5:** 89 draw calls, 0,42 millones de triángulos y 34 MB de memoria de vídeo (11 antes de compartir la piedra de los muros).
 
 ## 4. Límites
 
