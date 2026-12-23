@@ -67,8 +67,14 @@ SOUNDS = [
     ("honda_impacto.wav", "10", 0.0, 0.25, 6),
 ]
 # Rótulos verticales fuera de su sitio: altura y cuerpo. El 8 deja libre la cara
-# de la madre; el 9, el techo de la casa.
-TALL_PLACES = {"8": (1190, 86), "9": (235, 112)}
+# de la madre; el 9, el techo de la casa; los del 4, los tejados del mercado.
+TALL_PLACES = {
+    "4a": (1330, 112),
+    "4b": (1330, 112),
+    "4c": (1330, 112),
+    "8": (1190, 86),
+    "9": (235, 112),
+}
 # El viento calla en la conversación y en la respuesta.
 WIND_OFF = ("8", "9")
 

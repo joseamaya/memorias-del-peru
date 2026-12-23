@@ -27,9 +27,9 @@ const SHOTS: Dictionary[String, Array] = {
 		1,
 		8.5,
 		&"paz",
-		Vector3(59.0, 1.3, -38.9),
-		Vector3(58.6, 1.3, -39.5),
-		Vector3(56.6, 0.75, -42.6),
+		Vector3(58.1, 1.35, -36.6),
+		Vector3(57.8, 1.35, -37.1),
+		Vector3(60.75, 0.55, -39.0),
 		42.0
 	],
 	"2":
@@ -60,9 +60,9 @@ const SHOTS: Dictionary[String, Array] = {
 		1,
 		8.5,
 		&"paz",
-		Vector3(-107.4, 1.4, -102.2),
-		Vector3(-107.7, 1.4, -102.6),
-		Vector3(-110.6, 0.9, -107.1),
+		Vector3(22.3, 1.45, 126.9),
+		Vector3(22.0, 1.45, 127.3),
+		Vector3(24.3, 0.75, 130.2),
 		40.0
 	],
 	"4b":
@@ -71,9 +71,9 @@ const SHOTS: Dictionary[String, Array] = {
 		1,
 		8.5,
 		&"paz",
-		Vector3(-72.8, 1.4, 53.2),
-		Vector3(-72.5, 1.4, 53.6),
-		Vector3(-69.7, 0.9, 57.3),
+		Vector3(-62.6, 1.3, 55.0),
+		Vector3(-62.4, 1.3, 55.4),
+		Vector3(-65.3, 0.55, 56.6),
 		40.0
 	],
 	"4c":
@@ -93,9 +93,9 @@ const SHOTS: Dictionary[String, Array] = {
 		2,
 		16.5,
 		&"noticia",
-		Vector3(1.5, 1.45, 13.1),
-		Vector3(1.1, 1.45, 12.6),
-		Vector3(-1.6, 1.05, 9.7),
+		Vector3(5.4, 1.45, 13.3),
+		Vector3(5.0, 1.45, 12.8),
+		Vector3(2.45, 1.05, 9.95),
 		42.0
 	],
 	"6":
