@@ -122,8 +122,6 @@ func is_free(point: Vector2, extra: float = 0.0) -> bool:
 			)
 			if near.distance_to(point) < TRAIL_CLEARANCE + extra:
 				return false
-	if DefenseWorks.is_pit(point, extra):
-		return false
 	if _layout != null:
 		return not (_layout.is_built_on(point, 0.35 + extra) or CuscoTrade.is_stall(point, extra))
 	for line: Array in CuscoBlockout.arrabal_pircas():
@@ -131,7 +129,7 @@ func is_free(point: Vector2, extra: float = 0.0) -> bool:
 		var to: Vector2 = line[1]
 		if Geometry2D.get_closest_point_to_segment(point, from, to).distance_to(point) < 0.7:
 			return false
-	return true
+	return not DefenseWorks.is_pit(point, extra)
 
 
 ## Caminos que cruzan el arrabal y el cauce del río, en coordenadas del sector.
