@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — F4 4.7: el Cusco se carga sin tirón
+
+**Corrección:** la entrada de Z2 decía que montar la ciudad costaba unos 310 ms. Esa cifra se midió sin ventana. Con ventana y llegando desde lejos, el juego se paraba **1,3 segundos**.
+
+**Causa:** al unir mallas, `SurfaceTool.append_from` y `surface_get_arrays` las leen de la gráfica y la hacen esperar; eran cientos de lecturas. `MeshPile` las une con los datos que ya están en memoria.
+
+**Reparto:** la ciudad se carga a más de 500 m y se viste por partes (`DressingQueue`, 4 ms por fotograma). Si el jugador está a menos de 400 m, se termina en el acto. `SectorStreamer` monta un sector por fotograma, y no todos los que estén listos.
+
+**Resultado:** el peor fotograma al llegar baja de 1.330 a unos 30 ms, con el mismo aspecto. Compartir la malla de piedra entre todos los muros libera además 23 MB de memoria de vídeo.
+
+**Error cazado por las fotos:** la cola medía la distancia con la altura incluida y vestía por partes también con el jugador dentro. `city_dressing_check` lo cubre.
+
 ## 2026-12-23 — F4 4.7: los demás barrios del Cusco (Z2)
 
 **Decisión del responsable:** la muestra del sudeste convence.
@@ -22,7 +34,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Descartado:** dar 40 cm de margen a los huertos en el navmesh. Cerraba el paso alrededor de tres casas.
 
-**Pendiente:** el veredicto del responsable. Z3 (plaza, acequia y santuario) no empieza antes.
+**Veredicto:** aprobado el 2026-12-23.
 
 ## 2026-12-23 — F4 4.7: muestra del barrio del sudeste (Z1)
 

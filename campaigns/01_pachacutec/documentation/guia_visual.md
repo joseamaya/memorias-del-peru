@@ -46,7 +46,7 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 
 ## Barrios
 
-**Estado:** sudeste aprobado (2026-12-23); los otros cuatro, hechos y a la espera de veredicto. El trazado de cada barrio es un dato en `data/barrios/`.
+**Estado:** los cinco barrios, aprobados (2026-12-23). El trazado de cada barrio es un dato en `data/barrios/`.
 
 | Pieza | Regla |
 |---|---|
