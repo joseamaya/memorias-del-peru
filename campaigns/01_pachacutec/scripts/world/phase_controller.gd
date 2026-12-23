@@ -139,6 +139,9 @@ func _rebuild_props(phase_set: SectorPhaseSet, sector: Node3D) -> void:
 
 
 func _add_prop(prop: PhaseProp, root: Node3D) -> void:
+	if prop.scene != null:
+		_add_model(prop, root)
+		return
 	var box: BoxMesh = BoxMesh.new()
 	box.size = prop.size
 	var mesh: MeshInstance3D = MeshInstance3D.new()
@@ -151,3 +154,16 @@ func _add_prop(prop: PhaseProp, root: Node3D) -> void:
 	point.y = _world.get_region().height_at(point.x, point.z) + prop.size.y * 0.5
 	mesh.global_position = point
 	mesh.rotation_degrees.y = prop.yaw_degrees
+
+
+func _add_model(prop: PhaseProp, root: Node3D) -> void:
+	var model: Node3D = prop.scene.instantiate() as Node3D
+	model.name = String(prop.id)
+	SurfaceMaterials.apply_to_model(model)
+	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
+		(node as MeshInstance3D).visibility_range_end = PROP_VISIBLE_DISTANCE
+	root.add_child(model)
+	var point: Vector3 = root.to_global(Vector3(prop.position.x, 0.0, prop.position.y))
+	point.y = _world.get_region().height_at(point.x, point.z) - 0.03
+	model.global_position = point
+	model.rotation_degrees.y = prop.yaw_degrees

@@ -12,6 +12,7 @@ const PATHS: Array[String] = [
 	"res://campaigns/01_pachacutec/data/barrios/s1_ayllu_nordeste.tres",
 	"res://campaigns/01_pachacutec/data/barrios/s1_ayllu_este.tres",
 	"res://campaigns/01_pachacutec/data/barrios/s1_ladera_este.tres",
+	"res://campaigns/01_pachacutec/data/barrios/s1_taller.tres",
 ]
 ## Grosor y altura de la pirca de patio.
 const WALL_SIZE: Vector2 = Vector2(0.55, 1.15)
@@ -118,7 +119,7 @@ static func step_out(point: Vector3, region: CampaignRegion) -> Vector3:
 		if free != local:
 			var spot: Vector2 = free + origin
 			return Vector3(spot.x, region.height_at(spot.x, spot.y) + 0.1, spot.y)
-	return point
+	return CuscoTrade.step_out(point, region)
 
 
 ## El punto libre más cercano, en coordenadas del sector.

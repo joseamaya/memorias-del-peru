@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://core/world/sector_phase_entry.gd" id="2_entry"]
 [ext_resource type="Script" path="res://core/world/sector_phase_set.gd" id="3_set"]
 [ext_resource type="Script" path="res://core/world/conditional_absence.gd" id="4_absence"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_sacks.glb" id="5_sacks"]
 
 [sub_resource type="Resource" id="se_van_avisados"]
 script = ExtResource("4_absence")
@@ -199,7 +200,9 @@ script = ExtResource("1_prop")
 id = &"costal_a"
 position = Vector2(107.8, -97.6)
 size = Vector3(1.1, 0.9, 0.8)
+yaw_degrees = 12.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 0
 })
@@ -209,7 +212,9 @@ script = ExtResource("1_prop")
 id = &"costal_a_queda_2"
 position = Vector2(107.8, -97.6)
 size = Vector3(1.1, 0.9, 0.8)
+yaw_degrees = 12.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"almacen": 2
@@ -220,7 +225,9 @@ script = ExtResource("1_prop")
 id = &"costal_a_queda_3"
 position = Vector2(107.8, -97.6)
 size = Vector3(1.1, 0.9, 0.8)
+yaw_degrees = 12.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"almacen": 3
@@ -231,7 +238,9 @@ script = ExtResource("1_prop")
 id = &"costal_b"
 position = Vector2(107.6, -96.4)
 size = Vector3(1.0, 0.75, 0.8)
+yaw_degrees = -24.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 0
 })
@@ -241,7 +250,9 @@ script = ExtResource("1_prop")
 id = &"costal_b_queda_2"
 position = Vector2(107.6, -96.4)
 size = Vector3(1.0, 0.75, 0.8)
+yaw_degrees = -24.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"almacen": 2
@@ -252,7 +263,9 @@ script = ExtResource("1_prop")
 id = &"costal_b_queda_3"
 position = Vector2(107.6, -96.4)
 size = Vector3(1.0, 0.75, 0.8)
+yaw_degrees = -24.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"almacen": 3
@@ -263,7 +276,9 @@ script = ExtResource("1_prop")
 id = &"costal_c"
 position = Vector2(107.8, -85.7)
 size = Vector3(1.1, 0.9, 0.8)
+yaw_degrees = 70.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 0
 })
@@ -273,7 +288,9 @@ script = ExtResource("1_prop")
 id = &"costal_c_queda_3"
 position = Vector2(107.8, -85.7)
 size = Vector3(1.1, 0.9, 0.8)
+yaw_degrees = 70.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"almacen": 3
@@ -284,7 +301,9 @@ script = ExtResource("1_prop")
 id = &"costal_d"
 position = Vector2(107.6, -84.5)
 size = Vector3(1.0, 0.75, 0.8)
+yaw_degrees = -8.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 0
 })
@@ -294,7 +313,9 @@ script = ExtResource("1_prop")
 id = &"costal_d_queda_3"
 position = Vector2(107.6, -84.5)
 size = Vector3(1.0, 0.75, 0.8)
+yaw_degrees = -8.0
 color = Color(0.74, 0.62, 0.34, 1)
+scene = ExtResource("5_sacks")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"almacen": 3

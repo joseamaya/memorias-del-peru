@@ -67,9 +67,8 @@ func _ready() -> void:
 	_build_arrabal()
 	_build_interior_doors()
 	_build_coricancha()
-	_build_market()
 	_build_workshop()
-	_build_deposits()
+	_poi_labels.append_array(CuscoTrade.build(self, _ground))
 	_build_acequia()
 	_dressing = DressingQueue.new()
 	_dressing.name = "Dressing"
@@ -77,6 +76,7 @@ func _ready() -> void:
 	ArrabalArt.dress(self, _ground, _dressing)
 	PlazaArt.dress(self, _ground, _dressing)
 	SanctuaryArt.dress(self, _ground, _dressing)
+	TradeArt.dress(self, _ground, _dressing)
 	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
 		NeighborhoodArt.dress(self, layout, _ground, _dressing)
 	# Las pircas del arrabal se visten después: no entran en el lote.
@@ -273,71 +273,11 @@ func _build_coricancha() -> void:
 	_poi_labels.append(CuscoSanctuary.build(self, _ground))
 
 
-func _build_market() -> void:
-	var spots: Array[Vector2] = [
-		Vector2(-70.0, 50.0),
-		Vector2(-60.0, 60.0),
-		Vector2(-80.0, 60.0),
-		Vector2(-70.0, 70.0),
-		Vector2(-55.0, 70.0),
-		Vector2(-85.0, 70.0),
-	]
-	for spot: Vector2 in spots:
-		var ground: float = _ground(spot.x, spot.y)
-		BlockoutKit.add_box(
-			self,
-			Vector3(3.0, 2.0, 2.0),
-			Vector3(spot.x, ground + 1.0, spot.y),
-			WOOD,
-			true,
-			Basis.IDENTITY,
-			"Puesto"
-		)
-		BlockoutKit.add_box(
-			self,
-			Vector3(3.6, 0.3, 2.6),
-			Vector3(spot.x, ground + 2.15, spot.y),
-			ROOF,
-			false,
-			Basis.IDENTITY,
-			"Toldo"
-		)
-	_add_label("POI-19 · Mercado", Vector3(-70.0, _ground(-70.0, 60.0) + 5.0, 60.0))
-
-
 func _build_workshop() -> void:
 	for point: Vector2 in WORKSHOP_HOUSES:
 		_house(point.x, point.y, HOUSE_SIZE)
 	var ground: float = _ground(67.0, -40.0)
-	for index: int in 3:
-		var x: float = 60.0 + float(index) * 5.0
-		var post_ground: float = _ground(x, -40.0)
-		BlockoutKit.add_box(
-			self,
-			Vector3(0.18, 2.0, 0.18),
-			Vector3(x, post_ground + 1.0, -40.0),
-			WOOD,
-			false,
-			Basis.IDENTITY,
-			"Telar"
-		)
 	_add_label("POI-20 · Taller textil", Vector3(67.0, ground + 4.0, -40.0))
-
-
-func _build_deposits() -> void:
-	for index: int in 4:
-		var z: float = -105.0 + float(index) * 10.0
-		var ground: float = _ground(115.0, z)
-		BlockoutKit.add_box(
-			self,
-			Vector3(12.0, 1.5, 4.0),
-			Vector3(115.0, ground + 0.75, z),
-			STONE,
-			true,
-			Basis.IDENTITY,
-			"Deposito"
-		)
-	_add_label("POI-22 · Almacén del ayllu", Vector3(115.0, _ground(115.0, -80.0) + 4.0, -80.0))
 
 
 func _build_acequia() -> void:
