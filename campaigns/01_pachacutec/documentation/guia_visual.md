@@ -72,7 +72,7 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 
 ## Trueque, taller y almacén
 
-**Estado:** hechos (2026-12-23), a la espera de veredicto. [Antes y después](img/trueque_taller_almacen/antes_despues.jpg) y [otras horas](img/trueque_taller_almacen/horas.jpg).
+**Estado:** aprobados por el responsable (2026-12-23). [Antes y después](img/trueque_taller_almacen/antes_despues.jpg) y [otras horas](img/trueque_taller_almacen/horas.jpg).
 
 | Pieza | Regla |
 |---|---|
@@ -82,6 +82,22 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 | Taller | dos casas del arrabal, una pirca baja, dos telares de cintura y un tendedero |
 | Almacén | cuatro filas de tres cuartos de piedra que suben con la ladera; puerta baja |
 | Costales | lana a rayas, atados con soga; donde los pone la fase del mundo |
+
+## Interiores y objetos
+
+**Estado:** aprobados por el responsable (2026-12-23). Antes y después: [salas](img/interiores_objetos/salas.jpg) y [fosos y objetos](img/interiores_objetos/objetos.jpg).
+
+| Pieza | Regla |
+|---|---|
+| Sala | piedra a la vista abajo, barro encima, suelo pisado y paja sobre palos; sin techo plano |
+| Lecho | poyo de piedra bajo, estera y manta doblada; sin patas ni cabecero |
+| Luz | cálida y baja; el fogón manda en su rincón |
+| Enseres | arrimados a la pared, con el centro libre para andar |
+| Foso abierto | borde de tierra removida, fondo oscuro y piedras |
+| Foso cubierto | ramas cruzadas, paja y púas inclinadas hacia fuera |
+| Cargas | cada encargo se reconoce por su forma: cántaro, vellones, costal, leña, piedra o grano |
+
+Una sala se dibuja en una sola malla, con el lecho aparte: el tope es de 15 draw calls.
 
 ## Lo que no se hace
 

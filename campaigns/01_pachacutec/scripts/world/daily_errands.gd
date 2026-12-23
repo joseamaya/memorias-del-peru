@@ -17,11 +17,9 @@ const SOURCE: StringName = &"PCH-052"
 const NOTICE_SECONDS: float = 5.0
 const VISIBLE_DISTANCE: float = 60.0
 const BASKET_SIZE: Vector3 = Vector3(0.7, 0.35, 0.7)
-const BASKET_COLOR: Color = Color(0.50, 0.38, 0.24)
+const BASKET: String = PropModel.DIR + "pch_prop_basket.glb"
 ## Olla junto al fuego de la casa.
 const MEAL_SPOT: Vector3 = Vector3(1.9, 0.0, 0.7)
-const MEAL_SIZE: Vector3 = Vector3(0.45, 0.35, 0.45)
-const MEAL_COLOR: Color = Color(0.62, 0.34, 0.22)
 
 var _world: RegionWorld = null
 var _set: DailyErrandSet = null
@@ -142,9 +140,13 @@ func _add_point(errand: DailyErrand, delivery: bool, city: Node3D) -> ErrandPoin
 	var at: Vector3 = city.to_global(Vector3(local.x, 0.0, local.y))
 	at.y = _world.get_region().height_at(at.x, at.z)
 	point.global_position = at
-	var mesh: MeshInstance3D = _box(
-		BASKET_SIZE if delivery else errand.size, BASKET_COLOR if delivery else errand.color
-	)
+	var mesh: MeshInstance3D = null
+	if delivery:
+		mesh = PropModel.fitted(load(BASKET) as PackedScene, BASKET_SIZE)
+	elif errand.model != null:
+		mesh = PropModel.fitted(errand.model, errand.size)
+	else:
+		mesh = _box(errand.size, errand.color)
 	mesh.visibility_range_end = VISIBLE_DISTANCE
 	point.add_child(mesh)
 	point.highlight_target = mesh
@@ -163,9 +165,9 @@ func _show_loads() -> void:
 func _on_entered(door: InteriorDoor, room: InteriorRoom) -> void:
 	if not door.player_home or not has_meal():
 		return
-	var pot: MeshInstance3D = _box(MEAL_SIZE, MEAL_COLOR)
+	var pot: MeshInstance3D = PropModel.open("pch_prop_pot")
 	pot.name = "Meal"
-	pot.position += MEAL_SPOT
+	pot.position = MEAL_SPOT
 	room.add_child(pot)
 	_notice(tr("PCH_ENCARGO_COMIDA"))
 

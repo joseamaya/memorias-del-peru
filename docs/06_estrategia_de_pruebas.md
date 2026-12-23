@@ -297,7 +297,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `trade_check.gd` | Puestos de trueque y almacén (F4 4.7): se llega a cada puesto y a cada cuarto sin atravesar otro; el jugador entra andando bajo los seis techos; anclas y encargos quedan libres |
 | `neighborhood_check.gd` | Barrios del Cusco (F4 4.7): desde la plaza se llega a cada casa, cocina y ancla sin atravesar un muro; muros y cocinas con colisión; una partida guardada dentro de un muro sale al lado |
 | `city_check.gd` | Ciudad habitable: aparición en el arrabal de Chocos-chacona, 10 casas de barrio, plaza del Cusco a 154 m y jugador sobre el terreno; la abertura oeste de la pirca cae sobre el camino principal y se cruza andando, sin saltar |
-| `interiors_check.gd` | Tres interiores transitables: sala instanciada fuera del terreno, vestidos distintos, lecho bajo andino solo en la casa del jugador, leyendas visibles y vuelta exacta a la puerta |
+| `interiors_check.gd` | Cuatro interiores transitables: sala instanciada fuera del terreno, vestidos distintos, ninguna caja de maqueta a la vista, lecho bajo andino solo en la casa del jugador, leyendas visibles y vuelta exacta a la puerta |
 | `family_home_check.gd` | Volver a casa (F4 4.2.4): quién está dentro por hora y fase, qué dice cada día, vuelta andando a la vista del jugador, casa ajena vacía y guardado/carga |
 | `neighbours_check.gd` | Vecinos que trabajan y conversan (F4 4.2.5): nadie encima de otro y parejas juntas en 18 momentos, llegada andando, y paseo simulado de cinco minutos con frases espaciadas |
 | `wall_repair_check.gd` | La pirca caída de M01 (F4 4.2.6): hueco que se cruza, hiladas, guardado a medias, cierre del paso y de la misión, y partida anterior con el muro en pie |
@@ -377,7 +377,7 @@ Pruebas de la slice de F3, que se escriben con cada tarea de la [ficha de F3](fa
 | Área | Prueba prevista | Criterio |
 |---|---|---|
 | Ciudad | `city_check` | Aparición en el arrabal; arrabal, plaza y Coricancha sin huecos ni flotantes |
-| Interiores | `interiors_check` | Entrar y salir de las tres casas; ≤ 15 draw calls cada una |
+| Interiores | `interiors_check` | Entrar y salir de las cuatro casas; ≤ 15 draw calls cada una |
 | Día y noche | `day_night_check` | Cuatro franjas distinguibles sin saltos; FPS estable |
 | Población | `city_population_check` | 26 NPC, 10 nombrados, 20 min sin atascos |
 | Misión | `mission_check` | Tres etapas con estado y consecuencia persistente |
@@ -402,6 +402,7 @@ Se exige cuando una tarea cambia escenarios, personajes, iluminación, materiale
 | `tests/scenes/capture_vecinos.tscn` | Vecinos con modelo: retrato, cuerpo entero, espalda, grupos y cinco gestos del elenco en el arrabal |
 | `tests/scenes/capture_arrabal.tscn` | Arrabal a la altura de los ojos: cinco sitios y tres horas, para comparar antes y después |
 | `tests/scenes/capture_ayllu.tscn` | Barrios del Cusco a la altura de los ojos, a tres horas; `--solo=` y `--hora=` eligen vistas |
+| `tests/scenes/capture_objects.tscn` | Cuatro salas, fosos, pila, cargas y manta; escribe lo que cuesta entrar y las draw calls de cada sala |
 | `tests/scenes/capture_llacta_blockout.tscn` | S3 Llacta del valle |
 | `tests/scenes/capture_west.tscn` | Quebrada, paso y frontera |
 

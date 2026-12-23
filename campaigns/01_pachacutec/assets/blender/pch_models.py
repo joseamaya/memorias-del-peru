@@ -91,6 +91,7 @@ PALETTE = {
 	"hair": ((0.07, 0.05, 0.05), 0.8),
 	"eye": ((0.05, 0.04, 0.04), 0.5),
 	"sole": ((0.30, 0.24, 0.16), 1.0),
+	"water": ((0.17, 0.26, 0.27), 0.1),
 	"copper": ((0.74, 0.46, 0.26), 0.45),
 	"wool_brown": ((0.43, 0.30, 0.20), 0.9),
 	"wool_blue": ((0.20, 0.24, 0.36), 0.9),
@@ -942,6 +943,349 @@ def build_rack(rng):
 	b.to_object("pch_prop_rack", bpy.context.scene.collection)
 
 
+def build_room(rng):
+	"""Sala por dentro (PCH-007, R): muros de piedra enlucidos de barro, suelo
+	apisonado y el techo de paja visto desde abajo. Mide por dentro lo mismo que
+	la sala jugable: 7,7 × 5,7 m, con la puerta en −Y (la +Z de Godot)."""
+	hw, hd, wall, ridge = 3.85, 2.85, 2.7, 4.3
+	collection = bpy.context.scene.collection
+	core = MeshBuilder()
+	stones = MeshBuilder()
+	x_axis, y_axis, z_axis = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+	slope = (ridge - wall) / hd
+	mats = ["stone_a", "stone_warm", "stone_b"]
+
+	def flat(_u):
+		return wall
+
+	def gable(u):
+		return ridge - abs(u - hd) * slope
+
+	def no_skip(*_args):
+		return False
+
+	def door_skip(u0, u1, v0, _v1):
+		return v0 < 2.12 and u1 > hw - 0.76 and u0 < hw + 0.76
+
+	faces = [
+		(hw * 2, wall, flat, (Vector((-hw, hd, 0.0)), x_axis, z_axis, -y_axis), no_skip),
+		(hw * 2, wall, flat, (Vector((-hw, -hd, 0.0)), x_axis, z_axis, y_axis), door_skip),
+		(hd * 2, ridge, gable, (Vector((-hw, -hd, 0.0)), y_axis, z_axis, x_axis), no_skip),
+		(hd * 2, ridge, gable, (Vector((hw, -hd, 0.0)), y_axis, z_axis, -x_axis), no_skip),
+	]
+	for length, height, top_fn, frame, skip in faces:
+		waves = [(rng.uniform(0.8, 2.2), rng.uniform(1.0, 2.4), rng.uniform(0.0, 6.3)) for _ in range(4)]
+
+		def plastered(u, v, waves=waves):
+			value = sum(math.sin(u * a_ + v * b_ + c_) for a_, b_, c_ in waves) / len(waves)
+			return v > 0.42 + 0.14 * math.sin(u * 2.3) and value < 0.42
+
+		stone_course(stones, rng, length, height, top_fn, frame, skip, mats, plastered)
+		plaster_cells(core, length, height, top_fn, frame, skip, plastered, cell=0.14)
+		# Barro del fondo, detrás de las piedras.
+		origin, axis_u, axis_v, normal = frame
+		back = origin - normal * 0.02
+		if skip is door_skip:
+			outline = [(0.0, 0.0), (hw - 0.72, 0.0), (hw - 0.72, 2.1), (hw + 0.72, 2.1), (hw + 0.72, 0.0), (length, 0.0), (length, wall), (0.0, wall)]
+		elif top_fn is gable:
+			outline = [(0.0, 0.0), (length, 0.0), (length, wall), (hd, ridge), (0.0, wall)]
+		else:
+			outline = [(0.0, 0.0), (length, 0.0), (length, wall), (0.0, wall)]
+		core.prism(outline, 0.01, "mud", (back, axis_u, axis_v, normal))
+	# Suelo en losetas de tono algo distinto: tierra pisada, no una lámina.
+	for i in range(14):
+		for j in range(10):
+			core.box((-hw + (i + 0.5) * 0.55, -hd + (j + 0.5) * 0.57, -0.02), (0.56, 0.58, 0.05), "earth_trodden")
+	roof = MeshBuilder()
+	angle = math.atan2(ridge - wall, hd)
+	run = (hd + 0.12) / math.cos(angle)
+	for side in (-1.0, 1.0):
+		rotation = rot_x(-side * angle)
+		down = rotation @ Vector((0.0, side, 0.0))
+		normal = rotation @ Vector((0.0, 0.0, 1.0))
+		x = -hw - 0.1
+		while x < hw + 0.05:
+			wide = rng.uniform(0.08, 0.2)
+			mid = Vector((x + wide * 0.5, 0.0, ridge + 0.13)) + down * (run * 0.5) + normal * rng.uniform(-0.03, 0.03)
+			roof.box(mid, (wide + 0.02, run + 0.1, 0.1), rng.choice(["thatch_c", "thatch_c", "thatch_b", "mud_dark"]), rotation)
+			x += wide
+		for k in range(7):
+			at = Vector((-3.6 + k * 1.2, 0.0, ridge - 0.02))
+			roof.tube([at, at + down * run], [0.055, 0.06], 7, lambda r: "wood")
+		for k in range(1, 7):
+			at = Vector((0.0, 0.0, ridge + 0.05)) + down * (run * k / 7.0)
+			roof.tube([at - x_axis * (hw + 0.05), at + x_axis * (hw + 0.05)], [0.03, 0.028], 5, lambda r: "quenua_peel")
+	roof.tube([Vector((-hw, 0.0, ridge - 0.08)), Vector((hw, 0.0, ridge - 0.08))], [0.09, 0.085], 8, lambda r: "wood")
+	for x in (-1.9, 1.9):
+		roof.tube([Vector((x, -hd, wall - 0.05)), Vector((x, hd, wall - 0.05))], [0.085, 0.08], 8, lambda r: "wood")
+	# Dintel de la puerta.
+	stones.tube([Vector((-1.05, -hd + 0.03, 2.2)), Vector((1.05, -hd + 0.03, 2.21))], [0.09, 0.085], 7, lambda r: "wood")
+	core.to_object("pch_room_walls", collection)
+	stones.to_object("pch_room_stones", collection)
+	roof.to_object("pch_room_roof", collection)
+
+
+def stone_ring(b, rng, width, depth, height, rows):
+	"""Contorno de piedras en hiladas alrededor de un rectángulo centrado."""
+	hx, hy = width * 0.5, depth * 0.5
+	for row in range(rows):
+		z = height * (row + 0.5) / rows
+		for start, axis, length in [((-hx, -hy), (1, 0), width), ((hx, -hy), (0, 1), depth), ((hx, hy), (-1, 0), width), ((-hx, hy), (0, -1), depth)]:
+			t = 0.0
+			while t < length - 0.05:
+				wide = min(rng.uniform(0.2, 0.42), length - t)
+				at = Vector((start[0] + axis[0] * (t + wide * 0.5), start[1] + axis[1] * (t + wide * 0.5), z))
+				size = (wide * 0.56, 0.12) if axis[0] else (0.12, wide * 0.56)
+				b.blob(at, (size[0], size[1], height / rows * 0.6), rng.choice(["stone_a", "stone_b", "stone_warm", "stone_c"]), rng, rows=4, segments=8)
+				t += wide
+
+
+def cloth_slab(b, rng, center, size, mats, layers=1):
+	"""Tela doblada: capas finas con franjas a lo largo de X."""
+	cx, cy, cz = center
+	sx, sy, sz = size
+	for layer in range(layers):
+		z = cz + sz * (layer + 0.5) / layers
+		dx, dy = rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02)
+		strips = 9
+		for k in range(strips):
+			lift = 0.006 * math.sin(k * 1.9 + layer)
+			b.box((cx + dx + sx * ((k + 0.5) / strips - 0.5), cy + dy, z + lift), (sx / strips + 0.002, sy, sz / layers * 0.92), mats[(k + layer) % len(mats)])
+
+
+def build_bed(name, rng, mats):
+	"""Lecho (PCH-041): poyo de piedra de 0,32 m, estera de totora y manta."""
+	b = MeshBuilder()
+	stone_ring(b, rng, 1.98, 1.78, 0.3, 2)
+	b.box((0.0, 0.0, 0.15), (1.95, 1.75, 0.3), "mud_plaster")
+	for k in range(22):
+		b.box((-0.96 + (k + 0.5) * 0.0873, 0.0, 0.335 + 0.006 * (k % 2)), (0.084, 1.76, 0.06), "thatch_a" if k % 3 else "thatch_b")
+	# En Godot la manta queda en +Z y el lienzo de la cabecera, en −Z.
+	cloth_slab(b, rng, (0.0, -0.5, 0.37), (1.86, 0.72, 0.12), mats, 2)
+	cloth_slab(b, rng, (-0.65, 0.6, 0.37), (0.5, 0.36, 0.15), [mats[0], "wool_warp"], 3)
+	b.to_object(name, bpy.context.scene.collection)
+
+
+def build_bed_home(rng):
+	build_bed("pch_bed_home", rng, ["wool_brown", "wool_brown", "wool_warp", "wool_brown", "wool_red"])
+
+
+def build_bed_fine(rng):
+	build_bed("pch_bed_fine", rng, ["wool_red", "wool_warp", "wool_dark", "wool_warp"])
+
+
+def build_pot(rng):
+	"""Olla de cocina tiznada (PCH-019, R)."""
+	b = MeshBuilder()
+	profile = [(0.06, 0.0), (0.15, 0.05), (0.2, 0.14), (0.19, 0.22), (0.13, 0.28), (0.135, 0.31), (0.16, 0.34)]
+	b.lathe(profile, 16, lambda s_, r: "clay_black" if r < 2 else "ceramic")
+	b.lathe([(0.0, 0.29), (0.13, 0.29)], 16, lambda s_, r: "chicha", cap_bottom=False)
+	for side in (-1.0, 1.0):
+		b.tube([Vector((side * 0.17, 0.0, 0.25)), Vector((side * 0.24, 0.0, 0.21)), Vector((side * 0.19, 0.0, 0.15))], [0.018] * 3, 6, lambda r: "ceramic")
+	b.to_object("pch_prop_pot", bpy.context.scene.collection, smooth=True)
+
+
+def build_hearth(rng):
+	"""Fogón (PCH-007, R): barro y piedra con la boca abierta y brasas."""
+	b = MeshBuilder()
+	stone_ring(b, rng, 1.0, 1.0, 0.26, 1)
+	b.box((0.0, 0.0, 0.07), (0.95, 0.95, 0.14), "mud_dark")
+	for angle in (0.5, 2.6, 4.7):
+		b.blob(Vector((math.cos(angle) * 0.22, math.sin(angle) * 0.22, 0.22)), (0.1, 0.1, 0.12), "stone_b", rng, rows=4, segments=7)
+	for k in range(5):
+		angle = k * 1.3 + 0.2
+		tip = Vector((math.cos(angle) * 0.42, math.sin(angle) * 0.42, 0.24))
+		b.tube([Vector((math.cos(angle) * 0.05, math.sin(angle) * 0.05, 0.17)), tip], [0.03, 0.035], 6, lambda r: "quenua_bark")
+	b.to_object("pch_prop_hearth", bpy.context.scene.collection)
+
+
+def build_folded(rng):
+	"""Pila de mantas y lienzos doblados (PCH-010, R)."""
+	b = MeshBuilder()
+	z = 0.0
+	for mats in (["wool_brown", "wool_warp"], ["wool_warp", "wool_warp", "wool_red"], ["wool_grey", "wool_dark"], ["wool_brown", "wool_red", "wool_warp"]):
+		tall = rng.uniform(0.1, 0.14)
+		cloth_slab(b, rng, (0.0, 0.0, z), (0.7, 0.58, tall), mats, 2)
+		z += tall
+	b.to_object("pch_prop_folded", bpy.context.scene.collection)
+
+
+def build_bench(rng):
+	"""Poyo de piedra y barro con una manta: asiento, no mueble de patas."""
+	b = MeshBuilder()
+	stone_ring(b, rng, 1.7, 0.36, 0.38, 2)
+	b.box((0.0, 0.0, 0.2), (1.72, 0.42, 0.4), "mud_plaster")
+	cloth_slab(b, rng, (0.25, 0.0, 0.4), (0.95, 0.46, 0.04), ["wool_brown", "wool_warp", "wool_grey"], 1)
+	b.to_object("pch_prop_bench", bpy.context.scene.collection)
+
+
+def build_mat_open(rng):
+	"""Estera extendida con su manta: donde duerme la hermana."""
+	b = MeshBuilder()
+	for k in range(18):
+		b.box((-0.8 + (k + 0.5) * 0.089, 0.0, 0.02 + 0.005 * (k % 2)), (0.086, 0.8, 0.035), "thatch_a" if k % 3 else "thatch_b")
+	cloth_slab(b, rng, (0.2, 0.0, 0.045), (1.05, 0.74, 0.07), ["wool_ochre", "wool_brown", "wool_warp", "wool_brown"], 1)
+	b.to_object("pch_prop_mat_open", bpy.context.scene.collection)
+
+
+def build_mat_rolled(rng):
+	"""La misma estera, enrollada y atada."""
+	b = MeshBuilder()
+	frame = Matrix.Translation((0.0, 0.0, 0.13)) @ Matrix.Rotation(math.pi / 2, 4, "Y")
+	b.lathe([(0.12, -0.4), (0.128, 0.0), (0.12, 0.4)], 14, lambda s_, r: "thatch_a" if s_ % 3 else "thatch_b", axis_frame=frame, cap_top=True)
+	for x in (-0.24, 0.24):
+		loop = [Vector((x, math.cos(2 * math.pi * i / 12) * 0.13, 0.13 + math.sin(2 * math.pi * i / 12) * 0.13)) for i in range(13)]
+		b.tube(loop, [0.012] * 13, 5, lambda r: "rope")
+	b.to_object("pch_prop_mat_rolled", bpy.context.scene.collection)
+
+
+def build_blanket(rng):
+	"""La manta terminada de la misión, colgada: 0,9 × 0,8 m, centrada."""
+	b = MeshBuilder()
+	mats = ["wool_brown", "wool_warp", "wool_red", "wool_warp", "wool_brown", "wool_ochre", "wool_brown", "wool_warp", "wool_red", "wool_warp", "wool_brown"]
+	wide = 0.9 / len(mats)
+	for k, mat in enumerate(mats):
+		sway = 0.012 * math.sin(k * 1.3)
+		b.box((-0.45 + (k + 0.5) * wide, sway, 0.0), (wide + 0.001, 0.025, 0.8), mat)
+		b.box((-0.45 + (k + 0.5) * wide, sway, -0.43), (0.012, 0.012, 0.07), "wool_warp")
+	b.to_object("pch_prop_blanket", bpy.context.scene.collection)
+
+
+def build_bundle(rng):
+	"""Atado de quien se va: manta anudada con lo de la casa dentro (R)."""
+	b = MeshBuilder()
+	profile = [(0.2, 0.0), (0.34, 0.08), (0.36, 0.2), (0.28, 0.34), (0.12, 0.42), (0.06, 0.45)]
+	b.lathe(profile, 18, lambda s_, r: "wool_red" if s_ % 6 == 0 else ("wool_warp" if s_ % 6 in (2, 4) else "wool_brown"), radial_fn=lambda s_, r: 1.0 + 0.07 * math.sin(s_ * 1.05 + r))
+	for side in (-1.0, 1.0):
+		b.tube([Vector((0.0, 0.0, 0.43)), Vector((side * 0.1, 0.04, 0.52)), Vector((side * 0.2, 0.06, 0.46))], [0.05, 0.045, 0.015], 7, lambda r: "wool_brown")
+	b.to_object("pch_prop_bundle", bpy.context.scene.collection, smooth=True)
+
+
+def build_wool(rng):
+	"""Cesta de lana en vellones."""
+	b = MeshBuilder()
+	b.lathe([(0.24, 0.0), (0.32, 0.12), (0.35, 0.28), (0.36, 0.32)], 18, lambda s_, r: "thatch_b" if (s_ + r) % 2 else "thatch_c")
+	for _ in range(16):
+		angle, reach = rng.uniform(0, 2 * math.pi), rng.uniform(0.0, 0.22)
+		b.blob(Vector((math.cos(angle) * reach, math.sin(angle) * reach, 0.36 + (0.22 - reach) * 0.7)), (0.13, 0.12, 0.1), rng.choice(["wool_cream", "wool_warp", "wool_warp", "wool_brown"]), rng, rows=5, segments=8)
+	b.to_object("pch_prop_wool", bpy.context.scene.collection)
+
+
+def build_basket(rng):
+	"""Cesta vacía donde se deja el encargo."""
+	b = MeshBuilder()
+	b.lathe([(0.24, 0.0), (0.31, 0.1), (0.34, 0.24), (0.35, 0.3)], 20, lambda s_, r: "thatch_b" if (s_ + r) % 2 else "thatch_c")
+	b.lathe([(0.0, 0.05), (0.3, 0.07), (0.335, 0.3)], 20, lambda s_, r: "mud_dark" if r == 0 else "thatch_c", cap_bottom=False, axis_frame=Matrix.Diagonal((1.0, -1.0, 1.0, 1.0)))
+	b.tube([Vector((math.cos(2 * math.pi * i / 20) * 0.345, math.sin(2 * math.pi * i / 20) * 0.345, 0.305)) for i in range(21)], [0.018] * 21, 5, lambda r: "thatch_a")
+	b.to_object("pch_prop_basket", bpy.context.scene.collection)
+
+
+def build_grain(rng):
+	"""Costal pequeño de grano, abierto."""
+	b = MeshBuilder()
+	b.lathe([(0.15, 0.0), (0.22, 0.06), (0.23, 0.2), (0.2, 0.36), (0.215, 0.42)], 18, lambda s_, r: "wool_brown" if s_ % 6 in (0, 1) else "wool_warp", radial_fn=lambda s_, r: 1.0 + 0.04 * math.sin(s_ * 1.7 + r))
+	b.lathe([(0.0, 0.42), (0.12, 0.4), (0.205, 0.37)], 18, lambda s_, r: "maize", axis_frame=Matrix.Diagonal((1.0, -1.0, 1.0, 1.0)), cap_bottom=False)
+	b.to_object("pch_prop_grain", bpy.context.scene.collection, smooth=True)
+
+
+def rubble(b, rng, half_x, half_y, height, count):
+	for _ in range(count):
+		x, y = rng.uniform(-1, 1), rng.uniform(-1, 1)
+		high = max(0.0, 1.0 - max(abs(x), abs(y)) ** 1.5) * height
+		size = rng.uniform(0.12, 0.22)
+		z = rng.uniform(0.3, 1.0) * high
+		b.blob(Vector((x * half_x, y * half_y, max(z, size * 0.45))), (size * 1.25, size, size * 0.8), rng.choice(["stone_a", "stone_b", "stone_warm", "stone_c"]), rng, rows=4, segments=7)
+
+
+def build_rubble(rng):
+	b = MeshBuilder()
+	rubble(b, rng, 0.4, 0.34, 0.42, 26)
+	b.to_object("pch_prop_rubble", bpy.context.scene.collection)
+
+
+def build_rubble_long(rng):
+	"""Piedra acopiada ante una casa que se cierra: 2 × 0,9 m."""
+	b = MeshBuilder()
+	rubble(b, rng, 0.85, 0.35, 0.75, 60)
+	b.to_object("pch_prop_rubble_long", bpy.context.scene.collection)
+
+
+def build_sealed(rng):
+	"""Puerta tapiada con piedra en seco: 1,4 × 1,7 m, delante de la casa."""
+	b = MeshBuilder()
+	b.box((0.0, 0.0, 0.8), (1.2, 0.5, 1.6), "mud_dark")
+	x_axis, z_axis = Vector((1, 0, 0)), Vector((0, 0, 1))
+	for y in (-1.0, 1.0):
+		stone_course(b, rng, 1.36, 1.7, lambda u: 1.7, (Vector((-0.68, y * 0.32, 0.0)), x_axis, z_axis, Vector((0, y, 0))), lambda *_a: False, ["stone_a", "stone_b", "stone_c"])
+	for x in (-1.0, 1.0):
+		stone_course(b, rng, 0.64, 1.7, lambda u: 1.7, (Vector((x * 0.66, -0.32, 0.0)), Vector((0, 1, 0)), z_axis, Vector((x, 0, 0))), lambda *_a: False, ["stone_a", "stone_b", "stone_c"])
+	b.box((0.0, 0.0, 1.62), (1.3, 0.62, 0.1), "stone_b")
+	b.to_object("pch_prop_sealed", bpy.context.scene.collection)
+
+
+def build_basin(rng):
+	"""Pila de agua del arrabal (R): anillo de piedra con agua hasta el borde."""
+	b = MeshBuilder()
+	for row in range(2):
+		count = 13
+		for k in range(count):
+			angle = 2 * math.pi * (k + 0.5 * row) / count
+			at = Vector((math.cos(angle) * 0.56, math.sin(angle) * 0.56, 0.12 + row * 0.24))
+			b.blob(at, (0.16, 0.16, 0.15), rng.choice(["stone_a", "stone_b", "stone_warm", "stone_c"]), rng, rows=4, segments=8)
+	b.lathe([(0.5, -0.4), (0.5, 0.36)], 16, lambda s_, r: "mud_dark")
+	b.lathe([(0.0, 0.33), (0.52, 0.33)], 16, lambda s_, r: "water", cap_bottom=False, axis_frame=Matrix.Diagonal((1.0, -1.0, 1.0, 1.0)))
+	b.to_object("pch_basin", bpy.context.scene.collection)
+
+
+def pit_mound(b, rng, crest):
+	"""Tierra sacada alrededor del hoyo. El terreno no se puede cavar: el hondo
+	queda entre el borde y el suelo. El juego lo inclina con la ladera."""
+	rings = [(2.75, -0.3), (2.45, -0.02), (2.1, crest * 0.62), (1.75, crest), (1.55, crest * 0.88), (1.3, 0.16), (1.0, 0.03), (0.0, 0.02)]
+	mats = ["earth_trodden", "earth_trodden", "earth_trodden", "earth_trodden", "mud_dark", "clay_inside", "clay_inside"]
+	b.lathe(rings, 40, lambda s_, r: mats[min(r, 6)], cap_bottom=False,
+		radial_fn=lambda s_, r: 1.0 + (0.05 * math.sin(s_ * 2 * math.pi * 3 / 40 + r * 0.4) + 0.03 * math.sin(s_ * 2 * math.pi * 7 / 40 + r)) * (1.0 if r < 6 else 0.0))
+
+
+def build_pit_open(rng):
+	"""Hoyo abierto con piedras en el fondo (PCH-039: «grandes hoyos llenos de piedra»)."""
+	b = MeshBuilder()
+	pit_mound(b, rng, 0.55)
+	for _ in range(24):
+		angle, reach = rng.uniform(0, 2 * math.pi), rng.uniform(0.0, 0.85)
+		size = rng.uniform(0.09, 0.17)
+		b.blob(Vector((math.cos(angle) * reach, math.sin(angle) * reach, 0.05 + size * 0.5)), (size * 1.2, size, size * 0.8), rng.choice(["stone_a", "stone_b"]), rng, rows=3, segments=6)
+	for _ in range(16):
+		angle, reach = rng.uniform(0, 2 * math.pi), rng.uniform(1.65, 2.15)
+		size = rng.uniform(0.1, 0.2)
+		b.blob(Vector((math.cos(angle) * reach, math.sin(angle) * reach, 0.47 - (reach - 1.65) * 0.5)), (size * 1.2, size, size * 0.75), rng.choice(["stone_a", "stone_b", "stone_warm"]), rng, rows=3, segments=6)
+	b.to_object("pch_pit_open", bpy.context.scene.collection, smooth=True)
+
+
+def build_pit_covered(rng):
+	"""Hoyo tapado con ramas y paja, y púas de palma alrededor (PCH-039, R)."""
+	b = MeshBuilder()
+	pit_mound(b, rng, 0.3)
+	for layer, turn in ((0, 0.0), (1, 1.35)):
+		for k in range(13):
+			offset = -1.5 + k * 0.25 + rng.uniform(-0.06, 0.06)
+			half = math.sqrt(max(0.3, 1.95 ** 2 - offset ** 2)) + rng.uniform(-0.1, 0.15)
+			direction = Vector((math.cos(turn), math.sin(turn), 0.0))
+			across = Vector((-direction.y, direction.x, 0.0))
+			z = 0.34 + layer * 0.06
+			ends = [across * offset - direction * half, across * (offset + rng.uniform(-0.1, 0.1)), across * offset + direction * half]
+			b.tube([Vector((p.x, p.y, z + (0.03 if i == 1 else 0.0))) for i, p in enumerate(ends)], [0.045, 0.04, 0.025], 6, lambda r: "quenua_bark")
+	for _ in range(80):
+		angle, reach = rng.uniform(0, 2 * math.pi), 1.6 * math.sqrt(rng.random())
+		at = Vector((math.cos(angle) * reach, math.sin(angle) * reach, 0.45 + rng.uniform(-0.02, 0.03)))
+		b.box(at, (rng.uniform(0.35, 0.65), rng.uniform(0.08, 0.16), 0.03), rng.choice(["thatch_b", "thatch_c", "ichu_base"]), Matrix.Rotation(rng.uniform(0, math.pi), 3, "Z") @ Matrix.Rotation(rng.uniform(-0.12, 0.12), 3, "X"))
+	for k in range(15):
+		angle = 2 * math.pi * k / 15 + rng.uniform(-0.1, 0.1)
+		out = Vector((math.cos(angle), math.sin(angle), 0.0))
+		foot = out * 1.95 + Vector((0.0, 0.0, 0.05))
+		b.tube([foot, foot + out * 0.32 + Vector((0.0, 0.0, rng.uniform(0.55, 0.8)))], [0.04, 0.004], 6, lambda r: "wood_light")
+	b.to_object("pch_pit_covered", bpy.context.scene.collection, smooth=True)
+
+
 def build_potato(rng):
 	"""Mata de papa: hojas anchas a ras del surco."""
 	builder = MeshBuilder(double_sided=True)
@@ -1542,6 +1886,26 @@ MODELS = {
 	"pch_stall_far": build_far_stall,
 	"pch_prop_sacks": build_sacks,
 	"pch_prop_rack": build_rack,
+	"pch_room": build_room,
+	"pch_bed_home": build_bed_home,
+	"pch_bed_fine": build_bed_fine,
+	"pch_prop_pot": build_pot,
+	"pch_prop_hearth": build_hearth,
+	"pch_prop_folded": build_folded,
+	"pch_prop_bench": build_bench,
+	"pch_prop_mat_open": build_mat_open,
+	"pch_prop_mat_rolled": build_mat_rolled,
+	"pch_prop_blanket": build_blanket,
+	"pch_prop_bundle": build_bundle,
+	"pch_prop_wool": build_wool,
+	"pch_prop_basket": build_basket,
+	"pch_prop_grain": build_grain,
+	"pch_prop_rubble": build_rubble,
+	"pch_prop_rubble_long": build_rubble_long,
+	"pch_prop_sealed": build_sealed,
+	"pch_basin": build_basin,
+	"pch_pit_open": build_pit_open,
+	"pch_pit_covered": build_pit_covered,
 	"pch_crop_potato": build_potato,
 	"pch_crop_quinoa": build_quinoa,
 	"pch_pedestal": build_pedestal,

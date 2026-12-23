@@ -16,9 +16,8 @@ const RELATIVES: int = 3
 const RELATIVES_START: Vector2 = Vector2(-94.0, -112.0)
 ## Manta de la hermana, extendida o enrollada junto a la pared.
 const MAT_SPOT: Vector3 = Vector3(2.8, 0.0, -2.2)
-const MAT_OPEN: Vector3 = Vector3(1.6, 0.12, 0.8)
-const MAT_ROLLED: Vector3 = Vector3(0.8, 0.26, 0.26)
-const MAT_COLOR: Color = Color(0.70, 0.46, 0.30)
+const MAT_OPEN: String = "pch_prop_mat_open"
+const MAT_ROLLED: String = "pch_prop_mat_rolled"
 
 var _world: RegionWorld = null
 var _farewell_pending: bool = false
@@ -31,6 +30,10 @@ func setup(world: RegionWorld, population: CityPopulation) -> void:
 		journal.add_memory(MEMORY_ID, MEMORY_TITLE, MEMORY_BODY, BADGE, SOURCE)
 	if population == null or world.get_interiors() == null:
 		return
+	var art: InteriorArt = InteriorArt.new()
+	art.name = "InteriorArt"
+	add_child(art)
+	art.setup(world.get_interiors())
 	var residents: InteriorResidents = InteriorResidents.new()
 	residents.name = "Residents"
 	add_child(residents)
@@ -63,13 +66,9 @@ func _on_entered(door: InteriorDoor, room: InteriorRoom) -> void:
 		return
 	var state: WorldStateService = WorldStateService.instance()
 	var gone: bool = state.get_flag(WorldPhases.SISTER_FLAG) == WorldPhases.SISTER_GONE
-	var box: BoxMesh = BoxMesh.new()
-	box.size = MAT_ROLLED if gone else MAT_OPEN
-	var mat: MeshInstance3D = MeshInstance3D.new()
+	var mat: MeshInstance3D = PropModel.open(MAT_ROLLED if gone else MAT_OPEN)
 	mat.name = "SisterMat"
-	mat.mesh = box
-	mat.material_override = BlockoutKit.material(MAT_COLOR)
-	mat.position = MAT_SPOT + Vector3.UP * box.size.y * 0.5
+	mat.position = MAT_SPOT
 	room.add_child(mat)
 
 

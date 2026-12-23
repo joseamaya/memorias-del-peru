@@ -60,7 +60,13 @@ func _run() -> void:
 	await physics_frame
 	ok = ok and world.get_interiors().enter(door)
 	await physics_frame
-	ok = ok and session.rest_until_morning()
+	var bed: SleepSpotInteractable = (
+		world.get_interiors().get_room().get_node(^"SleepSpot") as SleepSpotInteractable
+	)
+	var day: int = WorldClockService.instance().get_day()
+	ok = ok and bed.is_available()
+	bed.interact(world.get_player())
+	ok = ok and WorldClockService.instance().get_day() == day + 1
 	ok = ok and not world.get_interiors().is_inside()
 	ok = ok and clock.get_day() == 4
 	ok = ok and clock.get_minute_of_day() == RestCycle.wake_minute()

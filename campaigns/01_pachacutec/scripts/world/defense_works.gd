@@ -19,21 +19,10 @@ const WORKS: Array[Dictionary] = [
 const REQUIRED_FLAG: StringName = &"m01_queda"
 const TEXT_KEY: StringName = &"PCH_S01_FOSO"
 const PIT_SIZE: float = 3.2
-## La cinta de ruta y la plaza van elevadas: el hueco tiene que quedar por
-## encima o se ve el suelo en vez del foso.
-const HOLE_LIFT: float = 0.06
-## Tierra removida del foso abierto (R): un hueco real no cabe en el blockout.
-const DUG: Color = Color(0.30, 0.24, 0.18)
-const COVER_HEIGHT: float = 0.18
-const SPIKE_HEIGHT: float = 0.75
-const SPIKE_RADIUS: float = 0.09
-const SPIKE_ROWS: int = 3
-const HOLE_COLOR: Color = Color(0.008, 0.008, 0.008)
-## Las cintas de ruta y la plaza van elevadas: la obra tiene que quedar por
-## encima o el foso desaparece bajo ellas.
-const STONE: Color = Color(0.50, 0.48, 0.43)
-const BRANCH: Color = Color(0.30, 0.20, 0.11)
-const SPIKE: Color = Color(0.52, 0.40, 0.22)
+## Hasta dónde llega la tierra sacada del foso.
+const MOUND_RADIUS: float = 2.9
+const OPEN_MODEL: String = "pch_pit_open"
+const COVERED_MODEL: String = "pch_pit_covered"
 
 
 ## Piezas de un punto construible.
@@ -59,6 +48,15 @@ func setup(world: RegionWorld) -> void:
 	if streamer != null:
 		streamer.sector_loaded.connect(_on_sector_loaded)
 	_place()
+
+
+## Si [param point] (local de S1) cae en la tierra removida de un foso.
+static func is_pit(point: Vector2, margin: float = 0.0) -> bool:
+	for work: Dictionary in WORKS:
+		var at: Vector2 = work["position"]
+		if point.distance_to(at) < MOUND_RADIUS + margin:
+			return true
+	return false
 
 
 func get_work_count() -> int:
@@ -116,17 +114,12 @@ func _add_site(work: Dictionary, blockout: CuscoBlockout, region: CampaignRegion
 	var local: Vector2 = work["position"]
 	var id: StringName = work["id"]
 	var center: Vector3 = blockout.to_global(Vector3(local.x, 0.0, local.y))
-	var heights: Vector2 = _ground_range(center, region)
 	var root: Node3D = Node3D.new()
 	root.name = "Work_%s" % String(id)
-	root.position = Vector3(center.x, heights.y, center.z)
-	root.set_meta(&"ground_drop", heights.y - heights.x)
+	root.transform = _on_slope(center, region)
 	add_child(root)
-	var drop: float = heights.y - heights.x
-	var open: Node3D = _build_open(root, drop)
-	var built: Node3D = _build_cover(root, drop)
-	BlockoutBatch.merge(open)
-	BlockoutBatch.merge(built)
+	var open: Node3D = _build(root, OPEN_MODEL, "Open")
+	var built: Node3D = _build(root, COVERED_MODEL, "Built")
 	built.visible = false
 	var spot: ChangeInteractable = ChangeInteractable.new()
 	spot.name = "Interact"
@@ -147,54 +140,12 @@ func _add_site(work: Dictionary, blockout: CuscoBlockout, region: CampaignRegion
 		_show_built(id)
 
 
-## Foso abierto: un hueco oscuro con borde de piedra.
-func _build_open(root: Node3D, drop: float) -> Node3D:
-	var open: Node3D = Node3D.new()
-	open.name = "Open"
-	root.add_child(open)
-	_add_box(open, "Dug", Vector3(PIT_SIZE, 0.06, PIT_SIZE), Vector3(0.0, HOLE_LIFT, 0.0), DUG)
-	var half: float = PIT_SIZE * 0.5
-	for side: float in [-1.0, 1.0]:
-		_add_box(
-			open,
-			"RimX",
-			Vector3(PIT_SIZE + 0.4, 0.34 + drop, 0.42),
-			Vector3(0.0, (0.34 - drop) * 0.5, side * half),
-			STONE
-		)
-		_add_box(
-			open,
-			"RimZ",
-			Vector3(0.42, 0.34 + drop, PIT_SIZE + 0.4),
-			Vector3(side * half, (0.34 - drop) * 0.5, 0.0),
-			STONE
-		)
-	return open
-
-
-## Foso cubierto: ramas cruzadas sobre el hueco y púas de palma.
-func _build_cover(root: Node3D, _drop: float) -> Node3D:
-	var built: Node3D = Node3D.new()
-	built.name = "Built"
-	root.add_child(built)
-	# Sombra del hueco: sin ella la tapa parece una tabla apoyada en el suelo.
-	_add_hole(built, Vector3(PIT_SIZE, 0.04, PIT_SIZE), Vector3(0.0, HOLE_LIFT, 0.0))
-	for index: int in 5:
-		var z: float = (float(index) - 2.0) * PIT_SIZE * 0.19
-		_add_box(
-			built,
-			"Branch",
-			Vector3(PIT_SIZE + 0.35, 0.13, 0.26),
-			Vector3(0.0, HOLE_LIFT + 0.08, z),
-			BRANCH
-		)
-	for row: int in SPIKE_ROWS:
-		for column: int in SPIKE_ROWS:
-			var x: float = (float(column) - 1.0) * PIT_SIZE * 0.3
-			var z: float = (float(row) - 1.0) * PIT_SIZE * 0.3
-			var height: float = SPIKE_HEIGHT * (0.78 + 0.11 * float((row + column) % 3))
-			_add_spike(built, Vector3(x, HOLE_LIFT + 0.14 + height * 0.5, z), height)
-	return built
+## El terreno no se cava: el hondo queda dentro de un borde de tierra removida.
+func _build(root: Node3D, file: String, title: String) -> Node3D:
+	var pit: MeshInstance3D = PropModel.open(file)
+	pit.name = title
+	root.add_child(pit)
+	return pit
 
 
 func _show_built(id: StringName) -> void:
@@ -206,55 +157,14 @@ func _show_built(id: StringName) -> void:
 	site.spot.highlight_target = site.built
 
 
-## Rango de altura de las esquinas: la tapa va arriba y el borde baja hasta el
-## suelo para que nada quede al aire en la ladera.
-func _ground_range(center: Vector3, region: CampaignRegion) -> Vector2:
+## Sitio de la obra, inclinado como el terreno: en llano quedaría un pedestal.
+func _on_slope(center: Vector3, region: CampaignRegion) -> Transform3D:
 	var half: float = PIT_SIZE * 0.5
-	var lowest: float = region.height_at(center.x, center.z)
-	var highest: float = lowest
-	for dx: float in [-half, half]:
-		for dz: float in [-half, half]:
-			var height: float = region.height_at(center.x + dx, center.z + dz)
-			lowest = minf(lowest, height)
-			highest = maxf(highest, height)
-	return Vector2(lowest, highest)
-
-
-## Hueco sin luz: un material sin sombreado se lee como agujero incluso de día.
-func _add_hole(parent: Node3D, size: Vector3, at: Vector3) -> void:
-	var mesh: MeshInstance3D = MeshInstance3D.new()
-	mesh.name = "Hole"
-	var box: BoxMesh = BoxMesh.new()
-	box.size = size
-	mesh.mesh = box
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = HOLE_COLOR
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mesh.material_override = material
-	mesh.position = at
-	parent.add_child(mesh)
-
-
-func _add_box(parent: Node3D, name_hint: String, size: Vector3, at: Vector3, color: Color) -> void:
-	var mesh: MeshInstance3D = MeshInstance3D.new()
-	mesh.name = name_hint
-	var box: BoxMesh = BoxMesh.new()
-	box.size = size
-	mesh.mesh = box
-	mesh.material_override = BlockoutKit.material(color)
-	mesh.position = at
-	parent.add_child(mesh)
-
-
-func _add_spike(parent: Node3D, at: Vector3, height: float) -> void:
-	var mesh: MeshInstance3D = MeshInstance3D.new()
-	mesh.name = "Spike"
-	var cone: CylinderMesh = CylinderMesh.new()
-	cone.top_radius = 0.0
-	cone.bottom_radius = SPIKE_RADIUS
-	cone.height = height
-	cone.radial_segments = 5
-	mesh.mesh = cone
-	mesh.material_override = BlockoutKit.material(SPIKE)
-	mesh.position = at
-	parent.add_child(mesh)
+	var west: float = region.height_at(center.x - half, center.z)
+	var east: float = region.height_at(center.x + half, center.z)
+	var north: float = region.height_at(center.x, center.z - half)
+	var south: float = region.height_at(center.x, center.z + half)
+	var up: Vector3 = Vector3(west - east, PIT_SIZE, north - south).normalized()
+	var side: Vector3 = Vector3.RIGHT.slide(up).normalized()
+	var height: float = (west + east + north + south) * 0.25
+	return Transform3D(Basis(side, up, side.cross(up)), Vector3(center.x, height, center.z))

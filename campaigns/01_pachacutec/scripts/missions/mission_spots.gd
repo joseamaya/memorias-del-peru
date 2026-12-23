@@ -16,12 +16,9 @@ func _add_spot(data: MissionSpot, blockout: CuscoBlockout, region: CampaignRegio
 	root.name = "Spot_%s" % data.flag
 	root.position = point
 	add_child(root)
-	var mesh: MeshInstance3D = MeshInstance3D.new()
-	var box: BoxMesh = BoxMesh.new()
-	box.size = data.size
-	mesh.mesh = box
-	mesh.material_override = BlockoutKit.material(data.color)
-	mesh.position = Vector3(0.0, data.size.y * 0.5, 0.0)
+	var mesh: MeshInstance3D = (
+		PropModel.fitted(data.model, data.size) if data.model != null else _box(data)
+	)
 	root.add_child(mesh)
 	var spot: FlagInteractable = FlagInteractable.new()
 	spot.name = "Interact"
@@ -31,3 +28,13 @@ func _add_spot(data: MissionSpot, blockout: CuscoBlockout, region: CampaignRegio
 	spot.interact_size = data.size
 	spot.highlight_target = mesh
 	root.add_child(spot)
+
+
+func _box(data: MissionSpot) -> MeshInstance3D:
+	var mesh: MeshInstance3D = MeshInstance3D.new()
+	var box: BoxMesh = BoxMesh.new()
+	box.size = data.size
+	mesh.mesh = box
+	mesh.material_override = BlockoutKit.material(data.color)
+	mesh.position = Vector3(0.0, data.size.y * 0.5, 0.0)
+	return mesh

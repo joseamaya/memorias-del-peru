@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — F4 4.7: interiores y objetos (Z5)
+
+**Hecho:** las cuatro salas tienen muros de piedra y barro, techo de paja y enseres propios. Fosos, pila del agua, cargas de los encargos, atados, casas cerradas y manta terminada dejan de ser cajas.
+
+**Decisiones:** el aspecto de las salas vive en la campaña (`InteriorArt`); `InteriorRoom`, en `core/`, conserva la sala, las colisiones y el lecho utilizable. Encargos y puntos de misión admiten un modelo en sus datos; sin él siguen dibujando una caja. El asiento se aparta de la puerta de salida.
+
+**Fosos:** el terreno no se cava. La primera versión, a nivel, parecía un pedestal en la ladera; ahora el borde de tierra sigue la pendiente.
+
+**Rendimiento:** la primera versión dibujaba cada enser aparte y la sombra del fuego los repetía: hasta 136 draw calls en total dentro de una sala. Unidos en una malla y sin esa sombra, cada sala aporta entre 2 y 10, bajo el tope de 15 de F3. Detalle en [docs/08](08_entorno_y_rendimiento.md).
+
+**Veredicto del responsable (2026-12-23):** convencen. **Pendiente:** el texto de la ficha PCH-056.
+
 ## 2026-12-23 — F4 4.7: trueque, taller y almacén (Z4)
 
 **Hecho:** seis puestos de palos y paja con cosecha, telas o loza; el taller, con sus dos casas, una pirca, dos telares y un tendedero; y el almacén, con cuatro filas de tres cuartos de piedra. Los costales que ponen las fases del mundo ya son costales.
@@ -16,7 +28,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Rendimiento:** 71 FPS en `noticia` y 62 en `guerra`. La primera versión copiaba el cuarto del almacén en cada fila y gastaba 13 MB; repetir una sola malla lo deja en 5. Tres pasadas dieron entre 45 y 58 FPS con otros programas usando la gráfica; la versión anterior también bajó, a 48 y 52. Detalle en [docs/08](08_entorno_y_rendimiento.md).
 
-**Pendiente:** el veredicto del responsable y la ficha PCH-055. Z5 no empieza antes.
+**Veredicto del responsable (2026-12-23):** convence. **Pendiente:** el texto de la ficha PCH-055.
 
 ## 2026-12-23 — F4 4.7: plaza, acequia y santuario (Z3)
 

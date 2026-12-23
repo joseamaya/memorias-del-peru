@@ -129,7 +129,7 @@ func is_free(point: Vector2, extra: float = 0.0) -> bool:
 		var to: Vector2 = line[1]
 		if Geometry2D.get_closest_point_to_segment(point, from, to).distance_to(point) < 0.7:
 			return false
-	return true
+	return not DefenseWorks.is_pit(point, extra)
 
 
 ## Caminos que cruzan el arrabal y el cauce del río, en coordenadas del sector.

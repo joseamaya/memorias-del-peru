@@ -104,7 +104,7 @@ func _check_after(label: String, world: RegionWorld, choice: int, closed: int) -
 		expected.append(SISTER)
 	_steps.check("%s: quién hay en casa" % label, _residents(world) == expected)
 	var mat: MeshInstance3D = world.get_interiors().get_room().get_node(^"SisterMat")
-	var rolled: bool = (mat.mesh as BoxMesh).size == FamilyHome.MAT_ROLLED
+	var rolled: bool = mat.mesh.resource_path.contains(FamilyHome.MAT_ROLLED)
 	_steps.check("%s: su manta" % label, rolled == gone)
 	world.get_interiors().exit()
 	await _settle()

@@ -64,8 +64,6 @@ const MEMORY_SOURCE: StringName = &"PCH-039"
 ## Telar del taller: el tendedero que dibuja [TradeArt].
 const LOOM_LOCAL: Vector3 = Vector3(65.0, 0.0, -40.0)
 const LOOM_SIZE: Vector3 = Vector3(5.6, 1.7, 0.9)
-const MANTA_SIZE: Vector3 = Vector3(0.9, 0.8, 0.06)
-const MANTA_COLOR: Color = Color(0.78, 0.42, 0.30)
 const MANTA_HEIGHT: float = 1.05
 
 var _world: RegionWorld = null
@@ -252,15 +250,8 @@ func _place_loom() -> void:
 
 
 func _build_manta() -> void:
-	_manta = MeshInstance3D.new()
+	_manta = PropModel.open("pch_prop_blanket")
 	_manta.name = "Manta"
-	var box: BoxMesh = BoxMesh.new()
-	box.size = MANTA_SIZE
-	_manta.mesh = box
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = MANTA_COLOR
-	material.roughness = 0.95
-	_manta.material_override = material
 	_manta.position = Vector3(0.0, MANTA_HEIGHT, 0.14)
 	_loom.add_child(_manta)
 	var state: WorldStateService = WorldStateService.instance()

@@ -5,6 +5,9 @@
 [ext_resource type="Script" path="res://core/world/sector_phase_set.gd" id="3_set"]
 [ext_resource type="Script" path="res://core/world/conditional_absence.gd" id="4_absence"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_sacks.glb" id="5_sacks"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_bundle.glb" id="m_bundle"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_rubble_long.glb" id="m_rubble_long"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_sealed.glb" id="m_sealed"]
 
 [sub_resource type="Resource" id="se_van_avisados"]
 script = ExtResource("4_absence")
@@ -20,6 +23,7 @@ position = Vector2(-109.0, -124.8)
 size = Vector3(0.9, 0.55, 0.6)
 yaw_degrees = 20.0
 color = Color(0.62, 0.4, 0.28, 1)
+scene = ExtResource("m_bundle")
 conditions = Dictionary[StringName, int]({
 &"partida": 0
 })
@@ -31,6 +35,7 @@ position = Vector2(-91.0, -97.0)
 size = Vector3(0.8, 0.5, 0.6)
 yaw_degrees = -35.0
 color = Color(0.7, 0.58, 0.4, 1)
+scene = ExtResource("m_bundle")
 conditions = Dictionary[StringName, int]({
 &"partida": 0
 })
@@ -42,6 +47,7 @@ position = Vector2(-132.8, -99.5)
 size = Vector3(0.9, 0.6, 0.65)
 yaw_degrees = 70.0
 color = Color(0.5, 0.34, 0.3, 1)
+scene = ExtResource("m_bundle")
 conditions = Dictionary[StringName, int]({
 &"partida": 0
 })
@@ -53,6 +59,7 @@ position = Vector2(-76.5, -68.0)
 size = Vector3(0.8, 0.5, 0.55)
 yaw_degrees = 10.0
 color = Color(0.66, 0.5, 0.34, 1)
+scene = ExtResource("m_bundle")
 conditions = Dictionary[StringName, int]({
 &"partida": 0
 })
@@ -63,6 +70,7 @@ id = &"casa_norte_piedra"
 position = Vector2(-112, -125.4)
 size = Vector3(2.0, 0.9, 0.9)
 color = Color(0.6, 0.56, 0.48, 1)
+scene = ExtResource("m_rubble_long")
 conditions = Dictionary[StringName, int]({
 &"partida": 1
 })
@@ -73,6 +81,7 @@ id = &"casa_norte_tapia"
 position = Vector2(-112, -125.4)
 size = Vector3(1.4, 1.7, 0.8)
 color = Color(0.52, 0.48, 0.41, 1)
+scene = ExtResource("m_sealed")
 conditions = Dictionary[StringName, int]({
 &"partida": 1
 })
@@ -83,6 +92,7 @@ id = &"casa_oeste_piedra"
 position = Vector2(-138, -95.4)
 size = Vector3(2.0, 0.9, 0.9)
 color = Color(0.6, 0.56, 0.48, 1)
+scene = ExtResource("m_rubble_long")
 conditions = Dictionary[StringName, int]({
 &"partida": 1
 })
@@ -93,6 +103,7 @@ id = &"casa_oeste_tapia"
 position = Vector2(-138, -95.4)
 size = Vector3(1.4, 1.7, 0.8)
 color = Color(0.52, 0.48, 0.41, 1)
+scene = ExtResource("m_sealed")
 conditions = Dictionary[StringName, int]({
 &"partida": 1
 })
@@ -103,6 +114,7 @@ id = &"casa_camino_piedra"
 position = Vector2(-152, -67.4)
 size = Vector3(2.0, 0.9, 0.9)
 color = Color(0.6, 0.56, 0.48, 1)
+scene = ExtResource("m_rubble_long")
 conditions = Dictionary[StringName, int]({
 &"partida": 1
 })
@@ -113,6 +125,7 @@ id = &"casa_camino_tapia"
 position = Vector2(-152, -67.4)
 size = Vector3(1.4, 1.7, 0.8)
 color = Color(0.52, 0.48, 0.41, 1)
+scene = ExtResource("m_sealed")
 conditions = Dictionary[StringName, int]({
 &"partida": 1
 })
@@ -123,6 +136,7 @@ id = &"casa_este_piedra"
 position = Vector2(-86, -95.4)
 size = Vector3(2.0, 0.9, 0.9)
 color = Color(0.6, 0.56, 0.48, 1)
+scene = ExtResource("m_rubble_long")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"aviso": 1
@@ -134,6 +148,7 @@ id = &"casa_este_tapia"
 position = Vector2(-86, -95.4)
 size = Vector3(1.4, 1.7, 0.8)
 color = Color(0.52, 0.48, 0.41, 1)
+scene = ExtResource("m_sealed")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"aviso": 1
@@ -145,6 +160,7 @@ id = &"casa_sur_piedra"
 position = Vector2(-72, -67.4)
 size = Vector3(2.0, 0.9, 0.9)
 color = Color(0.6, 0.56, 0.48, 1)
+scene = ExtResource("m_rubble_long")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"aviso": 1
@@ -156,6 +172,7 @@ id = &"casa_sur_tapia"
 position = Vector2(-72, -67.4)
 size = Vector3(1.4, 1.7, 0.8)
 color = Color(0.52, 0.48, 0.41, 1)
+scene = ExtResource("m_sealed")
 conditions = Dictionary[StringName, int]({
 &"partida": 1,
 &"aviso": 1
@@ -167,6 +184,7 @@ id = &"casa_ayllu_piedra"
 position = Vector2(105, 77.6)
 size = Vector3(2.0, 0.9, 0.9)
 color = Color(0.6, 0.56, 0.48, 1)
+scene = ExtResource("m_rubble_long")
 conditions = Dictionary[StringName, int]({
 &"partida": 1
 })
@@ -177,6 +195,7 @@ id = &"casa_ayllu_tapia"
 position = Vector2(105, 77.6)
 size = Vector3(1.4, 1.7, 0.8)
 color = Color(0.52, 0.48, 0.41, 1)
+scene = ExtResource("m_sealed")
 conditions = Dictionary[StringName, int]({
 &"partida": 1
 })
