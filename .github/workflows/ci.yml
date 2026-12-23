@@ -179,6 +179,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/sanctuary_check.gd 2>&1 | tee /tmp/sanctuary.log
           python3 tools/check_output.py /tmp/sanctuary.log
 
+      - name: Puestos de trueque y almacén
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/trade_check.gd 2>&1 | tee /tmp/trade.log
+          python3 tools/check_output.py /tmp/trade.log
+
       - name: Ciudad habitable
         run: |
           set -o pipefail

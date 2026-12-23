@@ -61,7 +61,7 @@ const MANTA_BODY: StringName = &"PCH_S01_MANTA_CUERPO"
 const MEMORY_BADGE: StringName = &"N"
 const MEMORY_SOURCE: StringName = &"PCH-039"
 
-## Telar del taller: los tres postes que ya dibuja el blockout.
+## Telar del taller: el tendedero que dibuja [TradeArt].
 const LOOM_LOCAL: Vector3 = Vector3(65.0, 0.0, -40.0)
 const LOOM_SIZE: Vector3 = Vector3(5.6, 1.7, 0.9)
 const MANTA_SIZE: Vector3 = Vector3(0.9, 0.8, 0.06)

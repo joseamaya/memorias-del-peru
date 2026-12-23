@@ -123,7 +123,7 @@ func is_free(point: Vector2, extra: float = 0.0) -> bool:
 			if near.distance_to(point) < TRAIL_CLEARANCE + extra:
 				return false
 	if _layout != null:
-		return not _layout.is_built_on(point, 0.35 + extra)
+		return not (_layout.is_built_on(point, 0.35 + extra) or CuscoTrade.is_stall(point, extra))
 	for line: Array in CuscoBlockout.arrabal_pircas():
 		var from: Vector2 = line[0]
 		var to: Vector2 = line[1]

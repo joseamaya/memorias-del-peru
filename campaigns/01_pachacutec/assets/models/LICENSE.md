@@ -19,6 +19,10 @@ Las cocinas de patio (`pch_kitchen.glb` y `pch_kitchen_b.glb`), las siluetas lej
 matas de papa y quinua (`pch_crop_*.glb`) son del 2026-12-23, con el mismo
 generador y la misma licencia propia.
 
+Los puestos (`pch_stall_a/b/c.glb`), el cuarto del almacén (`pch_store.glb`), sus siluetas lejanas, los
+costales (`pch_prop_sacks.glb`) y el tendedero (`pch_prop_rack.glb`) son del 2026-12-23, con el mismo
+generador y la misma licencia propia.
+
 El recinto del santuario (`pch_sanctuary.glb`) y su silueta lejana son del 2026-12-23, con el mismo
 generador y la misma licencia propia.
 

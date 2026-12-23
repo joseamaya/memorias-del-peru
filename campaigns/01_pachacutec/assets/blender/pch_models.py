@@ -253,7 +253,7 @@ class MeshBuilder:
 		self.lathe(profile, segments, lambda k, r: mat_name, axis_frame=frame, cap_bottom=False, cap_top=False,
 			radial_fn=lambda k, r: noise[r][k])
 
-	def to_object(self, name, collection):
+	def to_object(self, name, collection, smooth=False):
 		mesh = bpy.data.meshes.new(name)
 		if not self.double_sided:
 			bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=0.0)
@@ -271,7 +271,7 @@ class MeshBuilder:
 				colors.data[loop_index].color = rgba
 				surface.data[loop_index].uv = (surface_class, 0.0)
 			polygon.material_index = 0
-			polygon.use_smooth = False
+			polygon.use_smooth = smooth
 		mesh.color_attributes.active_color = colors
 		obj = bpy.data.objects.new(name, mesh)
 		collection.objects.link(obj)
@@ -765,6 +765,181 @@ def build_far_kitchen(_rng):
 
 def build_far_kitchen_b(_rng):
 	build_far_house("pch_kitchen_b_far", 3.4, 2.8, 1.8, 2.75, "stone_a", ["thatch_a", "thatch_c"], True)
+
+
+def build_store(rng):
+	"""Cuarto del almacén del ayllu (PCH-050, R): piedra, puerta baja y paja. Tres
+	en fila hacen un depósito, cada uno un escalón más arriba en la ladera."""
+	build_house("pch_store", rng, 3.5, 3.6, 1.75, 3.05, 0.0, ["stone_b", "stone_a", "stone_warm"],
+		["thatch_b", "thatch_c", "thatch_a"], plaster=0.0, apron=False, bundles=(0.16, 0.34), ruffle=0.045,
+		door=(0.8, 0.66, 1.2))
+
+
+def build_far_store(_rng):
+	build_far_house("pch_store_far", 3.5, 3.6, 1.75, 3.05, "stone_b", ["thatch_b", "thatch_c"], False)
+
+
+STALL_POSTS = [(-1.45, -0.95), (1.45, -0.95), (-1.45, 0.95), (1.45, 0.95)]
+
+
+def stall_goods(b, rng, goods, top):
+	"""Género del trueque sobre el poyo. Sin moneda ni balanza: no hay fuente."""
+	def cloth(x, width, mats):
+		strips = 7
+		for k in range(strips):
+			b.box((x - width * 0.5 + width * (k + 0.5) / strips, -0.62, top + 0.012), (width / strips, 0.72, 0.02), mats[k % len(mats)])
+
+	if goods == "cosecha":
+		cloth(-0.75, 1.2, ["wool_cream", "wool_red", "wool_cream", "wool_brown"])
+		cloth(0.8, 1.1, ["wool_brown", "wool_ochre", "wool_brown"])
+		for _ in range(34):
+			spread = rng.random()
+			at = Vector((-0.75 + rng.gauss(0.0, 0.2), -0.62 + rng.gauss(0.0, 0.11), top + 0.05 + (1.0 - spread) * 0.09))
+			turn = Matrix.Translation(at) @ Matrix.Rotation(rng.uniform(0, math.pi), 4, "Z") @ Matrix.Rotation(math.pi / 2 + rng.uniform(-0.2, 0.2), 4, "Y")
+			mat = rng.choice(["maize", "maize", "wool_red", "wool_cream"])
+			b.lathe([(0.012, -0.085), (0.026, -0.05), (0.028, 0.02), (0.012, 0.09)], 6, lambda s_, r, m=mat: m, axis_frame=turn, cap_top=True)
+		for _ in range(46):
+			at = Vector((0.8 + rng.gauss(0.0, 0.18), -0.62 + rng.gauss(0.0, 0.12), 0.0))
+			reach = math.hypot(at.x - 0.8, at.y + 0.62)
+			at.z = top + 0.04 + max(0.0, 0.16 - reach * 0.5) * rng.random()
+			size = rng.uniform(0.028, 0.05)
+			b.blob(at, (size * 1.2, size, size * 0.85), rng.choice(["mud_plaster", "quenua_bark", "wool_brown"]), rng, rows=3, segments=5)
+	elif goods == "telas":
+		stacks = [(-1.1, ["wool_brown", "wool_warp", "wool_red"]), (-0.55, ["wool_grey", "wool_warp", "wool_dark"]),
+			(0.0, ["wool_warp", "wool_red", "wool_brown"]), (0.55, ["wool_brown", "wool_grey", "wool_warp"])]
+		for x, mats in stacks:
+			z = top
+			for k in range(rng.randint(3, 5)):
+				thick = rng.uniform(0.045, 0.065)
+				b.box((x + rng.uniform(-0.02, 0.02), -0.62 + rng.uniform(-0.03, 0.03), z + thick * 0.5), (0.42, 0.5, thick - 0.006), mats[k % 3], Matrix.Rotation(rng.uniform(-0.08, 0.08), 3, "Z"))
+				z += thick
+		for k in range(9):
+			at = Vector((1.05 + (k % 3) * 0.15 - 0.1, -0.78 + (k // 3) * 0.15, top + 0.075))
+			b.blob(at, (0.072, 0.072, 0.075), ["wool_warp", "wool_red", "wool_brown", "wool_grey"][k % 4], rng, rows=4, segments=7)
+	else:
+		profile = [(0.05, 0.0), (0.12, 0.05), (0.17, 0.15), (0.15, 0.25), (0.08, 0.32), (0.075, 0.38), (0.1, 0.42)]
+		for x, scale, body in [(-1.1, 1.0, "clay_buff"), (-0.68, 0.8, "ceramic"), (-0.3, 1.1, "clay_buff"), (0.2, 0.75, "ceramic")]:
+			frame = Matrix.Translation((x, -0.6, top)) @ Matrix.Scale(scale, 4)
+			b.lathe(profile, 12, lambda s_, r, m=body: "clay_red" if r == 2 else ("clay_black" if r == 3 and m == "clay_buff" else m), axis_frame=frame)
+			b.lathe([(0.0, 0.4), (0.09, 0.4)], 12, lambda s_, r: "clay_inside", axis_frame=frame, cap_bottom=False)
+		for k in range(8):
+			x = 0.65 + (k % 4) * 0.2
+			y = -0.75 + (k // 4) * 0.25
+			b.lathe([(0.035, 0.0), (0.085, 0.045), (0.1, 0.075)], 10, lambda s_, r: "ceramic", axis_frame=Matrix.Translation((x, y, top)))
+			b.lathe([(0.0, 0.05), (0.09, 0.07)], 10, lambda s_, r: "clay_inside", axis_frame=Matrix.Translation((x, y, top)), cap_bottom=False)
+
+
+def build_stall(name, rng, goods):
+	"""Puesto de trueque (PCH-027, R de ambiente): cuatro palos, paja y un poyo de
+	piedra detrás con el género."""
+	collection = bpy.context.scene.collection
+	b = MeshBuilder()
+	eave, ridge = 2.22, 2.92
+	for x, y in STALL_POSTS:
+		lean = rng.uniform(-0.04, 0.04)
+		b.tube([Vector((x, y, -0.1)), Vector((x + lean, y, 1.0)), Vector((x + lean * 0.5, y, eave + 0.06))], [0.07, 0.062, 0.055], 7, lambda r: "quenua_bark")
+	for y in (-0.95, 0.95):
+		b.tube([Vector((-1.75, y, eave + 0.03)), Vector((0.0, y, eave + 0.0)), Vector((1.75, y, eave + 0.04))], [0.05, 0.048, 0.045], 6, lambda r: "wood")
+	for x in (-1.45, 0.0, 1.45):
+		for side in (-1.0, 1.0):
+			b.tube([Vector((x, side * 1.25, eave - 0.2)), Vector((x, 0.0, ridge))], [0.04, 0.04], 6, lambda r: "wood")
+	for x, y in STALL_POSTS:
+		b.box((x, y, eave + 0.02), (0.17, 0.17, 0.1), "rope")
+	angle = math.atan2(ridge - eave, 0.95)
+	run, tiers, length, thick = 1.24 / math.cos(angle), 4, 3.7, 0.16
+	for side in (-1.0, 1.0):
+		rotation = rot_x(-side * angle)
+		down = rotation @ Vector((0.0, side, 0.0))
+		normal = rotation @ Vector((0.0, 0.0, 1.0))
+		for tier in range(tiers):
+			x = -length * 0.5
+			while x < length * 0.5 - 0.04:
+				wide = min(rng.uniform(0.1, 0.24), length * 0.5 - x)
+				last = tier == tiers - 1
+				reach = rng.uniform(0.06, 0.26) if last else rng.uniform(0.02, 0.12)
+				t0, t1 = run * tier / tiers, run * (tier + 1) / tiers + reach
+				at = Vector((x + wide * 0.5, 0.0, ridge + thick * 0.6)) + down * ((t0 + t1) * 0.5) + normal * ((tiers - tier) * 0.03 + rng.uniform(-0.02, 0.02))
+				mat = rng.choice(["thatch_a", "thatch_a", "thatch_b", "thatch_c"])
+				b.box(at, (wide + 0.02, t1 - t0, thick * (0.6 if last else 1.0)), mat, rotation @ Matrix.Rotation(rng.uniform(-0.05, 0.05), 3, "Z"))
+				x += wide
+	b.lathe([(0.1, -length * 0.5 - 0.04), (0.13, 0.0), (0.1, length * 0.5 + 0.04)], 8, lambda s_, r: "thatch_c",
+		axis_frame=Matrix.Translation((0.0, 0.0, ridge + 0.2)) @ Matrix.Rotation(math.pi / 2, 4, "Y"), cap_top=True)
+	# Poyo: dos hiladas y una losa partida.
+	for row in range(2):
+		x = -1.42
+		while x < 1.36:
+			wide = min(rng.uniform(0.24, 0.46), 1.42 - x)
+			for y in (-0.88, -0.38):
+				b.blob(Vector((x + wide * 0.5, y, 0.08 + row * 0.16)), (wide * 0.56, 0.14, 0.11), rng.choice(["stone_a", "stone_b", "stone_warm"]), rng, rows=3, segments=6)
+			x += wide
+	b.box((0.0, -0.62, 0.16), (2.7, 0.5, 0.32), "mud")
+	x = -1.45
+	for wide in (0.92, 1.1, 0.88):
+		b.box((x + wide * 0.5, -0.62, 0.365), (wide - 0.02, 0.84, 0.07), rng.choice(["stone_c", "stone_a"]))
+		x += wide
+	stall_goods(b, rng, goods, 0.4)
+	b.to_object(name, collection)
+
+
+def build_stall_a(rng):
+	build_stall("pch_stall_a", rng, "cosecha")
+
+
+def build_stall_b(rng):
+	build_stall("pch_stall_b", rng, "telas")
+
+
+def build_stall_c(rng):
+	build_stall("pch_stall_c", rng, "ollas")
+
+
+def build_far_stall(_rng):
+	b = MeshBuilder()
+	for x, y in STALL_POSTS:
+		b.box((x, y, 1.1), (0.12, 0.12, 2.2), "quenua_bark")
+	b.box((0.0, -0.62, 0.2), (2.9, 0.84, 0.4), "stone_a")
+	angle = math.atan2(0.7, 0.95)
+	run = 1.24 / math.cos(angle)
+	for side in (-1.0, 1.0):
+		rotation = rot_x(-side * angle)
+		down = rotation @ Vector((0.0, side, 0.0))
+		b.box(Vector((0.0, 0.0, 3.05)) + down * (run * 0.55), (3.7, run * 1.1, 0.2), "thatch_a", rotation)
+	b.to_object("pch_stall_far", bpy.context.scene.collection)
+
+
+def build_sacks(rng):
+	"""Tres costales de lana con maíz (PCH-051, R): ocupan lo que ocupaba el bulto."""
+	b = MeshBuilder()
+	for x, y, turn, tall, mats in [(-0.27, 0.04, 0.2, 0.86, ("wool_warp", "wool_brown")), (0.28, 0.02, -0.3, 0.8, ("wool_grey", "wool_dark")),
+			(0.02, -0.24, 0.9, 0.62, ("wool_warp", "wool_brown"))]:
+		frame = Matrix.Translation((x, y, 0.0)) @ Matrix.Rotation(turn, 4, "Z") @ Matrix.Rotation(rng.uniform(-0.07, 0.07), 4, "X")
+		profile = [(0.17, 0.0), (0.25, 0.07), (0.27, 0.25), (0.255, 0.5), (0.2, 0.7), (0.09, 0.8), (0.07, 0.84), (0.13, 0.95), (0.12, 1.0)]
+		profile = [(r, z * tall) for r, z in profile]
+		b.lathe(profile, 21, lambda s_, r, m=mats: "rope" if r == 5 else (m[1] if s_ % 7 in (0, 2) else m[0]), axis_frame=frame, cap_top=True,
+			radial_fn=lambda s_, r: 1.0 + 0.05 * math.sin(s_ * 1.7 + r * 2.1))
+	b.to_object("pch_prop_sacks", bpy.context.scene.collection, smooth=True)
+
+
+def build_rack(rng):
+	"""Tendedero del taller (PCH-010, R): dos palos y un travesaño con madejas y
+	una tela. El centro queda libre: ahí cuelga la manta de la misión."""
+	b = MeshBuilder()
+	for x in (-1.5, 1.5):
+		b.tube([Vector((x, 0.0, -0.35)), Vector((x + rng.uniform(-0.03, 0.03), 0.0, 1.62))], [0.06, 0.05], 7, lambda r: "quenua_bark")
+	b.tube([Vector((-1.75, 0.0, 1.5)), Vector((0.0, 0.0, 1.47)), Vector((1.75, 0.0, 1.5))], [0.04, 0.038, 0.036], 7, lambda r: "wood")
+	for x in (-1.5, 1.5):
+		b.box((x, 0.0, 1.49), (0.15, 0.15, 0.09), "rope")
+	mats = ["wool_brown", "wool_warp", "wool_brown", "wool_red", "wool_brown", "wool_warp", "wool_brown"]
+	for k, mat in enumerate(mats):
+		for side, drop in ((-1.0, 0.75), (1.0, 0.6)):
+			b.box((-1.27 + k * 0.105, side * 0.05, 1.52 - drop * 0.5), (0.105, 0.018, drop), mat)
+		b.box((-1.27 + k * 0.105, 0.0, 1.525), (0.105, 0.11, 0.018), mat)
+	for k, mat in enumerate(["wool_brown", "wool_warp", "wool_grey", "wool_red"]):
+		x = 0.66 + k * 0.2
+		drop = rng.uniform(0.42, 0.58)
+		loop = [Vector((x, 0.045, 1.52)), Vector((x + 0.02, 0.07, 1.5 - drop * 0.6)), Vector((x, 0.0, 1.5 - drop)), Vector((x - 0.02, -0.07, 1.5 - drop * 0.6)), Vector((x, -0.045, 1.52))]
+		b.tube(loop, [0.035, 0.045, 0.05, 0.045, 0.035], 7, lambda r, m=mat: m)
+	b.to_object("pch_prop_rack", bpy.context.scene.collection)
 
 
 def build_potato(rng):
@@ -1359,6 +1534,14 @@ MODELS = {
 	"pch_kitchen_b_far": build_far_kitchen_b,
 	"pch_sanctuary": build_sanctuary,
 	"pch_sanctuary_far": build_far_sanctuary,
+	"pch_store": build_store,
+	"pch_store_far": build_far_store,
+	"pch_stall_a": build_stall_a,
+	"pch_stall_b": build_stall_b,
+	"pch_stall_c": build_stall_c,
+	"pch_stall_far": build_far_stall,
+	"pch_prop_sacks": build_sacks,
+	"pch_prop_rack": build_rack,
 	"pch_crop_potato": build_potato,
 	"pch_crop_quinoa": build_quinoa,
 	"pch_pedestal": build_pedestal,
