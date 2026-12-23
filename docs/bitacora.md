@@ -6,6 +6,14 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.7: plan de arte del resto del Cusco (propuesta)
+
+**Qué se hizo:** se fotografió y midió lo que sigue en maqueta y se escribió el [plan por zonas](fases/F4-7-arte-del-cusco.md). No se construyó nada.
+
+**Lo que cambió el plan:** las fotos a pie de calle muestran una ciudad vacía, con casas sueltas cada 30 m sobre la hierba. Vestir las cajas no lo arregla; la primera decisión es si se agrupan en patios.
+
+**Pendiente:** las tres decisiones del responsable.
+
 ## 2026-12-22 — F4 4.7: el elenco completo del Cusco
 
 **Qué se hizo:** los 28 vecinos llevan modelo. Doce personas propias y ocho variantes de tela, piel y pelo para los 16 sin nombre. El generador suma rasgos de la cara, trenzas por delante, gorros, paños, chuspas y atados.
@@ -20,7 +28,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Prueba lenta:** `test_someone_is_always_home` releía a la familia del disco en cada minuto del día; con modelos tardaba cuatro minutos. Ahora la lee una vez y comprueba lo mismo.
 
-**Pendiente:** el veredicto del responsable sobre los 25 nuevos.
+**Veredicto:** aprobado por el responsable («me convence»).
 
 ## 2026-12-22 — F4 4.7: piloto de tres vecinos
 
