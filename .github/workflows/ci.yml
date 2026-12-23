@@ -173,6 +173,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/city_dressing_check.gd 2>&1 | tee /tmp/city-dressing.log
           python3 tools/check_output.py /tmp/city-dressing.log
 
+      - name: Plaza, acequia y santuario
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/sanctuary_check.gd 2>&1 | tee /tmp/sanctuary.log
+          python3 tools/check_output.py /tmp/sanctuary.log
+
       - name: Ciudad habitable
         run: |
           set -o pipefail

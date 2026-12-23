@@ -38,6 +38,17 @@ const VIEWS: Dictionary[StringName, Array] = {
 	&"este_huerto": [Vector2(132.5, 72.0), Vector2(131.0, 64.0), 0.4],
 	&"ladera_fuera": [Vector2(108.0, -22.0), Vector2(112.0, -46.0), 1.2],
 	&"ladera_desde_plaza": [Vector2(40.0, -18.0), Vector2(115.0, -44.0), 2.0],
+	&"plaza_norte": [Vector2(-6.0, -32.0), Vector2(0.0, 40.0), 3.0],
+	&"plaza_centro": [Vector2(4.0, 14.0), Vector2(0.0, 80.0), 4.0],
+	&"plaza_borde": [Vector2(-31.0, 4.0), Vector2(10.0, 4.0), 0.5],
+	&"acequia_largo": [Vector2(-16.0, 32.5), Vector2(20.0, 36.0), 0.0],
+	&"acequia_paso": [Vector2(-4.0, 28.0), Vector2(0.0, 38.0), 0.3],
+	&"santuario_escalera": [Vector2(5.0, 58.0), Vector2(0.0, 82.0), 5.0],
+	&"santuario_lado": [Vector2(-34.0, 70.0), Vector2(-4.0, 84.0), 4.0],
+	&"santuario_pie": [Vector2(1.5, 65.0), Vector2(0.0, 74.0), 1.6],
+	&"santuario_arriba": [Vector2(9.0, 82.3), Vector2(0.0, 86.0), 6.2, 6.0],
+	&"santuario_vista": [Vector2(1.0, 83.0), Vector2(0.0, 0.0), 2.0, 6.4],
+	&"santuario_atras": [Vector2(26.0, 104.0), Vector2(0.0, 84.0), 2.0],
 }
 const HOURS: Dictionary[StringName, float] = {&"manana": 7.5, &"mediodia": 12.0, &"tarde": 17.0}
 
@@ -77,7 +88,9 @@ func _run() -> void:
 			var from: Vector2 = VIEWS[view][0]
 			var to: Vector2 = VIEWS[view][1]
 			var aim: float = VIEWS[view][2]
-			var eye: Vector3 = _at(world, from, EYE)
+			# Sobre la terraza, la altura del ojo va dada desde el terreno.
+			var lift: float = VIEWS[view][3] if VIEWS[view].size() > 3 else EYE
+			var eye: Vector3 = _at(world, from, lift)
 			world.get_player().global_position = _at(world, from, 0.2)
 			camera.global_position = eye
 			camera.look_at(_at(world, to, aim))
