@@ -151,7 +151,7 @@ Tras la muestra, el responsable pidió seguir con todos. Son 26 puestos en la ca
 | Nadie se agacha sin nada delante | Sí: `test_work_spots` exige puesto a todo trabajo en la calle |
 | Nadie comparte puesto | Sí, en cada fase, jornada y media hora: `test_work_spots` |
 | Los puestos y los recorridos de carga están despejados | Sí: `day_turns_check` |
-| Medido | Medio, `noticia`: 71,2 / 68,2 / 70,9 FPS, igual que sin los oficios. Hasta 278 llamadas de dibujo de 350. [Detalle](../08_entorno_y_rendimiento.md) |
+| Medido | Medio, `noticia`: 71,2 / 68,2 / 70,9 FPS, igual que sin los oficios. 67,6 en `guerra`. Hasta 279 llamadas de dibujo de 350. [Detalle](../08_entorno_y_rendimiento.md) |
 
 ## 4. Límites
 
