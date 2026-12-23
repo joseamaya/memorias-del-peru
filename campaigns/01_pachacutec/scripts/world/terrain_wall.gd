@@ -23,7 +23,8 @@ const QUAD_ORDER: Array[int] = [0, 1, 2, 0, 2, 3]
 
 ## Construye el muro entre [param from] y [param to] (XZ en coordenadas del
 ## padre). [param height_at] recibe (x, z) y devuelve la altura del suelo en
-## coordenadas globales, igual que en el resto de [BlockoutKit].
+## coordenadas globales, igual que en el resto de [BlockoutKit]. En [param copies]
+## se dejan los datos de la malla, para unirla con otras sin leerla de la gráfica.
 static func build(
 	parent: Node3D,
 	from: Vector2,
@@ -33,6 +34,7 @@ static func build(
 	height_at: Callable,
 	gaps: Array[Vector2] = [],
 	name_hint: String = "Pirca",
+	copies: Array[Array] = [],
 ) -> Node3D:
 	var root: Node3D = Node3D.new()
 	root.name = name_hint
@@ -47,9 +49,13 @@ static func build(
 	for run: Vector2 in runs(from.distance_to(to), gaps):
 		_add_run(surface, body, from, to, run, size, height_at, base_y)
 	surface.generate_normals()
+	var arrays: Array = surface.commit_to_arrays()
+	copies.append(arrays)
+	var mesh: ArrayMesh = ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	var instance: MeshInstance3D = MeshInstance3D.new()
 	instance.name = "Mesh"
-	instance.mesh = surface.commit()
+	instance.mesh = mesh
 	instance.material_override = BlockoutKit.material(color)
 	root.add_child(instance)
 	return root
@@ -166,5 +172,5 @@ static func _flat(along: Vector2) -> Vector3:
 
 
 static func _height(height_at: Callable, point: Vector3) -> float:
-	var value: Variant = height_at.call(point.x, point.z)
-	return str(value).to_float()
+	var height: float = height_at.call(point.x, point.z)
+	return height

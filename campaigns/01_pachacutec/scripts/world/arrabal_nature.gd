@@ -40,6 +40,23 @@ const PLAZA_CLEARANCE: float = 12.0
 const TRAIL_CLEARANCE: float = 2.4
 const RIVER_CLEARANCE: float = 6.5
 
+## Filas que se siembran en una tarea de la cola.
+const SOWING_ROWS: int = 6
+
+
+## Una siembra a medias: se reparte en varios fotogramas.
+class Sowing:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	var spacing: float = 1.0
+	var visible_to: float = 0.0
+	var rocks: bool = false
+	var chunks: Dictionary[Vector2i, Array] = {}
+
+	func _init(seed_value: int, gap: float) -> void:
+		rng.seed = seed_value
+		spacing = gap
+
+
 var _ground: Callable = Callable()
 var _houses: Array[Vector2] = []
 var _trails: Array[PackedVector2Array] = []
@@ -52,21 +69,25 @@ var _plazas: Array[Vector3] = [
 var _layout: NeighborhoodLayout = null
 
 
-func build(ground: Callable, houses: Array[Vector2]) -> void:
-	configure(ground, houses, _region_trails())
-	var ichu: ShaderMaterial = SurfaceMaterials.vegetation_material(ICHU_BEND)
-	ichu.set_shader_parameter("upward_normal", 0.8)
-	ichu.set_shader_parameter("tint", ICHU_TINT)
+## Deja en [param queue] la siembra: ichu, piedras y queñuas.
+func enqueue(ground: Callable, houses: Array[Vector2], queue: DressingQueue) -> void:
+	queue.add(func() -> void: configure(ground, houses, _region_trails()))
 	# Entre casas el suelo está pisado: menos ichu, y solo cerca.
 	var walled: bool = _layout != null
-	var spacing: float = LAYOUT_ICHU_SPACING if walled else ICHU_SPACING
-	var visible_to: float = LAYOUT_ICHU_VISIBLE_TO if walled else ICHU_VISIBLE_TO
-	_scatter(_meshes(ICHU_FILES), ichu, spacing, visible_to, 13)
-	var rock: ShaderMaterial = SurfaceMaterials.layer_material(
-		SurfaceMaterials.Layer.ROCK, Color(0.46, 0.43, 0.38)
-	)
-	_scatter([DryStone.stone_mesh(3, 1.0)], rock, ROCK_SPACING, ROCK_VISIBLE_TO, 31)
-	_plant_quenuas()
+	var ichu: Sowing = Sowing.new(13, LAYOUT_ICHU_SPACING if walled else ICHU_SPACING)
+	ichu.visible_to = LAYOUT_ICHU_VISIBLE_TO if walled else ICHU_VISIBLE_TO
+	_enqueue_sowing(ichu, queue)
+	var rocks: Sowing = Sowing.new(31, ROCK_SPACING)
+	rocks.visible_to = ROCK_VISIBLE_TO
+	rocks.rocks = true
+	_enqueue_sowing(rocks, queue)
+	queue.add(_plant_quenuas)
+
+
+func _enqueue_sowing(sowing: Sowing, queue: DressingQueue) -> void:
+	for row: int in range(0, ceili(_area.size.y / sowing.spacing), SOWING_ROWS):
+		queue.add(_sow_rows.bind(sowing, row))
+	queue.add(_plant_sowing.bind(sowing))
 
 
 ## Cambia el arrabal por el barrio de [param layout]. Se llama antes de
@@ -128,41 +149,48 @@ func _region_trails() -> Array[PackedVector2Array]:
 	return result
 
 
-func _scatter(
-	meshes: Array[Mesh],
-	material: ShaderMaterial,
-	spacing: float,
-	visible_to: float,
-	seed_value: int
-) -> void:
-	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = seed_value
-	var rocks: bool = spacing == ROCK_SPACING
+## Siembra unas filas desde [param first]. Van en orden: el azar es uno solo.
+func _sow_rows(sowing: Sowing, first: int) -> void:
+	var spacing: float = sowing.spacing
 	var region: CampaignRegion = get_tree().get_first_node_in_group(&"campaign_region")
-	var chunks: Dictionary[Vector2i, Array] = {}
-	for row: int in ceili(_area.size.y / spacing):
+	for row: int in range(first, mini(first + SOWING_ROWS, ceili(_area.size.y / spacing))):
 		for column: int in ceili(_area.size.x / spacing):
 			# Siempre se gastan los mismos números: el reparto no depende de los huecos.
-			var jitter: Vector2 = Vector2(rng.randf(), rng.randf())
-			var roll: float = rng.randf()
-			var turn: float = rng.randf_range(0.0, TAU)
-			var size: float = rng.randf()
+			var jitter: Vector2 = Vector2(sowing.rng.randf(), sowing.rng.randf())
+			var roll: float = sowing.rng.randf()
+			var turn: float = sowing.rng.randf_range(0.0, TAU)
+			var size: float = sowing.rng.randf()
 			var point: Vector2 = _area.position + (Vector2(column, row) + jitter) * spacing
-			if roll > _density(point, rocks) or not is_free(point):
+			if roll > _density(point, sowing.rocks) or not is_free(point):
 				continue
 			var world: Vector2 = point + Vector2(global_position.x, global_position.z)
 			if region != null and absf(world.y - region.get_river_z(world.x)) < RIVER_CLEARANCE:
 				continue
 			var key: Vector2i = Vector2i(((point - _area.position) / CHUNK).floor())
-			if not chunks.has(key):
-				chunks[key] = []
-			chunks[key].append(_placement(point, turn, size, rocks))
-	for key: Vector2i in chunks:
+			if not sowing.chunks.has(key):
+				sowing.chunks[key] = []
+			sowing.chunks[key].append(_placement(point, turn, size, sowing.rocks))
+
+
+func _plant_sowing(sowing: Sowing) -> void:
+	var meshes: Array[Mesh] = []
+	var material: ShaderMaterial = null
+	if sowing.rocks:
+		meshes.append(DryStone.stone_mesh(3, 1.0))
+		material = SurfaceMaterials.layer_material(
+			SurfaceMaterials.Layer.ROCK, Color(0.46, 0.43, 0.38)
+		)
+	else:
+		meshes = _meshes(ICHU_FILES)
+		material = SurfaceMaterials.vegetation_material(ICHU_BEND)
+		material.set_shader_parameter("upward_normal", 0.8)
+		material.set_shader_parameter("tint", ICHU_TINT)
+	for key: Vector2i in sowing.chunks:
 		var transforms: Array[Transform3D] = []
-		transforms.assign(chunks[key])
+		transforms.assign(sowing.chunks[key])
 		var mesh: Mesh = meshes[(key.x + key.y) % meshes.size()]
 		var patch: MultiMeshInstance3D = _repeat(mesh, material, transforms)
-		patch.visibility_range_end = visible_to
+		patch.visibility_range_end = sowing.visible_to
 		patch.visibility_range_end_margin = 8.0
 		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 

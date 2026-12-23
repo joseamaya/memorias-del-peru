@@ -30,28 +30,32 @@ var _ground: Callable = Callable()
 var _houses: Array[Vector2] = []
 
 
-## Viste el arrabal de [param blockout]. Se llama antes de fusionar la maqueta.
-static func dress(blockout: CuscoBlockout, ground: Callable) -> ArrabalArt:
+## Viste el arrabal de [param blockout]: oculta ya sus cajas y deja el resto en
+## [param queue]. Se llama antes de fusionar la maqueta.
+static func dress(blockout: CuscoBlockout, ground: Callable, queue: DressingQueue) -> ArrabalArt:
 	var art: ArrabalArt = ArrabalArt.new()
 	art.name = "ArrabalArt"
 	art._ground = ground
 	art._houses = CuscoBlockout.ARRABAL_HOUSES.duplicate()
 	blockout.add_child(art)
 	hide_boxes(blockout, art._houses)
-	art._build_houses()
-	art._build_plinths()
-	art._build_shadows()
 	art._dress_ground(blockout)
-	art._build_props()
-	art._build_smoke()
+	for task: Callable in [
+		art._build_houses,
+		art._build_plinths,
+		art._build_shadows,
+		art._build_props,
+		art._build_smoke
+	]:
+		queue.add(task)
 	var stones: DryStone = DryStone.new()
 	stones.name = "Pircas"
 	art.add_child(stones)
-	stones.cover(blockout, ground)
+	queue.add(stones.cover.bind(blockout, ground))
 	var nature: ArrabalNature = ArrabalNature.new()
 	nature.name = "Nature"
 	art.add_child(nature)
-	nature.build(ground, art._houses)
+	nature.enqueue(ground, art._houses, queue)
 	return art
 
 
@@ -92,8 +96,7 @@ func _build_houses() -> void:
 
 ## Zócalos de piedra que salvan el desnivel, todos en una malla.
 func _build_plinths() -> void:
-	var surface: SurfaceTool = SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var surface: MeshPile = MeshPile.new()
 	var box: BoxMesh = BoxMesh.new()
 	for at: Vector2 in _houses:
 		var top: float = _high(at) + HOUSE_LIFT + 0.02
@@ -101,13 +104,14 @@ func _build_plinths() -> void:
 		var low: float = BlockoutKit.min_ground(_ground, at.x, at.y, size)
 		var height: float = top - low + 0.3
 		box.size = Vector3(size.x, height, size.z)
-		surface.append_from(
-			box, 0, Transform3D(Basis.IDENTITY, Vector3(at.x, top - height * 0.5, at.y))
+		surface.add(
+			box.get_mesh_arrays(),
+			Transform3D(Basis.IDENTITY, Vector3(at.x, top - height * 0.5, at.y))
 		)
 	var plinths: MeshInstance3D = MeshInstance3D.new()
 	plinths.name = "Plinths"
 	plinths.set_meta(&"blockout_kind", BlockoutBatch.KIND)
-	plinths.mesh = surface.commit()
+	plinths.mesh = surface.to_mesh()
 	plinths.material_override = SurfaceMaterials.layer_material(
 		SurfaceMaterials.Layer.ROCK, PLINTH_TINT
 	)
@@ -117,8 +121,7 @@ func _build_plinths() -> void:
 ## Siluetas que solo proyectan sombra: muro y techo a dos aguas de cada casa. Con
 ## los modelos, de unos 17 000 triángulos, cada pase de sombra los redibujaba.
 func _build_shadows() -> void:
-	var surface: SurfaceTool = SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var surface: MeshPile = MeshPile.new()
 	var wall: BoxMesh = BoxMesh.new()
 	wall.size = CuscoBlockout.HOUSE_SIZE
 	var roof: PrismMesh = PrismMesh.new()
@@ -127,13 +130,13 @@ func _build_shadows() -> void:
 	var along: Basis = Basis(Vector3.UP, PI * 0.5)
 	for at: Vector2 in _houses:
 		var base: Vector3 = Vector3(at.x, _high(at) + HOUSE_LIFT, at.y)
-		surface.append_from(wall, 0, Transform3D(Basis.IDENTITY, base + Vector3.UP * 1.25))
+		surface.add(wall.get_mesh_arrays(), Transform3D(Basis.IDENTITY, base + Vector3.UP * 1.25))
 		var center: Vector3 = base + Vector3.UP * (2.2 + ROOF_RISE * 0.5)
-		surface.append_from(roof, 0, Transform3D(along, center))
+		surface.add(roof.get_mesh_arrays(), Transform3D(along, center))
 	var shadows: MeshInstance3D = MeshInstance3D.new()
 	shadows.name = "HouseShadows"
 	shadows.set_meta(&"blockout_kind", BlockoutBatch.KIND)
-	shadows.mesh = surface.commit()
+	shadows.mesh = surface.to_mesh()
 	shadows.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	add_child(shadows)
 

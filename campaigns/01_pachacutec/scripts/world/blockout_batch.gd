@@ -74,7 +74,7 @@ static func _is_kept(piece: Node, keep: Array[Node]) -> bool:
 
 
 static func _append(surface: SurfaceTool, piece: MeshInstance3D, local: Transform3D) -> void:
-	var arrays: Array = piece.mesh.surface_get_arrays(0)
+	var arrays: Array = MeshPile.arrays_of(piece.mesh)
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 	var order: PackedInt32Array = PackedInt32Array(range(points.size()))
