@@ -6,6 +6,14 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Corrección: el resplandor de los fuegos chancas
+
+**Se vio** al probar encuadres para el avance: desde el mirador, de noche, el humo encendido era una mancha roja de bordes verticales.
+
+**Causa:** las cuatro tarjetas de humo están medidas para verse a 300 m, desde el arrabal. A 42 m se suman hasta saturar.
+
+**Hecho:** el humo se atenúa por debajo de 130 m y el brillo cae más suave hacia el borde. Desde el arrabal conserva el efecto. [Antes y después](../campaigns/01_pachacutec/documentation/img/fuegos_chancas/antes_despues.jpg). Mismas dos llamadas de dibujo.
+
 ## 2026-12-23 — Quien pide algo lo pide cada día de otra manera
 
 **Decisión del responsable:** extender las jornadas a quienes dan encargos y pistas.

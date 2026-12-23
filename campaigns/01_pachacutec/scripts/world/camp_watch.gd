@@ -30,6 +30,11 @@ const FLAME_HEIGHT: float = 0.6
 const PLUME_HEIGHT: float = 9.0
 const FLAME_COLOR: Color = Color(1.0, 0.55, 0.18)
 const PLUME_COLOR: Color = Color(0.80, 0.30, 0.12, 0.30)
+## El humo encendido está hecho para verse de lejos, desde el arrabal. De cerca,
+## las cuatro tarjetas se suman en una mancha roja: se atenúa hasta esta distancia.
+const PLUME_FULL_DISTANCE: float = 130.0
+## Caída del brillo del centro al borde: suave, sin contorno visible.
+const GLOW_CURVE: Dictionary[float, float] = {0.2: 0.75, 0.4: 0.38, 0.6: 0.14, 0.8: 0.03}
 
 var _world: RegionWorld = null
 var _fires: Node3D = null
@@ -129,7 +134,14 @@ func _build_fires(overlook: CarmencaOverlook) -> Node3D:
 	overlook.add_child(root)
 	root.global_position = Vector3.ZERO
 	root.add_child(_cards("Flames", overlook, FLAME_SIZE, FLAME_HEIGHT, FLAME_COLOR))
-	root.add_child(_cards("Plumes", overlook, PLUME_SIZE, PLUME_HEIGHT, PLUME_COLOR))
+	var plumes: MultiMeshInstance3D = _cards(
+		"Plumes", overlook, PLUME_SIZE, PLUME_HEIGHT, PLUME_COLOR
+	)
+	var smoke: StandardMaterial3D = plumes.material_override as StandardMaterial3D
+	smoke.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	smoke.distance_fade_min_distance = 0.0
+	smoke.distance_fade_max_distance = PLUME_FULL_DISTANCE
+	root.add_child(plumes)
 	return root
 
 
@@ -159,7 +171,8 @@ func _glow(color: Color) -> StandardMaterial3D:
 	var gradient: Gradient = Gradient.new()
 	gradient.set_color(0, Color.WHITE)
 	gradient.set_color(1, Color(1.0, 1.0, 1.0, 0.0))
-	gradient.add_point(0.45, Color(1.0, 1.0, 1.0, 0.35))
+	for offset: float in GLOW_CURVE:
+		gradient.add_point(offset, Color(1.0, 1.0, 1.0, GLOW_CURVE[offset]))
 	var texture: GradientTexture2D = GradientTexture2D.new()
 	texture.gradient = gradient
 	texture.fill = GradientTexture2D.FILL_RADIAL
