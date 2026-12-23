@@ -7,8 +7,6 @@ extends Node3D
 const CHUNK: float = 40.0
 const STONES_VISIBLE_TO: float = 90.0
 const FLAGS_VISIBLE_TO: float = 70.0
-## De la plaza al pie de la escalinata.
-const SANCTUARY_PATH: Array[Vector2] = [Vector2(0.0, 20.0), Vector2(0.0, 44.0), Vector2(0.0, 66.5)]
 ## Las piedras tumbadas reciben el sol de lleno.
 const TONE: float = 0.62
 const PATH_WIDTH: float = 3.4
@@ -25,7 +23,6 @@ var _ground: Callable = Callable()
 var _trails: Array[PackedVector2Array] = []
 var _channel: PackedVector2Array = PackedVector2Array()
 var _crossings: Array[Vector2] = []
-var _headings: Array[Vector2] = []
 
 
 static func dress(blockout: CuscoBlockout, ground: Callable, queue: DressingQueue) -> void:
@@ -35,8 +32,8 @@ static func dress(blockout: CuscoBlockout, ground: Callable, queue: DressingQueu
 	blockout.add_child(art)
 	for point: Vector3 in blockout.get_acequia_points():
 		art._channel.append(Vector2(point.x, point.z))
-	art._list_trails(blockout)
-	art._find_crossings()
+	art._trails = CuscoCanal.trails()
+	art._crossings = CuscoCanal.crossings()
 	var plaza: MeshInstance3D = blockout.get_node("PlazaCusco") as MeshInstance3D
 	var center: Vector2 = Vector2(blockout.global_position.x, blockout.global_position.z)
 	plaza.material_override = SurfaceMaterials.plaza_material(center, CuscoBlockout.PLAZA_RADIUS)
@@ -54,34 +51,9 @@ func get_crossings() -> Array[Vector2]:
 	return _crossings
 
 
-func _list_trails(blockout: CuscoBlockout) -> void:
-	var origin: Vector2 = Vector2(blockout.global_position.x, blockout.global_position.z)
-	for path: String in CampaignRoutes.ROUTE_PATHS:
-		var flat: PackedVector2Array = PackedVector2Array()
-		for point: Vector3 in (load(path) as CampaignRoute).points:
-			flat.append(Vector2(point.x, point.z) - origin)
-		_trails.append(flat)
-	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
-		_trails.append_array(layout.trails)
-	_trails.append(PackedVector2Array(SANCTUARY_PATH))
-
-
-func _find_crossings() -> void:
-	for trail: PackedVector2Array in _trails:
-		for index: int in range(trail.size() - 1):
-			for part: int in range(_channel.size() - 1):
-				var hit: Variant = Geometry2D.segment_intersects_segment(
-					trail[index], trail[index + 1], _channel[part], _channel[part + 1]
-				)
-				if hit != null:
-					var at: Vector2 = hit
-					_crossings.append(at)
-					_headings.append(_channel[part].direction_to(_channel[part + 1]))
-
-
 func _build_path() -> void:
 	var points: PackedVector3Array = PackedVector3Array()
-	for point: Vector2 in SANCTUARY_PATH:
+	for point: Vector2 in CuscoCanal.SANCTUARY_PATH:
 		points.append(Vector3(point.x, 0.0, point.y))
 	var mesh: ArrayMesh = ArrayMesh.new()
 	mesh.add_surface_from_arrays(
@@ -215,7 +187,7 @@ func _build_bridges() -> void:
 	var slabs: Array[Transform3D] = []
 	var origin: Vector3 = _on_ground(Vector2(0.0, 36.0), 0.0)
 	for index: int in _crossings.size():
-		var heading: Vector2 = _headings[index]
+		var heading: Vector2 = CuscoCanal.heading(_crossings[index])
 		var across: Vector2 = Vector2(-heading.y, heading.x)
 		for slab: int in 4:
 			var at: Vector2 = _crossings[index] + heading * (float(slab) - 1.5) * SLAB.x

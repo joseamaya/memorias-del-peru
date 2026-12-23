@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Corrección: vecinos dentro de la acequia
+
+**Lo vio el responsable jugando la fase 1:** una persona metida en el canal del Cusco.
+
+**Causa:** el mapa de paso de los vecinos recortaba casas, puestos y santuario, pero no la acequia. Al vestirla en la Z3 pasó de cinta pintada a canal con agua y bordes, y nadie lo cerró. De 112 rutas que la cruzan, 110 iban por el agua. La prueba de la Z3 miraba que hubiera losas en los caminos, no que los vecinos las usaran.
+
+**Hecho:** el canal se recorta del mapa de paso, salvo en las losas. El trazado y los pasos viven ahora en `cusco_canal.gd`, que usan el dibujo y el mapa. Se añaden dos pasos de losa, en el oeste y en el este: con uno solo había rodeos de hasta 90 m; ahora el mayor es de unos 54 m, y ahí también cuentan las casas. Prueba nueva: `canal_check.gd`.
+
+**Límite:** el jugador sí puede meterse en el agua; esto solo guía a los vecinos.
+
 ## 2026-12-23 — F4 4.3: propuesta de detalle de Carmenca
 
 **Hecho:** [detalle del bloque](fases/F4-3-carmenca.md), con nueve decisiones para el responsable. No se ha tocado código.
