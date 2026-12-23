@@ -19,6 +19,9 @@ Las cocinas de patio (`pch_kitchen.glb` y `pch_kitchen_b.glb`), las siluetas lej
 matas de papa y quinua (`pch_crop_*.glb`) son del 2026-12-23, con el mismo
 generador y la misma licencia propia.
 
+El recinto del santuario (`pch_sanctuary.glb`) y su silueta lejana son del 2026-12-23, con el mismo
+generador y la misma licencia propia.
+
 La chaquitaclla (`pch_prop_chaquitaclla.glb`) se añadió el 2026-11-18 con el
 mismo generador y licencia propia. Es un prop de madera con punta endurecida y
 sin metal; su forma y fuentes están en la ficha PCH-037 del

@@ -11,6 +11,7 @@ const WORLD_SCENE: String = "res://campaigns/01_pachacutec/scenes/world/region_w
 const CENTER: Vector2 = Vector2(1200.0, 400.0)
 const SPOTS: Dictionary[StringName, Vector2] = {
 	&"plaza": Vector2(6.0, 6.0),
+	&"santuario": Vector2(4.0, 60.0),
 	&"mercado": Vector2(-64.0, 66.0),
 	&"arrabal": Vector2(-106.0, -100.0),
 	&"ayllus": Vector2(81.0, 81.0),

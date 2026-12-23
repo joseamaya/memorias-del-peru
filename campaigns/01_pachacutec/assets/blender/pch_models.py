@@ -51,6 +51,7 @@ PALETTE = {
 	"mud": ((0.47, 0.36, 0.26), 1.0),
 	"mud_dark": ((0.30, 0.23, 0.17), 1.0),
 	"mud_plaster": ((0.55, 0.43, 0.31), 1.0),
+	"mud_ochre": ((0.72, 0.51, 0.23), 1.0),
 	"earth_trodden": ((0.42, 0.33, 0.24), 1.0),
 	"thatch_a": ((0.68, 0.59, 0.38), 1.0),
 	"thatch_b": ((0.58, 0.50, 0.32), 1.0),
@@ -103,7 +104,7 @@ PALETTE = {
 # textura porque el juego proyecta las texturas en triplanar.
 SURFACE_CLASS = {
 	"stone_a": 1, "stone_b": 1, "stone_c": 1, "stone_warm": 1,
-	"mud": 2, "mud_dark": 2, "mud_plaster": 2, "earth_trodden": 7,
+	"mud": 2, "mud_dark": 2, "mud_plaster": 2, "mud_ochre": 2, "earth_trodden": 7,
 	"thatch_a": 3, "thatch_b": 3, "thatch_c": 3,
 	"wood": 4, "wood_light": 4, "quenua_bark": 4, "quenua_peel": 4,
 	"wool_red": 5, "wool_ochre": 5, "wool_dark": 5, "wool_cream": 5, "wool_green": 5,
@@ -399,7 +400,7 @@ def stone_course(builder, rng, length, height, top_fn, outer_frame, skip_fn, sto
 		first = False
 
 
-def plaster_cells(builder, length, height, top_fn, outer_frame, skip_fn, plastered, cell=0.18):
+def plaster_cells(builder, length, height, top_fn, outer_frame, skip_fn, plastered, cell=0.18, mat="mud_plaster"):
 	"""Enlucido de barro sobre la cara: celdas donde [plastered] es cierto,
 	casi a ras de las piedras. Su borde en escalera deja ver la piedra donde
 	el barro se ha desconchado."""
@@ -417,7 +418,7 @@ def plaster_cells(builder, length, height, top_fn, outer_frame, skip_fn, plaster
 			if not plastered((u0 + u1) * 0.5, (v0 + v1) * 0.5):
 				continue
 			cell_face = builder.face([surface + axis_u * u0 + axis_v * v0, surface + axis_u * u1 + axis_v * v0,
-				surface + axis_u * u1 + axis_v * v1, surface + axis_u * u0 + axis_v * v1], "mud_plaster")
+				surface + axis_u * u1 + axis_v * v1, surface + axis_u * u0 + axis_v * v1], mat)
 			cell_face.normal_update()
 			if cell_face.normal.dot(normal) < 0.0:
 				cell_face.normal_flip()
@@ -471,19 +472,18 @@ def trodden_apron(builder, rng, half_x, half_y, reach=(0.9, 1.7), segments=28):
 
 
 def build_house(name, rng, width, depth, wall_height, ridge_height, door_center, stone_mats, thatch_mats,
-		plaster=0.0, apron=True, bundles=(0.45, 0.9), ruffle=0.02):
+		plaster=0.0, apron=True, bundles=(0.45, 0.9), ruffle=0.02, door=(0.8, 0.64, 1.55), plaster_mat="mud_plaster"):
 	"""Vivienda rectangular de pirka con techo de ichu a dos aguas.
 
 	Planta [width] (X) × [depth] (Y); la puerta, pequeña y baja (Cobo), se
 	abre en el muro frontal (+Y), bajo el alero; los hastiales de piedra
 	cierran los lados X. [plaster] ≈ fracción del muro enlucida de barro.
 	[bundles] es el ancho de los haces del techo y [ruffle], su desorden.
+	[door] es el vano: ancho abajo, ancho arriba y alto.
 	Sin [apron] no lleva tierra pisada alrededor: en ladera quedaría en el aire."""
 	collection = bpy.context.scene.collection
 	thickness = 0.45
-	door_bottom = 0.8
-	door_top = 0.64
-	door_height = 1.55
+	door_bottom, door_top, door_height = door
 	hw, hd = width * 0.5, depth * 0.5
 
 	core = MeshBuilder()
@@ -542,7 +542,7 @@ def build_house(name, rng, width, depth, wall_height, ridge_height, door_center,
 	for k in range(planks):
 		plank_x = door_center - door_width * 0.5 + plank_width * (float(k) + 0.5)
 		plank_mat = "wood_light" if k % 2 == 0 else "wood"
-		stones.box((plank_x, door_panel_y, 0.76), (plank_width - 0.008, 0.06, 1.5), plank_mat)
+		stones.box((plank_x, door_panel_y, door_height * 0.5 - 0.015), (plank_width - 0.008, 0.06, door_height - 0.05), plank_mat)
 	stones.box((door_center + door_width * 0.32, door_panel_y + 0.045, 1.0), (0.09, 0.025, 0.045), "rope")
 	stones.box((door_center, hd + 0.16, 0.035), (door_bottom + 0.3, 0.34, 0.07), "stone_c")
 	# Suelo interior de tierra apisonada.
@@ -559,7 +559,7 @@ def build_house(name, rng, width, depth, wall_height, ridge_height, door_center,
 		mask = plaster_mask(rng, plaster)
 		stone_course(stones, rng, length, height, top_fn, frame, skip, stone_mats, mask)
 		if mask is not None:
-			plaster_cells(core, length, height, top_fn, frame, skip, mask)
+			plaster_cells(core, length, height, top_fn, frame, skip, mask, mat=plaster_mat)
 	# Talud: el muro se cierra un poco hacia arriba.
 	batter(core, 0.012)
 	batter(stones, 0.012)
@@ -708,7 +708,19 @@ def build_kitchen_b(rng):
 		["thatch_a", "thatch_c", "thatch_b"], plaster=0.85, apron=False, bundles=(0.14, 0.3), ruffle=0.045)
 
 
-def build_far_house(name, width, depth, wall_height, ridge, stone, thatch, plastered):
+def build_sanctuary(rng):
+	"""Recinto del santuario del sol (PCH-027, R): piedra y barro ocre con
+	techo de ichu. Sin oro en la fachada: el Coricancha es posterior a 1438."""
+	build_house("pch_sanctuary", rng, 10.0, 6.0, 2.8, 5.3, 0.0, ["stone_a", "stone_c", "stone_warm"],
+		["thatch_a", "thatch_b", "thatch_c"], plaster=0.85, apron=False, bundles=(0.16, 0.34), ruffle=0.04,
+		door=(1.1, 0.86, 1.9), plaster_mat="mud_ochre")
+
+
+def build_far_sanctuary(_rng):
+	build_far_house("pch_sanctuary_far", 10.0, 6.0, 2.8, 5.3, "stone_c", ["thatch_a", "thatch_c"], True, "mud_ochre")
+
+
+def build_far_house(name, width, depth, wall_height, ridge, stone, thatch, plastered, plaster_mat="mud_plaster"):
 	"""Silueta de una vivienda para verla de lejos: muros, hastiales, faldones y
 	puerta, con las medidas y los colores de la de cerca."""
 	builder = MeshBuilder()
@@ -717,8 +729,8 @@ def build_far_house(name, width, depth, wall_height, ridge, stone, thatch, plast
 	split = wall_height * 0.35 if plastered else wall_height
 	builder.box((0.0, 0.0, split * 0.5), (width, depth, split), stone)
 	if plastered:
-		builder.box((0.0, 0.0, (split + wall_height) * 0.5), (width, depth, wall_height - split), "mud_plaster")
-	builder.prism([(0.0, wall_height), (depth, wall_height), (hd, ridge)], width, "mud_plaster" if plastered else stone,
+		builder.box((0.0, 0.0, (split + wall_height) * 0.5), (width, depth, wall_height - split), plaster_mat)
+	builder.prism([(0.0, wall_height), (depth, wall_height), (hd, ridge)], width, plaster_mat if plastered else stone,
 		(Vector((-hw, -hd, 0.0)), y_axis, z_axis, x_axis))
 	builder.box((0.0, hd, 0.78), (0.7, 0.04, 1.5), "wood")
 	overhang, thickness, roof_len = 0.55, 0.42, width + 0.8
@@ -1345,6 +1357,8 @@ MODELS = {
 	"pch_kitchen_far": build_far_kitchen,
 	"pch_kitchen_b": build_kitchen_b,
 	"pch_kitchen_b_far": build_far_kitchen_b,
+	"pch_sanctuary": build_sanctuary,
+	"pch_sanctuary_far": build_far_sanctuary,
 	"pch_crop_potato": build_potato,
 	"pch_crop_quinoa": build_quinoa,
 	"pch_pedestal": build_pedestal,

@@ -158,7 +158,7 @@ func _dress_ground(blockout: CuscoBlockout) -> void:
 				piece.material_override = SurfaceMaterials.plaza_material(
 					center, CuscoBlockout.ARRABAL_PLAZA_RADIUS
 				)
-			"Ribbon":
+			"Ribbon" when piece.name != &"AcequiaUrbana":
 				piece.material_override = SurfaceMaterials.trail_material(4.0)
 
 

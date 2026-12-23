@@ -373,7 +373,7 @@ ni citas. Las fuentes marcadas «por localizar» no se han consultado todavía.
 - Uso en el juego: el viaje a la llacta (fase 3)I
 - Fuentes: se apoya en PCH-022 (Covey y otros 2025) y PCH-002. La bibliografía específica del Cusco preimperial sigue pendiente de ampliar.
 - Discrepancias entre fuentes: la arqueología del Cusco anterior a la expansión es limitada; la ciudad monumental es posterior.
-- Notas de representación: centro de señorío con plaza grande, casas de piedra y ichu, terrazas y un santuario modesto al sol (R). Sin Coricancha monumental, sin muros ciclópeos ni piedra labrada imperial. **El santuario está al sur de la plaza** —relación que sí sostienen las fuentes—, sobre una terraza de piedra de 38 × 12 m con escalinata hacia la plaza y un recinto dorado que sobresale del muro: la terraza, la escalinata y el recinto concreto son R. En pantalla el rótulo dice «Santuario del Sol»; «Coricancha» (recinto de oro) se reserva para la obra posterior a 1438. Los dos puestos de trueque de la plaza son **reconstrucción de ambiente (R)**: postes, techo de ichu, cántaros y leña, sin institución de mercado ni tiánguez nombrado en pantalla. El fuego comunal y las variantes de vivienda D/E son también **reconstrucción de ambiente (R)**: no documentan un trazado ni un edificio concreto, solo el uso ceremonial y doméstico del espacio.
+- Notas de representación: centro de señorío con plaza grande, casas de piedra y ichu, terrazas y un santuario modesto al sol (R). Sin Coricancha monumental, sin muros ciclópeos ni piedra labrada imperial. **El santuario está al sur de la plaza** —relación que sí sostienen las fuentes—, sobre una terraza de piedra de 38 × 12 m con escalinata hacia la plaza y, desde el 2026-12-23, un recinto de piedra y **barro ocre con techo de ichu, sin oro en la fachada** (decisión K2 del responsable, 2026-12-22): la terraza, la escalinata y el recinto concreto son R. En pantalla el rótulo dice «Santuario del Sol»; «Coricancha» (recinto de oro) se reserva para la obra posterior a 1438. Los dos puestos de trueque de la plaza son **reconstrucción de ambiente (R)**: postes, techo de ichu, cántaros y leña, sin institución de mercado ni tiánguez nombrado en pantalla. El fuego comunal y las variantes de vivienda D/E son también **reconstrucción de ambiente (R)**: no documentan un trazado ni un edificio concreto, solo el uso ceremonial y doméstico del espacio.
 - Estado de verificación: **verificado (A / R)** por el responsable del proyecto el 2026-11-13, sobre PCH-022 y PCH-002; la disposición concreta es R.
 
 ### PCH-028 — La coca: masticar y compartir
@@ -650,3 +650,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: no se encontró la planta de ningún barrio del Cusco anterior a 1438, ni la papa documentada en un huerto doméstico de esa época.
 - Notas de representación: patios irregulares de piedra tosca, no la *kancha* regular de piedra labrada. La palabra no aparece en pantalla.
 - Estado de verificación: agrupar las casas en patios (R) lo decidió el responsable del proyecto el 2026-12-22; el aspecto de los cinco barrios lo aprobó el 2026-12-23. El texto de esta ficha espera su visto bueno.
+
+### PCH-054 — La plaza y la acequia del Cusco
+- Tipo: lugar / obra de agua
+- Clasificación: R (plaza de tierra pisada, canal con borde de piedra, pasos de losa) / N (el trazado de la acequia, las losas gastadas, el borde de piedras y el camino al santuario)
+- Uso en el juego: `scripts/world/plaza_art.gd`; POI-17.
+- Fuentes: ninguna cita para esta plaza ni para este canal. Se apoya en PCH-016 (plaza y caminos), PCH-027 (el Cusco de 1438) y PCH-038 (acequia de la llacta).
+- Discrepancias entre fuentes: el Cusco posterior tuvo ríos canalizados; no se ha contrastado qué había antes de 1438.
+- Notas de representación: piedra tosca, sin sillería ni canal labrado. Las dos mitades de la acequia bajan hacia el eje del valle y se juntan ahí **sin desagüe a la vista**: es una simplificación, no una propuesta de cómo era.
+- Estado de verificación: **pendiente** del visto bueno del responsable.

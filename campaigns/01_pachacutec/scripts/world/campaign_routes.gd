@@ -254,6 +254,7 @@ func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 		var city: Array[PackedVector3Array] = CuscoBlockout.house_footprints(
 			origin, OBSTACLE_MARGIN
 		)
+		city.append(CuscoSanctuary.footprint(origin, OBSTACLE_MARGIN))
 		for layout: NeighborhoodLayout in NeighborhoodLayout.all():
 			city.append_array(layout.footprints(origin, WALL_MARGIN))
 		return city

@@ -48,6 +48,18 @@ static func dress(
 	stones._face(from, from.direction_to(to), Vector2(0.0, from.distance_to(to)), size)
 
 
+## Piedras sueltas ya colocadas, en posiciones relativas a [param origin]. Las que
+## miran al cielo reciben más luz que un muro: [param tone] las oscurece.
+static func loose(
+	transforms: Array[Transform3D],
+	origin: Vector3,
+	rng: RandomNumberGenerator,
+	tone: float = 1.0,
+	blockiness: float = 1.45
+) -> MultiMeshInstance3D:
+	return _multimesh(transforms, origin, rng, tone, blockiness)
+
+
 ## Piedra de una unidad: esfera baja con bultos. Con [param blockiness] alto se
 ## aplana hacia un bloque de muro; con 1 queda un canto suelto.
 static func stone_mesh(seed_value: int = 5, blockiness: float = 1.45) -> ArrayMesh:
@@ -194,18 +206,22 @@ func _lay(
 	return transforms
 
 
-func _multimesh(
-	transforms: Array[Transform3D], origin: Vector3, rng: RandomNumberGenerator
+static func _multimesh(
+	transforms: Array[Transform3D],
+	origin: Vector3,
+	rng: RandomNumberGenerator,
+	tone: float = 1.0,
+	blockiness: float = 1.45
 ) -> MultiMeshInstance3D:
 	var stones: MultiMesh = MultiMesh.new()
 	stones.transform_format = MultiMesh.TRANSFORM_3D
 	stones.use_colors = true
-	stones.mesh = stone_mesh()
+	stones.mesh = stone_mesh(5, blockiness)
 	stones.instance_count = transforms.size()
 	for index: int in transforms.size():
 		stones.set_instance_transform(index, transforms[index])
 		var shade: Color = TINTS[rng.randi_range(0, TINTS.size() - 1)]
-		shade = shade * rng.randf_range(0.82, 1.12)
+		shade = shade * rng.randf_range(0.82, 1.12) * tone
 		stones.set_instance_color(index, shade.srgb_to_linear())
 	var instance: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	instance.multimesh = stones

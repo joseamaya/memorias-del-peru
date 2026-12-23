@@ -57,6 +57,19 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 | Huerto | surcos que siguen la ladera; plantas a menos de 38 m |
 | Entradas | huecos de unos 4 m, para que pasen los vecinos |
 
+## Plaza, acequia y santuario
+
+**Estado:** hechos (2026-12-23), a la espera de veredicto. [Antes y después](img/plaza_santuario/antes_despues.jpg) y [otras horas](img/plaza_santuario/horas.jpg).
+
+| Pieza | Regla |
+|---|---|
+| Plaza | tierra pisada, losas gastadas a ras de suelo y borde de piedras hincadas |
+| Acequia | 0,9 m de agua a nivel; el borde de ladera abajo es más alto |
+| Cruces | losas donde pasa un camino; el agua va por debajo |
+| Terraza | piedra tosca en hiladas a nivel, con talud; lisa a más de 80 m |
+| Recinto | zócalo de piedra, barro ocre y paja; nada dorado |
+| Piedra tumbada | más oscura que la de muro, porque recibe el sol de lleno |
+
 ## Lo que no se hace
 
 1. Bordes rectos entre camino y hierba.

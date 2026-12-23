@@ -1,6 +1,6 @@
 # F4 · Bloque 4.7 — Arte del resto del Cusco
 
-**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23 · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
+**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23; Z3 hecha y a la espera de veredicto · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.7) y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md).
 **Ya aprobado:** el arrabal y los 28 vecinos.
 
@@ -75,7 +75,19 @@ Nueve casas, de (45, 45) a (105, 105), en siete patios. Imágenes: [antes y desp
 
 Diecisiete casas en cuatro barrios: sudoeste (8), nordeste (4), este (3) y ladera del este (2). Con esto están vestidas todas las viviendas de los ayllus. [Recorrido](../../campaigns/01_pachacutec/documentation/img/barrios_cusco/recorrido.jpg).
 
-**Margen que queda para Z3–Z5:** 89 draw calls, 0,42 millones de triángulos y 34 MB de memoria de vídeo (11 antes de compartir la piedra de los muros).
+### Z3 — resultado (2026-12-23)
+
+Plaza, acequia con dos pasos, camino de losas, terraza con escalinata y recinto. Imágenes: [antes y después](../../campaigns/01_pachacutec/documentation/img/plaza_santuario/antes_despues.jpg) y [otras horas](../../campaigns/01_pachacutec/documentation/img/plaza_santuario/horas.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| La escalinata apoya en el suelo | Sí: nace en el lado más bajo de su pie |
+| Se sube andando | Sí: 9,0 m en 7 segundos, y se entra en la terraza (`sanctuary_check`) |
+| Medido | Medio 1080p, `noticia`: 71 FPS, 267 draw calls, 218 MB |
+
+**Cambia lo jugable:** antes la escalinata acababa en el aire y contra un muro cerrado, así que a la terraza no se entraba. Ahora sí. Los vecinos la rodean.
+
+**Margen que queda para Z4 y Z5:** 83 draw calls, 0,42 millones de triángulos y 32 MB de memoria de vídeo.
 
 ## 4. Límites
 
