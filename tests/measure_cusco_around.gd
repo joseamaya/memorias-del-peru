@@ -14,6 +14,7 @@ const SPOTS: Dictionary[StringName, Vector2] = {
 	&"mercado": Vector2(-64.0, 66.0),
 	&"arrabal": Vector2(-106.0, -100.0),
 	&"ayllus": Vector2(81.0, 81.0),
+	&"plazuela": Vector2(90.0, 98.0),
 	&"almacen": Vector2(121.0, -74.0),
 	&"taller": Vector2(73.0, -49.0),
 }
@@ -61,6 +62,7 @@ func _run() -> void:
 	for spot: StringName in SPOTS:
 		_stand(world, player, SPOTS[spot])
 		var top: int = 0
+		var first: int = frames.size()
 		for turn: int in TURNS:
 			player.rotation.y = TAU * float(turn) / float(TURNS)
 			for _i: int in SKIP_FRAMES:
@@ -70,7 +72,10 @@ func _run() -> void:
 				frames.append(get_process_delta_time() * 1000.0)
 			top = maxi(top, _monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
 			triangles = maxi(triangles, _monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
-		line += " %s=%d" % [spot, top]
+		var spent: float = 0.0
+		for value: float in frames.slice(first):
+			spent += value
+		line += " %s=%d (%.1f ms)" % [spot, top, spent / float(frames.size() - first)]
 		worst = maxi(worst, top)
 	_report(phase, frames, worst, triangles, line)
 	world.queue_free()
