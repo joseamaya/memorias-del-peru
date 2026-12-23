@@ -82,6 +82,10 @@ PALETTE = {
 	"quenua_peel": ((0.58, 0.41, 0.31), 0.9),
 	"quenua_leaf": ((0.24, 0.27, 0.14), 0.9),
 	"quenua_leaf_light": ((0.35, 0.37, 0.20), 0.9),
+	"crop_leaf": ((0.24, 0.31, 0.14), 0.9),
+	"crop_leaf_light": ((0.36, 0.40, 0.19), 0.9),
+	"quinoa_ochre": ((0.46, 0.37, 0.22), 0.9),
+	"quinoa_red": ((0.33, 0.19, 0.15), 0.9),
 	"skin": ((0.55, 0.37, 0.26), 0.7),
 	"hair": ((0.07, 0.05, 0.05), 0.8),
 	"eye": ((0.05, 0.04, 0.04), 0.5),
@@ -692,6 +696,96 @@ def build_arrabal_c(rng):
 		["thatch_c", "thatch_b", "thatch_a"], 0.85)
 
 
+def build_kitchen(rng):
+	"""Cocina de patio (PCH-007, R): construcción menor junto a la vivienda."""
+	build_house("pch_kitchen", rng, 3.4, 2.8, 1.8, 2.95, 0.0, ["stone_b", "stone_warm", "stone_c"],
+		["thatch_c", "thatch_b", "thatch_a"], plaster=0.3, apron=False, bundles=(0.14, 0.3), ruffle=0.045)
+
+
+def build_far_house(name, width, depth, wall_height, ridge, stone, thatch, plastered):
+	"""Silueta de una vivienda para verla de lejos: muros, hastiales, faldones y
+	puerta, con las medidas y los colores de la de cerca."""
+	builder = MeshBuilder()
+	hw, hd = width * 0.5, depth * 0.5
+	x_axis, y_axis, z_axis = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+	split = wall_height * 0.35 if plastered else wall_height
+	builder.box((0.0, 0.0, split * 0.5), (width, depth, split), stone)
+	if plastered:
+		builder.box((0.0, 0.0, (split + wall_height) * 0.5), (width, depth, wall_height - split), "mud_plaster")
+	builder.prism([(0.0, wall_height), (depth, wall_height), (hd, ridge)], width, "mud_plaster" if plastered else stone,
+		(Vector((-hw, -hd, 0.0)), y_axis, z_axis, x_axis))
+	builder.box((0.0, hd, 0.78), (0.7, 0.04, 1.5), "wood")
+	overhang, thickness, roof_len = 0.55, 0.42, width + 0.8
+	angle = math.atan2(ridge - wall_height, hd)
+	run = (hd + overhang) / math.cos(angle)
+	for side in (-1.0, 1.0):
+		rotation = rot_x(-side * angle)
+		down = rotation @ Vector((0.0, side, 0.0))
+		tiers = 3
+		for tier in range(tiers):
+			center = Vector((0.0, 0.0, ridge + 0.14 + 0.05 * (tiers - tier))) + down * (run * (tier + 0.5) / tiers)
+			builder.box(center, (roof_len, run / tiers + 0.1, thickness), thatch[0], rotation)
+	builder.box((0.0, 0.0, ridge + 0.42), (roof_len + 0.1, 0.36, 0.3), thatch[1])
+	builder.to_object(name, bpy.context.scene.collection)
+
+
+def build_far_a(_rng):
+	build_far_house("pch_house_arrabal_a_far", 5.5, 4.0, 2.5, 4.2, "stone_a", ["thatch_a", "thatch_c"], False)
+
+
+def build_far_b(_rng):
+	build_far_house("pch_house_arrabal_b_far", 5.5, 4.0, 2.5, 4.0, "stone_warm", ["thatch_b", "thatch_c"], True)
+
+
+def build_far_c(_rng):
+	build_far_house("pch_house_arrabal_c_far", 5.5, 4.0, 2.5, 4.3, "stone_b", ["thatch_c", "thatch_a"], True)
+
+
+def build_far_kitchen(_rng):
+	build_far_house("pch_kitchen_far", 3.4, 2.8, 1.8, 2.95, "stone_b", ["thatch_c", "thatch_a"], True)
+
+
+def build_potato(rng):
+	"""Mata de papa: hojas anchas a ras del surco."""
+	builder = MeshBuilder(double_sided=True)
+	for _ in range(13):
+		heading = rng.uniform(0.0, 2.0 * math.pi)
+		out = Vector((math.cos(heading), math.sin(heading), 0.0))
+		side = Vector((-out.y, out.x, 0.0))
+		reach, lift = rng.uniform(0.12, 0.27), rng.uniform(0.1, 0.3)
+		wide = rng.uniform(0.045, 0.075)
+		middle = out * reach * 0.6 + Vector((0.0, 0.0, lift))
+		tip = out * reach + Vector((0.0, 0.0, lift * 0.75))
+		mat = "crop_leaf" if rng.random() < 0.6 else "crop_leaf_light"
+		builder.face([out * 0.02, middle - side * wide, tip, middle + side * wide], mat)
+	builder.to_object("potato", bpy.context.scene.collection)
+
+
+def build_quinoa(rng):
+	"""Mata de quinua: tallos altos con hojas y panoja ocre o rojiza."""
+	builder = MeshBuilder(double_sided=True)
+	for _ in range(3):
+		lean = Vector((rng.uniform(-0.12, 0.12), rng.uniform(-0.12, 0.12), 0.0))
+		height = rng.uniform(0.75, 1.1)
+		root = lean * 0.4
+		top = root + lean + Vector((0.0, 0.0, height))
+		builder.tube([root, top], [0.012, 0.008], 3, lambda r: "crop_leaf_light")
+		for k in range(6):
+			t = 0.2 + 0.1 * k
+			heading = rng.uniform(0.0, 2.0 * math.pi)
+			out = Vector((math.cos(heading), math.sin(heading), 0.0))
+			side = Vector((-out.y, out.x, 0.0)) * 0.035
+			at = root.lerp(top, t)
+			tip = at + out * rng.uniform(0.1, 0.17) + Vector((0.0, 0.0, 0.03))
+			middle = at.lerp(tip, 0.55) + Vector((0.0, 0.0, 0.03))
+			builder.face([at, middle - side, tip, middle + side], "crop_leaf")
+		tint = rng.choice(["quinoa_ochre", "quinoa_ochre", "quinoa_red"])
+		for step in range(3):
+			at = top + lean * 0.3 * step + Vector((0.0, 0.0, 0.07 * step - 0.05))
+			builder.blob(at, (0.045 - 0.01 * step, 0.04 - 0.008 * step, 0.075), tint, rng, rows=3, segments=5)
+	builder.to_object("quinoa", bpy.context.scene.collection)
+
+
 def build_pedestal(rng):
 	"""Poyo de pirca de 0,6 × 0,6 × 0,8 m con una losa tosca encima, donde se
 	dejan el quero y el pututu (sustituye a la caja del bloqueo)."""
@@ -1234,6 +1328,13 @@ MODELS = {
 	"pch_house_arrabal_a": build_arrabal_a,
 	"pch_house_arrabal_b": build_arrabal_b,
 	"pch_house_arrabal_c": build_arrabal_c,
+	"pch_house_arrabal_a_far": build_far_a,
+	"pch_house_arrabal_b_far": build_far_b,
+	"pch_house_arrabal_c_far": build_far_c,
+	"pch_kitchen": build_kitchen,
+	"pch_kitchen_far": build_far_kitchen,
+	"pch_crop_potato": build_potato,
+	"pch_crop_quinoa": build_quinoa,
 	"pch_pedestal": build_pedestal,
 	"pch_quero": build_quero,
 	"pch_pututu": build_pututu,
