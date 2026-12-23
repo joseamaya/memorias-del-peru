@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Corrección: vecinos dentro del río
+
+**Se vio** al probar encuadres para el avance: la madre estaba de pie en el río, en la calle del arrabal.
+
+**Causa:** el puesto `arrabal_calle` caía a 3,4 m del eje del río regional, que mide 9 m de ancho. Lo usan siete vecinos. La corrección de la acequia solo miraba la acequia.
+
+**Hecho:** el puesto pasa 14 m más cerca de las casas. `day_turns_check` comprueba ahora que nadie tenga su sitio en el río, en las tres jornadas y las tres fases; con el dato anterior fallaba con cinco vecinos.
+
+**Sin resolver:** el río separa el arrabal de la plaza sin puente ni vado a la vista, así que quien va de un lado a otro lo cruza andando por el agua. Hace falta decidir cómo se cruza.
+
 ## 2026-12-23 — Quien pide algo lo pide cada día de otra manera
 
 **Decisión del responsable:** extender las jornadas a quienes dan encargos y pistas.
