@@ -43,7 +43,6 @@ const HOUSE_Z: Array[float] = [-105.0, -75.0, -45.0, 45.0, 75.0, 105.0]
 const STONE: Color = Color(0.66, 0.62, 0.54)
 const WALL: Color = Color(0.76, 0.70, 0.58)
 const ROOF: Color = Color(0.42, 0.34, 0.25)
-const GOLD: Color = Color(0.72, 0.58, 0.30)
 const SOIL: Color = Color(0.38, 0.30, 0.20)
 const WATER: Color = Color(0.30, 0.48, 0.58)
 const WOOD: Color = Color(0.36, 0.28, 0.20)
@@ -76,6 +75,8 @@ func _ready() -> void:
 	_dressing.name = "Dressing"
 	add_child(_dressing)
 	ArrabalArt.dress(self, _ground, _dressing)
+	PlazaArt.dress(self, _ground, _dressing)
+	SanctuaryArt.dress(self, _ground, _dressing)
 	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
 		NeighborhoodArt.dress(self, layout, _ground, _dressing)
 	# Las pircas del arrabal se visten después: no entran en el lote.
