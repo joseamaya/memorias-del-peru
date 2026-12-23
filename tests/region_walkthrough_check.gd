@@ -10,6 +10,8 @@ const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_wo
 const STEP_METERS: float = 20.0
 const WALK_SPEED: float = 2.0
 const ARRIVE_TOLERANCE: float = 3.0
+const LINKS: int = 5
+const LINK_TIMEOUT_MS: int = 20000
 const SECTOR_IDS: Array[StringName] = [
 	&"s1_cusco",
 	&"s2_afueras",
@@ -52,6 +54,7 @@ func _run() -> void:
 	for _i: int in 10:
 		await process_frame
 	ok = ok and await _wait_map(map)
+	ok = ok and await _wait_links(routes)
 	var cusco: Vector3 = _ground(region, Vector3(1200.0, 0.0, 400.0))
 	var frontera: Vector3 = _ground(region, Vector3(-1650.0, 0.0, 0.0))
 	var path: PackedVector3Array = PackedVector3Array()
@@ -165,6 +168,20 @@ func _wait_map(map: RID) -> bool:
 		if NavigationServer3D.map_is_active(map):
 			if NavigationServer3D.map_get_iteration_id(map) > 0:
 				return true
+	return false
+
+
+## El mapa se activa antes de unir las regiones: con el equipo cargado, la ruta
+## pedida en ese hueco se quedaba a medio camino.
+func _wait_links(routes: CampaignRoutes) -> bool:
+	var deadline: int = Time.get_ticks_msec() + LINK_TIMEOUT_MS
+	while Time.get_ticks_msec() < deadline:
+		if routes.get_link_count() == LINKS:
+			for _i: int in 10:
+				await physics_frame
+			return true
+		await process_frame
+	printerr("WALKTHROUGH_FAIL faltan enlaces: ", routes.get_link_count())
 	return false
 
 
