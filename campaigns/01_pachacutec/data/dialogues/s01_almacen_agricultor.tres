@@ -15,6 +15,7 @@ script = ExtResource("1_node")
 id = &"start"
 speaker_key = &"PCH_NPC_AGRICULTOR"
 text_key = &"PCH_S01_ALMACEN_AGRICULTOR"
+day_texts = Array[StringName]([&"PCH_S01_ALMACEN_AGRICULTOR_DIA_2", &"PCH_S01_ALMACEN_AGRICULTOR_DIA_3"])
 effects = Array[ExtResource("4_effect")]([SubResource("pedido")])
 
 [resource]

@@ -405,3 +405,83 @@ PCH_FRASE_CHARLA_GUERRA_8,"Guárdame esto, por si acaso."
 PCH_FRASE_CHARLA_GUERRA_8_R,Guárdatelo tú. Vas a volver.
 PCH_FRASE_CHARLA_GUERRA_9,¿Queda agua?
 PCH_FRASE_CHARLA_GUERRA_9_R,Para hoy.
+PCH_M01_AGRICULTOR_1_DIA_2,"Ahí sigue el maíz, sin subir al almacén del ayllu. Para uno es mucho; para dos, un paseo."
+PCH_M01_AGRICULTOR_1_DIA_3,"He contado las cargas: si nadie me ayuda a subirlas al almacén, el maíz duerme fuera."
+PCH_M01_CURACA_1_DIA_2,"Buen día, Yauri. Hay más manos dormidas que despiertas, y el trabajo no espera."
+PCH_M01_CURACA_1_DIA_3,"Pasa, pasa. Estaba repartiendo el día y me faltaba el tuyo."
+PCH_M01_PARTIDA_1_DIA_2,"Mira la calle. Se fueron el inca y los que tenían con qué cargar. Donde había humo, hay puertas atadas."
+PCH_M01_PARTIDA_1_DIA_3,El inca se fue y no ha mandado a nadie a decir nada. Ni hace falta. Los que quedamos somos estos.
+PCH_M01_MENSAJERO_1_DIA_2,Lo que traje sigue igual: del oeste no viene ayuda. Cusi Yupanqui se queda con quien quiera quedarse.
+PCH_M01_MENSAJERO_1_DIA_3,Me lo preguntan todos y a todos digo lo mismo. No hay refuerzos. Cusi Yupanqui no se va.
+PCH_M01_MOLENDERA_1_DIA_2,Tengo la piedra de moler parada y el maíz mirándome. ¿Me traes agua de la pila del arrabal?
+PCH_M01_MOLENDERA_1_DIA_3,"Sin agua no hay harina, y la pila del arrabal me queda lejos con estas rodillas. ¿Vas tú?"
+PCH_M01_TEJEDORA_1_DIA_2,"Me falta la lana. Está atada en el taller, y yo con el telar vacío."
+PCH_M01_TEJEDORA_1_DIA_3,"Un telar sin lana son cuatro palos. El atado sigue en el taller, si alguien lo trae."
+PCH_M02_AVISO_1_DIA_2,Subiste a Carmenca. Se te ve en la cara. Habla.
+PCH_M02_AVISO_1_DIA_3,Siéntate y dímelo despacio. ¿Qué hay en el cerro?
+PCH_M02_CURACA_DUDAS_DIA_2,"¿Miedo o verdad? En el barrio dicen las dos cosas. Oye a unos y a otros, y después sube a Carmenca a mirar."
+PCH_M02_CURACA_DUDAS_DIA_3,"Todavía no sé a quién creer. Pregunta por el barrio, sube a Carmenca y tráeme lo que vean tus ojos."
+PCH_M02_CURACA_LLEGADA_DIA_2,"El mensajero que entró por el oeste sigue ahí. Óyelo tú, Yauri. Luego hablamos."
+PCH_M02_CURACA_LLEGADA_DIA_3,Todos me cuentan lo que dijo el mensajero y ninguno me cuenta lo mismo. Ve y óyelo de su boca.
+PCH_M02_MENSAJERO_1_DIA_2,Aún me tiemblan las piernas. En los cerros del oeste hay gente armada. Mucha.
+PCH_M02_MENSAJERO_1_DIA_3,"Lo repito las veces que haga falta: gente armada, en los cerros del oeste. No eran pocos."
+PCH_M02_RUMOR_CORICANCHA_1_DIA_2,"Otra vez bultos por la puerta de atrás. De noche, y nadie saluda."
+PCH_M02_RUMOR_CORICANCHA_1_DIA_3,"Aquí se carga cuando no hay luna. Bultos envueltos, por la puerta de atrás."
+PCH_M02_RUMOR_MERCADO_1_DIA_2,Me cambiaron una olla buena por un puñado de maíz seco. Y me dieron las gracias.
+PCH_M02_RUMOR_MERCADO_1_DIA_3,"¿Ollas? Nadie las mira. Maíz seco, soga y mantas: eso piden."
+PCH_M02_RUMOR_PLAZA_1_DIA_2,"¿Gente armada? La otra vez también lo dijeron, y eran pastores."
+PCH_M02_RUMOR_PLAZA_1_DIA_3,Cada año viene alguien corriendo a decir que se acaba todo. Y cada año es mentira.
+PCH_M03_CURACA_CASA_DIA_2,"¿Todavía aquí? Tu madre te espera. Es por tu hermana, y no es cosa mía decirlo. Ve a casa."
+PCH_M03_CURACA_CASA_DIA_3,"El barrio lo cuido yo un rato. Tú ve a casa, Yauri: a tu madre le han hablado de tu hermana."
+PCH_M03_HERMANA_1_DIA_2,Mi madre baja la voz cuando entro. Como si no supiera que soy yo de quien hablan.
+PCH_M03_HERMANA_1_DIA_3,"Ya me han medido para el viaje. Que como poco, que ando bien. Nadie me ha preguntado."
+PCH_M03_MADRE_1_DIA_2,"Mis primos siguen esperando una respuesta. Se van con los demás, y no esperarán mucho."
+PCH_M03_MADRE_1_DIA_3,No he dormido. Mis primos se marchan con los otros y quieren saber qué hacemos.
+PCH_S01_AGUA_1_DIA_2,"Otra vez lo mismo: o muelo, o se riega la chacra. Para las dos cosas no hay agua. ¿Tú qué dirías?"
+PCH_S01_AGUA_1_DIA_3,El agricultor mira la acequia y yo miro la piedra de moler. El agua es una sola. Alguien tiene que decir para quién.
+PCH_S01_AGUA_ECO_DIA_2,Miro el agua antes de moler. Antes no la miraba.
+PCH_S01_AGUA_ECO_DIA_3,Lo acordado es lo acordado. A ver cuánto dura.
+PCH_S01_AGUA_ECO_AGRICULTOR_DIA_2,"Con el agua que hay, hago lo que puedo. La tierra no discute."
+PCH_S01_AGUA_ECO_AGRICULTOR_DIA_3,Me levanto antes para ver por dónde va el agua. Ya me he acostumbrado.
+PCH_S01_ALMACEN_AGRICULTOR_DIA_2,"¿Has pasado por el almacén? El principal está allí otra vez, contando nuestro maíz. Pregúntale para qué."
+PCH_S01_ALMACEN_AGRICULTOR_DIA_3,"Uno no cuenta tanto lo que piensa dejar. Es el principal, en el almacén, con el maíz de todos. Ve a verlo."
+PCH_S01_ALMACEN_AGRICULTOR_LLENO_DIA_2,"He vuelto a mirar, por si acaso. El maíz sigue ahí. Gracias."
+PCH_S01_ALMACEN_AGRICULTOR_LLENO_DIA_3,"En mi casa se come, y en la de al lado. Con eso está dicho."
+PCH_S01_ALMACEN_AGRICULTOR_MITAD_DIA_2,Medio almacén. Unos dicen medio lleno. Esos comen menos que yo.
+PCH_S01_ALMACEN_AGRICULTOR_MITAD_DIA_3,"Repartimos a puñados, y los cuento. Con cuidado, alcanza."
+PCH_S01_ALMACEN_AGRICULTOR_VACIO_DIA_2,No he vuelto al almacén. ¿Para ver qué?
+PCH_S01_ALMACEN_AGRICULTOR_VACIO_DIA_3,Hoy cada casa mira en sus vasijas. En el almacén no queda nada que mirar.
+PCH_S01_ALMACEN_PRINCIPAL_DIA_2,"Cuento lo que trajo mi casa. Todavía no he acabado. Si me marcho, me lo llevo. ¿Algo que decir?"
+PCH_S01_ALMACEN_PRINCIPAL_DIA_3,"Lo de mi casa está en este almacén, con lo de los demás. Yo sé cuál es mi parte, y se irá conmigo. ¿Te molesta?"
+PCH_S01_ALMACEN_PRINCIPAL_AVISAR_DIA_2,Chanan cuenta deprisa. Más que yo. Alguien le habrá avisado de que había que contar.
+PCH_S01_ALMACEN_PRINCIPAL_AVISAR_DIA_3,Antes me saludaban al entrar al almacén. Ahora me miran las manos.
+PCH_S01_ALMACEN_PRINCIPAL_CALLAR_DIA_2,"Sigues sin haber visto nada, ¿verdad? Así me gusta."
+PCH_S01_ALMACEN_PRINCIPAL_CALLAR_DIA_3,No te quedes parado a mi lado. La gente se pregunta de qué hablamos.
+PCH_S01_ALMACEN_PRINCIPAL_PLANTARSE_DIA_2,¿Vienes a contarlo otra vez? Está todo. Ya te encargaste tú.
+PCH_S01_ALMACEN_PRINCIPAL_PLANTARSE_DIA_3,Mi casa trajo ese maíz. Acuérdate cuando lo comas.
+PCH_S01_MANTA_1_DIA_2,Lana ya hay. Falta quien se siente al telar. ¿Tejes una manta para los que salgan a la defensa?
+PCH_S01_MANTA_1_DIA_3,"De noche, en la defensa, hará frío. Tengo la lana. ¿Tejes tú la manta?"
+PCH_S01_MANTA_LISTA_DIA_2,"He vuelto a doblar la manta. No hacía falta, pero me quedo más tranquila."
+PCH_S01_MANTA_LISTA_DIA_3,"Tiene un hilo torcido, en la orilla. No lo toques. Así se sabe que es tuya."
+PCH_S01_PIRCA_SOLA_DIA_2,"Oigo el patio de al lado, de lo callado que está. El muro sigue en el suelo. Levántalo donde te parezca."
+PCH_S01_PIRCA_SOLA_DIA_3,"Nadie me lleva ya la contraria. El muro va donde tú digas, si es que lo levantas."
+PCH_S01_PIRCA_SOLA_GANA_DIA_2,Tanto patio para una escoba.
+PCH_S01_PIRCA_SOLA_GANA_DIA_3,"A veces miro si vuelve. Por el muro, digo. Para que lo vea."
+PCH_S01_PIRCA_SOLA_PIERDE_DIA_2,"Su patio se está llenando de hierba. No es mío, así que no la arranco."
+PCH_S01_PIRCA_SOLA_PIERDE_DIA_3,El muro está bien donde está. Lo que falta es él.
+PCH_S01_PIRCA_VECINA_DIA_2,"Las piedras siguen en el suelo, y él sigue diciendo que iban de este lado. Iban allá, junto a su casa. Tú sabes de muros."
+PCH_S01_PIRCA_VECINA_DIA_3,He vuelto a barrer hasta donde barría mi madre. Hasta allí llegaba el muro: junto a la casa de él.
+PCH_S01_PIRCA_VECINA_GANA_DIA_2,Hoy casi me saluda. Se arrepintió a medio camino.
+PCH_S01_PIRCA_VECINA_GANA_DIA_3,Barro hasta el muro y me paro. Da gusto saber dónde pararse.
+PCH_S01_PIRCA_VECINA_PAZ_DIA_2,"Buenos días. Cuidado con las piedras, que siguen donde cayeron."
+PCH_S01_PIRCA_VECINA_PAZ_DIA_3,Ese muro lleva en el suelo desde la helada. Hoy tampoco toca.
+PCH_S01_PIRCA_VECINA_PIERDE_DIA_2,"Abro la puerta y ahí está tu muro. Buenos días, le digo."
+PCH_S01_PIRCA_VECINA_PIERDE_DIA_3,Le he puesto la leña encima. Para algo tenía que servirme.
+PCH_S01_PIRCA_VECINO_DIA_2,¿Has hablado con ella? Dirá lo de su madre. Yo digo lo de mi padre: el muro iba pegado a la casa de ella.
+PCH_S01_PIRCA_VECINO_DIA_3,Yo era así de alto cuando mi padre puso ese muro. Pegado a la casa de ella. Le pasé las piedras chicas.
+PCH_S01_PIRCA_VECINO_GANA_DIA_2,Duermo mejor con el muro en su sitio. Ella no sé.
+PCH_S01_PIRCA_VECINO_GANA_DIA_3,"Le dejé unas papas en la puerta. No ha dicho nada, pero ya no están."
+PCH_S01_PIRCA_VECINO_PAZ_DIA_2,Hoy he tropezado dos veces con el mismo muro caído.
+PCH_S01_PIRCA_VECINO_PAZ_DIA_3,Cuando se acabe el trabajo hablaré con ella. O cuando se acaben las piedras.
+PCH_S01_PIRCA_VECINO_PIERDE_DIA_2,Lo miro y pienso en mi padre. Luego se me pasa.
+PCH_S01_PIRCA_VECINO_PIERDE_DIA_3,"Buen muro. En mal sitio, pero buen muro."

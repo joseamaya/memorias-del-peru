@@ -38,6 +38,7 @@ script = ExtResource("1_node")
 id = &"start"
 speaker_key = &"PCH_NPC_PRINCIPAL"
 text_key = &"PCH_S01_ALMACEN_PRINCIPAL"
+day_texts = Array[StringName]([&"PCH_S01_ALMACEN_PRINCIPAL_DIA_2", &"PCH_S01_ALMACEN_PRINCIPAL_DIA_3"])
 choices = Array[ExtResource("2_choice")]([SubResource("opcion_plantarse"), SubResource("opcion_callar"), SubResource("opcion_pensar")])
 effects = Array[ExtResource("4_effect")]([SubResource("visto")])
 

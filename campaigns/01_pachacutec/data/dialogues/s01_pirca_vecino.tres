@@ -25,6 +25,7 @@ script = ExtResource("1_node")
 id = &"start"
 speaker_key = &"PCH_NPC_VECINO_PIRCA"
 text_key = &"PCH_S01_PIRCA_VECINO"
+day_texts = Array[StringName]([&"PCH_S01_PIRCA_VECINO_DIA_2", &"PCH_S01_PIRCA_VECINO_DIA_3"])
 choices = Array[ExtResource("2_choice")]([SubResource("acepta"), SubResource("ahora_no")])
 
 [sub_resource type="Resource" id="respuesta"]

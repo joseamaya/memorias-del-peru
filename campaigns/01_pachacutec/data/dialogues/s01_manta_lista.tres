@@ -10,6 +10,7 @@ script = ExtResource("1_q45sd")
 id = &"start"
 speaker_key = &"PCH_NPC_TEJEDORA"
 text_key = &"PCH_S01_MANTA_LISTA"
+day_texts = Array[StringName]([&"PCH_S01_MANTA_LISTA_DIA_2", &"PCH_S01_MANTA_LISTA_DIA_3"])
 
 [resource]
 script = ExtResource("4_4k3nw")

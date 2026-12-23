@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — Quien pide algo lo pide cada día de otra manera
+
+**Decisión del responsable:** extender las jornadas a quienes dan encargos y pistas.
+
+**Hecho:** la primera línea de 40 conversaciones tiene ahora tres formas, una por jornada (80 textos nuevos, PCH-057). `DialogueNode` gana `day_texts`; Core solo recibe el número de la jornada y no sabe de campañas. Opciones, efectos y pistas no cambian.
+
+**Criterio de escritura:** se puede hablar con alguien por primera vez en cualquier jornada, así que cada variante dice por sí sola qué hace falta y dónde.
+
+**Límite:** cambia la primera línea, no el resto de la conversación. Tras aceptar un encargo y antes de cumplirlo, el vecino lo vuelve a pedir, como antes.
+
 ## 2026-12-23 — Corrección: todos los días eran el mismo
 
 **Lo vio el responsable jugando la fase 1:** al despertar, los vecinos hacen y dicen lo mismo que el día anterior.
