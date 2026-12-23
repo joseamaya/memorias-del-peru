@@ -1,0 +1,88 @@
+# F4 · Bloque 4.7 — Arte del resto del Cusco
+
+**Estado:** **propuesta**, a la espera de las tres decisiones de §2 · **Fecha:** 2026-12-22.
+**Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.7) y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md).
+**Ya aprobado:** el arrabal y los 28 vecinos.
+
+## 1. Punto de partida
+
+![Plaza, santuario, mercado, ayllus, taller y almacén en maqueta](../../campaigns/01_pachacutec/documentation/img/cusco_maqueta/hoy.jpg)
+
+*De izquierda a derecha y de arriba abajo: plaza, santuario, mercado, ayllus, taller y almacén. 10:00.*
+
+| Pieza en maqueta | Cantidad |
+|---|---|
+| Casas de los ayllus | 26 |
+| Casas del taller | 2, más tres postes que hacen de telar |
+| Puestos de trueque | 6 |
+| Depósitos del almacén | 4 |
+| Santuario del Sol | 1: terraza, escalinata, muros y recinto |
+| Plaza y acequia | 1 y 1 |
+| Interiores | 4: casa de Yauri, casa de Chanan, taller y casa del ayllu |
+| Fosos | 4 |
+
+**Lo que se ve en las fotos:** el problema no son solo las cajas. Las casas están en cuadrícula, cada 30 m, sobre hierba sin calles, patios ni huertos. Con textura seguirían pareciendo casetas en un prado.
+
+**Margen medido** (Medio, 1080p, `noticia`, 2026-12-22, una pasada):
+
+| | Hoy | Límite |
+|---|---|---|
+| Draw calls, peor punto | 172 | 350 |
+| Triángulos, peor punto | 0,78 millones | 1,2 millones |
+| Memoria de vídeo | 230 MB | 250 MB |
+| FPS medio | 89,9 | 60 como mínimo |
+
+Hay dos cosas escasas. **Memoria:** quedan 20 MB, así que se reutilizan las texturas y los materiales ya cargados. **Triángulos:** 28 casas como las del arrabal (unos 17 000 cada una) sumarían hasta 0,48 millones si se vieran todas a la vez, y se pasaría el límite; las lejanas necesitan una versión sencilla.
+
+## 2. Decisiones del responsable
+
+### K1 — ¿Solo vestir las casas, o también agruparlas en barrios?
+
+| Opción | Qué se ve | Coste |
+|---|---|---|
+| **A. Agrupar (recomendada)** | Las 28 casas se quedan donde están. Alrededor se levantan pircas de patio, cocinas y depósitos pequeños, huertos y senderos entre puertas | Hay obstáculos nuevos: se recalculan los caminos de los vecinos y se repiten sus pruebas |
+| B. Solo vestir | Casas como las del arrabal, igual de separadas | Menos trabajo y ningún cambio en lo jugable, pero la ciudad sigue vacía |
+
+En las dos se conservan puertas, misiones, puntos de interés y partidas guardadas. El trazado de los patios es reconstrucción (R) y se registra como tal.
+
+### K2 — ¿Cómo es el recinto del santuario?
+
+Hoy es un bloque dorado, aprobado en la ficha [PCH-027](../../campaigns/01_pachacutec/documentation/registro_historico.md) como reconstrucción.
+
+**Recomendación:** piedra y barro ocre con techo de paja, más grande y cuidado que una casa, y sin oro en la fachada. La misma ficha pide un santuario modesto y reserva el «recinto de oro» para la obra posterior a 1438; así el cambio se notará si la campaña llega a mostrarla. **Alternativa:** conservar un detalle dorado, como una franja en el muro.
+
+### K3 — ¿Por dónde se empieza?
+
+**Recomendación:** por el grupo de casas del sudeste, alrededor de la casa del ayllu. Es una muestra pequeña de K1: se aprueba sobre imagen antes de repetirla en el resto. **Alternativa:** plaza y santuario, que lucen más pero no responden a si la ciudad deja de parecer vacía.
+
+## 3. Zonas y orden
+
+Una zona es una rama y un PR. Ninguna empieza sin el visto bueno de la anterior sobre imagen.
+
+| Zona | Qué entra | Se acepta cuando |
+|---|---|---|
+| **Z1. Muestra: ayllu del sudeste** | Las casas de alrededor de (75, 75), con lo que se decida en K1 | Apruebas las fotos; los vecinos llegan a sus sitios; medido |
+| **Z2. Los demás ayllus** | El resto de las 26 casas, sin dos grupos iguales | Igual que Z1, en todos los grupos |
+| **Z3. Plaza, acequia y santuario** | Suelo de tierra y piedra, canal con borde, terraza y recinto | La escalinata apoya en el suelo y se sube andando; medido |
+| **Z4. Trueque, taller y almacén** | Puestos con techo de paja y género, telares, depósitos y costales | Misiones y encargos de esos sitios se completan igual |
+| **Z5. Interiores y objetos** | Las cuatro salas, sus residentes a la vista, fosos, pila del agua y cargas de los encargos | Entrar, dormir, guardar y cargar funcionan; los fosos se leen abiertos y cubiertos |
+
+## 4. Límites
+
+- **Se para y se consulta** si una zona rompe cualquiera de los límites de §1.
+- Sin descargas ni addons: modelos con script de Blender y las texturas CC0 del repositorio.
+- No se tocan misiones, diálogos ni las casas ya aprobadas del arrabal.
+- **Fuera:** los demás sectores, el audio y Carmenca (4.3), que necesita su propio detalle.
+
+## 5. Riesgos
+
+| Riesgo | Qué se hace |
+|---|---|
+| Las casas pasan el límite de triángulos | La versión sencilla para lejos se hace y se mide en Z1, antes de repetir casas |
+| Un patio corta el paso de un vecino o de una misión | Se recorren todas las rutas entre anclas antes de abrir el PR |
+| Una partida guardada deja al jugador dentro de una pirca nueva | Prueba de carga con posiciones dentro de los patios |
+| Los barrios se ven repetidos | Varios trazados de patio; se revisa en Z2 desde la plaza |
+
+## 6. Sin verificar
+
+El margen sale de una sola pasada en este equipo. El coste real de los patios no se conoce hasta medir Z1.

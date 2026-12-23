@@ -28,7 +28,7 @@ Todas salen de las mismas texturas CC0 ([licencias](../../../shared_assets/textu
 
 ## Vecinos
 
-**Estado:** el piloto de tres quedó aprobado por el responsable (2026-12-22). Los 28 vecinos del Cusco llevan ya modelo; **los 25 nuevos esperan su veredicto**.
+**Estado:** el piloto de tres quedó aprobado por el responsable (2026-12-22). Los 28 vecinos del Cusco llevan modelo y el elenco completo está aprobado («me convence», 2026-12-22).
 
 Doce personas tienen cuerpo y ropa propios. Los 16 vecinos sin nombre se reparten ocho variantes: misma malla que otro vecino, con otra piel, otro pelo y otras telas. Quién es quién está en `pch_elenco.py`.
 
@@ -60,4 +60,4 @@ Mismo sitio y misma hora; a la izquierda, la maqueta.
 | 12:00 | [mediodía](img/piloto_arrabal/mediodia.jpg) |
 | 17:00 | [tarde](img/piloto_arrabal/tarde.jpg) |
 
-Se repiten con `tests/scenes/capture_arrabal.tscn`. **Fuera del piloto:** interiores, fosos, la pila del agua y el resto del Cusco, que siguen en maqueta.
+Se repiten con `tests/scenes/capture_arrabal.tscn`. **Fuera del piloto:** interiores, fosos, la pila del agua y el resto del Cusco, que siguen en maqueta: [plan por zonas](../../../docs/fases/F4-7-arte-del-cusco.md).
