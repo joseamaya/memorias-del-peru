@@ -71,6 +71,9 @@ func _ready() -> void:
 	_build_workshop()
 	_build_deposits()
 	_build_acequia()
+	var doors: Array[Node] = []
+	doors.assign(_interior_doors)
+	BlockoutBatch.merge(self, doors)
 
 
 func get_house_count() -> int:

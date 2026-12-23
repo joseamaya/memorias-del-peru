@@ -169,6 +169,13 @@ godot --path . --disable-vsync --resolution 1920x1080 \
     res://tests/scenes/measure_battle.tscn -- --profile=1
 ```
 
+Medir la ciudad como la ve el jugador, en seis puntos y ocho direcciones (`paz`, `noticia` o `guerra`); falla si pasa de 350 draw calls:
+
+```bash
+godot --path . --disable-vsync --resolution 1920x1080 \
+    res://tests/scenes/measure_cusco_around.tscn -- --profile=1 --phase=noticia
+```
+
 Auditar una escena antes de añadir arte (draw calls, primitivas, luces con sombra):
 
 ```bash
@@ -273,6 +280,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_save_round_trip` | Guardado versionado, sobrescritura, nombres inválidos, listado, recuperación del respaldo tras un cierre a medias o con el principal corrupto y ciclo mundo/reloj/jugador |
 | `test_resource_catalog` | Diálogos y POI se cargan con las mismas entradas del juego (`register_directory` y `load_catalog`), que resuelven los `.tres.remap`, y el catálogo completo (11 y 31) está presente |
 | `test_phase_content` | Todo texto que piden los datos y el código existe; cada ficha citada está en el registro y no espera aprobación; las notas del diario son válidas y cubren los ocho lugares de la fase; los lugares tienen clasificación; «Coricancha» y «mercado» no salen en pantalla (PCH-027) |
+| `test_blockout_batch` | Fusión de la estática: una malla por zona, misma forma, color y colisiones; lo lejano y los materiales especiales siguen aparte |
 | `test_rest_cycle` | Descanso: hora de despertar, salto de día antes y después de la hora y aplicación al reloj |
 | `test_npc_schedule` | Franjas diarias, cruce de medianoche, condiciones, ancla/actividad y validez |
 | `test_sector_streamer` | Celdas, radio de carga, distancia, siempre cargado y registro de definiciones |
@@ -294,6 +302,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `store_account_check.gd` | S01, la cuenta del almacén (F4 4.2.9): plantarse, callar, avisar a Chanan o no decir nada; costales, conversaciones y recuerdo de cada final, al cargar y en la guerra |
 | `daily_errands_check.gd` | Los seis encargos (F4 4.2.10): se abren con M01 hecha, se alcanzan los doce puntos, una carga a la vez, uno de cada por día, vuelven al dormir, se conservan al cargar y no mueven las misiones |
 | `journal_notes_check.gd` | La «Memoria» de la fase 1 (F4 4.2.11): los ocho lugares escriben su nota al llegar, cada decisión escribe la de su final y no la otra, y al cargar vuelven todas sin repetirse |
+| `session_marks_check.gd` | Partida cronometrada (F4 4.2.12): el registro anota la primera misión, su final, la fase, los lugares y las pausas, en orden |
 | `day_night_check.gd` | Ciclo día/noche: el reloj mueve sol, ambiente y niebla; cuatro franjas distinguibles y sin saltos de energía |
 | `lantern_check.gd` | Antorcha de mano: apagada de día, encendida de noche, encendido gradual en el atardecer y sin sombras |
 | `city_population_check.gd` | 26 NPC registrados, 10 nombrados a 0,9 ± 0,10 m del suelo, rutinas de mañana y noche, y 20 min simulados sin atravesar casas |
@@ -405,7 +414,7 @@ Las capturas se escriben en `build/evidencia/`; las aprobadas, en la documentaci
 4. **Anacronismos:** lista de [docs/07](07_convenciones_historicas.md) §4.
 5. **Comparación:** qué mejora, qué empeora y qué no cambió.
 
-**Rendimiento.** En la misma sesión, medir con `tools/scene_audit.gd` (draw calls, primitivas y luces con sombra) y, si cambia el sector, con `measure_cusco.tscn`, `measure_blockout.tscn` o `measure_battle.tscn`: tres pasadas por perfil, mediana, p1 y carga del sistema. Presupuesto en [docs/08](08_entorno_y_rendimiento.md) §4.
+**Rendimiento.** En la misma sesión, medir con `tools/scene_audit.gd` (draw calls, primitivas y luces con sombra) y, si cambia el sector, con `measure_cusco_around.tscn`, `measure_cusco.tscn`, `measure_blockout.tscn` o `measure_battle.tscn`: tres pasadas por perfil, mediana, p1 y carga del sistema. Presupuesto en [docs/08](08_entorno_y_rendimiento.md) §4.
 
 **Evidencia.** Las capturas aprobadas se versionan en la documentación de la campaña; las de trabajo pueden quedar en `build/` (ignorado por Git). La ficha de la tarea anota tomas, comandos, cifras, veredicto y fecha; el PR enlaza la carpeta y resume el antes/después.
 
@@ -426,17 +435,17 @@ Al cerrar una tarea de mundo:
 
 ### Duración de la partida
 
-Cada mundo marca su acto al tomar el control (`SessionLog.mark(&"act", ...)`) y
-la campaña cierra con `act_five_end`. El registro permite calcular la duración
-real sin cronómetro externo:
+Con `--session`, el registro anota cuándo empieza y termina cada misión, las
+decisiones, los lugares y las pausas (`session_marks.gd`). La duración sale de
+ahí, sin cronómetro externo:
 
 ```bash
 godot --path . -- --session PCH-DUR-1
 python3 tools/session_duration.py PCH-DUR-1
 ```
 
-El script imprime una tabla con inicio, fin y duración de cada acto, y el total
-entre la primera marca y el cierre. `--json` sirve para adjuntar la medición a
-un informe. La partida debe jugarse sin atajos y con el perfil por defecto; los
-tiempos de carga de escena quedan dentro del acto que empieza.
+El script da la duración de cada misión y de la fase 1 con las pausas
+descontadas, las decisiones, los encargos y los lugares. `--json` sirve para
+adjuntar la medición a un informe. Mide una sola sesión y una partida nueva. El
+protocolo vigente es el de la [fase 1](../campaigns/01_pachacutec/documentation/prueba_fase_1.md).
 

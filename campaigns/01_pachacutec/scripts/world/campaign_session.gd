@@ -52,6 +52,9 @@ func begin() -> void:
 	if _population != null:
 		_population.built.connect(_on_population_built)
 	_restored = _restore()
+	var marks: SessionMarks = SessionMarks.new()
+	add_child(marks)
+	marks.setup(_world)
 	_build_phases()
 	_build_mission()
 	_build_wall_repairs()

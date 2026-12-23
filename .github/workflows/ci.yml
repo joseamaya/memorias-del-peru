@@ -287,6 +287,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/journal_notes_check.gd 2>&1 | tee /tmp/notes.log
           python3 tools/check_output.py /tmp/notes.log
 
+      - name: Registro de la partida cronometrada
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/session_marks_check.gd 2>&1 | tee /tmp/marks.log
+          python3 tools/check_output.py /tmp/marks.log
+
       - name: Migración de partidas
         run: |
           set -o pipefail

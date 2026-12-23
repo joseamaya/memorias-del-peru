@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-22 — F4 4.2.12: el dibujo del Cusco y la partida cronometrada
+
+**El problema:** desde el almacén se dibujaban 621 órdenes, con un límite de 350. La medición oficial decía 253 porque usa una sola cámara fija.
+
+**Qué se hizo:** `BlockoutBatch` junta las cajas quietas del Cusco y de los fosos en una malla por zona. El peor punto baja a 296. Colisiones, nodos e imagen no cambian.
+
+**Alternativas:** acortar la distancia de las sombras o dejar de dibujar casas lejanas habría cambiado lo que se ve. Las puertas quedan sin fusionar porque el resaltado al mirarlas necesita su malla.
+
+**Es para el blockout:** cuando lleguen las casas definitivas habrá que decidir de nuevo cómo se agrupan. Quedan 54 órdenes de margen.
+
+**La partida cronometrada no habría dejado datos:** el registro de sesión buscaba los cinco actos retirados y ninguna misión anotaba nada. Ahora anota misiones, decisiones, lugares y pausas, y `session_duration.py` da la duración de cada misión. También perdía las marcas a partir del minuto 100.
+
+**Sin cerrar:** los FPS se midieron con el equipo ocupado y no valen como cierre.
+
 ## 2026-12-22 — F4 4.2.11: la memoria de la fase 1
 
 **Qué se añade:** doce notas del diario, siete de lugares y cinco de la historia. Cada una lleva su sello (H, A, R o N) y la ficha que la sostiene. No hizo falta ninguna ficha nueva.

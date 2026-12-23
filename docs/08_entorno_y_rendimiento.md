@@ -162,7 +162,7 @@ Los valores siguientes son **provisionales** hasta que F1 mida el terreno y el s
 |---|---|---|
 | FPS medio | ≥ 30 Bajo / ≥ 60 Medio, 1080p, UHD 770 | `measure_cusco.tscn` en el peor sector |
 | FPS p1 | ≥ 2/3 del FPS medio | Recorrido fijo de 10 min |
-| Draw calls | ≤ 350 por sector | `scene_audit.gd --breakdown` |
+| Draw calls | ≤ 350 por sector, en el peor punto y dirección | `measure_cusco_around.tscn` en S1; `scene_audit.gd --breakdown` |
 | Primitivas | ≤ 1,2 M por sector | `scene_audit.gd` |
 | VRAM | ≤ 250 MB | `Performance.RENDER_VIDEO_MEM_USED` |
 | NPC activos | ≤ 60; animados ≤ 25 | Contador del `NpcDirector` |
@@ -218,3 +218,25 @@ Mismo protocolo: 1920 × 1080, vsync libre, tres pasadas alternadas, mediana y r
 | S2 — batalla de Carmenca | **Bajo** | **0,60** | **87,2 (85,1–87,9)** | 66,1–68,1 | 247 | 171,2 MB | 16,0–16,8 ms |
 
 Bajo mide ahora un 22 % más que Medio en la ciudad y un 18 % más en la batalla, y los dos cumplen su umbral. Se descarta 0,50: da más margen, pero renderiza el 3D a 960 × 540 y Bajo ya supera con holgura los 30 FPS que se le piden. `test_graphics_profiles_load` impide que un perfil más bajo vuelva a tener una escala mayor que el siguiente. **No verificado:** la nitidez de Bajo a 0,60 a ojo; solo se midió.
+
+### El Cusco mirando alrededor (F4 4.2.12, 2026-12-22)
+
+La cámara fija de `measure_cusco` daba 253 draw calls y ocultaba que el jugador veía bastantes más. `measure_cusco_around.tscn` mide a la altura del jugador, en seis puntos y ocho direcciones, y publica el peor.
+
+**Causa:** cada caja del blockout era una malla con su material, y se dibujaba otra vez en cada pase de sombra. Los fosos de Carmenca, sumaban unos 60 desde cualquier punto. `BlockoutBatch` junta las piezas quietas por zonas de 120 m, con el color en los vértices.
+
+| S1, fase `noticia`, 1080p | Antes | Después |
+|---|---|---|
+| Draw calls, peor punto | 621 | **296** (almacén) |
+| Primitivas | 716.836 | 720.682 |
+| Memoria de vídeo, Medio | 183,8 MB | 184,2 MB |
+
+| Fase | Plaza | Mercado | Arrabal | Ayllus | Almacén | Taller |
+|---|---|---|---|---|---|---|
+| `paz` | 230 | 206 | 209 | 242 | 268 | 255 |
+| `noticia` | 254 | 222 | 251 | 266 | 296 | 281 |
+| `guerra` | 229 | 224 | 279 | 239 | 216 | 211 |
+
+La cámara fija baja de 253 a 133 y la batalla queda en 243–245. Comparadas cuatro vistas antes y después, ningún píxel cambia de forma apreciable.
+
+**Los FPS no son concluyentes.** Se midieron con otros programas ocupando el equipo (carga 11–13, cuando el protocolo pide el equipo libre): Medio 58,4 (38,0–61,0) y Bajo 76,5 (75,9–77,6) en tres pasadas. Sin fusionar, una sola pasada dio 66,6 y 45,0: la dispersión es mayor que cualquier diferencia. **No verificado:** 60 FPS en Medio con el equipo libre, y si la fusión mejora los FPS.
