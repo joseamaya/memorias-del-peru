@@ -1,7 +1,7 @@
 extends SceneTree
 ## Jornadas de los vecinos: cada día se reparten de otra manera y dicen otras
-## cosas, en cada fase; nadie acaba encima de otro, en un muro ni en el agua, y al
-## despertar cada uno está ya en su sitio de hoy.
+## cosas, en cada fase, también quien pide un encargo; nadie acaba encima de otro,
+## en un muro ni en el agua, y al despertar cada uno está ya en su sitio de hoy.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const WAIT_FRAMES: int = 6000
@@ -35,6 +35,7 @@ func _run() -> void:
 	for phase: StringName in [WorldPhases.PAZ, WorldPhases.NOTICIA, WorldPhases.GUERRA]:
 		WorldPhases.advance_to(phase)
 		await _check_phase(phase)
+	await _check_talks()
 	await _check_wake()
 	_world.queue_free()
 	await process_frame
@@ -103,6 +104,29 @@ func _check_places(title: String) -> void:
 		if not space.intersect_point(query, 1).is_empty():
 			problems += "%s dentro de algo; " % npc.id
 	_steps.check("%s: sitios libres %s" % [title, problems], problems == "")
+
+
+## Con lo mismo pendiente, quien tiene un encargo lo pide cada día de otra manera.
+func _check_talks() -> void:
+	var dialogue: DialoguePresenter = _world.get_dialogue()
+	for id: StringName in [&"m01_molendera", &"m01_agricultor", &"m02_curaca_dudas"]:
+		var heard: Array[StringName] = []
+		for day: int in range(1, WorldPhases.DAY_TURNS + 1):
+			WorldClockService.instance().set_time(day, 480)
+			for _i: int in 3:
+				await process_frame
+			_steps.check("%s día %d: conversa" % [id, day], dialogue.start(id))
+			var line: StringName = dialogue.runner.get_current_text_key()
+			_steps.check("%s día %d: otra frase" % [id, day], not heard.has(line))
+			heard.append(line)
+			# La última opción siempre es la de marcharse.
+			while dialogue.is_active():
+				var options: int = dialogue.runner.get_visible_choices().size()
+				if options > 0:
+					dialogue.runner.choose(options - 1)
+				else:
+					dialogue.runner.advance()
+			await process_frame
 
 
 ## Dormir recoloca a todos en su sitio de hoy, no en el de ayer.

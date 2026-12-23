@@ -11,6 +11,7 @@ script = ExtResource("1_node")
 id = &"start"
 speaker_key = &"PCH_NPC_MADRE"
 text_key = &"PCH_M03_MADRE_1"
+day_texts = Array[StringName]([&"PCH_M03_MADRE_1_DIA_2", &"PCH_M03_MADRE_1_DIA_3"])
 next_id = &"oferta"
 
 [sub_resource type="Resource" id="oferta_opcion_1"]

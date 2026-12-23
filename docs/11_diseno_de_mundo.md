@@ -212,7 +212,7 @@ Cada NPC tier A/B declara:
 - Condiciones: día, clima, fase histórica, evento, relación.
 - Excepciones: fiesta, mercado, alarma, duelo, guerra.
 
-**En la campaña 01** la condición de día es la *jornada*: los vecinos de ambiente alternan tres días distintos, con otras tareas, sitios y frases. Quien tiene un papel en una misión sigue donde el diario dice que está.
+**En la campaña 01** la condición de día es la *jornada*: los vecinos de ambiente alternan tres días distintos, con otras tareas, sitios y frases. Quien tiene un papel en una misión sigue donde el diario dice que está, y cada jornada lo cuenta con otras palabras.
 
 ### 7.3. Reacciones
 

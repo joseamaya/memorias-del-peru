@@ -11,6 +11,7 @@ script = ExtResource("1_node")
 id = &"start"
 speaker_key = &"PCH_NPC_AGRICULTOR"
 text_key = &"PCH_S01_ALMACEN_AGRICULTOR_LLENO"
+day_texts = Array[StringName]([&"PCH_S01_ALMACEN_AGRICULTOR_LLENO_DIA_2", &"PCH_S01_ALMACEN_AGRICULTOR_LLENO_DIA_3"])
 
 [resource]
 script = ExtResource("5_graph")

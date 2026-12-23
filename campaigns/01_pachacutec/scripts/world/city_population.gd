@@ -49,7 +49,10 @@ func _process(_delta: float) -> void:
 
 ## Hora y jornada: de las dos dependen el sitio de cada vecino y lo que dice.
 func sync_clock(clock: WorldClockService) -> void:
-	_director.world_conditions[WorldPhases.DAY_KEY] = WorldPhases.turn_of(clock.get_day())
+	var turn: int = WorldPhases.turn_of(clock.get_day())
+	_director.world_conditions[WorldPhases.DAY_KEY] = turn
+	if _world.get_dialogue() != null:
+		_world.get_dialogue().turn = turn
 	_director.set_time(clock.get_minute_of_day())
 
 

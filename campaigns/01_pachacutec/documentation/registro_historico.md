@@ -680,9 +680,9 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 
 ### PCH-057 — Las jornadas del barrio
 - Tipo: vida cotidiana
-- Clasificación: N (el reparto de tareas por días y todas las frases que se oyen al pasar)
-- Uso en el juego: condición `jornada` en `data/npcs/` y `data/barks/s1_cusco.tres`; textos `PCH_FRASE_TRABAJO_*` y `PCH_FRASE_CHARLA_*`.
+- Clasificación: N (el reparto de tareas por días, las frases que se oyen al pasar y las formas de pedir o recordar de cada día)
+- Uso en el juego: condición `jornada` en `data/npcs/` y `data/barks/s1_cusco.tres`; textos `PCH_FRASE_TRABAJO_*`, `PCH_FRASE_CHARLA_*` y los terminados en `_DIA_2` y `_DIA_3`.
 - Fuentes: ninguna cita, y no se buscó una nueva para esta entrega.
 - Discrepancias entre fuentes: —
-- Notas de representación: que se alternen tres días es una regla del juego, no un calendario de la época. Las frases no nombran instituciones ni dan datos históricos.
+- Notas de representación: que se alternen tres días es una regla del juego, no un calendario de la época. Las frases no nombran instituciones ni añaden datos históricos: las de cada día repiten la información de la primera.
 - Estado de verificación: pendiente del visto bueno del responsable del proyecto.

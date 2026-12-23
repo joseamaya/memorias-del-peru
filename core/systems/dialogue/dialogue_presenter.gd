@@ -14,6 +14,8 @@ signal flag_changed(key: StringName, value: int)
 var hud: PlayerHud = null
 var player: PlayerFPS = null
 var runner: DialogueRunner = null
+## La campaña dice qué jornada es; se fija al empezar cada conversación.
+var turn: int = 0
 
 var _graphs: Dictionary[StringName, DialogueGraph] = {}
 var _dialogue_id: StringName = &""
@@ -93,6 +95,7 @@ func start(dialogue_id: StringName, target: Node3D = null) -> bool:
 	var world_state: WorldStateService = WorldStateService.instance()
 	if world_state != null:
 		runner.seed_flags(world_state.get_flags())
+	runner.turn = turn
 	_dialogue_id = dialogue_id
 	if player != null:
 		player.begin_dialogue(target)

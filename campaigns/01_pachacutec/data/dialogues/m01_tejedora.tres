@@ -20,6 +20,7 @@ script = ExtResource("1_1ujua")
 id = &"start"
 speaker_key = &"PCH_NPC_TEJEDORA"
 text_key = &"PCH_M01_TEJEDORA_1"
+day_texts = Array[StringName]([&"PCH_M01_TEJEDORA_1_DIA_2", &"PCH_M01_TEJEDORA_1_DIA_3"])
 choices = Array[ExtResource("2_q2mcc")]([SubResource("Resource_4wig8"), SubResource("Resource_dugfr")])
 
 [sub_resource type="Resource" id="Resource_ob2kk"]

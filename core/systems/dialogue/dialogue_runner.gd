@@ -24,6 +24,8 @@ signal effect_applied(effect: DialogueEffect)
 ## Inventario del jugador para condiciones y efectos de objetos.
 @export var inventory: Inventory = null
 
+## Jornada en la que se conversa: elige entre las formas de decir cada línea.
+var turn: int = 0
 var _graph: DialogueGraph = null
 var _current: DialogueNode = null
 var _visible: Array[DialogueChoice] = []
@@ -62,7 +64,7 @@ func get_current_node() -> DialogueNode:
 
 ## Clave de texto de la línea actual.
 func get_current_text_key() -> StringName:
-	return _current.text_key if _current != null else &""
+	return _current.text_for(turn) if _current != null else &""
 
 
 ## Clave del nombre del hablante actual.
@@ -160,7 +162,7 @@ func _show_current() -> void:
 		if not _choice_available(choice):
 			continue
 		_visible.append(choice)
-	line_shown.emit(_current.speaker_key, _current.text_key)
+	line_shown.emit(_current.speaker_key, _current.text_for(turn))
 	if not _visible.is_empty():
 		choices_shown.emit(get_visible_choice_text_keys())
 
