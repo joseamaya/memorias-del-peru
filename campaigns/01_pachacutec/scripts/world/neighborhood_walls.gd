@@ -14,6 +14,10 @@ const GRAIN: float = 1.35
 ## Lineal, como el color de las piedras sueltas.
 const FAR_TINT: Color = Color(0.20, 0.175, 0.14)
 
+## Todos los muros en una malla, para la pieza lejana del barrio.
+var whole: ArrayMesh = null
+var far_pieces: Array[MeshInstance3D] = []
+
 
 func build(layout: NeighborhoodLayout, ground: Callable) -> void:
 	var cells: Dictionary[Vector2i, Array] = {}
@@ -41,18 +45,21 @@ func build(layout: NeighborhoodLayout, ground: Callable) -> void:
 		cells[cell].append(segment)
 		fills[cell].append_from(piece.mesh, 0, Transform3D.IDENTITY)
 		shade.append_from(piece.mesh, 0, Transform3D.IDENTITY)
-	var shadow: MeshInstance3D = _piece("WallShadows", shade.commit())
+	whole = shade.commit()
+	var shadow: MeshInstance3D = _piece("WallShadows", whole)
 	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	var near_material: ShaderMaterial = SurfaceMaterials.layer_material(
 		SurfaceMaterials.Layer.PLASTER, DryStone.FILL_TINT
 	)
-	var far_material: ShaderMaterial = SurfaceMaterials.layer_material(
-		SurfaceMaterials.Layer.STONE, FAR_TINT
-	)
+	var far_material: ShaderMaterial = far_wall_material()
 	for cell: Vector2i in cells:
 		var lines: Array[PackedVector2Array] = []
 		lines.assign(cells[cell])
 		_add_cell(fills[cell].commit(), lines, ground, [near_material, far_material])
+
+
+static func far_wall_material() -> ShaderMaterial:
+	return SurfaceMaterials.layer_material(SurfaceMaterials.Layer.STONE, FAR_TINT)
 
 
 func _add_cell(
@@ -67,6 +74,7 @@ func _add_cell(
 	var far: MeshInstance3D = _piece("FarWall", fill)
 	far.material_override = materials[1]
 	far.visibility_range_begin = NEAR - OVERLAP
+	far_pieces.append(far)
 	var stones: DryStone = DryStone.new()
 	stones.name = "Stones"
 	add_child(stones)

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NeighborhoodLayout" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/neighborhood_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+id = &"ayllu_nordeste"
+sector = &"s1_cusco"
+area = Rect2(28, -120, 66, 60)
+houses = PackedVector2Array(45, -105, 45, -75, 75, -105, 75, -75)
+walls = Array[PackedVector2Array]([PackedVector2Array(85.6, -92.6, 85, -112.2, 60, -113.4, 35.5, -112.5, 34.6, -90, 35.2, -66.6, 57.6, -66),
+PackedVector2Array(62.4, -66, 84.8, -66.4, 85.5, -87.8)])
+huts = PackedVector3Array(38.2, -95, 90, 60, -109.6, 0, 81.8, -97.4, 270)
+gardens = Array[Rect2]([Rect2(36.6, -87.6, 5.4, 8), Rect2(74.5, -87, 8.8, 6.4), Rect2(63.2, -79.8, 7.2, 4.8), Rect2(49, -83.8, 4.8, 9.4)])
+trails = Array[PackedVector2Array]([PackedVector2Array(23, -22, 34, -42, 46, -61, 66, -62.2, 89, -62, 93, -76, 93, -90),
+PackedVector2Array(60, -62, 60.1, -80, 60, -90),
+PackedVector2Array(60, -90, 86, -90.2, 104, -90.6),
+PackedVector2Array(45, -102.6, 52, -98, 60, -90),
+PackedVector2Array(75, -102.6, 68, -98, 60, -90),
+PackedVector2Array(45, -72.6, 52, -70.4, 60, -71),
+PackedVector2Array(75, -72.6, 67, -70.6, 60, -71)])
+yards = PackedVector3Array(60, -91, 7.5, 45, -69.8, 3, 75, -69.8, 3, 45, -100.6, 3.4, 75, -100.6, 3.4)
+trees = PackedVector2Array(66.2, -105.4, 53, -107.4, 88, -73.5, 31.4, -82, 90, -104)
+smoke = PackedInt32Array(0, 3)
