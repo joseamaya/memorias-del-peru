@@ -272,6 +272,19 @@ Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.
 
 Memoria de vídeo: 242 MB en Medio, 12 más. Cada persona es una sola orden más su sombra. **Medio cumple sin holgura:** vestir a los otros 25 pide antes ganar margen en el arrabal o repartir atlas entre vecinos.
 
+### Con trueque, taller y almacén (4.7, 2026-12-23)
+
+`measure_cusco_around`, Medio, 1080p. Chrome abierto.
+
+| Caso | FPS | 1 % peor | Draw calls, peor punto | Memoria de vídeo |
+|---|---|---|---|---|
+| Versión final, `noticia` | 71,1 | 50,8 | 278 | 223 MB |
+| Versión final, `guerra` | 61,6 | 45,2 | 278 | 223 MB |
+
+Triángulos: 0,78 millones.
+
+**Pasadas con el equipo cargado:** una batería de navegadores y otro Godot, ajenos a la medida, usaban la gráfica. Con ellos o justo después, la zona anterior dio 48,1 y 51,8 FPS, y esta, sin aligerar, 58,2, 45,5 y 68,2 en `noticia` y 54,9 en `guerra`. Esas cifras no sirven para comparar versiones: una medida exige comprobar antes qué más está en marcha.
+
 ### Con la plaza y el santuario (4.7, 2026-12-23)
 
 `measure_cusco_around` suma un punto al pie del santuario. Chrome abierto.

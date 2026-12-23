@@ -658,4 +658,13 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna cita para esta plaza ni para este canal. Se apoya en PCH-016 (plaza y caminos), PCH-027 (el Cusco de 1438) y PCH-038 (acequia de la llacta).
 - Discrepancias entre fuentes: el Cusco posterior tuvo ríos canalizados; no se ha contrastado qué había antes de 1438.
 - Notas de representación: piedra tosca, sin sillería ni canal labrado. Las dos mitades de la acequia bajan hacia el eje del valle y se juntan ahí **sin desagüe a la vista**: es una simplificación, no una propuesta de cómo era.
+- Estado de verificación: el aspecto lo aprobó el responsable del proyecto el 2026-12-23. El texto de esta ficha espera su visto bueno.
+
+### PCH-055 — Puestos de trueque, costales y tendedero del Cusco
+- Tipo: arquitectura / objetos
+- Clasificación: R (puesto de palos y paja, género de cosecha, telas y loza, costales de lana, tendedero con madejas, cuartos de piedra del almacén) / N (el número y el sitio de los puestos, las franjas de cada tela y de cada costal)
+- Uso en el juego: `scripts/world/cusco_trade.gd`, `scripts/world/trade_art.gd`; modelos `pch_stall_a`, `pch_stall_b`, `pch_stall_c`, `pch_store`, `pch_prop_sacks` y `pch_prop_rack`; POI-19, POI-20 y POI-22.
+- Fuentes: **ninguna cita para un puesto de trueque, un costal ni un tendedero del Cusco de 1438**, y no se buscó una nueva para esta entrega. Se apoya en PCH-010 (telar y textil), PCH-019 (cerámica), PCH-027 (el Cusco de 1438) y PCH-050 (almacén del ayllu).
+- Discrepancias entre fuentes: PCH-050 ya recoge que no hay cita para un almacén de ayllu.
+- Notas de representación: se cambian cosas por cosas; no se ve moneda ni balanza. Los cuartos son bajos y toscos, sin parecido con los depósitos estatales posteriores. Ningún texto en pantalla nombra una institución de mercado.
 - Estado de verificación: **pendiente** del visto bueno del responsable.

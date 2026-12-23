@@ -1,6 +1,6 @@
 # F4 · Bloque 4.7 — Arte del resto del Cusco
 
-**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23; Z3 hecha y a la espera de veredicto · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
+**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23; Z3 aprobada el 2026-12-23; Z4 hecha y a la espera de veredicto · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.7) y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md).
 **Ya aprobado:** el arrabal y los 28 vecinos.
 
@@ -88,6 +88,22 @@ Plaza, acequia con dos pasos, camino de losas, terraza con escalinata y recinto.
 **Cambia lo jugable:** antes la escalinata acababa en el aire y contra un muro cerrado, así que a la terraza no se entraba. Ahora sí. Los vecinos la rodean.
 
 **Margen que queda para Z4 y Z5:** 83 draw calls, 0,42 millones de triángulos y 32 MB de memoria de vídeo.
+
+### Z4 — resultado (2026-12-23)
+
+Seis puestos, taller con dos telares y tendedero, y cuatro filas de almacén. Imágenes: [antes y después](../../campaigns/01_pachacutec/documentation/img/trueque_taller_almacen/antes_despues.jpg) y [otras horas](../../campaigns/01_pachacutec/documentation/img/trueque_taller_almacen/horas.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| Misiones y encargos se completan igual | Sí: las pruebas de la mañana, los encargos, la manta y la cuenta del almacén pasan sin cambiar sus datos de juego |
+| Se llega y se entra | Sí: a los seis puestos y a los doce cuartos (`trade_check`) |
+| Medido | Medio 1080p: 71 FPS en `noticia` y 62 en `guerra`, 278 draw calls, 223 MB |
+
+**Cambia lo jugable:** los puestos eran cajas macizas y ahora se entra bajo la paja. Puestos y almacén se recortan del navmesh: antes una ruta de vecino podía atravesarlos.
+
+**Sigue en maqueta, es de Z5:** las cargas de los encargos, como la caja junto al almacén y la de la puerta del taller, y la manta terminada que cuelga del tendedero.
+
+**Margen que queda para Z5:** 72 draw calls, 0,42 millones de triángulos y 27 MB de memoria de vídeo. En `guerra`, solo 2 FPS sobre el objetivo.
 
 ## 4. Límites
 

@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — F4 4.7: trueque, taller y almacén (Z4)
+
+**Hecho:** seis puestos de palos y paja con cosecha, telas o loza; el taller, con sus dos casas, una pirca, dos telares y un tendedero; y el almacén, con cuatro filas de tres cuartos de piedra. Los costales que ponen las fases del mundo ya son costales.
+
+**Decisiones:** cada puesto mira ladera arriba, para entrar a ras de suelo, así que su huella gira respecto a la maqueta. El almacén pasa de un bloque de 12 × 4 m a tres cuartos escalonados en la misma planta. El taller se describe como un barrio más, solo con datos. `PhaseProp` admite un modelo; sin él sigue dibujando una caja.
+
+**Error cazado por la prueba:** en un puesto, el escalón de la tarima no dejaba entrar. `trade_check` entra andando en los seis. También se cubre la partida guardada donde ahora hay una tarima.
+
+**Rendimiento:** 71 FPS en `noticia` y 62 en `guerra`. La primera versión copiaba el cuarto del almacén en cada fila y gastaba 13 MB; repetir una sola malla lo deja en 5. Tres pasadas dieron entre 45 y 58 FPS con otros programas usando la gráfica; la versión anterior también bajó, a 48 y 52. Detalle en [docs/08](08_entorno_y_rendimiento.md).
+
+**Pendiente:** el veredicto del responsable y la ficha PCH-055. Z5 no empieza antes.
+
 ## 2026-12-23 — F4 4.7: plaza, acequia y santuario (Z3)
 
 **Hecho:** plaza de tierra con losas y borde de piedra; acequia con agua, borde y pasos; terraza de piedra con escalinata, pirca y recinto de barro ocre con techo de paja, sin oro (K2).
@@ -16,7 +28,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Error cazado por la prueba:** un resalte de 14 cm en el último escalón impedía entrar. `sanctuary_check` sube andando.
 
-**Pendiente:** el veredicto del responsable y la ficha PCH-054. Z4 no empieza antes.
+**Veredicto del responsable (2026-12-23):** convence. **Pendiente:** el texto de la ficha PCH-054.
 
 ## 2026-12-23 — F4 4.7: el Cusco se carga sin tirón
 

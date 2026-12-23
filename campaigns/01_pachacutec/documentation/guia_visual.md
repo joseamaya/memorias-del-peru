@@ -59,7 +59,7 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 
 ## Plaza, acequia y santuario
 
-**Estado:** hechos (2026-12-23), a la espera de veredicto. [Antes y después](img/plaza_santuario/antes_despues.jpg) y [otras horas](img/plaza_santuario/horas.jpg).
+**Estado:** aprobados por el responsable (2026-12-23). [Antes y después](img/plaza_santuario/antes_despues.jpg) y [otras horas](img/plaza_santuario/horas.jpg).
 
 | Pieza | Regla |
 |---|---|
@@ -69,6 +69,19 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 | Terraza | piedra tosca en hiladas a nivel, con talud; lisa a más de 80 m |
 | Recinto | zócalo de piedra, barro ocre y paja; nada dorado |
 | Piedra tumbada | más oscura que la de muro, porque recibe el sol de lleno |
+
+## Trueque, taller y almacén
+
+**Estado:** hechos (2026-12-23), a la espera de veredicto. [Antes y después](img/trueque_taller_almacen/antes_despues.jpg) y [otras horas](img/trueque_taller_almacen/horas.jpg).
+
+| Pieza | Regla |
+|---|---|
+| Puesto | cuatro palos, techo de paja y tarima de piedra; el frente mira ladera arriba y se entra a ras de suelo |
+| Género | cosecha, telas o loza, sobre un poyo de piedra; sin moneda ni balanza |
+| Lanas | pardo, crudo y gris; el rojo, solo en franjas |
+| Taller | dos casas del arrabal, una pirca baja, dos telares de cintura y un tendedero |
+| Almacén | cuatro filas de tres cuartos de piedra que suben con la ladera; puerta baja |
+| Costales | lana a rayas, atados con soga; donde los pone la fase del mundo |
 
 ## Lo que no se hace
 
