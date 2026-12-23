@@ -1,6 +1,6 @@
 # F4 · Bloque 4.7 — Arte del resto del Cusco
 
-**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23; Z3 aprobada el 2026-12-23; Z4 aprobada el 2026-12-23; Z5 entregada, a la espera del veredicto · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
+**Estado:** **aprobado por el responsable** (K1, K2 y K3 según lo recomendado); Z1 aprobada el 2026-12-23; Z2 aprobada el 2026-12-23; Z3 aprobada el 2026-12-23; Z4 aprobada el 2026-12-23; Z5 aprobada el 2026-12-23. Las cinco zonas están aprobadas; el cierre espera la fusión de los PR y la partida del responsable · **Fecha:** 2026-12-22, actualizado el 2026-12-23.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.7) y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md).
 **Ya aprobado:** el arrabal y los 28 vecinos.
 
@@ -112,7 +112,7 @@ Las cuatro salas, los fosos, la pila del agua, las cargas de los encargos, los a
 | Criterio | Resultado |
 |---|---|
 | Entrar, dormir, guardar y cargar funcionan | Sí: `interiors_check`, las pruebas de la casa familiar, los encargos, los fosos y el guardado pasan |
-| Los fosos se leen abiertos y cubiertos | Es cosa del ojo: lo decide el responsable con las imágenes |
+| Los fosos se leen abiertos y cubiertos | Sí, a juicio del responsable sobre las imágenes (2026-12-23) |
 | Medido | Medio 1080p: 71 FPS en `noticia` y 64 en `guerra`, 275 draw calls, 0,83 millones de triángulos, 226 MB |
 | Interiores | Entre 2 y 10 draw calls por sala; el tope es 15 |
 

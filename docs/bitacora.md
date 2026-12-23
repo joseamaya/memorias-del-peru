@@ -16,7 +16,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Rendimiento:** la primera versión dibujaba cada enser aparte y la sombra del fuego los repetía: hasta 136 draw calls en total dentro de una sala. Unidos en una malla y sin esa sombra, cada sala aporta entre 2 y 10, bajo el tope de 15 de F3. Detalle en [docs/08](08_entorno_y_rendimiento.md).
 
-**Pendiente del responsable:** el aspecto y la ficha PCH-056.
+**Veredicto del responsable (2026-12-23):** convencen. **Pendiente:** el texto de la ficha PCH-056.
 
 ## 2026-12-23 — F4 4.7: trueque, taller y almacén (Z4)
 

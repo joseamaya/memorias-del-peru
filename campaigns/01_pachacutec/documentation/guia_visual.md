@@ -85,7 +85,7 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 
 ## Interiores y objetos
 
-**Estado:** a la espera del veredicto del responsable. Antes y después: [salas](img/interiores_objetos/salas.jpg) y [fosos y objetos](img/interiores_objetos/objetos.jpg).
+**Estado:** aprobados por el responsable (2026-12-23). Antes y después: [salas](img/interiores_objetos/salas.jpg) y [fosos y objetos](img/interiores_objetos/objetos.jpg).
 
 | Pieza | Regla |
 |---|---|
