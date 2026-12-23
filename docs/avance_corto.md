@@ -1,7 +1,7 @@
 # Avance corto — «Me quedo»
 
 - **Versión:** 1.0 — 2026-12-23
-- **Estado:** guion aprobado el 2026-12-23 con las cinco propuestas (V1–V5). Vídeos montados, pendientes de la revisión del responsable.
+- **Estado:** guion aprobado el 2026-12-23 con las cinco propuestas (V1–V5). Vídeos regrabados con los oficios y aprobados por el responsable ese mismo día. Sin publicar.
 - **Para qué:** ganar seguidores y opiniones mientras se desarrolla la campaña 01. El tráiler completo se hace después de Carmenca.
 - **Duración:** 36 s. **Formatos:** vertical 9:16 (TikTok, Reels, Shorts) y horizontal 16:9 (YouTube y página del juego), de la misma grabación.
 

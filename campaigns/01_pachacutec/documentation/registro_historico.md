@@ -694,4 +694,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: **ninguna contrastada**. Localizada por búsqueda automática, sin consultar: conjunto de datos de Zenodo 10244554 (https://zenodo.org/records/10244554), que llama *maray* o *maran* a la piedra base y *tunay* a la de arriba. No se encontró un dibujo de Guamán Poma con una mujer moliendo.
 - Discrepancias entre fuentes: el nombre de la piedra de arriba varía (*tuna*, *tunay*, *urcun*). Ningún texto del juego la nombra.
 - Notas de representación: moler de rodillas y llevar la carga en brazos son reconstrucción del juego. En el juego muelen y tejen hombres y mujeres; no se afirma que el reparto fuera así.
-- Estado de verificación: pendiente del visto bueno del responsable del proyecto.
+- Estado de verificación: el aspecto lo aprobó el responsable del proyecto el 2026-12-23. El texto de esta ficha espera su visto bueno.

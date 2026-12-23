@@ -128,7 +128,7 @@ Pedida por el responsable al ver que los vecinos se agachan sin nada delante. Tr
 
 | Criterio | Resultado |
 |---|---|
-| Se entiende qué hace cada uno | Espera el juicio del responsable |
+| Se entiende qué hace cada uno | Sí, a juicio del responsable (2026-12-23) |
 | Nadie comparte puesto y las manos caen sobre la labor | Sí: `test_work_spots` |
 | Medido | Solo llamadas de dibujo: entre 73 y 120 junto a los tres puestos. FPS sin medir |
 
@@ -148,6 +148,7 @@ Tras la muestra, el responsable pidió seguir con todos. Son 26 puestos en la ca
 
 | Criterio | Resultado |
 |---|---|
+| El aspecto convence | Sí, a juicio del responsable sobre la imagen y los vídeos (2026-12-23) |
 | Nadie se agacha sin nada delante | Sí: `test_work_spots` exige puesto a todo trabajo en la calle |
 | Nadie comparte puesto | Sí, en cada fase, jornada y media hora: `test_work_spots` |
 | Los puestos y los recorridos de carga están despejados | Sí: `day_turns_check` |

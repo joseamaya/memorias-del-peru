@@ -18,6 +18,8 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Avance:** regrabado. El plano 1 enseña a la tejedora en su telar; los cortes del 4, la cosecha y el batán; en el 5 el mensajero habla con el curaca.
 
+**Aprobado por el responsable** el mismo día: los oficios y el avance nuevo. El texto de PCH-058 sigue pendiente.
+
 ## 2026-12-23 — Oficios: muestra de tres vecinos
 
 **Lo vio el responsable** en el avance: la gente se agacha y no levanta nada.
