@@ -15,6 +15,13 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 **Por qué corto y ahora:** la fase 1 ya se puede enseñar; la batalla de Carmenca se va a rehacer. El tráiler completo espera a tenerla.
 
 **Alternativa descartada:** recuperar el tráiler del 2026-11-19. Contaba la trama retirada.
+## 2026-12-23 — Corrección: el resplandor de los fuegos chancas
+
+**Se vio** al probar encuadres para el avance: desde el mirador, de noche, el humo encendido era una mancha roja de bordes verticales.
+
+**Causa:** las cuatro tarjetas de humo están medidas para verse a 300 m, desde el arrabal. A 42 m se suman hasta saturar.
+
+**Hecho:** el humo se atenúa por debajo de 130 m y el brillo cae más suave hacia el borde. Desde el arrabal conserva el efecto. [Antes y después](../campaigns/01_pachacutec/documentation/img/fuegos_chancas/antes_despues.jpg). Mismas dos llamadas de dibujo.
 
 ## 2026-12-23 — Quien pide algo lo pide cada día de otra manera
 
