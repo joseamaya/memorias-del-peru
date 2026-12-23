@@ -14,6 +14,8 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Riesgo señalado:** el arrabal ya está por debajo de 60 FPS en `guerra` sin batalla. La primera tarea es medirlo.
 
+**Veredicto del responsable (2026-12-23):** de acuerdo con las nueve. Lo que más cambia: se defiende el arrabal en vez de asaltar el campamento, los chancas huyen, los vecinos caen heridos y desaparece el estandarte. El bloque no empieza hasta que juegue la fase 1.
+
 **Corrección:** la tabla de docs/11 §8.4 daba una misión a la fase 2 y sumaba 11; D5 fijó dos.
 
 ## 2026-12-23 — F4 4.7: interiores y objetos (Z5)

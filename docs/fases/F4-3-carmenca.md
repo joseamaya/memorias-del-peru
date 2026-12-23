@@ -1,8 +1,8 @@
 # F4 · Bloque 4.3 — Fase 2 completa: Carmenca
 
-**Estado:** **propuesta, pendiente del responsable** · **Fecha:** 2026-12-23.
+**Estado:** **aprobado por el responsable el 2026-12-23** («de acuerdo con todas»: C1–C9); sin empezar, a la espera de su partida de la fase 1 (§9) · **Fecha:** 2026-12-23.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.3) y las decisiones D5, D6, D7 y D8 de [F4-0-arranque.md](F4-0-arranque.md).
-**Qué es:** el detalle que el bloque necesita antes de empezar. Las decisiones están en §2 y se responden en §10. Hasta entonces no se construye nada.
+**Qué es:** el detalle que el bloque necesita antes de empezar. Las decisiones están en §2 y sus veredictos en §10.
 
 ## 1. Punto de partida
 
@@ -231,12 +231,14 @@ Cada una es una rama y un PR.
 
 | # | Recomendación del agente | Veredicto |
 |---|---|---|
-| C1 | Se defiende el arrabal; el campamento es el final | |
-| C2 | Cuatro entradas; el jugador pelea en dos | |
-| C3 | Los vecinos caen heridos; solo muere el agricultor | |
-| C4 | Los chancas se rompen y huyen | |
-| C5 | Quieto no se gana; de cero a dos caídas; 10–15 minutos | |
-| C6 | En la pausa, dos de tres: tapar, llevar piedra o sacar a un herido | |
-| C7 | M04 «La víspera» y M05 «Carmenca» | |
-| C8 | Cusi Yupanqui habla al barrio en la víspera | |
-| C9 | Sin estandarte; los cuerpos, solo en la Memoria; el jefe chanca, en versiones | |
+| C1 | Se defiende el arrabal; el campamento es el final | Aceptada |
+| C2 | Cuatro entradas; el jugador pelea en dos | Aceptada |
+| C3 | Los vecinos caen heridos; solo muere el agricultor | Aceptada |
+| C4 | Los chancas se rompen y huyen | Aceptada |
+| C5 | Quieto no se gana; de cero a dos caídas; 10–15 minutos | Aceptada |
+| C6 | En la pausa, dos de tres: tapar, llevar piedra o sacar a un herido | Aceptada |
+| C7 | M04 «La víspera» y M05 «Carmenca» | Aceptada |
+| C8 | Cusi Yupanqui habla al barrio en la víspera | Aceptada |
+| C9 | Sin estandarte; los cuerpos, solo en la Memoria; el jefe chanca, en versiones | Aceptada |
+
+Respondida el 2026-12-23.
