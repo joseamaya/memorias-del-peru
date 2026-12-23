@@ -6,7 +6,13 @@ extends Resource
 ## Es un dato que leen tres sitios: el arte, la colisión y el navmesh, que se
 ## hornea antes de cargar el sector.
 
-const PATHS: Array[String] = ["res://campaigns/01_pachacutec/data/barrios/s1_ayllu_sudeste.tres"]
+const PATHS: Array[String] = [
+	"res://campaigns/01_pachacutec/data/barrios/s1_ayllu_sudeste.tres",
+	"res://campaigns/01_pachacutec/data/barrios/s1_ayllu_sudoeste.tres",
+	"res://campaigns/01_pachacutec/data/barrios/s1_ayllu_nordeste.tres",
+	"res://campaigns/01_pachacutec/data/barrios/s1_ayllu_este.tres",
+	"res://campaigns/01_pachacutec/data/barrios/s1_ladera_este.tres",
+]
 ## Grosor y altura de la pirca de patio.
 const WALL_SIZE: Vector2 = Vector2(0.55, 1.15)
 const HUT_SIZE: Vector3 = Vector3(3.4, 1.8, 2.8)
@@ -26,12 +32,19 @@ const STEP_OUT_TRIES: int = 6
 ## Cocinas: x, z y giro en grados. Con 0 la puerta mira a +Z.
 @export var huts: PackedVector3Array = PackedVector3Array()
 @export var gardens: Array[Rect2] = []
+## Surcos a lo largo de Z y no de X: los que siguen la curva de nivel en las
+## laderas que caen hacia el este.
+@export var furrows_along_z: bool = false
 @export var trails: Array[PackedVector2Array] = []
 ## Suelos pisados: x, z y radio.
 @export var yards: PackedVector3Array = PackedVector3Array()
 @export var trees: PackedVector2Array = PackedVector2Array()
 ## Índices de [member houses] con el fogón encendido.
 @export var smoke: PackedInt32Array = PackedInt32Array()
+
+## Plantas ya calculadas, por margen: al sembrar la hierba se consultan miles de
+## veces y el trazado no cambia durante la partida.
+var _outline_cache: Dictionary[Vector2, Array] = {}
 
 
 static func all() -> Array[NeighborhoodLayout]:
@@ -85,7 +98,10 @@ func footprints(origin: Vector3, margin: float = 0.0) -> Array[PackedVector3Arra
 
 ## Verdadero si en [param point] hay un muro, una cocina, un huerto o un tronco.
 func is_built_on(point: Vector2, margin: float = 0.0, with_gardens: bool = true) -> bool:
-	for outline: PackedVector2Array in outlines(margin, with_gardens):
+	var key: Vector2 = Vector2(margin, 1.0 if with_gardens else 0.0)
+	if not _outline_cache.has(key):
+		_outline_cache[key] = outlines(margin, with_gardens)
+	for outline: PackedVector2Array in _outline_cache[key]:
 		if Geometry2D.is_point_in_polygon(point, outline):
 			return true
 	return false

@@ -272,6 +272,20 @@ Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.
 
 Memoria de vídeo: 242 MB en Medio, 12 más. Cada persona es una sola orden más su sombra. **Medio cumple sin holgura:** vestir a los otros 25 pide antes ganar margen en el arrabal o repartir atlas entre vecinos.
 
+### Con los cinco barrios (4.7, 2026-12-23)
+
+`measure_cusco_around` suma un punto en el sudoeste, el nordeste y el este: la media ya no se compara directamente con las tablas de abajo. Chrome abierto, como en la anterior.
+
+| Caso (1 pasada) | FPS | 1 % peor | Draw calls, peor punto |
+|---|---|---|---|
+| Medio, `noticia` | 73,7 | 48,0 | 258 |
+| Medio, `guerra` | 74,7 | 49,4 | 261 |
+| Bajo, `noticia` | 88,4 | 57,8 | 261 |
+
+Triángulos: 0,78 millones. Memoria de vídeo: **239 MB de 250** en Medio y 227 en Bajo. Hubo un fotograma aislado de 70 ms en `noticia` y otro de 96 ms en `guerra`; en las pasadas anteriores no pasaron de 24 ms.
+
+Montar la ciudad (sin ventana, con los modelos ya cargados): 89 ms sin barrios, 563 en la primera versión y unos 310 en la entregada. Ocurre en un solo fotograma.
+
 ### Con el barrio del sudeste (4.7, 2026-12-23)
 
 `measure_cusco_around` suma la plazuela del barrio y el tiempo medio de cada punto. Chrome estaba abierto y usa la misma gráfica: de tres pasadas en Medio `noticia` con esta versión, dos salieron bajas (69,7 y 55,8 FPS) en todos los puntos, también lejos del barrio. La tabla da la tercera; con el equipo libre está **sin repetir**.

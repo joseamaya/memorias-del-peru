@@ -645,8 +645,8 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 ### PCH-053 — Los patios de los ayllus
 - Tipo: arquitectura / paisaje
 - Clasificación: R (patios con pirca, cocina aparte, huertos de papa y quinua, plazuela y senderos) / N (el trazado concreto de cada barrio)
-- Uso en el juego: `data/barrios/s1_ayllu_sudeste.tres`, `scripts/world/neighborhood_*.gd`; modelos `pch_kitchen`, `pch_crop_potato` y `pch_crop_quinoa`.
+- Uso en el juego: los cinco trazados de `data/barrios/`, `scripts/world/neighborhood_*.gd`; modelos `pch_kitchen`, `pch_kitchen_b`, `pch_crop_potato` y `pch_crop_quinoa`.
 - Fuentes: el muro de piedra y la casa se apoyan en PCH-007 y PCH-021. Búsqueda web del 2026-12-23, **solo resúmenes, sin leer los textos completos**: un estudio de semillas carbonizadas de Qhenchapata (San Sebastián, Cusco) registra quinua y maíz en niveles incas y coloniales, posteriores a 1438 (https://link.springer.com/article/10.1007/s00334-023-00946-w). La *kancha* —recinto con cuartos en torno a un patio— se describe para la arquitectura inca (https://en.wikipedia.org/wiki/Inca_kancha, apoyo general).
 - Discrepancias entre fuentes: no se encontró la planta de ningún barrio del Cusco anterior a 1438, ni la papa documentada en un huerto doméstico de esa época.
 - Notas de representación: patios irregulares de piedra tosca, no la *kancha* regular de piedra labrada. La palabra no aparece en pantalla.
-- Estado de verificación: agrupar las casas en patios (R) lo decidió el responsable del proyecto el 2026-12-22; el aspecto y esta ficha esperan su veredicto.
+- Estado de verificación: agrupar las casas en patios (R) lo decidió el responsable del proyecto el 2026-12-22; el aspecto de la muestra del sudeste lo aprobó el 2026-12-23. Los otros cuatro barrios y el texto de esta ficha esperan su veredicto.

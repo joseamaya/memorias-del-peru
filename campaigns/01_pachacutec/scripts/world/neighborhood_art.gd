@@ -4,11 +4,12 @@ extends Node3D
 ## maqueta, y a su alrededor patios, cocinas, huertos y senderos.
 ##
 ## Casas y cocinas tienen dos modelos: el detallado, de unos 17 000 triángulos, se
-## cambia por una silueta de un centenar a partir de [constant NEAR] metros.
+## cambia por una silueta de un centenar a partir de [constant NEAR] metros. Desde
+## fuera, las siluetas y los muros de todo el barrio son una sola pieza.
 ## Reconstrucción (R): PCH-007, PCH-013 y PCH-053.
 
 const MODEL_DIR: String = "res://campaigns/01_pachacutec/assets/models/"
-const KITCHEN: String = "pch_kitchen"
+const KITCHENS: Array[String] = ["pch_kitchen", "pch_kitchen_b"]
 const NEAR: float = 58.0
 const LIFT: float = 0.12
 const PLINTH_MARGIN: float = 0.35
@@ -18,6 +19,9 @@ const HUT_ROOF: float = 1.5
 const TRAIL_WIDTH: float = 1.9
 const TRAIL_LIFT: float = 0.10
 const YARD_LIFT: float = 0.08
+## Más del doble del radio mayor: la U de un suelo pisado no pasa de 0,5.
+const YARD_SPAN: float = 24.0
+const YARD_FADE: float = 2.6
 const PROPS_VISIBLE_TO: float = 32.0
 const JAR_SCALE: float = 1.7
 
@@ -34,6 +38,7 @@ class Building:
 
 var _ground: Callable = Callable()
 var _buildings: Array[Building] = []
+var _far_houses: Array[MeshInstance3D] = []
 
 
 ## Viste [param layout]. Se llama antes de fusionar la maqueta.
@@ -59,10 +64,11 @@ static func dress(
 	walls.name = "Walls"
 	art.add_child(walls)
 	walls.build(layout, ground)
+	art._build_distant(layout, walls)
 	var gardens: NeighborhoodGardens = NeighborhoodGardens.new()
 	gardens.name = "Gardens"
 	art.add_child(gardens)
-	gardens.build(layout.gardens, ground)
+	gardens.build(layout, ground)
 	var nature: ArrabalNature = ArrabalNature.new()
 	nature.name = "Nature"
 	art.add_child(nature)
@@ -79,9 +85,10 @@ func _list_buildings(layout: NeighborhoodLayout) -> void:
 		house.size = CuscoBlockout.HOUSE_SIZE
 		house.rise = HOUSE_ROOF
 		_buildings.append(house)
-	for spot: Vector3 in layout.huts:
+	for index: int in layout.huts.size():
+		var spot: Vector3 = layout.huts[index]
 		var hut: Building = Building.new()
-		hut.file = KITCHEN
+		hut.file = KITCHENS[index % KITCHENS.size()]
 		hut.at = Vector2(spot.x, spot.y)
 		hut.size = NeighborhoodLayout.HUT_SIZE
 		hut.turn = deg_to_rad(spot.z)
@@ -97,6 +104,7 @@ func _build_models() -> void:
 			mesh.visibility_range_end = NEAR
 		for mesh: MeshInstance3D in _meshes(far):
 			mesh.visibility_range_begin = NEAR
+			_far_houses.append(mesh)
 
 
 func _model(file: String, building: Building) -> Node3D:
@@ -113,6 +121,26 @@ func _model(file: String, building: Building) -> Node3D:
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(model, true)
 	return model
+
+
+## Una sola pieza con las siluetas y los muros. Aparece cuando ninguna casa puede
+## estar ya a menos de [constant NEAR] metros, y entonces oculta las sueltas.
+func _build_distant(layout: NeighborhoodLayout, walls: NeighborhoodWalls) -> void:
+	var houses: SurfaceTool = SurfaceTool.new()
+	houses.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for house: MeshInstance3D in _far_houses:
+		var placed: Transform3D = global_transform.affine_inverse() * house.global_transform
+		houses.append_from(house.mesh, 0, placed)
+	var distant: MeshInstance3D = _merged("Distant", houses)
+	(distant.mesh as ArrayMesh).add_surface_from_arrays(
+		Mesh.PRIMITIVE_TRIANGLES, walls.whole.surface_get_arrays(0)
+	)
+	distant.set_surface_override_material(0, SurfaceMaterials.model_material())
+	distant.set_surface_override_material(1, NeighborhoodWalls.far_wall_material())
+	distant.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	distant.visibility_range_begin = layout.area.size.length() * 0.5 + NEAR
+	for piece: MeshInstance3D in _far_houses + walls.far_pieces:
+		piece.visibility_parent = piece.get_path_to(distant)
 
 
 ## Zócalos de piedra que salvan el desnivel, todos en una malla.
@@ -183,13 +211,7 @@ func _build_hidden_base(building: Building, depth: float) -> void:
 
 
 func _build_floor(layout: NeighborhoodLayout) -> void:
-	var origin: Vector2 = Vector2(global_position.x, global_position.z)
-	for yard: Vector3 in layout.yards:
-		var center: Vector2 = Vector2(yard.x, yard.y)
-		var disk: MeshInstance3D = BlockoutKit.add_terrain_disk(
-			self, yard.z, YARD_LIFT, CuscoBlockout.SOIL, _ground, 32, 5, center, "Yard"
-		)
-		disk.material_override = SurfaceMaterials.plaza_material(center + origin, yard.z)
+	_build_yards(layout.yards)
 	var surface: SurfaceTool = SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for trail: PackedVector2Array in layout.trails:
@@ -205,6 +227,35 @@ func _build_floor(layout: NeighborhoodLayout) -> void:
 	var trails: MeshInstance3D = _merged("Trails", surface)
 	trails.material_override = SurfaceMaterials.trail_material(TRAIL_WIDTH)
 	trails.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Suelos pisados en una malla. La distancia al borde va en U, como en las cintas.
+func _build_yards(yards: PackedVector3Array) -> void:
+	var surface: SurfaceTool = SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for yard: Vector3 in yards:
+		var center: Vector2 = Vector2(yard.x, yard.y)
+		var disk: MeshInstance3D = BlockoutKit.add_terrain_disk(
+			self, yard.z, YARD_LIFT, CuscoBlockout.SOIL, _ground, 32, 5, center, "Yard"
+		)
+		var arrays: Array = disk.mesh.surface_get_arrays(0)
+		var edges: PackedVector2Array = PackedVector2Array()
+		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		for vertex: Vector3 in vertices:
+			var at: Vector3 = disk.transform * vertex
+			var edge: float = yard.z - Vector2(at.x, at.z).distance_to(center)
+			edges.append(Vector2(maxf(edge, 0.0) / YARD_SPAN, 0.0))
+		arrays[Mesh.ARRAY_TEX_UV] = edges
+		var marked: ArrayMesh = ArrayMesh.new()
+		marked.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		surface.append_from(marked, 0, disk.transform)
+		remove_child(disk)
+		disk.free()
+	var ground: MeshInstance3D = _merged("Yards", surface)
+	var material: ShaderMaterial = SurfaceMaterials.trail_material(YARD_SPAN)
+	material.set_shader_parameter("fade", YARD_FADE)
+	ground.material_override = material
+	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Cántaros y leña junto a las puertas, fuera del paso.

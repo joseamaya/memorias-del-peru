@@ -702,6 +702,12 @@ def build_kitchen(rng):
 		["thatch_c", "thatch_b", "thatch_a"], plaster=0.3, apron=False, bundles=(0.14, 0.3), ruffle=0.045)
 
 
+def build_kitchen_b(rng):
+	"""La misma cocina, casi toda enlucida y con el techo más bajo."""
+	build_house("pch_kitchen_b", rng, 3.4, 2.8, 1.8, 2.75, 0.5, ["stone_a", "stone_c", "stone_b"],
+		["thatch_a", "thatch_c", "thatch_b"], plaster=0.85, apron=False, bundles=(0.14, 0.3), ruffle=0.045)
+
+
 def build_far_house(name, width, depth, wall_height, ridge, stone, thatch, plastered):
 	"""Silueta de una vivienda para verla de lejos: muros, hastiales, faldones y
 	puerta, con las medidas y los colores de la de cerca."""
@@ -743,6 +749,10 @@ def build_far_c(_rng):
 
 def build_far_kitchen(_rng):
 	build_far_house("pch_kitchen_far", 3.4, 2.8, 1.8, 2.95, "stone_b", ["thatch_c", "thatch_a"], True)
+
+
+def build_far_kitchen_b(_rng):
+	build_far_house("pch_kitchen_b_far", 3.4, 2.8, 1.8, 2.75, "stone_a", ["thatch_a", "thatch_c"], True)
 
 
 def build_potato(rng):
@@ -1333,6 +1343,8 @@ MODELS = {
 	"pch_house_arrabal_c_far": build_far_c,
 	"pch_kitchen": build_kitchen,
 	"pch_kitchen_far": build_far_kitchen,
+	"pch_kitchen_b": build_kitchen_b,
+	"pch_kitchen_b_far": build_far_kitchen_b,
 	"pch_crop_potato": build_potato,
 	"pch_crop_quinoa": build_quinoa,
 	"pch_pedestal": build_pedestal,

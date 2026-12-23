@@ -14,10 +14,16 @@ const SOIL_TINT: Color = Color(0.36, 0.28, 0.20)
 const BEND: float = 0.05
 
 var _ground: Callable = Callable()
+## Los surcos corren a lo largo de Z.
+var _turned: bool = false
 
 
-func build(gardens: Array[Rect2], ground: Callable) -> void:
+func build(layout: NeighborhoodLayout, ground: Callable) -> void:
 	_ground = ground
+	_turned = layout.furrows_along_z
+	var gardens: Array[Rect2] = []
+	for garden: Rect2 in layout.gardens:
+		gardens.append(_flip(garden))
 	var soil: SurfaceTool = SurfaceTool.new()
 	soil.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -37,7 +43,7 @@ func build(gardens: Array[Rect2], ground: Callable) -> void:
 	add_child(beds)
 
 
-## Surcos a lo largo de X: lomo, valle, lomo. El borde baja bajo el suelo.
+## Surcos a lo largo del lado X del huerto: lomo, valle, lomo. El borde baja bajo el suelo.
 func _till(soil: SurfaceTool, garden: Rect2) -> void:
 	var rows: int = maxi(roundi(garden.size.y / FURROW), 1) * 2
 	var columns: int = maxi(ceili(garden.size.x / STEP), 1)
@@ -49,7 +55,7 @@ func _till(soil: SurfaceTool, garden: Rect2) -> void:
 			]:
 				var at: Vector2i = Vector2i(column, row) + offset
 				corners.append(_bed_point(garden, at, Vector2i(columns, rows)))
-			for index: int in [0, 1, 2, 0, 2, 3]:
+			for index: int in [0, 2, 1, 0, 3, 2] if _turned else [0, 1, 2, 0, 2, 3]:
 				soil.add_vertex(corners[index])
 
 
@@ -59,7 +65,7 @@ func _bed_point(garden: Rect2, at: Vector2i, count: Vector2i) -> Vector3:
 	var lift: float = RIDGE if at.y % 2 == 1 else 0.03
 	if at.x == 0 or at.x == count.x or at.y == 0 or at.y == count.y:
 		lift = -0.08
-	return Vector3(flat.x, _height(flat) + lift, flat.y)
+	return _on_soil(flat, lift)
 
 
 func _sow(garden: Rect2, spacing: float, rng: RandomNumberGenerator) -> Array[Transform3D]:
@@ -70,7 +76,7 @@ func _sow(garden: Rect2, spacing: float, rng: RandomNumberGenerator) -> Array[Tr
 		var x: float = garden.position.x + 0.5
 		while x < garden.end.x - 0.4:
 			var flat: Vector2 = Vector2(x, z + rng.randf_range(-0.06, 0.06))
-			var at: Vector3 = Vector3(flat.x, _height(flat) + RIDGE - 0.04, flat.y)
+			var at: Vector3 = _on_soil(flat, RIDGE - 0.04)
 			var turn: Basis = Basis(Vector3.UP, rng.randf_range(0.0, TAU))
 			result.append(Transform3D(turn.scaled(Vector3.ONE * rng.randf_range(0.8, 1.25)), at))
 			x += spacing * rng.randf_range(0.85, 1.2)
@@ -95,6 +101,18 @@ func _plant(file: String, spots: Array[Transform3D]) -> void:
 	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	patch.visibility_range_end = VISIBLE_TO
 	add_child(patch)
+
+
+## Con los surcos girados se trabaja con X y Z cambiados y aquí se deshace.
+func _on_soil(flat: Vector2, lift: float) -> Vector3:
+	var at: Vector2 = Vector2(flat.y, flat.x) if _turned else flat
+	return Vector3(at.x, _height(at) + lift, at.y)
+
+
+func _flip(garden: Rect2) -> Rect2:
+	if not _turned:
+		return garden
+	return Rect2(garden.position.y, garden.position.x, garden.size.y, garden.size.x)
 
 
 func _height(at: Vector2) -> float:
