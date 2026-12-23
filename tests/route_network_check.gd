@@ -12,6 +12,9 @@ const ARRIVE_TOLERANCE: float = 3.0
 const CAMP_APPROACH: Vector3 = Vector3(787.0, 0.0, 322.0)
 const CUSCO_ORIGIN: Vector3 = Vector3(1200.0, 0.0, 400.0)
 const HOUSE_SAMPLE_STEP: float = 0.5
+## Desvío admitido entre el navmesh y el suelo que se pisa. El horneado cada 6 m
+## y las celdas de Recast dejan algo menos de 1 m en las laderas.
+const NAVMESH_MAX_GAP: float = 1.2
 
 
 func _initialize() -> void:
@@ -52,6 +55,7 @@ func _run() -> void:
 	if acequia != null:
 		ok = ok and not _ends_at_cusco(acequia)
 	ok = ok and _check_ribbon_clearance(routes, region)
+	ok = ok and _check_navmesh_height(routes, region)
 	var llacta: Vector3 = _ground(region, Vector3(300.0, 0.0, 0.0))
 	var cusco: Vector3 = _ground(region, Vector3(1200.0, 0.0, 400.0))
 	var frontera: Vector3 = _ground(region, Vector3(-1650.0, 0.0, 0.0))
@@ -136,6 +140,31 @@ func _check_ribbon_clearance(routes: CampaignRoutes, region: CampaignRegion) -> 
 			count += 1
 	print("ROUTES ribbon_vertices=", count, " max_gap=", snappedf(maximum, 0.01))
 	return count > 0 and maximum <= 0.30
+
+
+## El navmesh se apoya en la superficie que se pisa. Horneado con el dato crudo
+## de la heightmap quedaba hasta casi 3 m por encima o por debajo.
+func _check_navmesh_height(routes: CampaignRoutes, region: CampaignRegion) -> bool:
+	var terrain: Terrain3D = region.get_terrain()
+	if terrain == null:
+		return false
+	var maximum: float = 0.0
+	var count: int = 0
+	for child: Node in routes.get_children():
+		var sector: NavigationRegion3D = child as NavigationRegion3D
+		if sector == null:
+			continue
+		for vertex: Vector3 in sector.navigation_mesh.get_vertices():
+			var ground: float = terrain.data.get_surface_height(vertex)
+			if is_nan(ground):
+				continue
+			maximum = maxf(maximum, absf(vertex.y - ground))
+			count += 1
+	print("ROUTES navmesh_vertices=", count, " max_gap=", snappedf(maximum, 0.01))
+	if count == 0 or maximum > NAVMESH_MAX_GAP:
+		printerr("ROUTES_FAIL el navmesh se separa del suelo")
+		return false
+	return true
 
 
 func _wait_map(map: RID, regions: int) -> bool:

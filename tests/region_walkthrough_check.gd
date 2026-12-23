@@ -11,6 +11,9 @@ const STEP_METERS: float = 20.0
 const WALK_SPEED: float = 2.0
 const ARRIVE_TOLERANCE: float = 3.0
 const LINKS: int = 5
+const POI_DIRECTORY: String = "res://campaigns/01_pachacutec/data/pois"
+## Lugares que la ruta tiene que rozar para que la comprobación diga algo.
+const MIN_POIS_ON_PATH: int = 3
 const LINK_TIMEOUT_MS: int = 20000
 const SECTOR_IDS: Array[StringName] = [
 	&"s1_cusco",
@@ -97,7 +100,7 @@ func _run() -> void:
 	ok = ok and not streamer.is_loaded(&"s1_cusco")
 	ok = ok and failures.is_empty()
 	ok = ok and region.is_inside_tree() and region.get_terrain() != null
-	ok = ok and discovery != null and discovery.get_discovered_count() >= 8
+	ok = ok and discovery != null and _check_discoveries(discovery, samples)
 	ok = ok and discovery.get_map_points().size() == discovery.get_discovered_count()
 	ok = ok and _check_save()
 	var length: float = _path_length(path)
@@ -122,6 +125,31 @@ func _run() -> void:
 	else:
 		printerr("WALKTHROUGH_FAIL")
 	quit(0 if ok else 1)
+
+
+## Todo lugar a cuyo radio llega la ruta queda descubierto. Se compara con la
+## propia ruta y no con un número fijo: cuántos roza depende de su trazado.
+func _check_discoveries(discovery: DiscoveryService, samples: PackedVector3Array) -> bool:
+	var on_path: int = 0
+	for file_name: String in ResourceLoader.list_directory(POI_DIRECTORY):
+		var poi: PoiDefinition = load(POI_DIRECTORY.path_join(file_name)) as PoiDefinition
+		if poi == null or poi.trigger != PoiDefinition.Trigger.PROXIMITY:
+			continue
+		if not poi.is_available(discovery.world_stage) or not _reaches(samples, poi):
+			continue
+		on_path += 1
+		if not discovery.is_discovered(poi.id):
+			printerr("WALKTHROUGH_FAIL sin descubrir: ", poi.id)
+			return false
+	print("WALKTHROUGH pois_on_path=", on_path)
+	return on_path >= MIN_POIS_ON_PATH
+
+
+func _reaches(samples: PackedVector3Array, poi: PoiDefinition) -> bool:
+	for point: Vector3 in samples:
+		if Vector2(point.x - poi.position.x, point.z - poi.position.z).length() <= poi.radius:
+			return true
+	return false
 
 
 func _is_walkable(map: RID, routes: CampaignRoutes, point: Vector3) -> bool:
