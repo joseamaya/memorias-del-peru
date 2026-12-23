@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — F4 4.7: plaza, acequia y santuario (Z3)
+
+**Hecho:** plaza de tierra con losas y borde de piedra; acequia con agua, borde y pasos; terraza de piedra con escalinata, pirca y recinto de barro ocre con techo de paja, sin oro (K2).
+
+**Errores que ya estaban:** desde que se vistió el arrabal, la acequia se pintaba como camino de tierra, sin agua. La escalinata del santuario acababa en el aire y contra un muro cerrado. Los dos están corregidos.
+
+**Decisiones:** el recinto pasa de 12 × 8 a 10 × 6 m y la pirca de 1,6 a 1,1 m, para dejar un rellano y que el barro se vea desde abajo. La terraza se recorta del navmesh: antes una ruta de vecino podía atravesarla. Los bordes de la acequia no tienen colisión, para no cortar el paso.
+
+**Error cazado por la prueba:** un resalte de 14 cm en el último escalón impedía entrar. `sanctuary_check` sube andando.
+
+**Pendiente:** el veredicto del responsable y la ficha PCH-054. Z4 no empieza antes.
+
 ## 2026-12-23 — F4 4.7: el Cusco se carga sin tirón
 
 **Corrección:** la entrada de Z2 decía que montar la ciudad costaba unos 310 ms. Esa cifra se midió sin ventana. Con ventana y llegando desde lejos, el juego se paraba **1,3 segundos**.

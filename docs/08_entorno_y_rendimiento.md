@@ -272,6 +272,17 @@ Mismo protocolo, carga 2,0–4,4 por otros programas abiertos.
 
 Memoria de vídeo: 242 MB en Medio, 12 más. Cada persona es una sola orden más su sombra. **Medio cumple sin holgura:** vestir a los otros 25 pide antes ganar margen en el arrabal o repartir atlas entre vecinos.
 
+### Con la plaza y el santuario (4.7, 2026-12-23)
+
+`measure_cusco_around` suma un punto al pie del santuario. Chrome abierto.
+
+| Caso | FPS | 1 % peor | Draw calls, peor punto |
+|---|---|---|---|
+| Medio, `noticia`, 1.ª pasada (sin el punto nuevo) | 67,0 | 48,0 | 267 |
+| Medio, `noticia`, 2.ª pasada | 71,1 | 50,0 | 267 |
+
+Triángulos: 0,78 millones. Memoria de vídeo: 218 MB. En la plaza el fotograma medio pasa de 10,0 a 14,5 ms: el suelo pisado y las piedras cubren casi toda la pantalla.
+
 ### Llegada al Cusco desde lejos (4.7, 2026-12-23)
 
 Con ventana, 1280×720 y sin vsync: el objetivo salta de la frontera a 760 m de la ciudad, dos veces.
