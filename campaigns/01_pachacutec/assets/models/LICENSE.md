@@ -59,12 +59,13 @@ usan**. Las cabezas, cuerpos y animaciones del elenco anterior se borraron.
 
 ## Vecinos vigentes (2026-12-22)
 
-`pch_madre`, `pch_hermana` y `pch_vecino` (`.glb` y `.webp`) los genera
+Las doce personas `pch_*.glb` de `pch_elenco.py`, con sus atlas, y los ocho
+atlas `pch_calle_*.webp` (`pch_madre`, `pch_hermana`, `pch_vecino`…) los genera
 `campaigns/01_pachacutec/assets/blender/pch_vecinos.py`. Sustituyen a los elencos
 descritos arriba, que ya no están en el repositorio.
 
 | Parte | Origen | Licencia |
 |---|---|---|
 | Cuerpo, cara, ojos y pelo | Universal Base Characters (Standard gratuito), Quaternius | CC0 1.0 |
-| Ropa, trenzas, ojotas, tupu, telas y surcos de edad | Autoría propia | Propia |
+| Ropa, trenzas, gorros, bolsas, atados, ojotas, tupu, telas y surcos de edad | Autoría propia | Propia |
 | Animaciones | UAL1 y UAL2, Quaternius | CC0 1.0 |

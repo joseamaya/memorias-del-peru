@@ -452,7 +452,7 @@ def build_braids(part, surface, head, forward):
 	back = np.vstack(surface)
 	sense = -1.0 if forward else 1.0
 	for side in (-1.0, 1.0):
-		steps = 30
+		steps = 24
 		path = []
 		for k in range(steps + 1):
 			t = k / float(steps)
@@ -480,7 +480,7 @@ def build_braids(part, surface, head, forward):
 			radius *= 0.3 if k in (0, steps) else 1.0
 			rows.append([
 				np.array([x + math.cos(a) * radius, y + math.sin(a) * radius, z])
-				for a in np.linspace(0, 2 * math.pi, 10, endpoint=False)
+				for a in np.linspace(0, 2 * math.pi, 8, endpoint=False)
 			])
 
 		def weigh(point):
