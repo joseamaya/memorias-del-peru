@@ -260,17 +260,18 @@ Memoria de vídeo: 230 MB en Medio y 218 en Bajo. La batalla queda en 62,3 FPS y
 
 La primera versión dibujaba 403 órdenes y 2,59 M de primitivas: cada pase de sombra repetía casas de 17.000 triángulos. Ahora la sombra la proyecta una silueta simple. **Quedan 5 órdenes de margen**: el resto del Cusco no puede vestirse igual sin agrupar más. No hay una medida comparable sin arte con el equipo libre.
 
-### Con los vados del río (4.7, 2026-12-23)
+### Con los vados del río (4.7, 2026-12-23 y 24)
 
-`measure_cusco_around`, 1080p, Medio, versiones alternadas. En `noticia`, equipo en calma (carga 1,0–2,2) salvo en la última pasada, que acabó con carga 7,9.
+`measure_cusco_around`, 1080p, Medio, versiones alternadas. En `noticia`, equipo en calma (carga 1,0–2,2) salvo en la última pasada, que acabó con carga 7,9. En `guerra`, equipo recién arrancado (carga 1,2–2,9).
 
 | Caso | FPS | 1 % peor | Draw calls, peor punto | Memoria de vídeo |
 |---|---|---|---|---|
 | `noticia`, con vados | 70,8 / 70,1 | 51,4 / 51,4 | 278 | 228 MB |
 | `noticia`, sin ellos | 70,3 / 67,7 | 51,4 / 48,0 | 278 | 228 MB |
-| `guerra`, con vados (1 pasada, carga 7,9–3,8) | 55,8 | 32,7 | 278 | 228 MB |
+| `guerra`, con vados | 71,0 / 70,9 | 52,5 / 51,4 | 280 | 228 MB |
+| `guerra`, sin ellos | 70,7 / 70,9 | 51,4 / 51,9 | 280 | 228 MB |
 
-Triángulos: 0,80 millones en `noticia` y 0,82 en `guerra`. **La cifra de `guerra` no vale como medida**: empezó con otra batería de pruebas en marcha y no hay pareja sin vados. Falta repetirla en calma. El perfil Bajo no se midió. Se descartan las pasadas anteriores, hechas con la gráfica ocupada.
+Triángulos: 0,80 millones en `noticia` y 0,82 en `guerra`. Los vados no cuestan FPS en ninguna de las dos fases. El perfil Bajo no se midió. Se descartan las pasadas hechas con la gráfica ocupada.
 
 ### Con todos los oficios (4.7, 2026-12-23)
 

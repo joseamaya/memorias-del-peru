@@ -20,7 +20,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Sin resolver:** el río se corta en seco al este del arrabal, donde termina su trazado. Ya pasaba.
 
-**Aprobado por el responsable** el mismo día: el aspecto de los vados. El texto de PCH-059 sigue pendiente.
+**Aprobado por el responsable:** el aspecto de los vados, el mismo día, y el texto de PCH-059, el 2026-12-24.
 
 ## 2026-12-23 — Oficios: todos los vecinos
 

@@ -170,7 +170,7 @@ El río separa el arrabal de la plaza y no había por dónde cruzarlo. [Imagen](
 | Ningún vecino cruza por el agua | Sí, en las 88 rutas que cruzan el río: `river_check` |
 | El jugador pasa andando cada vado, de ida y de vuelta | Sí: `river_check` |
 | El agua se apoya en el cauce | Sí: 0,38 m como mucho sobre el suelo, en toda la región |
-| Medido | Medio, `noticia`: 70,8 y 70,1 FPS, igual que sin los vados. Hasta 278 llamadas de dibujo de 350. **`guerra` en calma, sin verificar.** [Detalle](../08_entorno_y_rendimiento.md) |
+| Medido | Medio, en calma: 70,8 y 70,1 FPS en `noticia`; 71,0 y 70,9 en `guerra`. Igual que sin los vados. Hasta 280 llamadas de dibujo de 350. Bajo, sin medir. [Detalle](../08_entorno_y_rendimiento.md) |
 
 ## 4. Límites
 

@@ -703,4 +703,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: **ninguna consultada**. El [mapa conceptual](mundo/mapa_conceptual.md) del proyecto ya preveía un «vado en el camino a Cusco»; es una decisión de diseño, no una fuente.
 - Discrepancias entre fuentes: no evaluadas.
 - Notas de representación: el río del juego es una simplificación de la región y no representa uno concreto. Ningún texto nombra los vados.
-- Estado de verificación: el aspecto lo aprobó el responsable del proyecto el 2026-12-23. El texto de esta ficha espera su visto bueno.
+- Estado de verificación: **aprobado (R / N)** por el responsable del proyecto: el aspecto el 2026-12-23 y este texto el 2026-12-24. La aprobación no añade fuente.
