@@ -302,6 +302,8 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `interiors_check.gd` | Cuatro interiores transitables: sala instanciada fuera del terreno, vestidos distintos, ninguna caja de maqueta a la vista, lecho bajo andino solo en la casa del jugador, leyendas visibles y vuelta exacta a la puerta |
 | `family_home_check.gd` | Volver a casa (F4 4.2.4): quién está dentro por hora y fase, qué dice cada día, vuelta andando a la vista del jugador, casa ajena vacía y guardado/carga |
 | `neighbours_check.gd` | Vecinos que trabajan y conversan (F4 4.2.5): nadie encima de otro y parejas juntas en 18 momentos, llegada andando, y paseo simulado de cinco minutos con frases espaciadas |
+| `neighbour_body_check.gd` | Los vecinos tienen cuerpo: andando, corriendo o saltando no se les atraviesa ni se les sube encima; quien camina espera ante el jugador y luego sigue; si aparece encima, deja salir |
+| `neighbour_passage_check.gd` | Ningún vecino parado tapona un paso del Cusco ni de la casa, en tres fases, tres jornadas y ocho horas |
 | `day_turns_check.gd` | Jornadas de los vecinos: en paz, noticia y guerra, de un día al siguiente cambian al menos 10 de 28 y las frases son otras, también la de quien pide un encargo; sitios libres; al despertar cada uno está en su sitio de hoy |
 | `wall_repair_check.gd` | La pirca caída de M01 (F4 4.2.6): hueco que se cruza, hiladas, guardado a medias, cierre del paso y de la misión, y partida anterior con el muro en pie |
 | `news_check.gd` | M02 (F4 4.2.7), una vez por decisión: llegada del mensajero, tres rumores en su sitio, carga a media misión, mirador, fuegos de noche, y quién queda en la calle antes y después de cargar |

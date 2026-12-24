@@ -34,6 +34,15 @@ func is_finished() -> bool:
 	return _path.is_empty() or _index >= _path.size()
 
 
+## Hacia dónde va desde [param from], en horizontal; cero si ya llegó.
+func get_heading(from: Vector3) -> Vector3:
+	for index: int in range(_index, _path.size()):
+		var way: Vector3 = Vector3(_path[index].x - from.x, 0.0, _path[index].z - from.z)
+		if way.length() > 0.01:
+			return way.normalized()
+	return Vector3.ZERO
+
+
 ## Avanza el nodo a lo largo de la ruta durante `delta` segundos.
 func advance(node: Node3D, delta: float) -> void:
 	if node == null or delta <= 0.0 or _path.is_empty():

@@ -25,6 +25,9 @@ var _figure: NpcFigure = null
 var _animation: AnimationPlayer = null
 var _spot: WorkSpot = null
 var _haul: NpcHaul = null
+var _solid: NpcSolidBody = null
+## Parado en su camino porque tiene al jugador delante.
+var _waiting: bool = false
 
 
 ## Construye cuerpo y animación de marcador. El nodo queda dormido.
@@ -38,6 +41,8 @@ func setup(npc_definition: NpcDefinition, npc_mover: NpcMover) -> void:
 		id = definition.id
 		name = String(id)
 	_build_body()
+	_solid = NpcSolidBody.new()
+	add_child(_solid)
 	_ensure_talk()
 	set_lod(Lod.DORMANT)
 
@@ -69,6 +74,8 @@ func focus_point() -> Vector3:
 func advance(delta: float) -> void:
 	if mover == null:
 		return
+	if _must_wait(delta):
+		return
 	if _haul != null:
 		_advance_haul(delta)
 	var before: Vector3 = position
@@ -84,7 +91,7 @@ func advance(delta: float) -> void:
 func set_task(activity: StringName, look: Vector3) -> void:
 	_look_at = look
 	_ensure_talk()
-	if not _walking:
+	if not _walking and not _waiting:
 		_face(look)
 	if activity == _activity:
 		return
@@ -110,7 +117,19 @@ func is_loaded() -> bool:
 
 ## Actividad que se le ve hacer; vacía mientras camina.
 func get_shown_activity() -> StringName:
-	return &"" if _walking else _activity
+	return &"" if _walking or _waiting else _activity
+
+
+## Cede el paso al jugador que tiene delante: se para en el sitio.
+func _must_wait(delta: float) -> bool:
+	var heading: Vector3 = mover.get_heading(position)
+	var waits: bool = heading != Vector3.ZERO and _solid.should_wait(heading, delta)
+	if waits:
+		_face(position + heading)
+	if waits != _waiting:
+		_waiting = waits
+		_apply_gesture()
+	return waits
 
 
 func _advance_haul(delta: float) -> void:
@@ -158,7 +177,11 @@ func _apply_gesture() -> void:
 	if _lod == Lod.DORMANT:
 		_animation.stop()
 		return
-	var gesture: StringName = NpcGestures.WALK if _walking else NpcGestures.gesture_for(_activity)
+	var gesture: StringName = NpcGestures.gesture_for(_activity)
+	if _waiting:
+		gesture = NpcGestures.IDLE
+	elif _walking:
+		gesture = NpcGestures.WALK
 	_animation.play(gesture)
 	_animation.seek(_phase() * _animation.current_animation_length, true)
 	if _lod == Lod.SIMULATED:
@@ -170,15 +193,17 @@ func _apply_figure() -> void:
 		_figure.stop()
 		return
 	if _haul == null:
-		var at_work: bool = _spot != null and not _walking
+		var at_work: bool = _spot != null and not _walking and not _waiting
 		_figure.hold(_spot if at_work else null, _spot.gesture if at_work else &"")
 	var gesture: StringName = _figure_gesture()
-	var speed: float = mover.speed if mover != null else 0.0
+	var speed: float = mover.speed if mover != null and not _waiting else 0.0
 	var phase: float = 0.0 if _haul != null and _haul.is_bending() else _phase()
 	_figure.play(gesture, phase, _lod == Lod.ANIMATED, speed)
 
 
 func _figure_gesture() -> StringName:
+	if _waiting:
+		return NpcGestures.CARRY if is_loaded() else NpcGestures.IDLE
 	if _walking:
 		return NpcGestures.CARRY if is_loaded() else NpcGestures.WALK
 	if _spot != null and _spot.gesture != &"":

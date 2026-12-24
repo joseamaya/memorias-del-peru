@@ -129,16 +129,20 @@ Criterio de aceptación: con esta configuración, el proyecto abre y se ejecuta 
 | 1 | `world` | Terreno, arquitectura |
 | 2 | `player` | Cuerpo del jugador |
 | 3 | `interactable` | Colliders de objetos interactuables |
-| 4 | `npc` | Personajes |
+| 4 | `npc` | Guerreros chancas; es la capa que hieren las armas |
+| 5 | `ally` | Guerreros aliados |
+| 6 | `neighbour` | Cuerpo de los vecinos (`NpcSolidBody`), solo para el jugador |
 
 Asignación por tipo de cuerpo:
 
 | Cuerpo | `collision_layer` | `collision_mask` | Notas |
 |---|---|---|---|
-| `PlayerFPS` | `player` | `world` + `npc` | Colisiona con el mundo y con personajes; no con colliders solo interactuables |
+| `PlayerFPS` | `player` | `world` + `npc` + `ally` + `neighbour` | Colisiona con el mundo y con personajes; no con colliders solo interactuables |
 | Geometría del mundo | `world` | — (cuerpos estáticos) | |
 | Collider de interactuable | `interactable` | — | Si además debe bloquear físicamente al jugador, se añade `world` a su capa |
-| NPC | `npc` | `world` + `player` | Configuración definitiva al implementar personajes |
+| Guerrero chanca | `npc` | `world` + `player` | |
+| Guerrero aliado | `ally` | `world` + `player` | |
+| Vecino | `neighbour` | — | Se mueve por su ruta; no choca con nada, solo estorba al jugador |
 | `InteractionRay` | — | `world` + `interactable` | El mundo bloquea la línea de visión: no se interactúa a través de paredes |
 
 ## 8. Autoloads

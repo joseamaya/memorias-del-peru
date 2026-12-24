@@ -191,6 +191,18 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/river_check.gd 2>&1 | tee /tmp/river.log
           python3 tools/check_output.py /tmp/river.log
 
+      - name: Los vecinos tienen cuerpo
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/neighbour_body_check.gd 2>&1 | tee /tmp/neighbour-body.log
+          python3 tools/check_output.py /tmp/neighbour-body.log
+
+      - name: Ningún vecino tapona un paso
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/neighbour_passage_check.gd 2>&1 | tee /tmp/neighbour-passage.log
+          python3 tools/check_output.py /tmp/neighbour-passage.log
+
       - name: Cada día los vecinos hacen y dicen otra cosa
         run: |
           set -o pipefail
