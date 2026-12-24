@@ -24,7 +24,7 @@ const RIVER_FROM_X: float = -1700.0
 const RIVER_TO_X: float = 1200.0
 const RIVER_COLOR: Color = Color(0.22, 0.42, 0.55)
 const CLOUD_SHADER_PATH: String = "res://shared_assets/materials/nubes.gdshader"
-const CLOUD_RADIUS: float = 6000.0
+const CLOUD_RADIUS: float = 13500.0
 const TEXTURE_PATH: String = "res://shared_assets/textures/terreno_%s.webp"
 const GRASS_UV_SCALE: float = 0.16
 const ROCK_UV_SCALE: float = 0.09
@@ -69,6 +69,7 @@ func _ready() -> void:
 	add_to_group(&"campaign_region")
 	_build_environment()
 	_build_terrain()
+	add_child(MountainBackdrop.new())
 	_build_water()
 	if show_sector_markers:
 		_build_sector_markers()
@@ -92,7 +93,8 @@ func height_at(x: float, z: float) -> float:
 	var puna: float = -50.0 * smoothstep(-1450.0, -1750.0, x)
 	var valley: float = ValleyFloor.change_at(x, z, distance, noise, channel)
 	var relief: float = base + wall + peaks + noise + channel + quebrada_cut + paso + puna
-	return ValleyFloor.settle_refuges(x, z, ValleyFloor.settle_town(x, z, relief + valley))
+	var settled: float = ValleyFloor.settle_town(x, z, relief + valley)
+	return ValleyFloor.settle_refuges(x, z, settled) + MountainRelief.change_at(x, z)
 
 
 func get_terrain() -> Terrain3D:
@@ -285,7 +287,7 @@ func _build_terrain() -> void:
 			var x: float = -HALF_EXTENT + float(column) * SPACING
 			var z: float = -HALF_EXTENT + float(row) * SPACING
 			image.set_pixel(column, row, Color(height_at(x, z), 0.0, 0.0, 1.0))
-	var images: Array[Image] = [image, null, null]
+	var images: Array[Image] = [image, null, MountainRelief.color_map()]
 	_terrain.data.import_images(images, Vector3(-HALF_EXTENT, 0.0, -HALF_EXTENT), 0.0, 1.0)
 	_terrain.data.calc_height_range(true)
 	_build_ms = Time.get_ticks_msec() - start
@@ -328,7 +330,7 @@ func _build_terrain_assets() -> void:
 	]
 	_terrain.assets = assets
 	# Manchas anchas de pasto más verde y más seco: sin ellas la ladera es lisa.
-	_terrain.material.set_shader_param(&"auto_slope", 1.6)
+	_terrain.material.set_shader_param(&"auto_slope", 2.1)
 	_terrain.material.set_shader_param(&"macro_variation1", Color(0.78, 0.86, 0.66))
 	_terrain.material.set_shader_param(&"macro_variation2", Color(0.86, 0.76, 0.64))
 

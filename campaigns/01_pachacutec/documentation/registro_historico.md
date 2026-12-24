@@ -715,3 +715,11 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: también hubo pueblos en lo alto de lomas; no se reproducen en el Cusco del juego.
 - Notas de representación: el límite de 10° es una regla de diseño, no un dato. No se encontró fuente sobre casas comunes en terrazas niveladas en esta zona y época, y no se usan.
 - Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Falta cotejar las dos obras con su página.
+
+### PCH-061 — Las montañas alrededor de la región
+- Tipo: geografía / paisaje
+- Clasificación: R (sierra de laderas de pasto seco, quebradas hondas, roca en lo empinado y nieve solo en las cumbres más altas) / N (la forma, la altura y el lugar de cada cerro, y la distancia a la que se ven)
+- Uso en el juego: `scripts/world/mountain_relief.gd` y `scripts/world/mountain_backdrop.gd`, con los mapas de `assets/terrain/` que calcula `tools/build_mountain_relief.py`.
+- Fuentes: ninguna. No se ha consultado un modelo de elevación ni un mapa de la zona.
+- Notas de representación: ningún cerro lleva nombre ni representa un apu concreto. La nieve empieza a unos 4800 m por decisión visual, no por un dato de la época.
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-24.
