@@ -20,7 +20,9 @@ Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/va
 
 **Descartado:** mover casas o asentarlas en andenes. Al suavizar también las orillas del río no hizo falta.
 
-**Encontrado al probarlo:** el jugador podía quedarse clavado en el borde de las piedras de un vado. Ya pasaba antes (3 de 90 cruces con el terreno anterior): el suelo del vado eran tramos pegados y el motor de física chocaba en las juntas. Ahora es de una sola pieza y se cruza en 90 de 90.
+**Encontrado al probarlo:** el jugador podía quedarse clavado en el borde de las piedras de un vado. Ya pasaba antes (3 de 90 cruces con el terreno anterior): el suelo del vado eran tramos pegados y el motor de física chocaba en las juntas. Ahora es de una sola pieza.
+
+**Corregido el mismo día:** quitar las juntas redujo los atascos, pero no la causa. El jugador también se clavaba sobre la losa lisa. El juego trabaja a más de 3 400 m de altura, donde los decimales del motor son demasiado gruesos para el margen de choque por defecto (0,001 m). El jugador pasa a 0,02, como ya tenían los guerreros. En un barrido de 80 cruces por vado, los dos que fallaban pasan de 1 y 2 atascos a ninguno.
 
 **Pendiente:** la llacta (sus 16 casas están en más de 15°) y el caserío de la quebrada.
 
