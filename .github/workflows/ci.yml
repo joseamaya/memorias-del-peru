@@ -191,6 +191,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/river_check.gd 2>&1 | tee /tmp/river.log
           python3 tools/check_output.py /tmp/river.log
 
+      - name: Los vados se cruzan por cualquier sitio
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --fixed-fps 60 --path . --script res://tests/ford_lanes_check.gd 2>&1 | tee /tmp/ford-lanes.log
+          python3 tools/check_output.py /tmp/ford-lanes.log
+
       - name: Los pasos suenan según el suelo
         run: |
           set -o pipefail

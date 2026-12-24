@@ -6,6 +6,24 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — El Cusco se asienta en el fondo del valle
+
+**Lo vio el responsable jugando:** había casas en cuestas tan empinadas que parecía que se venían encima. Los pueblos deben estar en el valle.
+
+**Causa:** las lomas del relieve se sumaban igual en las montañas que en el fondo del valle. De las 38 casas del Cusco, 20 estaban en más de 15° y la peor en 26°.
+
+**Decisión del responsable:** aplanar el valle, primero el Cusco y después la llacta.
+
+**Hecho:** `ValleyFloor` apaga las lomas en 190 m alrededor de la plaza y las devuelve poco a poco hasta los 345 m. El río corre en un cauce más tendido. La pendiente típica pasa de 17° a 6° y la peor de 26° a 9°. Carmenca, con su mirador y su batalla, no cambia.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/valle/antes_despues.jpg).
+
+**Descartado:** mover casas o asentarlas en andenes. Al suavizar también las orillas del río no hizo falta.
+
+**Encontrado al probarlo:** el jugador podía quedarse clavado en el borde de las piedras de un vado. Ya pasaba antes (3 de 90 cruces con el terreno anterior): el suelo del vado eran tramos pegados y el motor de física chocaba en las juntas. Ahora es de una sola pieza y se cruza en 90 de 90.
+
+**Pendiente:** la llacta (sus 16 casas están en más de 15°) y el caserío de la quebrada.
+
 ## 2026-12-24 — Los pasos del jugador vuelven a sonar
 
 **Causa:** los sonidos se asignaban en las escenas de la campaña lineal. Al retirarlas (2026-11-20), el jugador se quedó sin pasos y ninguna prueba lo notó.

@@ -9,7 +9,12 @@ const TONE: float = 0.66
 const ROAD_SLAB: Vector3 = Vector3(1.22, 0.5, 1.12)
 const STEP_SLAB: Vector3 = Vector3(0.98, 0.5, 0.84)
 const BOULDERS: int = 7
-const BODY_STEPS: int = 12
+## Cortes del suelo macizo, en metros desde el eje del río: las puntas se hunden en
+## la orilla y entre las rampas queda llano.
+const BODY_CUTS: Array[float] = [-6.6, -4.6, 0.0, 4.6, 6.6]
+const BODY_SINK: float = 0.22
+## Grueso del suelo macizo, hundido en el cauce.
+const BODY_DEPTH: float = 0.8
 
 var _ground: Callable = Callable()
 var _fords: Array[Vector3] = []
@@ -63,32 +68,29 @@ func _build_stones(ford: Vector3) -> void:
 	_place(loose, origin, rng, "Boulders_%d" % absi(roundi(ford.x)), 1.2)
 
 
-## Un solo suelo continuo por paso, con rampa en cada orilla: nadie tropieza en
-## las juntas.
+## Suelo macizo de cada paso, de una pieza y con rampa en cada orilla. Hecho por
+## tramos, el jugador se quedaba clavado en una junta en 4 de cada 90 cruces.
 func _build_body(ford: Vector3) -> void:
 	var along: Vector2 = CuscoRiver.heading(ford.x)
 	var across: Vector2 = along.orthogonal()
 	var center: Vector2 = Vector2(ford.x, ford.y)
 	var origin: Vector3 = _on_ground(center, 0.0)
-	var faces: PackedVector3Array = PackedVector3Array()
-	for step: int in BODY_STEPS:
-		var corners: Array[Vector3] = []
-		for end: int in 2:
-			var far: float = float(step + end) / float(BODY_STEPS) * 2.0 - 1.0
-			for side: float in [-1.0, 1.0]:
-				var at: Vector2 = center + across * far * CuscoRiver.LENGTH_HALF
-				at += along * side * ford.z
-				corners.append(_on_ground(at, CuscoRiver.lift_at(at, _fords) - 0.03) - origin)
-		faces.append_array([corners[0], corners[1], corners[2]])
-		faces.append_array([corners[1], corners[3], corners[2]])
-	var shape: ConcavePolygonShape3D = ConcavePolygonShape3D.new()
-	shape.set_faces(faces)
-	shape.backface_collision = true
-	var collision: CollisionShape3D = CollisionShape3D.new()
-	collision.shape = shape
 	var body: StaticBody3D = StaticBody3D.new()
 	body.name = "FordBody_%d" % absi(roundi(ford.x))
 	body.position = origin
+	var points: PackedVector3Array = PackedVector3Array()
+	for far: float in BODY_CUTS:
+		for side: float in [-1.0, 1.0]:
+			var at: Vector2 = center + across * far + along * side * ford.z
+			var lift: float = CuscoRiver.lift_at(at, _fords) - 0.03
+			if absf(far) > CuscoRiver.LENGTH_HALF:
+				lift = -BODY_SINK
+			points.append(_on_ground(at, lift) - origin)
+			points.append(points[points.size() - 1] + Vector3.DOWN * BODY_DEPTH)
+	var shape: ConvexPolygonShape3D = ConvexPolygonShape3D.new()
+	shape.points = points
+	var collision: CollisionShape3D = CollisionShape3D.new()
+	collision.shape = shape
 	body.add_child(collision)
 	add_child(body)
 	FootstepFloors.mark_stone(body)
