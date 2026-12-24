@@ -695,3 +695,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: el nombre de la piedra de arriba varía (*tuna*, *tunay*, *urcun*). Ningún texto del juego la nombra.
 - Notas de representación: moler de rodillas y llevar la carga en brazos son reconstrucción del juego. En el juego muelen y tejen hombres y mujeres; no se afirma que el reparto fuera así.
 - Estado de verificación: el aspecto lo aprobó el responsable del proyecto el 2026-12-23. El texto de esta ficha espera su visto bueno.
+
+### PCH-059 — Vados de piedra del río en el Cusco
+- Tipo: obra de paso / geografía
+- Clasificación: R (cruzar un río poco hondo por piedras o por un vado) / N (que estos vados existieran, su lugar, su número, la forma y la medida de las piedras, y el río mismo tal como corre en el juego)
+- Uso en el juego: `scripts/world/cusco_river.gd` (lugar de los pasos) y `scripts/world/ford_art.gd` (piedras).
+- Fuentes: **ninguna consultada**. El [mapa conceptual](mundo/mapa_conceptual.md) del proyecto ya preveía un «vado en el camino a Cusco»; es una decisión de diseño, no una fuente.
+- Discrepancias entre fuentes: no evaluadas.
+- Notas de representación: el río del juego es una simplificación de la región y no representa uno concreto. Ningún texto nombra los vados.
+- Estado de verificación: **aprobado (R / N)** por el responsable del proyecto: el aspecto el 2026-12-23 y este texto el 2026-12-24. La aprobación no añade fuente.

@@ -164,7 +164,13 @@ func _try_build() -> void:
 	_definitions = population.instantiate_npcs()
 	# Las anclas son puntos del suelo; el director desplaza a cada NPC por el
 	# anillo y necesita la altura del terreno en el punto desplazado.
-	_director.set_ground_sampler(Callable(region, &"height_at"))
+	var center: Vector3 = CampaignRegion.SECTORS[&"s1_cusco"]
+	var passes: Array[Vector3] = CuscoRiver.fords()
+	_director.set_ground_sampler(
+		func(x: float, z: float) -> float:
+			var lift: float = CuscoRiver.lift_at(Vector2(x - center.x, z - center.z), passes)
+			return region.height_at(x, z) + lift
+	)
 	_built = _director.register(_definitions, anchors, population.indoor_anchors)
 	if not _built:
 		return

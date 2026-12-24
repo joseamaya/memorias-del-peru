@@ -17,7 +17,8 @@ const SECTOR_LABEL_HEIGHT: float = 52.0
 ## Río regional de blockout: cinta plana con riberas. No es agua definitiva.
 const RIVER_WIDTH: float = 9.0
 const RIVER_SHORE_WIDTH: float = 15.0
-const RIVER_RISE: float = 0.22
+const RIVER_RISE: float = 0.12
+const SHORE_COLUMNS: int = 6
 const RIVER_STEP: float = 12.0
 const RIVER_COLOR: Color = Color(0.22, 0.42, 0.55)
 const CLOUD_SHADER_PATH: String = "res://shared_assets/materials/nubes.gdshader"
@@ -107,7 +108,9 @@ func get_river_width() -> float:
 
 
 func get_river_surface_height(x: float) -> float:
-	return height_at(x, _river_z(x)) + RIVER_RISE
+	var z: float = _river_z(x)
+	var half: float = RIVER_WIDTH * 0.5
+	return (height_at(x, z - half) + height_at(x, z + half)) * 0.5 + RIVER_RISE
 
 
 func get_camera() -> Camera3D:
@@ -130,6 +133,11 @@ func get_build_ms() -> int:
 
 
 func _river_z(x: float) -> float:
+	return river_axis_z(x)
+
+
+## Eje del río en coordenadas de mundo.
+static func river_axis_z(x: float) -> float:
 	return 260.0 + 140.0 * sin(x / 420.0)
 
 
@@ -262,8 +270,9 @@ func _build_terrain() -> void:
 
 
 ## Río regional: el cauce ya estaba excavado en el heightmap, pero no tenía
-## agua y solo se veían las acequias como líneas azules. La cinta de agua es
-## plana en cada sección y la ribera sigue el terreno.
+## agua y solo se veían las acequias como líneas azules. El agua va de orilla a
+## orilla y la ribera sigue el fondo. Con el agua a nivel, en ladera quedaba un
+## metro por encima del suelo y desde abajo no se veía.
 func _build_water() -> void:
 	var points: PackedVector3Array = PackedVector3Array()
 	var x: float = -1700.0
@@ -272,15 +281,18 @@ func _build_water() -> void:
 		x += RIVER_STEP
 	points.append(Vector3(1200.0, 0.0, _river_z(1200.0)))
 	var source: Callable = Callable(self, &"height_at")
-	var shore: MeshInstance3D = BlockoutKit.add_ribbon(
-		self, points, source, RIVER_SHORE_WIDTH, SHORE_COLOR, 0.04, RIVER_STEP
+	var shore: MeshInstance3D = BlockoutKit.add_bed(
+		self, points, source, RIVER_SHORE_WIDTH, SHORE_COLUMNS, 0.05
 	)
 	shore.name = "Ribera"
 	shore.set_meta(&"blockout_kind", "Ribera")
 	shore.material_override = SurfaceMaterials.trail_material(RIVER_SHORE_WIDTH)
-	_water = BlockoutKit.add_flat_ribbon(
-		self, points, RIVER_WIDTH, RIVER_COLOR, source, RIVER_RISE, "Rio"
+	_water = BlockoutKit.add_ribbon(
+		self, points, source, RIVER_WIDTH, RIVER_COLOR, RIVER_RISE, RIVER_STEP
 	)
+	_water.name = "Rio"
+	_water.set_meta(&"blockout_kind", "Rio")
+	_water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_water.material_override = SurfaceMaterials.water_material()
 
 

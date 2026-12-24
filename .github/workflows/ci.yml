@@ -185,6 +185,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/canal_check.gd 2>&1 | tee /tmp/canal.log
           python3 tools/check_output.py /tmp/canal.log
 
+      - name: El río se cruza por los vados
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/river_check.gd 2>&1 | tee /tmp/river.log
+          python3 tools/check_output.py /tmp/river.log
+
       - name: Cada día los vecinos hacen y dicen otra cosa
         run: |
           set -o pipefail

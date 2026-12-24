@@ -59,6 +59,17 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 | Huerto | surcos que siguen la ladera; plantas a menos de 38 m |
 | Entradas | huecos de unos 4 m, para que pasen los vecinos |
 
+## Río y vados
+
+**Estado:** aprobados por el responsable (2026-12-23). [Imagen](img/rio/vados.jpg).
+
+| Elemento | Regla |
+|---|---|
+| Agua | 9 m, de orilla a orilla, 12 cm sobre el suelo; sigue la ladera también a lo ancho |
+| Vado de camino | Losas toscas de 1,2 m en filas trabadas, 4,8 m de ancho, 34 cm sobre el fondo |
+| Pasaderas | Las mismas piedras, más pequeñas, en 2 m de ancho |
+| Orillas | La cara baja hasta el suelo en el último 1,2 m; cantos sueltos a los lados |
+
 ## Plaza, acequia y santuario
 
 **Estado:** aprobados por el responsable (2026-12-23). [Antes y después](img/plaza_santuario/antes_despues.jpg) y [otras horas](img/plaza_santuario/horas.jpg).

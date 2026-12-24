@@ -75,6 +75,7 @@ func _ready() -> void:
 	add_child(_dressing)
 	ArrabalArt.dress(self, _ground, _dressing)
 	PlazaArt.dress(self, _ground, _dressing)
+	FordArt.dress(self, _ground, _dressing)
 	SanctuaryArt.dress(self, _ground, _dressing)
 	TradeArt.dress(self, _ground, _dressing)
 	WorkSiteArt.dress(self, _ground, _dressing)

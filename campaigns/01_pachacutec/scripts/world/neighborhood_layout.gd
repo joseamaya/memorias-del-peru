@@ -103,9 +103,22 @@ func is_built_on(point: Vector2, margin: float = 0.0, with_gardens: bool = true)
 	if not _outline_cache.has(key):
 		_outline_cache[key] = outlines(margin, with_gardens)
 	for outline: PackedVector2Array in _outline_cache[key]:
-		if Geometry2D.is_point_in_polygon(point, outline):
+		if _is_inside(point, outline):
 			return true
 	return false
+
+
+## Dentro de una planta convexa: el punto queda al mismo lado de todos sus bordes.
+## [method Geometry2D.is_point_in_polygon] daba por dentro puntos a 170 m.
+static func _is_inside(point: Vector2, outline: PackedVector2Array) -> bool:
+	var side: float = 0.0
+	for index: int in outline.size():
+		var edge: Vector2 = outline[(index + 1) % outline.size()] - outline[index]
+		var turn: float = signf(edge.cross(point - outline[index]))
+		if turn != 0.0 and side != 0.0 and turn != side:
+			return false
+		side = turn if turn != 0.0 else side
+	return true
 
 
 ## Saca [param point] (mundo) de un muro o una cocina. Fuera de ellos lo devuelve
