@@ -43,6 +43,7 @@ static func build(
 	var body: StaticBody3D = StaticBody3D.new()
 	body.name = "Body"
 	root.add_child(body)
+	FootstepFloors.mark_stone(body)
 	var surface: SurfaceTool = SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var base_y: float = parent.global_position.y if parent.is_inside_tree() else parent.position.y

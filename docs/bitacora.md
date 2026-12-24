@@ -6,6 +6,14 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — Los pasos del jugador vuelven a sonar
+
+**Causa:** los sonidos se asignaban en las escenas de la campaña lineal. Al retirarlas (2026-11-20), el jugador se quedó sin pasos y ninguna prueba lo notó.
+
+**Hecho:** `FootstepFloors` pone tierra por defecto y piedra donde el cuerpo que se pisa lo declara: vados, santuario y pircas. Se sube el chapoteo unos 2 dB para igualarlo con los demás pasos.
+
+**Límite:** las losas de la plaza y de la acequia son solo dibujo sobre el terreno, sin cuerpo propio, y suenan a tierra.
+
 ## 2026-12-24 — El agua del río frena
 
 **Lo vio el responsable jugando:** se podía entrar en el río sin consecuencias. Cruzar por las piedras o por cualquier otro sitio daba igual.
@@ -17,8 +25,6 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 **Cómo:** `PlayerWading` (core) solo sabe cuánta agua cubre los pies. `RiverWading` (campaña) se lo dice con `CampaignRegion.water_level_at`, que coincide con el agua dibujada. En el aire se conserva: saltando no se cruza en seco.
 
 **Límites:** vale para todo el río, no para la acequia. No se guarda nada: al cargar se calcula de nuevo.
-
-**Visto de paso, sin tocar:** el jugador no tiene sonidos de paso asignados en tierra ni en piedra, aunque los archivos están en `shared_assets/audio/`.
 
 ## 2026-12-24 — Se sabe qué hacer en la primera misión
 

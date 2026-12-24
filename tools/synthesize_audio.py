@@ -171,7 +171,7 @@ def water_steps() -> None:
             tone = np.sin(2.0 * np.pi * np.cumsum(pitch) / SR)
             samples[at:] += tone * np.exp(-tail * 62.0) * rng.uniform(0.05, 0.16)
         samples *= np.minimum(1.0, (t[-1] - t) / 0.05)
-        write(f"pasos_agua_0{index + 1}.wav", normalize(samples, -22.0))
+        write(f"pasos_agua_0{index + 1}.wav", normalize(samples, -17.0))
 
 
 def main() -> None:

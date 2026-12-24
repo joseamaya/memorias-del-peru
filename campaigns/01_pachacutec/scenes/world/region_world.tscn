@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/scenes/world/region.tscn" id="1_region"]
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/region_world.gd" id="2_world"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/campaign_routes.gd" id="4_routes"]
 [ext_resource type="Script" path="res://core/world/discovery_service.gd" id="5_discovery"]
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/river_wading.gd" id="6_wading"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/footstep_floors.gd" id="7_floors"]
 
 [node name="RegionWorld" type="Node3D"]
 script = ExtResource("2_world")
@@ -31,3 +32,6 @@ script = ExtResource("5_discovery")
 [node name="RiverWading" type="Node" parent="." node_paths=PackedStringArray("region")]
 script = ExtResource("6_wading")
 region = NodePath("../Region")
+
+[node name="FootstepFloors" type="Node" parent="."]
+script = ExtResource("7_floors")
