@@ -64,6 +64,18 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Sin resolver:** el río separa el arrabal de la plaza sin puente ni vado a la vista, así que quien va de un lado a otro lo cruza andando por el agua. Hace falta decidir cómo se cruza.
 
+## 2026-12-23 — Corrección: el navmesh no se apoyaba en el suelo
+
+**Se vio** al revisar cómo se usan los addons.
+
+**Causa:** `TerrainNavmesh` horneaba con `get_height`, el dato crudo de la heightmap, y no con la superficie interpolada que se pisa. Las cintas de los caminos ya se habían corregido por lo mismo en F2; el navmesh no.
+
+**Hecho:** usa `get_surface_height`. El desvío máximo baja de 2,76 a 0,92 m. En la quebrada (S4) los escalones falsos abrían huecos: la superficie transitable pasa del 90,7 al 99,9 % y sus polígonos, de 3.255 a 205. En los otros cinco sectores la superficie no cambia. `route_network_check` vigila ahora el desvío.
+
+**Al cambiar las rutas salieron dos cosas.** Una ruta pisa unos 10 cm la esquina de un huerto, que se recorta sin margen. Se probó a darles entre 0,1 y 0,3 m: con poco no basta y con más se cierra el paso junto a una casa. Se deja, y `neighborhood_check` admite 0,25 m en el borde de un huerto; con muros y cocinas sigue igual de estricta. Y `region_walkthrough_check` exigía ocho lugares descubiertos, un número que dependía del zigzag anterior; la ruta, más recta, roza seis. Ahora exige que se descubra todo lugar a cuyo radio llega.
+
+**Límite:** los vecinos ya tomaban la altura del terreno al andar, así que a la vista no cambia nada en la ciudad. El metro que queda viene del horneado cada 6 m.
+
 ## 2026-12-23 — Quien pide algo lo pide cada día de otra manera
 
 **Decisión del responsable:** extender las jornadas a quienes dan encargos y pistas.

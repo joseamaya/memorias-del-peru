@@ -36,11 +36,17 @@ static func bake(
 	return navigation_mesh
 
 
-## Altura del terreno en un punto, o 0 si el terreno no tiene datos.
+## Altura del suelo que se pisa en un punto, o 0 si el terreno no tiene datos.
+##
+## `get_height` devuelve el dato de la heightmap; la superficie es la
+## interpolada. Con el primero el navmesh quedaba hasta casi 3 m fuera del suelo.
 static func height_at(terrain: Terrain3D, point: Vector3) -> float:
 	if terrain == null or terrain.data == null:
 		return 0.0
-	return terrain.data.get_height(point)
+	var height: float = terrain.data.get_surface_height(point)
+	if is_nan(height):
+		height = terrain.data.get_height(point)
+	return height
 
 
 static func _create_mesh(settings: NavmeshProfile) -> NavigationMesh:

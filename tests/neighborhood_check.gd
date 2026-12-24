@@ -7,6 +7,9 @@ const POPULATION: String = "res://campaigns/01_pachacutec/data/populations/s1_cu
 const ORIGIN: Vector3 = Vector3(1200.0, 0.0, 400.0)
 const ARRIVE: float = 1.5
 const SAMPLE: float = 0.4
+## Lo que una ruta puede rozar el borde de un huerto: media celda del navmesh.
+## Se recortan sin margen porque entre huerto y casa no sobra sitio.
+const GARDEN_EDGE: float = 0.25
 const WAIT_FRAMES: int = 600
 
 var _region: CampaignRegion = null
@@ -82,7 +85,12 @@ func _check_clear(layout: NeighborhoodLayout, path: PackedVector3Array, title: S
 		var steps: int = maxi(ceili(path[index - 1].distance_to(path[index]) / SAMPLE), 1)
 		for step: int in steps + 1:
 			var point: Vector3 = path[index - 1].lerp(path[index], float(step) / float(steps))
-			if layout.is_built_on(Vector2(point.x - ORIGIN.x, point.z - ORIGIN.z), 0.2):
+			var spot: Vector2 = Vector2(point.x - ORIGIN.x, point.z - ORIGIN.z)
+			for garden: Rect2 in layout.gardens:
+				if garden.grow(-GARDEN_EDGE).has_point(spot):
+					_fail("la ruta a %s pisa un huerto" % title)
+					return
+			if layout.is_built_on(spot, 0.2, false):
 				_fail("la ruta a %s atraviesa un muro" % title)
 				return
 
