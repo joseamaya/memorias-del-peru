@@ -36,13 +36,17 @@ Doce personas tienen cuerpo y ropa propios. Los 16 vecinos sin nombre se reparte
 |---|---|
 | Piezas por persona | una malla y un material |
 | Triángulos | menos de 25 000 |
-| Atlas | 1024 × 1024; a distancia de conversación se ve igual que el de 2048 del piloto |
+| Color | 1024 × 1024 en el juego (se pinta a 2048); a distancia de conversación se ve igual |
+| Relieve | uno por malla, 1024; las variantes usan el de la malla que comparten |
+| Brillo | una imagen común: ojos húmedos, piel media, lana mate |
 | Colores | lana natural y rojo, ocre y azul apagados |
 | Sombra | solo a menos de 40 m, la distancia a la que se mueven |
 
 Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga del cuerpo, no copia la musculatura. Imágenes: [de cerca](img/piloto_vecinos/retratos.jpg) y [gestos](img/piloto_vecinos/gestos.jpg) del piloto, y del elenco los [retratos](img/piloto_vecinos/elenco_retratos.jpg) y los [grupos](img/piloto_vecinos/elenco_grupo.jpg); se repiten con `tests/scenes/capture_vecinos.tscn`.
 
-**Límites conocidos:** solo hay una cabeza base por sexo, con rasgos variados, así que persiste un aire de familia; la boca no se mueve al hablar; el muchacho es un cuerpo adulto a escala, con la cabeza mayor; descansar es un gesto genérico.
+**Aspecto vigente (2026-12-24):** piel, tela y pelo con relieve, aprobado por el responsable ([antes y después](img/personajes_relieve/antes_despues.jpg)). Las arrugas son relieve, no trazos oscuros. Las imágenes del piloto y del elenco son anteriores.
+
+**Límites conocidos:** las trenzas quedan tiesas al agacharse; solo hay una cabeza base por sexo, con rasgos variados, así que persiste un aire de familia; la boca no se mueve al hablar; el muchacho es un cuerpo adulto a escala, con la cabeza mayor; descansar es un gesto genérico.
 
 **Oficios:** quien trabaja con un objeto tiene su puesto (`WorkSpot`), su gesto y lo que lleva en las manos. Son cinco labores: tejer, moler, escoger grano o lana, acarrear y cosechar, esta solo delante de un huerto ([imagen](img/oficios/todos.jpg)). En la plaza y el santuario se conversa.
 

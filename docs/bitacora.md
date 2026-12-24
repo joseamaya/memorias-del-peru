@@ -6,6 +6,30 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — Vecinos con piel, tela y sombra propias
+
+**Encargo del responsable:** personajes más realistas. Aprobó el resultado sobre una muestra de cuatro («me convencen»); después se rehicieron los 20 aspectos.
+
+**Causa:** piel, ojos, pelo y lana compartían un único acabado sin relieve. Las arrugas eran rayas negras pintadas, las cejas eran tiras pegadas, los ojos eran grandes y muy blancos, y la ropa casi no tenía pliegues.
+
+**Hecho:**
+
+- Cada modelo lleva un mapa de relieve: poros, arrugas, tejido y pliegues. Una sola imagen, común a todos, dice cuánto brilla cada zona. `NpcLook` gana los campos `relief` y `roughness`; sin ellos, el material es el de antes.
+- Los vértices guardan la sombra de los huecos: cuello, axilas y bajo el manto.
+- Ojos menos abiertos y sin brillo pintado, cejas de pelo, y cintas y gorros de lana con bultos.
+
+**Dos fallos antiguos corregidos de paso:** la raya oscura de la mejilla, porque la cara se recortaba con un rectángulo que partía triángulos y ahora se reparte por piezas enteras; y la pierna que atravesaba la falda larga en cada paso, porque la tela seguía poco a la pierna.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/personajes_relieve/antes_despues.jpg).
+
+**Memoria:** 36 MB de texturas de vecinos, 16 más que antes. La primera muestra apuntaba a unos 140. Lo que ahorra: color a 1024 (a 2048 no se distingue de cerca), rugosidad compartida, y los ocho vecinos de la calle usan el relieve de la malla que comparten.
+
+**Rendimiento** (1280×720, 24 vecinos delante, pasadas alternas): de 12,7 a 13,4 ms por imagen, con los mismos draw calls. Las cifras están en [docs/08](08_entorno_y_rendimiento.md).
+
+**Descartado:** otra base de personajes más realista. Es un recurso externo nuevo, obliga a rehacer el elenco y necesita aprobación.
+
+**Pendiente:** el pelo sigue siendo de mechones gruesos, las caras no parpadean ni mueven la boca y las trenzas se quedan tiesas al agacharse.
+
 ## 2026-12-24 — Montañas con crestas y quebradas
 
 **Encargo del responsable:** hacer más realistas las montañas de alrededor. Aprobó el resultado sobre una muestra.

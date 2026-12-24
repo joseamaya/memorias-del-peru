@@ -86,5 +86,7 @@ descritos arriba, que ya no están en el repositorio.
 | Parte | Origen | Licencia |
 |---|---|---|
 | Cuerpo, cara, ojos y pelo | Universal Base Characters (Standard gratuito), Quaternius | CC0 1.0 |
-| Ropa, trenzas, gorros, bolsas, atados, ojotas, tupu, telas y surcos de edad | Autoría propia | Propia |
+| Ropa, trenzas, gorros, bolsas, atados, ojotas, tupu, telas, cejas y surcos de edad | Autoría propia | Propia |
+| Relieve (`pch_*_normal.webp`, 2026-12-24): piel y pelo | Derivado de los mapas de Universal Base Characters | CC0 1.0 (base) + propia |
+| Relieve: tejido, pliegues, poros y arrugas; brillo por zonas (`pch_rugosidad.webp`) | Autoría propia | Propia |
 | Animaciones | UAL1 y UAL2, Quaternius | CC0 1.0 |

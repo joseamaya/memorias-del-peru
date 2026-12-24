@@ -403,3 +403,15 @@ Memoria de vídeo: 230 MB en Medio y 218 en Bajo. De dónde sale el margen:
 | Atlas de 1024 y no 2048 | un cuarto por persona |
 
 Comparadas 48 vistas, 32 sin la llanura y 16 con el cielo a 128, desde cimas, bordes, el arrabal y el río: a ojo no cambia nada. Los vecinos cuestan 0,2 ms de GPU con ocho a la vista. El terreno sigue siendo lo más caro.
+
+### Con el relieve de los vecinos (4.7, 2026-12-24)
+
+Plaza a las 10:00, 1280×720, 24 vecinos con modelo a la vez delante de la cámara. Mediana de tres pasadas alternas.
+
+| Medida | Antes | Después |
+|---|---|---|
+| ms por imagen | **12,7** (12,3–12,8) | **13,4** (13,0–14,1) |
+| Draw calls | 228 | 228 |
+| Memoria de texturas | 114 MB | 134 MB |
+
+No se ha repetido `measure_cusco_around` a 1080p con este cambio.

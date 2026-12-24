@@ -6,6 +6,8 @@ const FOLDER: String = "res://campaigns/01_pachacutec/data/npcs"
 const TOTAL: int = 28
 const GESTURES: Array[StringName] = [&"idle", &"walk", &"converse", &"work", &"rest", &"guard"]
 const MAX_TRIANGLES: int = 25000
+## La memoria de vídeo se reparte entre los 20 aspectos.
+const MAX_ATLAS: int = 1024
 
 
 func test_every_npc_has_model_and_skin() -> bool:
@@ -15,6 +17,21 @@ func test_every_npc_has_model_and_skin() -> bool:
 		var look: NpcLook = npc.look
 		ok = ok and look != null and look.model != null and look.skin != null
 		ok = ok and look.body_scale > 0.7 and look.body_scale < 1.0
+	return ok
+
+
+## El relieve se pinta sobre una malla concreta: con el de otra, las arrugas y los
+## pliegues saldrían fuera de sitio.
+func test_relief_belongs_to_its_model() -> bool:
+	var ok: bool = true
+	for npc: NpcDefinition in _everyone():
+		var look: NpcLook = npc.look
+		ok = ok and look.relief != null and look.roughness != null
+		if not ok:
+			return false
+		var expected: String = look.model.resource_path.get_basename() + "_normal.webp"
+		ok = ok and look.relief.resource_path == expected
+		ok = ok and look.skin.get_width() <= MAX_ATLAS and look.relief.get_width() <= MAX_ATLAS
 	return ok
 
 

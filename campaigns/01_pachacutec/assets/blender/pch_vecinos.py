@@ -7,7 +7,8 @@ rostros son retratos ni las medidas de la ropa están documentadas.
 La ropa se modela sobre la postura de espera, con los brazos bajados, y luego se
 lleva a la postura de reposo del esqueleto; así cae como tela y no copia la
 musculatura. Cada persona sale como una sola malla con un solo material; quién es
-cada una está en `pch_elenco.py`. El GLB no lleva texturas y el atlas se guarda aparte, en `<nombre>.webp`.
+cada una está en `pch_elenco.py`. El GLB no lleva texturas: el color se guarda aparte, en
+`<nombre>.webp`; el relieve, en `<nombre>_normal.webp`, y la rugosidad es una para todos.
 
 Uso, desde la raíz del repositorio:
 
@@ -24,6 +25,7 @@ import sys
 import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -35,6 +37,8 @@ UBC = os.path.join(SOURCE, "quaternius")
 DEFAULT_OUT = os.path.normpath(os.path.join(HERE, "..", "models"))
 
 ATLAS = 1024
+# Las celdas se miden sobre 1024; los atlas se pintan a esta escala.
+FINE = 2
 # Celdas del atlas en píxeles: x, y (desde abajo), ancho y alto.
 CELLS = {
 	"head": (0, 512, 352, 512),
@@ -47,7 +51,7 @@ CELLS = {
 	"shawl": (512, 0, 512, 512),
 }
 # Recorte de la cabeza en el espacio UV de UBC, a la resolución original.
-HEAD_UV = (0.06, 0.31, 0.625, 1.0)
+HEAD_UV = (0.0, 0.370, 0.650, 1.0)
 
 # Lana natural y tintes apagados, en sRGB.
 WOOL = {
@@ -64,7 +68,7 @@ COPPER, LEATHER = (0.55, 0.33, 0.20), (0.33, 0.22, 0.14)
 
 ARM = ("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")
 FINGERS = ARM[3:]
-SEG = 56
+SEG = 64
 # Corrección de la postura de espera, igual que en `NpcClips`: piernas juntas y
 # dedos sueltos en vez de la planta de combate del clip.
 STANCE, RELAXED = math.radians(8.0), 0.35
@@ -114,6 +118,17 @@ def cell_uv(cell, u, v):
 
 def flat_uv(slot):
 	return cell_uv("flat", (slot + 0.5) / 5.0, 0.5)
+
+
+def slot_uvs(uvs, cell, slot, turns, rise):
+	"""Lleva el dibujo de una pieza a su columna de tela, repetido en vaivén."""
+	x, y, w, h = CELLS[cell]
+	result = []
+	for u, v in uvs:
+		a, b = (u * ATLAS - x) / w * turns, (v * ATLAS - y) / h * rise
+		a, b = 1.0 - abs(a % 2.0 - 1.0), 1.0 - abs(b % 2.0 - 1.0)
+		result.append(cell_uv("flat", (slot + 0.12 + 0.76 * a) / 5.0, b))
+	return result
 
 
 def smoothstep(a, b, x):
@@ -211,6 +226,16 @@ def grow_head(points, share, spec, joint):
 	points += (points - joint) * ((spec["head"] - 1.0) * share)[:, None]
 
 
+def narrow_eyes(points, gender, amount=0.87):
+	"""La cabeza base tiene ojos de dibujo: se cierran hacia su centro."""
+	level = 1.6565 if gender == "Female" else 1.699
+	for side in (-1.0, 1.0):
+		x, z = points[:, 0] - side * 0.0320, points[:, 2] - level
+		share = np.exp(-((np.hypot(x / 0.034, z / 0.024)) ** 4)) * (points[:, 1] < -0.02)
+		points[:, 0] -= x * share * (1.0 - amount) * 0.45
+		points[:, 2] -= z * share * (1.0 - amount)
+
+
 def soften_face(points, gender, age, is_brow=False, thick=1.0):
 	"""Cejas más finas y abiertas, comisuras relajadas y, con la edad, mejillas."""
 	mouth, half = (1.580, 0.022) if gender == "Female" else (1.622, 0.026)
@@ -220,7 +245,7 @@ def soften_face(points, gender, age, is_brow=False, thick=1.0):
 			mask = x * side > 0.0
 			center = points[mask].mean(axis=0)
 			dx, dz = (x[mask] - center[0]) * side, z[mask] - center[2]
-			angle = math.radians(9.0 if gender == "Female" else 7.0)
+			angle = math.radians(3.0 if gender == "Female" else 1.5)
 			dz *= (0.55 if gender == "Female" else 0.68) * thick
 			# El extremo interior sube y el exterior baja: se va el ceño.
 			z[mask] = center[2] + 0.001 + dz - math.sin(angle) * dx
@@ -297,11 +322,11 @@ class Drape:
 
 
 def folds(angles, seed, amount):
-	return amount * (
-		np.sin(angles * 9.0 + seed)
-		+ 0.6 * np.sin(angles * 14.0 + seed * 2.3)
-		+ 0.35 * np.sin(angles * 23.0 + seed * 0.7)
-	)
+	"""Pliegues desiguales: anchos y hondos entre lomos más finos."""
+	turn = angles + 0.22 * np.sin(angles * 2.0 + seed) + 0.12 * np.sin(angles * 5.0 + seed * 1.7)
+	wave = 0.5 + 0.5 * np.sin(turn * 11.0 + seed)
+	size = 0.55 + 0.45 * np.sin(angles * 3.0 + seed * 2.1)
+	return amount * (2.4 * (wave**1.6 - 0.42) * size + 0.45 * np.sin(turn * 25.0 + seed * 0.7))
 
 
 def torso_weights(point, short=False):
@@ -316,16 +341,18 @@ def torso_weights(point, short=False):
 			return {low: 1.0 - t, high: t}
 	drop = min(1.0, (0.98 - z) / (0.16 if short else 0.42))
 	knee = min(1.0, max(0.0, (0.52 - z) / 0.35))
-	side = min(1.0, max(-1.0, point[0] / (0.09 if short else 0.16)))
-	leg = (0.97 if short else 0.62) * drop
+	# Hacia el ruedo, la falda larga sigue a la pierna que tiene debajo: si se
+	# queda atrás, la espinilla la atraviesa en cada paso.
+	side = min(1.0, max(-1.0, point[0] / (0.09 if short else 0.16 - 0.03 * drop)))
+	leg = (0.97 if short else 0.62 + 0.30 * drop) * drop
 	knee = 0.0 if short else knee
 	left, right = 0.5 + 0.5 * side, 0.5 - 0.5 * side
 	return {
 		"pelvis": 1.0 - leg,
-		"thigh_l": leg * left * (1.0 - 0.6 * knee),
-		"thigh_r": leg * right * (1.0 - 0.6 * knee),
-		"calf_l": leg * left * 0.6 * knee,
-		"calf_r": leg * right * 0.6 * knee,
+		"thigh_l": leg * left * (1.0 - 0.55 * knee),
+		"thigh_r": leg * right * (1.0 - 0.55 * knee),
+		"calf_l": leg * left * 0.55 * knee,
+		"calf_r": leg * right * 0.55 * knee,
 	}
 
 
@@ -355,7 +382,7 @@ def build_dress(part, drape, caped, spec, seed, collar):
 		else:
 			hung = np.maximum(body, hung + 0.0022)
 		depth = max(0.0, (waist - z) / (waist - 0.1))
-		rows.append(drape.ring(hung + folds(drape.angles, seed, 0.002 + 0.011 * depth), z))
+		rows.append(drape.ring(hung + np.maximum(folds(drape.angles, seed, 0.002 + 0.013 * depth), body - hung - 0.006), z))
 	sheet = np.array(rows)
 	for _ in range(0 if female else 3):
 		sheet[1:-1] = (sheet[:-2] + 2.0 * sheet[1:-1] + sheet[2:]) / 4.0
@@ -393,7 +420,7 @@ def build_shawl(part, drape, spec, seed, collar):
 		profile = [profile[0]] + [np.maximum(i, h - 0.014) for i, h in zip(inner, hulls)] + [profile[-1]]
 	for z, hung in zip(levels, profile[1:]):
 		depth = (1.33 - z) / reach
-		rows.append(drape.ring(hung + folds(drape.angles, seed + 1.7, 0.002 + 0.009 * depth), z))
+		rows.append(drape.ring(hung + folds(drape.angles, seed + 1.7, 0.002 + 0.010 * depth), z))
 	# La tela no hace escalón al pasar del hombro al brazo.
 	sheet = np.array(rows)
 	for _ in range(5):
@@ -495,11 +522,11 @@ def build_headband(part, points, z, colour_slot):
 	drape = Drape(points, float(points[np.abs(points[:, 2] - z) < 0.02][:, 1].mean()))
 	rows = [
 		drape.ring(drape.hull(z + dz, 0.012) + extra, z + dz)
-		for dz, extra in ((0.013, 0.001), (0.012, 0.005), (-0.012, 0.005), (-0.013, 0.001))
+		for dz, extra in ((0.011, -0.004), (0.009, 0.002), (0.0, 0.003), (-0.009, 0.002), (-0.011, -0.004))
 	]
 	start = len(part.uvs)
 	part.grid(rows, "belt", lambda _p: {"Head": 1.0})
-	part.uvs[start:] = [flat_uv(colour_slot)] * (len(part.uvs) - start)
+	part.uvs[start:] = slot_uvs(part.uvs[start:], "belt", colour_slot, 24.0, 1.0)
 
 
 def build_headcloth(part, points, top, draped):
@@ -514,7 +541,9 @@ def build_headcloth(part, points, top, draped):
 	rows = []
 	for t in (0.04, 0.25, 0.45, 0.62, 0.76, 0.87, 0.95, 1.0):
 		z = low + rise * (1.0 - t**power) ** (1.0 / power)
-		rows.append(drape.ring(brim * t, z))
+		# Lana usada: asienta con bultos, no como un casco.
+		dent = 0.0035 * np.sin(drape.angles * 3.0 + z * 90.0) + 0.0025 * np.sin(drape.angles * 7.0 - z * 140.0)
+		rows.append(drape.ring(brim * t + dent * t, z + 0.4 * dent))
 	fall = 0.14 * back**2 if draped else 0.0
 	wave = 0.003 * np.sin(drape.angles * 7.0) if draped else 0.0
 	rows.append(drape.ring(brim + 0.005 + wave, low - 0.004 - 0.4 * fall))
@@ -522,7 +551,7 @@ def build_headcloth(part, points, top, draped):
 	rows.append(drape.ring(brim - 0.006, low - 0.018 - fall))
 	start = len(part.uvs)
 	part.grid(rows, "belt", lambda _p: {"Head": 1.0})
-	part.uvs[start:] = [flat_uv(3)] * (len(part.uvs) - start)
+	part.uvs[start:] = slot_uvs(part.uvs[start:], "belt", 3, 6.0, 2.0)
 
 
 def build_strap(part, drape, side, offset):
@@ -556,7 +585,7 @@ def build_strap(part, drape, side, offset):
 		rows.append(center + normal * shift + np.array(ring) * (radii + extra)[:, None])
 	start = len(part.uvs)
 	part.grid(rows, "belt", torso_weights)
-	part.uvs[start:] = [flat_uv(4)] * (len(part.uvs) - start)
+	part.uvs[start:] = slot_uvs(part.uvs[start:], "belt", 4, 24.0, 1.0)
 
 
 def build_sack(part, at, size, hold, power):
@@ -607,6 +636,23 @@ def build_sandals(part, posed, weights, names):
 		start = len(part.uvs)
 		part.grid(rows, "belt", lambda _p, r=rig: r)
 		part.uvs[start:] = [flat_uv(1)] * (len(part.uvs) - start)
+
+
+def brow_uv(points, uv, brows):
+	"""Dónde cae cada ceja en la textura de la cabeza, para pintarla con pelo."""
+	spots = []
+	for side in (-1.0, 1.0):
+		mine = brows[brows[:, 0] * side > 0.0]
+		middle = mine.mean(axis=0)
+		near = (np.linalg.norm(points[:, [0, 2]] - middle[[0, 2]], axis=1) < 0.045) & (points[:, 1] < -0.03)
+
+		def terms(q, m=middle):
+			x, z = (q[:, 0] - m[0]) * 20.0, (q[:, 2] - m[2]) * 20.0
+			return np.stack([np.ones_like(x), x, z, x * z, x * x, z * z], axis=1)
+
+		fit, *_ = np.linalg.lstsq(terms(points[near]), uv[near], rcond=None)
+		spots.append((terms(mine) @ fit, side))
+	return spots
 
 
 # --- Atlas ----------------------------------------------------------------
@@ -667,104 +713,313 @@ def weave(rng, width, height, base, bands, dirt):
 	return cloth
 
 
+def cloth_height(rng, width, height, hang):
+	"""Relieve del paño: hilo grueso y arrugas que caen; `hang` es cuánto cuelga."""
+	yy, xx = np.mgrid[0:height, 0:width]
+	thread = 0.35 * (np.sin(xx * math.pi / 2.0) * np.sin(yy * math.pi / 2.0))
+	drift = 34.0 * noise(rng, height, width, 90) + 10.0 * noise(rng, height, width, 34)
+	crease = np.zeros((height, width))
+	for cell, size in ((46, 5.0), (22, 2.0)):
+		# Una sola fila de ruido estirada hacia abajo: así caen los pliegues.
+		line = noise(rng, 4 * cell, width, cell)[2 * cell]
+		at = np.clip(xx + drift - 20.0, 0, width - 1)
+		tall = np.interp(at.ravel(), np.arange(width), line).reshape(height, width)
+		loose = noise(rng, height, width, cell)
+		crease += size * (tall * hang + loose * (1.0 - hang))
+	return thread, crease * 2.2
+
+
+def to_normal(height, strength=1.0):
+	"""Mapa de normales de un relieve en píxeles, con +Y hacia arriba."""
+	dy, dx = np.gradient(height)
+	flat = np.dstack([-dx * strength, -dy * strength, np.ones_like(dx)])
+	return flat / np.linalg.norm(flat, axis=2, keepdims=True)
+
+
+def bend(base, detail):
+	mixed = np.dstack([base[..., :2] + detail[..., :2], base[..., 2:3] * detail[..., 2:3]])
+	return mixed / np.maximum(np.linalg.norm(mixed, axis=2, keepdims=True), 1e-6)
+
+
 def put(atlas, cell, pixels):
-	x, y, w, h = CELLS[cell]
+	x, y, w, h = (value * FINE for value in CELLS[cell])
 	atlas[y:y + h, x:x + w, :3] = pixels
 
 
-def age_lines(head, age, female):
-	"""Surcos suaves: nariz a boca, ojeras, patas de gallo y frente."""
-	if age <= 0.0:
-		return head
-	h, w = head.shape[:2]
+def age_marks(h, w, female):
+	"""Surcos de la edad, de 0 a 1: nariz a boca, ojeras, patas de gallo y frente."""
 	yy, xx = np.mgrid[0:h, 0:w]
 	center = 0.1838 if female else 0.1867
+	low = 0.0 if female else 0.019
 	# (desplazamiento u, v) de cada trazo; se refleja a ambos lados.
-	if female:
-		strokes = [
-			([(0.017, 0.809), (0.025, 0.800), (0.030, 0.787)], 0.34, 2.6),
-			([(0.034, 0.813), (0.049, 0.809), (0.062, 0.814)], 0.26, 3.4),
-			([(0.071, 0.826), (0.080, 0.830)], 0.24, 1.6), ([(0.071, 0.821), (0.081, 0.818)], 0.24, 1.6),
-			([(0.000, 0.868), (0.030, 0.871)], 0.18, 2.2), ([(0.000, 0.881), (0.034, 0.884)], 0.15, 2.2),
-		]
-	else:
-		strokes = [
-			([(0.020, 0.790), (0.028, 0.780), (0.032, 0.766)], 0.34, 2.6),
-			([(0.032, 0.815), (0.046, 0.811), (0.060, 0.816)], 0.26, 3.4),
-			([(0.070, 0.830), (0.080, 0.834)], 0.24, 1.6), ([(0.070, 0.825), (0.081, 0.822)], 0.24, 1.6),
-			([(0.000, 0.872), (0.030, 0.875)], 0.18, 2.2), ([(0.000, 0.886), (0.034, 0.889)], 0.15, 2.2),
-		]
-	dark = np.zeros((h, w))
+	strokes = [
+		([(0.017, 0.809 - low), (0.025, 0.800 - low), (0.031, 0.784 - low)], 1.0, 3.2),
+		([(0.034, 0.814), (0.049, 0.810), (0.061, 0.815)], 0.6, 3.6),
+		([(0.068, 0.828), (0.077, 0.833)], 0.5, 1.8), ([(0.068, 0.823), (0.079, 0.823)], 0.5, 1.8),
+		([(0.068, 0.818), (0.077, 0.814)], 0.4, 1.8),
+		([(0.000, 0.868), (0.020, 0.871), (0.040, 0.868)], 0.6, 2.6),
+		([(0.000, 0.881), (0.020, 0.884), (0.042, 0.881)], 0.5, 2.6),
+		([(0.006, 0.838), (0.007, 0.850)], 0.5, 2.0),
+	]
+	marks = np.zeros((h, w))
 	for line, strength, size in strokes:
 		for side in (-1.0, 1.0):
 			for (u0, v0), (u1, v1) in zip(line, line[1:]):
-				for t in np.linspace(0.0, 1.0, 14):
+				for t in np.linspace(0.0, 1.0, 40):
 					u = (center + side * (u0 + (u1 - u0) * t) - HEAD_UV[0]) / (HEAD_UV[1] - HEAD_UV[0]) * w
 					v = (v0 + (v1 - v0) * t - HEAD_UV[2]) / (HEAD_UV[3] - HEAD_UV[2]) * h
-					spot = strength * np.exp(-((xx - u) ** 2 + (yy - v) ** 2) / (2.0 * (size * 0.7) ** 2))
-					dark = np.maximum(dark, spot)
-	return head * (1.0 - np.minimum(0.62, 1.45 * age * dark))[..., None]
+					wide = size * h / 720.0
+					x0, x1 = max(0, int(u - 5 * wide)), min(w, int(u + 5 * wide) + 1)
+					y0, y1 = max(0, int(v - 5 * wide)), min(h, int(v + 5 * wide) + 1)
+					gap = (xx[y0:y1, x0:x1] - u) ** 2 + (yy[y0:y1, x0:x1] - v) ** 2
+					spot = strength * np.exp(-gap / (2.0 * wide**2))
+					marks[y0:y1, x0:x1] = np.maximum(marks[y0:y1, x0:x1], spot)
+	return marks
 
 
-def paint_atlas(spec, path, seed):
-	rng = np.random.default_rng(seed)
-	female = spec["gender"] == "Female"
-	skin_file = "T_Superhero_Female_Dark_BaseColor.png" if female else "T_Superhero_Male_Dark.png"
-	skin_path = os.path.join(UBC, "faces", "source", skin_file)
-	atlas = np.ones((ATLAS, ATLAS, 4), dtype=np.float32)
-	tone = np.array(spec["skin"], dtype=np.float32)
-	put(atlas, "body", load_pixels(skin_path, 384, 384) * tone)
-	head = load_pixels(skin_path, 352, 512, HEAD_UV)
-	put(atlas, "head", age_lines(head * tone, spec["age"], female))
-	hair = load_pixels(os.path.join(UBC, "hair", "T_Hair_%d_BaseColor.png" % 2), 256, 256)
-	light = hair.mean(axis=2, keepdims=True)
-	light = light / max(0.01, float(light.mean()))
-	strands = np.clip(light, 0.4, 1.6) * np.array([0.115, 0.088, 0.072])
-	if spec["grey"]:
-		streak = (0.35 + 0.65 * noise(rng, 256, 256, 3))[..., None] * spec["grey"]
-		strands = strands + (np.array([0.46, 0.44, 0.41]) - strands) * streak
-	put(atlas, "hair", strands)
-	put(atlas, "eyes", load_pixels(os.path.join(UBC, "base", "T_Eye_Brown.png"), 128, 128))
-	flat = np.ones((128, 128, 3), dtype=np.float32)
-	extra = spec["bundle"] or spec["bag"] or "brown"
-	slots = (COPPER, LEATHER, WOOL[spec["band"] or "red"], WOOL[spec["cloth"] or "brown"], WOOL[extra])
-	for slot, colour in enumerate(slots):
-		flat[:, int(slot * 25.6):int((slot + 1) * 25.6) + 1] = colour
-	flat *= (0.88 + 0.24 * noise(rng, 128, 128, 4))[..., None]
-	put(atlas, "flat", flat)
-	first, second = spec["dress_bands"]
-	bands = [
-		(0.045, 0.062, first, 0), (0.070, 0.105, first, 0), (0.074, 0.101, second, 30),
-		(0.113, 0.130, first, 0),
-	]
-	put(atlas, "dress", weave(rng, 512, 512, spec["dress"], bands, True))
-	if spec["shawl"]:
-		first, second = spec["shawl_bands"]
-		bands = [(0.02, 0.05, second, 0), (0.09, 0.20, first, 0), (0.10, 0.19, spec["shawl"], 26),
-			(0.24, 0.26, second, 0), (0.60, 0.62, second, 0), (0.64, 0.70, first, 0), (0.72, 0.74, second, 0)]
-		put(atlas, "shawl", weave(rng, 512, 512, spec["shawl"], bands, False))
-	if spec["belt"]:
-		first, second = spec["belt"]
-		bands = [(0.0, 0.14, second, 0), (0.24, 0.76, second, 22), (0.86, 1.0, second, 0)]
-		put(atlas, "belt", weave(rng, 672, 128, first, bands, False))
-	image = bpy.data.images.new("atlas", ATLAS, ATLAS, alpha=False)
-	image.pixels.foreach_set(np.clip(atlas, 0.0, 1.0).ravel())
+def island(uv, faces, w, h, crop):
+	"""Qué píxeles de la celda usa de verdad la piel."""
+	u0, u1, v0, v1 = crop
+	at = (np.asarray(uv) - [u0, v0]) / [u1 - u0, v1 - v0] * [w, h]
+	used = np.zeros((h, w), dtype=bool)
+	for a, b, c in at[faces]:
+		low = np.maximum(np.floor(np.minimum(np.minimum(a, b), c)).astype(int), 0)
+		high = np.minimum(np.ceil(np.maximum(np.maximum(a, b), c)).astype(int) + 1, [w, h])
+		if (high <= low).any():
+			continue
+		area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+		if abs(area) < 1e-9:
+			continue
+		y, x = np.mgrid[low[1]:high[1], low[0]:high[0]] + 0.5
+		s = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / area
+		t = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / area
+		used[low[1]:high[1], low[0]:high[0]] |= (s >= 0.0) & (t >= 0.0) & (s + t <= 1.0)
+	return used
+
+
+def spill(pixels, used, steps=20):
+	"""Extiende la piel fuera de su borde: de lejos se mezclaba con lo de al lado."""
+	pixels, used = pixels.copy(), used.copy()
+	inner = used.copy()
+	for axis in (0, 1):
+		for way in (-1, 1):
+			inner &= np.roll(used, way, axis)
+	used = inner
+	for _ in range(steps):
+		total, count = np.zeros_like(pixels), np.zeros(used.shape)
+		for axis in (0, 1):
+			for way in (-1, 1):
+				near = np.roll(used, way, axis)
+				total += np.roll(pixels, way, axis) * near[..., None]
+				count += near
+		fresh = ~used & (count > 0)
+		pixels[fresh] = total[fresh] / count[fresh][:, None]
+		used |= fresh
+	return pixels
+
+
+def paint_brows(head, relief, rng, spots, colour, thick, calm):
+	"""Cejas de pelo a pelo; `calm` baja el arranque, que si sube da cara de pena."""
+	h, w = head.shape[:2]
+	for uv, side in spots:
+		at = np.stack([
+			(uv[:, 0] - HEAD_UV[0]) / (HEAD_UV[1] - HEAD_UV[0]) * w,
+			(uv[:, 1] - HEAD_UV[2]) / (HEAD_UV[3] - HEAD_UV[2]) * h,
+		], axis=1)
+		inner = at[:, 0].min() if side > 0 else at[:, 0].max()
+		span = np.ptp(at[:, 0])
+		curve = np.polyfit(at[:, 0] - inner, at[:, 1], 2)
+		for _ in range(int(640 * thick)):
+			t = rng.random() * 0.88
+			if rng.random() > 1.0 - 0.80 * max(0.0, t - 0.45) - 0.5 * max(0.0, 0.12 - t) / 0.12:
+				continue
+			x = inner + side * span * t
+			y = np.polyval(curve, x - inner) + rng.normal(0.0, 0.30) * 13.0 * (1.0 - 0.65 * t) - 3.0 - calm * (1.0 - t) ** 2
+			angle = math.radians(68.0 - 62.0 * t + rng.normal(0.0, 9.0))
+			for k in np.linspace(0.0, 1.0, 12):
+				px, py = x + side * math.cos(angle) * k * 10.0, y + math.sin(angle) * k * 10.0
+				i, j = int(py), int(px)
+				if 0 <= i < h - 1 and 0 <= j < w - 1:
+					cover = 0.42 * (1.0 - 0.6 * k)
+					head[i, j] += (colour - head[i, j]) * cover
+					head[i, j + 1] += (colour - head[i, j + 1]) * cover * 0.5
+					relief[i, j] += 0.25
+
+
+def paint_eyes(size):
+	"""Blanco del ojo apagado y con sombra del párpado; el brillo lo pone la luz."""
+	eye = load_pixels(os.path.join(UBC, "base", "T_Eye_Brown.png"), size, size)
+	yy, xx = np.mgrid[0:size, 0:size] / float(size)
+	reach = np.hypot(xx - 0.5, yy - 0.5)
+	iris = smoothstep(0.112, 0.100, reach)[..., None]
+	white = np.array([0.55, 0.49, 0.44]) * (1.0 - 0.35 * smoothstep(0.10, 0.30, reach))[..., None]
+	streak = 0.5 + 0.5 * np.sin(np.arctan2(yy - 0.5, xx - 0.5) * 31.0)
+	brown = np.array([0.150, 0.078, 0.040]) * (0.65 + 0.55 * streak * smoothstep(0.03, 0.08, reach))[..., None]
+	brown = brown * (1.0 - 0.75 * smoothstep(0.085, 0.108, reach))[..., None]
+	brown = brown * smoothstep(0.036, 0.046, reach)[..., None] + 0.012
+	painted = white * (1.0 - iris) + brown * iris
+	outside = smoothstep(0.30, 0.42, reach)[..., None]
+	painted = painted * (1.0 - outside) + eye * 0.7 * outside
+	return painted * (1.0 - 0.35 * smoothstep(0.52, 0.66, yy))[..., None]
+
+
+def paint_skin(rng, pixels, tone):
+	"""Piel curtida por el sol: menos naranja, con manchas y poros."""
+	h, w = pixels.shape[:2]
+	colour = pixels * tone
+	grey = colour.mean(axis=2, keepdims=True)
+	colour = (grey + (colour - grey) * 0.95) * 1.08
+	patches = noise(rng, h, w, 60) - 0.5 + 0.6 * (noise(rng, h, w, 18) - 0.5)
+	colour = colour * (1.0 + patches[..., None] * np.array([0.10, 0.16, 0.18]))
+	freckles = smoothstep(0.80, 0.95, noise(rng, h, w, 7))
+	colour = colour * (1.0 - 0.10 * freckles)[..., None]
+	pores = rng.random((h, w)) * 0.5 + noise(rng, h, w, 3) * 0.9
+	return colour * (0.97 + 0.04 * pores)[..., None], pores
+
+
+def save_image(name, pixels, path, colour, size=ATLAS * FINE):
+	image = bpy.data.images.new(name, size, size, alpha=False)
+	if not colour:
+		image.colorspace_settings.name = "Non-Color"
+	image.pixels.foreach_set(np.clip(pixels, 0.0, 1.0).astype(np.float32).ravel())
 	image.filepath_raw = path
 	image.file_format = "WEBP"
 	image.save(quality=90)
 	return image
 
 
+def paint_atlas(spec, path, seed, spots, skin_map, with_relief=True):
+	"""Color en `path` y relieve en `<nombre>_normal.webp`."""
+	rng = np.random.default_rng(seed)
+	female = spec["gender"] == "Female"
+	skin_file = "T_Superhero_Female_Dark_BaseColor.png" if female else "T_Superhero_Male_Dark.png"
+	skin_path = os.path.join(UBC, "faces", "source", skin_file)
+	bumps = os.path.join(UBC, "base", "T_Superhero_%s_Normal.png" % spec["gender"])
+	size = ATLAS * FINE
+	atlas = np.ones((size, size, 4), dtype=np.float32)
+	normal = np.zeros((size, size, 4), dtype=np.float32)
+	normal[..., 2:] = 1.0
+	tone = np.array(spec["skin"], dtype=np.float32)
+	strands_colour = np.array([0.060, 0.045, 0.037])
+	strands_colour = strands_colour + (np.array([0.40, 0.38, 0.35]) - strands_colour) * spec["grey"] * 0.8
+
+	def area(cell):
+		return CELLS[cell][3] * FINE, CELLS[cell][2] * FINE
+
+	h, w = area("body")
+	used = island(*skin_map, w, h, (0.0, 1.0, 0.0, 1.0))
+	colour, pores = paint_skin(rng, spill(load_pixels(skin_path, w, h), used), tone)
+	put(atlas, "body", colour)
+	put(normal, "body", bend(spill(load_pixels(bumps, w, h), used) * 2.0 - 1.0, to_normal(pores, 0.18)))
+
+	h, w = area("head")
+	used = island(*skin_map, w, h, HEAD_UV)
+	colour, pores = paint_skin(rng, spill(load_pixels(skin_path, w, h, HEAD_UV), used), tone)
+	marks = age_marks(h, w, female) * min(1.3, spec["age"])
+	# El surco se ve por su sombra: en el color solo queda un tono más cálido.
+	colour = colour * (1.0 - marks[..., None] * np.array([0.10, 0.17, 0.19]))
+	relief = pores * 0.22 - marks * 2.4
+	paint_brows(colour, relief, rng, spots, strands_colour, spec["brow"], 17.0 if female else 3.0)
+	put(atlas, "head", colour)
+	put(normal, "head", bend(spill(load_pixels(bumps, w, h, HEAD_UV), used) * 2.0 - 1.0, to_normal(relief, 0.8)))
+
+	h, w = area("hair")
+	hair = load_pixels(os.path.join(UBC, "hair", "T_Hair_2_BaseColor.png"), w, h)
+	light = hair.mean(axis=2, keepdims=True)
+	light = light / max(0.01, float(light.mean()))
+	strands = np.clip(light, 0.35, 1.7) ** 1.3 * np.array([0.075, 0.056, 0.046])
+	if spec["grey"]:
+		streak = (0.35 + 0.65 * noise(rng, h, w, 3))[..., None] * spec["grey"]
+		strands = strands + (np.array([0.42, 0.40, 0.37]) * np.clip(light, 0.6, 1.3) - strands) * streak
+	put(atlas, "hair", strands)
+	put(normal, "hair", load_pixels(os.path.join(UBC, "base", "T_Hair_2_Normal.png"), w, h) * 2.0 - 1.0)
+
+	h, w = area("eyes")
+	put(atlas, "eyes", paint_eyes(h))
+
+	h, w = area("flat")
+	flat = np.ones((h, w, 3), dtype=np.float32)
+	extra = spec["bundle"] or spec["bag"] or "brown"
+	slots = (COPPER, LEATHER, WOOL[spec["band"] or "red"], WOOL[spec["cloth"] or "brown"], WOOL[extra])
+	for slot, colour in enumerate(slots):
+		flat[:, int(slot * w / 5.0):int((slot + 1) * w / 5.0) + 1] = colour
+	yy, xx = np.mgrid[0:h, 0:w]
+	knit = np.sin(xx * math.pi / 3.0) * np.sin(yy * math.pi / 3.0)
+	flat *= (0.82 + 0.10 * knit + 0.30 * noise(rng, h, w, 6) * noise(rng, h, w, 40))[..., None]
+	put(atlas, "flat", flat)
+	lumps = knit * 0.9 + 3.0 * noise(rng, h, w, 22)
+	put(normal, "flat", to_normal(lumps, 0.5))
+
+	first, second = spec["dress_bands"]
+	bands = [
+		(0.045, 0.062, first, 0), (0.070, 0.105, first, 0), (0.074, 0.101, second, 30),
+		(0.113, 0.130, first, 0),
+	]
+	paint_cloth(atlas, normal, rng, "dress", spec["dress"], bands, True, 0.85)
+	if spec["shawl"]:
+		first, second = spec["shawl_bands"]
+		bands = [(0.02, 0.05, second, 0), (0.09, 0.20, first, 0), (0.10, 0.19, spec["shawl"], 26),
+			(0.24, 0.26, second, 0), (0.60, 0.62, second, 0), (0.64, 0.70, first, 0), (0.72, 0.74, second, 0)]
+		paint_cloth(atlas, normal, rng, "shawl", spec["shawl"], bands, False, 0.6)
+	if spec["belt"]:
+		first, second = spec["belt"]
+		bands = [(0.0, 0.14, second, 0), (0.24, 0.76, second, 22), (0.86, 1.0, second, 0)]
+		paint_cloth(atlas, normal, rng, "belt", first, bands, False, 0.0)
+	normal[..., :3] = normal[..., :3] * 0.5 + 0.5
+	if with_relief:
+		save_image("normal", normal, path.replace(".webp", "_normal.webp"), False)
+	return save_image("atlas", atlas, path, True)
+
+
+def paint_roughness(path):
+	"""Rugosidad por zonas: el reparto del atlas es el mismo para todos."""
+	size = 256
+	zones = np.full((size, size, 4), 0.9, dtype=np.float32)
+	for cell, value in (("body", 0.62), ("head", 0.57), ("hair", 0.70), ("eyes", 0.10)):
+		x, y, w, h = (value * size // ATLAS for value in CELLS[cell])
+		zones[y:y + h, x:x + w] = value
+	zones[..., 3] = 1.0
+	save_image("roughness", zones, path, False, size)
+
+
+def paint_cloth(atlas, normal, rng, cell, base, bands, dirt, hang):
+	x, y, w, h = (value * FINE for value in CELLS[cell])
+	cloth = weave(rng, w, h, base, bands, dirt)
+	thread, crease = cloth_height(rng, w, h, hang)
+	if cell == "belt":
+		crease = crease * 0.15
+	# El fondo del pliegue recibe menos luz.
+	deep = (crease - crease.min()) / max(np.ptp(crease), 1e-6)
+	put(atlas, cell, cloth * (0.74 + 0.34 * deep)[..., None])
+	put(normal, cell, bend(to_normal(crease, 0.75), to_normal(thread, 0.55)))
+
+
 # --- Montaje --------------------------------------------------------------
 
 
-def body_uv(uv):
-	"""La cabeza usa su recorte a resolución original; el resto, el cuerpo."""
+def face_piece(points, faces):
+	"""La pieza de textura de la cara: lo unido a la punta de la nariz."""
+	high = np.where(points[:, 2] > 1.55, points[:, 1], 9.0)
+	piece = np.zeros(len(points), dtype=bool)
+	piece[int(high.argmin())] = True
+	while True:
+		touched = faces[piece[faces].any(axis=1)]
+		before = int(piece.sum())
+		piece[touched] = True
+		if int(piece.sum()) == before:
+			return piece
+
+
+def body_uv(uv, in_face):
+	"""La cara usa su recorte a más resolución; el resto, el cuerpo.
+
+	Se reparte por piezas enteras: con un rectángulo, unos triángulos cruzaban la
+	textura y dejaban una raya oscura en la mejilla.
+	"""
 	u0, u1, v0, v1 = HEAD_UV
 	return [
-		cell_uv("head", (u - u0) / (u1 - u0), (v - v0) / (v1 - v0))
-		if u0 < u < u1 and v0 < v < v1 else cell_uv("body", u, v)
-		for u, v in uv
+		cell_uv("head", (u - u0) / (u1 - u0), (v - v0) / (v1 - v0)) if mine else cell_uv("body", u, v)
+		for (u, v), mine in zip(uv, in_face)
 	]
 
 
@@ -819,12 +1074,16 @@ def build(name, out_dir, preview):
 	brows, eyes = meshes["eyebrows"], meshes["eyes"]
 	soften_face(points, spec["gender"], spec["age"])
 	soften_face(brows[0], spec["gender"], spec["age"], True, spec["brow"])
+	skin_map = (uv, faces)
+	in_face = face_piece(points, faces)
+	brow_spots = brow_uv(points, uv, brows[0])
+	narrow_eyes(points, spec["gender"])
+	narrow_eyes(eyes[0], spec["gender"])
 	bones = {b.name: (np.array(b.head_local), np.array(b.tail_local)) for b in armature.data.bones}
 	slim(points, weights, names, bones, 0.90 if female else 0.74)
 	joint = np.array(armature.data.bones["Head"].head_local)
 	shape_head(points, weights[:, names["Head"]], spec, joint)
-	for part in (brows[0], eyes[0]):
-		grow_head(part, np.ones(len(part)), spec, joint)
+	grow_head(eyes[0], np.ones(len(eyes[0])), spec, joint)
 	# Estrecha hombros y caderas trasladando cada vértice con sus huesos.
 	heads = np.array([b.head_local.x for b in armature.data.bones])
 	points[:, 0] += (weights @ heads) * (spec["width"] - 1.0)
@@ -922,14 +1181,14 @@ def build(name, out_dir, preview):
 	cloth_points = np.array(cloth.points)
 	rest = np.einsum("vij,vj->vi", np.linalg.inv(matrices), np.c_[cloth_points, np.ones(len(cloth_points))])
 	groups = [
-		(points, weights, body_uv(uv), faces),
-		(brows[0], brows[1], [cell_uv("hair", *p) for p in brows[2]], brows[3]),
+		(points, weights, body_uv(uv, in_face), faces),
 		(eyes[0], eyes[1], [cell_uv("eyes", *p) for p in eyes[2]], eyes[3]),
 		(hair_points, rigid(hair_points), [cell_uv("hair", *p) for p in hair[2]], hair[3]),
 		(rest[:, :3], cloth_weights, cloth.uvs, np.array(cloth.faces)),
 	]
 	mesh_object = assemble(name, armature, names, groups)
-	atlas = paint_atlas(spec, os.path.join(out_dir, "pch_" + name + ".webp"), seed)
+	shade(mesh_object, skin, names)
+	atlas = paint_atlas(spec, os.path.join(out_dir, "pch_" + name + ".webp"), seed, brow_spots, skin_map)
 	if preview:
 		render(mesh_object, atlas, preview, float(joints["Head"][2]))
 	for bone in armature.pose.bones:
@@ -940,7 +1199,7 @@ def build(name, out_dir, preview):
 	bpy.ops.export_scene.gltf(
 		filepath=os.path.join(out_dir, "pch_" + name + ".glb"), export_format="GLB",
 		export_animations=False, export_skins=True, export_image_format="NONE",
-		export_extras=True, export_rest_position_armature=True,
+		export_extras=True, export_vertex_color="ACTIVE", export_rest_position_armature=True,
 	)
 	print("VECINO_OK", name, len(mesh_object.data.vertices), len(mesh_object.data.polygons))
 
@@ -988,6 +1247,62 @@ def assemble(name, armature, names, groups):
 	return obj
 
 
+def shade(obj, skin, names, rays=40, reach=0.22):
+	"""Sombra de contacto por vértice, en la postura de espera."""
+	mesh = obj.data
+	weights = np.zeros((len(mesh.vertices), len(names)))
+	groups = {g.index: names[g.name] for g in obj.vertex_groups}
+	for vertex in mesh.vertices:
+		for g in vertex.groups:
+			weights[vertex.index, groups[g.group]] = g.weight
+	weights /= np.maximum(weights.sum(axis=1, keepdims=True), 1e-9)
+	matrices = np.einsum("vb,bij->vij", weights, skin)
+	points = np.array([v.co[:] for v in mesh.vertices])
+	points = np.einsum("vij,vj->vi", matrices, np.c_[points, np.ones(len(points))])[:, :3]
+	faces = np.array([p.vertices[:] for p in mesh.polygons])
+	corner = points[faces]
+	flat = np.cross(corner[:, 1] - corner[:, 0], corner[:, 2] - corner[:, 0])
+	_, weld = np.unique(np.round(points, 5), axis=0, return_inverse=True)
+	weld = weld.ravel()
+	total = np.zeros((weld.max() + 1, 3))
+	for k in range(3):
+		np.add.at(total, weld[faces[:, k]], flat)
+	normals = total / np.maximum(np.linalg.norm(total, axis=1, keepdims=True), 1e-12)
+	first = np.full(len(total), -1)
+	first[weld[::-1]] = np.arange(len(points))[::-1]
+	tree = BVHTree.FromPolygons([Vector(p) for p in points], faces.tolist())
+	k = np.arange(rays) + 0.5
+	up, around = 1.0 - k / rays, k * 2.399963
+	ball = np.stack([np.cos(around) * np.sqrt(1 - up**2), np.sin(around) * np.sqrt(1 - up**2), up], axis=1)
+	light = np.ones(len(total))
+	for i, normal in enumerate(normals):
+		way = ball * np.where(ball @ normal < 0.0, -1.0, 1.0)[:, None]
+		start = Vector(points[first[i]] + normal * 0.004)
+		dark = 0.0
+		for ray, share in zip(way, way @ normal):
+			hit = tree.ray_cast(start, Vector(ray), reach)[3]
+			if hit is not None:
+				dark += share * (1.0 - hit / reach)
+		light[i] = 1.0 - dark / max(1e-6, float((way @ normal).sum()))
+	value = np.clip(0.30 + 0.70 * light[weld] ** 1.1, 0.0, 1.0)
+	# En la cara la sombra es más leve: si no, los ojos se hunden.
+	x, y, w, h = CELLS["head"]
+	uv = np.zeros((len(points), 2))
+	for loop in mesh.loops:
+		uv[loop.vertex_index] = mesh.uv_layers[0].data[loop.index].uv[:]
+	uv *= ATLAS
+	face = (uv[:, 0] < x + w) & (uv[:, 1] > y)
+	x, y, w, h = CELLS["eyes"]
+	eye = (uv[:, 0] > x) & (uv[:, 0] < x + w) & (uv[:, 1] > y) & (uv[:, 1] < y + h)
+	value[face] = 0.45 + 0.55 * value[face]
+	value[eye] = 0.75 + 0.25 * value[eye]
+	layer = mesh.color_attributes.new(name="Sombra", type="BYTE_COLOR", domain="POINT")
+	colours = np.ones((len(value), 4), dtype=np.float32)
+	colours[:, :3] = value[:, None]
+	layer.data.foreach_set("color", colours.ravel())
+	mesh.color_attributes.active_color = layer
+
+
 def render(obj, atlas, path, head_z):
 	"""Vista previa: frente, tres cuartos, espalda y retrato."""
 	material = obj.data.materials[0]
@@ -1029,11 +1344,19 @@ def render(obj, atlas, path, head_z):
 
 
 def paint_variant(name, out_dir):
-	"""Atlas nuevo para una malla que ya existe."""
+	"""Atlas nuevo para una malla que ya existe; el relieve es el de esa malla."""
 	base, changes = VARIANTS[name]
 	bpy.ops.wm.read_factory_settings(use_empty=True)
 	spec = dict(SPECS[base], **changes)
-	paint_atlas(spec, os.path.join(out_dir, "pch_" + name + ".webp"), sum(map(ord, name)))
+	objects = import_gltf(os.path.join(UBC, "base", "Superhero_%s_FullBody.gltf" % spec["gender"]))
+	armature = next(o for o in objects if o.type == "ARMATURE")
+	names = {b.name: i for i, b in enumerate(armature.data.bones)}
+	meshes = {o.name.split(".")[0].lower(): mesh_arrays(o, names) for o in objects if o.type == "MESH"}
+	points, _, uv, faces = next(v for k, v in meshes.items() if k.startswith("superhero"))
+	brows = meshes["eyebrows"][0]
+	soften_face(brows, spec["gender"], spec["age"], True, spec["brow"])
+	path = os.path.join(out_dir, "pch_" + name + ".webp")
+	paint_atlas(spec, path, sum(map(ord, name)), brow_uv(points, uv, brows), (uv, faces), False)
 	print("VECINO_OK", name, "malla de", base)
 
 
@@ -1043,6 +1366,7 @@ def main():
 	parser.add_argument("--out", default=DEFAULT_OUT)
 	parser.add_argument("--preview", default="")
 	args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+	paint_roughness(os.path.join(args.out, "pch_rugosidad.webp"))
 	for name in args.only.split(",") if args.only else [*SPECS, *VARIANTS]:
 		if name in VARIANTS:
 			paint_variant(name, args.out)
