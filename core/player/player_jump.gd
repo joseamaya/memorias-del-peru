@@ -19,11 +19,12 @@ func request(pressed: bool, grounded: bool, locked: bool) -> void:
 
 
 ## Aplica la intención pendiente. Devuelve si el salto se ejecutó.
-func apply(body: CharacterBody3D, grounded: bool, locked: bool) -> bool:
+## [param factor] lo acorta donde cuesta saltar, como dentro del agua.
+func apply(body: CharacterBody3D, grounded: bool, locked: bool, factor: float = 1.0) -> bool:
 	if not _requested:
 		return false
 	_requested = false
 	if not grounded or locked:
 		return false
-	body.velocity.y = velocity
+	body.velocity.y = velocity * factor
 	return true
