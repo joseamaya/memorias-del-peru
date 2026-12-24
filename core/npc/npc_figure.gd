@@ -31,7 +31,7 @@ func setup(look: NpcLook, drop: float) -> void:
 	add_child(model)
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh: MeshInstance3D = node as MeshInstance3D
-		mesh.material_override = _material_for(look.skin)
+		mesh.material_override = _material_for(look)
 		_meshes.append(mesh)
 	_skeleton = model.find_child("Skeleton3D", true, false) as Skeleton3D
 	_player = AnimationPlayer.new()
@@ -92,13 +92,23 @@ func stop() -> void:
 	_player.stop(true)
 
 
-static func _material_for(skin: Texture2D) -> StandardMaterial3D:
-	if not _materials.has(skin):
-		var material: StandardMaterial3D = StandardMaterial3D.new()
-		material.albedo_texture = skin
-		material.roughness = 0.88
-		material.metallic_specular = 0.25
-		# La tela es una sola hoja: se ve también por dentro.
-		material.cull_mode = BaseMaterial3D.CULL_DISABLED
-		_materials[skin] = material
-	return _materials[skin]
+static func _material_for(look: NpcLook) -> StandardMaterial3D:
+	if _materials.has(look.skin):
+		return _materials[look.skin]
+	var material: StandardMaterial3D = StandardMaterial3D.new()
+	material.albedo_texture = look.skin
+	material.roughness = 0.88
+	material.metallic_specular = 0.25
+	# La tela es una sola hoja: se ve también por dentro.
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if look.relief != null and look.roughness != null:
+		material.normal_enabled = true
+		material.normal_texture = look.relief
+		material.roughness = 1.0
+		material.roughness_texture = look.roughness
+		material.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED
+		material.metallic_specular = 0.4
+		# Los vértices traen la sombra de los huecos: axilas, cuello y bajo el manto.
+		material.vertex_color_use_as_albedo = true
+	_materials[look.skin] = material
+	return material
