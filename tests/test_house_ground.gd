@@ -1,6 +1,6 @@
 extends RefCounted
-## Nadie construye en una cuesta: las casas del Cusco y de la llacta están en suelo
-## casi llano, y aplanar el valle no toca Carmenca ni su batalla.
+## Nadie construye en una cuesta: las casas del Cusco, de la llacta y los dos
+## refugios de altura están en suelo casi llano, y aplanar el valle no toca Carmenca ni su batalla.
 
 const CITY: Vector3 = Vector3(1200.0, 0.0, 400.0)
 const TOWN: Vector3 = Vector3(300.0, 0.0, 0.0)
@@ -43,11 +43,26 @@ func test_town_houses_stand_on_gentle_ground() -> bool:
 	return plans.size() == 17 and _all_gentle(plans, TOWN)
 
 
+func test_refuges_stand_on_gentle_ground() -> bool:
+	var plans: Array[PackedVector3Array] = [
+		_box_plan(Vector3(-680.0, 0.0, 405.0), QuebradaBlockout.REFUGE_SIZE),
+		_box_plan(Vector3(-1295.0, 0.0, 105.0), PasoBlockout.REFUGE_SIZE),
+	]
+	return _all_gentle(plans, Vector3.ZERO)
+
+
 func test_carmenca_keeps_its_ground() -> bool:
 	var ok: bool = true
 	for spot: Vector2 in CARMENCA:
 		ok = ok and is_zero_approx(ValleyFloor.city_share(spot.x, spot.y))
 	return ok and is_equal_approx(ValleyFloor.city_share(CITY.x, CITY.z), 1.0)
+
+
+func _box_plan(center: Vector3, size: Vector3) -> PackedVector3Array:
+	var plan: PackedVector3Array = PackedVector3Array()
+	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		plan.append(center + Vector3(corner.x * size.x, 0.0, corner.y * size.z) * 0.5)
+	return plan
 
 
 func _degrees(region: CampaignRegion, at: Vector3) -> float:
