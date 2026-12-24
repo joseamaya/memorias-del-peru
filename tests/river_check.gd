@@ -12,8 +12,9 @@ const ARRIVAL: float = 2.5
 ## Lo más que el agua puede quedar por encima del fondo.
 const MAX_DEPTH: float = 0.45
 ## Rodeo admitido frente a la línea recta. Sin cerrar el río ya eran 44 m, por las
-## casas y la acequia; con los vados son 54.
-const MAX_DETOUR: float = 60.0
+## casas y la acequia; con los vados, 54. Con el navmesh a la altura real del
+## suelo (PR 113) son 52 y 61.
+const MAX_DETOUR: float = 70.0
 const CROSSING_SECONDS: float = 12.0
 
 var _origin: Vector3 = CampaignRegion.SECTORS[&"s1_cusco"]
