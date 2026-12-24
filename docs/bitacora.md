@@ -6,6 +6,54 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — Montañas con crestas y quebradas
+
+**Encargo del responsable:** hacer más realistas las montañas de alrededor. Aprobó el resultado sobre una muestra.
+
+**Causa:** las laderas eran una rampa recta con ondas suaves y parecían dunas. El terreno acababa a 2 km y al este no había nada detrás. Las nubes salían cortadas por un arco, porque su cúpula (6 km) quedaba más lejos de lo que alcanza a ver la cámara (4 km).
+
+**Hecho:**
+
+- `tools/build_mountain_relief.py` calcula fuera del juego la forma que deja el agua en una sierra, y también su color. El juego solo lee el resultado.
+- `MountainRelief` suma ese cambio a la altura de siempre. En rutas, sectores, río y ciudad vale cero exacto: casas, caminos y navegación no se mueven.
+- `MountainBackdrop` dibuja la sierra lejana hasta 8 km, sin colisión ni sombra.
+- La cámara del jugador ve hasta 14 km y las nubes quedan por detrás de la sierra. Su shader ya no calcula ruido donde no hay nube.
+- La roca aparece con algo menos de pendiente que antes (`auto_slope` de 1,6 a 2,1).
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/montanas/antes_despues.jpg).
+
+**Descartado:** más ondas o ruido sobre la rampa, que no crea quebradas; simular la erosión al cargar, que tarda unos 25 s; y el fondo de ruido de Terrain3D, que no respeta el valle.
+
+**Rendimiento** (1280×720, mediana de tres pasadas alternas, fps antes → después): Cusco al norte 91 → 90, al sur 91 → 89 y al este 84 → 77; llacta 94 → 90; quebrada 123 → 120; paso 139 → 140. Había otros programas abiertos y entre pasadas hubo saltos grandes. Suma de 6 a 11 draw calls y entre 60 000 y 85 000 primitivas. Preparar el terreno al cargar pasa de 1,8 a 2,6 s.
+
+**Visto de paso, ya ocurría antes:** al amanecer y al anochecer el cielo queda más oscuro que los cerros, y a medianoche hay un resplandor como de sol. No se ha tocado.
+
+**Pendiente:** las lomas pegadas a los caminos siguen suaves, porque ahí el suelo no se toca. El relieve no es topografía real: haría falta un modelo de elevación.
+
+## 2026-12-24 — Los refugios de altura, en suelo llano
+
+**Motivo:** última parte del encargo del valle. En la quebrada no hay todavía un caserío, aunque se venía nombrando así: el mapa conceptual lo prevé (4–6 casas), pero no se ha construido. Lo que había era un refugio de pastores a 25°. Al repasar el resto del mapa apareció otro en el paso, a 19°.
+
+**Hecho:** un rellano de 6 m de radio bajo cada uno. Quedan en 9° y 7°, y sus muros tienen cimiento hasta el suelo. El rellano del paso se funde en 60 m: con 30, el suelo atravesaba la nieve de al lado.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/valle/refugios_antes_despues.jpg).
+
+**Se deja como está:** el tambo abandonado de la frontera, a 11°.
+
+**Pendiente:** el caserío es contenido nuevo; necesita su ficha y la aprobación del responsable.
+
+## 2026-12-24 — La llacta se asienta en un rellano
+
+**Motivo:** segunda parte del encargo del valle. Las 17 casas de la llacta estaban en una ladera de 21° a 28°. Aquí la causa no eran las lomas, sino la propia cuesta que baja hacia el este.
+
+**Hecho:** `ValleyFloor.settle_town` abre un rellano de 75 m de radio que cae suave valle abajo y se funde con la ladera hasta los 360 m. La peor casa queda en 6,8°. Ninguna se ha movido.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/valle/llacta_antes_despues.jpg).
+
+**Descartado:** un borde más corto, que dejaba cortes de más de 45° alrededor, y bajar el pueblo hasta la orilla del río, que obligaba a rehacer los caminos.
+
+**Pendiente:** la quebrada.
+
 ## 2026-12-24 — El Cusco se asienta en el fondo del valle
 
 **Lo vio el responsable jugando:** había casas en cuestas tan empinadas que parecía que se venían encima. Los pueblos deben estar en el valle.
@@ -24,7 +72,7 @@ Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/va
 
 **Corregido el mismo día:** quitar las juntas redujo los atascos, pero no la causa. El jugador también se clavaba sobre la losa lisa. El juego trabaja a más de 3 400 m de altura, donde los decimales del motor son demasiado gruesos para el margen de choque por defecto (0,001 m). El jugador pasa a 0,02, como ya tenían los guerreros. En un barrido de 80 cruces por vado, los dos que fallaban pasan de 1 y 2 atascos a ninguno.
 
-**Pendiente:** la llacta (sus 16 casas están en más de 15°) y el caserío de la quebrada.
+**Pendiente:** la llacta (sus casas están en más de 15°) y la quebrada.
 
 ## 2026-12-24 — Los pasos del jugador vuelven a sonar
 

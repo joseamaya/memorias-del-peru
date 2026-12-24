@@ -349,6 +349,20 @@ static func _on_height(point: Vector3, height_at: Callable, lift: float) -> Vect
 	return Vector3(point.x, height + lift, point.z)
 
 
+## Cimiento que baja hasta el punto más bajo de la huella: sin él, el lado de
+## cuesta abajo quedaba en el aire.
+static func add_plinth(
+	parent: Node3D, height_at: Callable, at: Vector2, size: Vector3, color: Color
+) -> void:
+	var top: float = height_at.call(at.x, at.y) + 0.05
+	var low: float = min_ground(height_at, at.x, at.y, size)
+	var height: float = maxf(top - low + 0.3, 0.3)
+	var middle: Vector3 = Vector3(at.x, top - height * 0.5, at.y)
+	add_box(
+		parent, Vector3(size.x, height, size.z), middle, color, true, Basis.IDENTITY, "Foundation"
+	)
+
+
 ## Altura mínima del terreno bajo la huella de una caja. Sirve para apoyar
 ## muros y plataformas largas en ladera sin dejarlos flotando por un extremo.
 static func min_ground(

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://5ycfushuo6p1"
+path="res://.godot/imported/montanas_cerca.png-e429757d71956999cc159e381b363814.image"
+
+[deps]
+
+source_file="res://campaigns/01_pachacutec/assets/terrain/montanas_cerca.png"
+dest_files=["res://.godot/imported/montanas_cerca.png-e429757d71956999cc159e381b363814.image"]
+
+[params]
+

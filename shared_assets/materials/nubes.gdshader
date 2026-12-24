@@ -64,6 +64,11 @@ void fragment() {
 	// Las nubes solo viven por encima de las crestas: si empiezan antes, se
 	// cortan contra las montañas y parecen jirones pegados al cielo.
 	float horizon = smoothstep(0.30, 0.70, up);
+	// Por debajo no hay nube que pintar: sin este corte se calculaba el ruido en
+	// todo el cielo bajo y detrás de los cerros.
+	if (horizon <= 0.0) {
+		discard;
+	}
 	vec3 p = dir * cloud_scale * 2.0;
 	p.x += TIME * wind_speed * 12.0;
 	p.z += TIME * wind_speed * 4.0;

@@ -708,10 +708,18 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 ### PCH-060 — Los pueblos en el fondo del valle
 - Tipo: geografía / asentamiento
 - Clasificación: R (que los pueblos estuvieran sobre todo en terrazas bajas y laderas suaves) / N (la forma concreta del valle del juego, sus pendientes y el lugar de cada casa)
-- Uso en el juego: `scripts/world/valley_floor.gd` (fondo del valle del Cusco). La prueba `tests/test_house_ground.gd` no admite casas en más de 10°.
+- Uso en el juego: `scripts/world/valley_floor.gd` (fondo del valle del Cusco y rellanos de la llacta y de los refugios de altura). La prueba `tests/test_house_ground.gd` no admite casas en más de 10°.
 - Fuentes:
   - Covey, R. A. y otros (2025), «Settlement discontinuity at Ak'awillay and the development of the Inca imperial capital region», *Antiquity* 99 (404), pp. 481-499. Trata el valle de Xaquixaguana, al oeste del Cusco, entre 1000 y 1400: pueblos en terrazas aluviales junto al fondo del valle y en laderas bajas, y algunos en lo alto de lomas. **La introducción se leyó completa; el resto, solo resumido.**
   - Bauer, B. S. (2004), *Ancient Cuzco: Heartland of the Inca*. Pueblos grandes en las laderas bajas del lado norte de la cuenca, con obras de riego. **Solo se leyeron extractos en línea, sin página.**
 - Discrepancias entre fuentes: también hubo pueblos en lo alto de lomas; no se reproducen en el Cusco del juego.
 - Notas de representación: el límite de 10° es una regla de diseño, no un dato. No se encontró fuente sobre casas comunes en terrazas niveladas en esta zona y época, y no se usan.
 - Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Falta cotejar las dos obras con su página.
+
+### PCH-061 — Las montañas alrededor de la región
+- Tipo: geografía / paisaje
+- Clasificación: R (sierra de laderas de pasto seco, quebradas hondas, roca en lo empinado y nieve solo en las cumbres más altas) / N (la forma, la altura y el lugar de cada cerro, y la distancia a la que se ven)
+- Uso en el juego: `scripts/world/mountain_relief.gd` y `scripts/world/mountain_backdrop.gd`, con los mapas de `assets/terrain/` que calcula `tools/build_mountain_relief.py`.
+- Fuentes: ninguna. No se ha consultado un modelo de elevación ni un mapa de la zona.
+- Notas de representación: ningún cerro lleva nombre ni representa un apu concreto. La nieve empieza a unos 4800 m por decisión visual, no por un dato de la época.
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-24.

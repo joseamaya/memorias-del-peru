@@ -9,6 +9,7 @@ const STONE: Color = Color(0.62, 0.58, 0.52)
 const PATH: Color = Color(0.44, 0.38, 0.28)
 const WATER: Color = Color(0.30, 0.48, 0.58)
 const SNOW: Color = Color(0.86, 0.88, 0.90)
+const REFUGE_SIZE: Vector3 = Vector3(6.8, 1.8, 6.0)
 
 var _region: CampaignRegion = null
 var _poi_labels: Array[Label3D] = []
@@ -58,6 +59,11 @@ func _build_refuge() -> void:
 	var x: float = 5.0
 	var z: float = 5.0
 	var ground: float = _ground(x, z)
+	# Cimiento solo bajo las pircas: entero dejaría un escalón en la entrada.
+	var side: Vector3 = Vector3(0.8, 1.8, 5.0)
+	BlockoutKit.add_plinth(self, _ground, Vector2(x, z - 2.5), Vector3(6.0, 1.8, 5.0), STONE)
+	BlockoutKit.add_plinth(self, _ground, Vector2(x - 3.0, z), side, STONE)
+	BlockoutKit.add_plinth(self, _ground, Vector2(x + 3.0, z), side, STONE)
 	# Las pircas suben a 1,8 m y el techo se apoya en su remate. Con 1,3 m de
 	# muro y el techo a 2,0 m quedaba medio metro de aire y se veía flotando.
 	BlockoutKit.add_box(

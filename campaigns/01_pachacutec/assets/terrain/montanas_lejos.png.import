@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cwltebmha2uwn"
+path="res://.godot/imported/montanas_lejos.png-db28a6777c9942f2f6cab854321df880.image"
+
+[deps]
+
+source_file="res://campaigns/01_pachacutec/assets/terrain/montanas_lejos.png"
+dest_files=["res://.godot/imported/montanas_lejos.png-db28a6777c9942f2f6cab854321df880.image"]
+
+[params]
+
