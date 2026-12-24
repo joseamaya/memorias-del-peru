@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — Los vecinos tienen cuerpo
+
+**Lo vio el responsable jugando:** se podía pasar por encima de otra persona, como si uno estuviera arriba.
+
+**Causa:** los guerreros tenían cuerpo; los vecinos, no. El jugador los atravesaba y la cámara pasaba por su cabeza, o por encima de quien trabaja de rodillas.
+
+**Hecho:** cada vecino lleva un cuerpo que solo estorba al jugador, más alto que un salto. Quien va andando y se lo encuentra delante se para; a los 2,5 segundos sigue su camino a través de él. Si un vecino aparece justo encima, el cuerpo no actúa hasta que se separan. Así nadie queda encerrado.
+
+**Se descartó** que los vecinos rodeen al jugador: pide esquiva en la navegación de todos y no hace falta para lo que se notaba.
+
+**Límites:** los vecinos siguen sin chocar entre sí. Un vecino que se cansa de esperar todavía se atraviesa.
+
 ## 2026-12-23 — El río se cruza por vados
 
 **Decisión del responsable:** un vado de piedras grandes, tosco como el resto.

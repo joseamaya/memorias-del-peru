@@ -161,6 +161,8 @@ weapon_3={
 3d_physics/layer_2="player"
 3d_physics/layer_3="interactable"
 3d_physics/layer_4="npc"
+3d_physics/layer_5="ally"
+3d_physics/layer_6="neighbour"
 
 [physics]
 
