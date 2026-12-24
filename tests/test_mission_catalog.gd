@@ -26,6 +26,10 @@ func test_texts_and_dialogues_exist() -> bool:
 			keys.append_array([stage.title_key, stage.body_key])
 			if stage.notice_key != &"":
 				keys.append(stage.notice_key)
+			for task: MissionTask in stage.tasks:
+				keys.append_array([task.start_key, task.done_key])
+				if task.asked_key != &"":
+					keys.append(task.asked_key)
 			for npc: StringName in stage.dialogues:
 				if stage.dialogues[npc] == &"":
 					continue
@@ -34,9 +38,30 @@ func test_texts_and_dialogues_exist() -> bool:
 					return false
 		for spot: MissionSpot in mission.spots:
 			keys.append(spot.text_key)
+			if spot.early_text_key != &"":
+				keys.append_array([spot.early_text_key, spot.early_notice_key])
 		for key: StringName in keys:
 			if tr(String(key)) == String(key):
 				printerr("MISIONES sin traducir: ", key)
+				return false
+	return true
+
+
+## El diario cuenta los mismos pasos que piden las banderas de la etapa.
+func test_tasks_match_the_stage() -> bool:
+	for mission: MissionDefinition in _load_catalog().missions:
+		for stage: MissionStage in mission.stages:
+			var told: int = 0
+			for task: MissionTask in stage.tasks:
+				if not task.is_valid() or not stage.required_flags.has(task.done_flag):
+					printerr("MISIONES paso no válido en ", stage.id, ": ", task.done_flag)
+					return false
+				told += 1
+			if told > 0 and told != stage.required_flags.size():
+				printerr("MISIONES faltan pasos en ", stage.id)
+				return false
+			if stage.required_flags.size() > 1 and told == 0:
+				printerr("MISIONES etapa con varias tareas y sin pasos: ", stage.id)
 				return false
 	return true
 

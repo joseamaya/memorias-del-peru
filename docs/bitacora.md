@@ -6,6 +6,25 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — Se sabe qué hacer en la primera misión
+
+**Lo vio el responsable jugando:** no se entendía qué había que hacer. Sus dos partidas acababan menos de medio minuto después de hablar con Chanan.
+
+**Causa:** el juego decía qué hacía falta, pero no dónde ni qué llevabas hecho. La pila está junto a la salida y no respondía hasta hablar con la molendera, a 170 m.
+
+**Decisión del responsable:** arreglar las indicaciones, sin flechas ni iconos.
+
+**Hecho:**
+- Chanan dice dónde está cada uno, con referencias que se ven: el río, las piedras, la cuesta.
+- El diario lista las tareas de la misión, con el sitio, el paso siguiente y lo hecho. Se abre por la misión en curso; antes, por la primera entrada.
+- Avisos breves al hablar con Chanan, cuando alguien pide algo y al acabar cada tarea.
+- La pila, la lana y el maíz responden antes de tiempo y dicen quién los necesita.
+- Los tres rumores y el mirador de M02 tenían el mismo problema y usan lo mismo. M03 ya decía dónde ir y no se toca.
+
+**Se quitó** «antes de que oscurezca»: no había ningún límite de tiempo.
+
+**Sin resolver:** el texto de Carmenca («prepara el barrio y resiste») también es vago; se revisa en el bloque 4.3.
+
 ## 2026-12-24 — Los vecinos tienen cuerpo
 
 **Lo vio el responsable jugando:** se podía pasar por encima de otra persona, como si uno estuviera arriba.

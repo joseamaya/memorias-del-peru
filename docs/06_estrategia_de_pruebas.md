@@ -302,6 +302,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `interiors_check.gd` | Cuatro interiores transitables: sala instanciada fuera del terreno, vestidos distintos, ninguna caja de maqueta a la vista, lecho bajo andino solo en la casa del jugador, leyendas visibles y vuelta exacta a la puerta |
 | `family_home_check.gd` | Volver a casa (F4 4.2.4): quién está dentro por hora y fase, qué dice cada día, vuelta andando a la vista del jugador, casa ajena vacía y guardado/carga |
 | `neighbours_check.gd` | Vecinos que trabajan y conversan (F4 4.2.5): nadie encima de otro y parejas juntas en 18 momentos, llegada andando, y paseo simulado de cinco minutos con frases espaciadas |
+| `mission_guide_check.gd` | Se sabe qué hacer en M01 y M02: el diario dice dónde está cada paso y qué está hecho, quien se nombra está donde dice el texto a esa hora, los avisos esperan a que acabe la conversación y nada se repite al cargar |
 | `neighbour_body_check.gd` | Los vecinos tienen cuerpo: andando, corriendo o saltando no se les atraviesa ni se les sube encima; quien camina espera ante el jugador y luego sigue; si aparece encima, deja salir |
 | `neighbour_passage_check.gd` | Ningún vecino parado tapona un paso del Cusco ni de la casa, en tres fases, tres jornadas y ocho horas |
 | `day_turns_check.gd` | Jornadas de los vecinos: en paz, noticia y guerra, de un día al siguiente cambian al menos 10 de 28 y las frases son otras, también la de quien pide un encargo; sitios libres; al despertar cada uno está en su sitio de hoy |

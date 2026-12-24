@@ -2,6 +2,9 @@ class_name MissionSpots
 extends Node3D
 ## Coloca en el Cusco los puntos de encargo de las misiones.
 
+## Se usó un punto antes de que nadie lo pidiera; lleva la clave de lo que dice.
+signal looked_early(notice_key: StringName)
+
 
 func build(catalog: MissionCatalog, blockout: CuscoBlockout, region: CampaignRegion) -> void:
 	for mission: MissionDefinition in catalog.missions:
@@ -25,6 +28,8 @@ func _add_spot(data: MissionSpot, blockout: CuscoBlockout, region: CampaignRegio
 	spot.flag = data.flag
 	spot.requires_flag = data.requires_flag
 	spot.text_key = data.text_key
+	spot.early_text_key = data.early_text_key
+	spot.looked_early.connect(looked_early.emit.bind(data.early_notice_key))
 	spot.interact_size = data.size
 	spot.highlight_target = mesh
 	root.add_child(spot)

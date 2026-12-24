@@ -2,10 +2,41 @@
 
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_definition.gd" id="1_mission"]
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_task.gd" id="4_task"]
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_spot.gd" id="3_spot"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_basin.glb" id="m_basin"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_sacks.glb" id="m_sacks"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_wool.glb" id="m_wool"]
+
+[sub_resource type="Resource" id="paso_pirca"]
+script = ExtResource("4_task")
+done_flag = &"m01_pirca"
+start_key = &"PCH_M01_T_PIRCA"
+done_key = &"PCH_M01_T_PIRCA_HECHO"
+
+[sub_resource type="Resource" id="paso_agua"]
+script = ExtResource("4_task")
+done_flag = &"m01_agua"
+asked_flag = &"m01_agua_pedido"
+start_key = &"PCH_M01_T_AGUA"
+asked_key = &"PCH_M01_T_AGUA_PEDIDO"
+done_key = &"PCH_M01_T_AGUA_HECHO"
+
+[sub_resource type="Resource" id="paso_lana"]
+script = ExtResource("4_task")
+done_flag = &"m01_lana"
+asked_flag = &"m01_lana_pedido"
+start_key = &"PCH_M01_T_LANA"
+asked_key = &"PCH_M01_T_LANA_PEDIDO"
+done_key = &"PCH_M01_T_LANA_HECHO"
+
+[sub_resource type="Resource" id="paso_maiz"]
+script = ExtResource("4_task")
+done_flag = &"m01_maiz"
+asked_flag = &"m01_maiz_pedido"
+start_key = &"PCH_M01_T_MAIZ"
+asked_key = &"PCH_M01_T_MAIZ_PEDIDO"
+done_key = &"PCH_M01_T_MAIZ_HECHO"
 
 [sub_resource type="Resource" id="etapa_arrabal"]
 script = ExtResource("2_stage")
@@ -13,12 +44,16 @@ id = &"arrabal"
 title_key = &"PCH_M01_E1_TITULO"
 body_key = &"PCH_M01_E1_CUERPO"
 required_flags = Array[StringName]([&"m01_agua", &"m01_lana", &"m01_maiz", &"m01_pirca"])
+tasks = Array[ExtResource("4_task")]([SubResource("paso_pirca"), SubResource("paso_agua"), SubResource("paso_lana"), SubResource("paso_maiz")])
+brief_flag = &"m01_encargos"
 
 [sub_resource type="Resource" id="punto_agua"]
 script = ExtResource("3_spot")
 flag = &"m01_agua"
 requires_flag = &"m01_agua_pedido"
 text_key = &"INTERACT_WATER"
+early_text_key = &"PCH_M01_PILA_MIRAR"
+early_notice_key = &"PCH_M01_PILA_PRONTO"
 position = Vector2(-118, -102)
 size = Vector3(1.3, 0.55, 1.3)
 color = Color(0.6, 0.63, 0.6, 1)
@@ -29,6 +64,8 @@ script = ExtResource("3_spot")
 flag = &"m01_lana"
 requires_flag = &"m01_lana_pedido"
 text_key = &"INTERACT_WOOL"
+early_text_key = &"PCH_M01_LANA_MIRAR"
+early_notice_key = &"PCH_M01_LANA_PRONTO"
 position = Vector2(60, -50.6)
 size = Vector3(0.8, 0.55, 0.8)
 color = Color(0.66, 0.52, 0.36, 1)
@@ -39,6 +76,8 @@ script = ExtResource("3_spot")
 flag = &"m01_maiz"
 requires_flag = &"m01_maiz_pedido"
 text_key = &"INTERACT_MAIZE"
+early_text_key = &"PCH_M01_MAIZ_MIRAR"
+early_notice_key = &"PCH_M01_MAIZ_PRONTO"
 position = Vector2(108, -90)
 size = Vector3(1, 0.9, 1)
 color = Color(0.74, 0.62, 0.34, 1)

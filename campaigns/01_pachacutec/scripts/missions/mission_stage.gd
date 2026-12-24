@@ -13,6 +13,10 @@ extends Resource
 @export var body_key: StringName = &""
 ## Banderas que deben estar puestas para completar la etapa.
 @export var required_flags: Array[StringName] = []
+## Pasos que el diario enseña mientras dura la etapa; vacío = solo el cuerpo.
+@export var tasks: Array[MissionTask] = []
+## Al ponerse, un aviso recuerda que el encargo está en el diario.
+@export var brief_flag: StringName = &""
 ## Fase a la que avanza el mundo al empezar la etapa; vacía = no cambia.
 @export var phase: StringName = &""
 ## Conversación que toma cada NPC desde esta etapa: ID del NPC → grafo. Vacío =

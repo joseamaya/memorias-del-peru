@@ -37,7 +37,7 @@ PCH_M01_DIARIO_TITULO,La mañana del arrabal
 PCH_M01_DIARIO_CUERPO,"La curáca pide ayuda antes de que oscurezca: agua, lana y maíz."
 PCH_M01_TITULO,La ciudad que se queda
 PCH_M01_E1_TITULO,La mañana del arrabal
-PCH_M01_E1_CUERPO,"Ayuda a los tuyos antes de que oscurezca: agua para la molendera, lana para la tejedora y maíz para el almacén del ayllu. Y levanta el tramo caído de la pirca del norte, detrás de tu casa."
+PCH_M01_E1_CUERPO,"Chanan Cury Coca reparte el trabajo de hoy. Hazlo en el orden que quieras. Al caer la tarde cada uno se va a su casa: si no encuentras a alguien, búscalo por la mañana."
 PCH_M01_E2_TITULO,La partida
 PCH_M01_E2_CUERPO,El inca abandona la ciudad con los suyos. Habla con Chanan Cury Coca: quedarse también se decide.
 PCH_M01_E3_TITULO,Carmenca
@@ -165,7 +165,7 @@ PCH_M02_E1_TITULO,Lo que trae el camino
 PCH_M02_E1_CUERPO,"Ha llegado un mensajero por el camino del oeste. Por la mañana está allí, a la salida del arrabal; después baja a la plaza. Pregúntale qué ha visto."
 PCH_M02_LLEGADA_AVISO,Llega un mensajero por el camino del oeste
 PCH_M02_E2_TITULO,Lo que dicen y lo que se ve
-PCH_M02_E2_CUERPO,"El barrio no se pone de acuerdo. Escucha qué se dice en los puestos de trueque, en la plaza y junto al santuario. Y compruébalo tú: sube por el camino del oeste hasta el montón de piedras que hay sobre Carmenca."
+PCH_M02_E2_CUERPO,"El barrio no se pone de acuerdo. Escucha lo que dicen unos y otros, y compruébalo tú."
 PCH_M02_E3_TITULO,A quién se lo cuentas
 PCH_M02_E3_CUERPO,Has visto las tiendas. Chanan Cury Coca está en la plaza por la tarde y en el arrabal el resto del día. Decide si lo sabe todo el barrio o solo ella.
 PCH_M02_AVISO_AVISO,Ya lo has oído y ya lo has visto. Chanan querrá saberlo.
@@ -485,3 +485,33 @@ PCH_S01_PIRCA_VECINO_PAZ_DIA_2,Hoy he tropezado dos veces con el mismo muro caí
 PCH_S01_PIRCA_VECINO_PAZ_DIA_3,Cuando se acabe el trabajo hablaré con ella. O cuando se acaben las piedras.
 PCH_S01_PIRCA_VECINO_PIERDE_DIA_2,Lo miro y pienso en mi padre. Luego se me pasa.
 PCH_S01_PIRCA_VECINO_PIERDE_DIA_3,"Buen muro. En mal sitio, pero buen muro."
+PCH_M01_CURACA_3,"La molendera está en los puestos de trueque: cruza el río por las piedras y sigue de frente, cuesta arriba. La tejedora, en el taller: cruza y tuerce a la izquierda, con el río al lado."
+PCH_M01_CURACA_4,"El agricultor anda por la mañana en las chacras de la puerta sur, más allá de los puestos. Por la tarde baja a cambiar grano. Si se te olvida algo, vuelve y te lo repito."
+PCH_M01_T_PIRCA,"La pirca: detrás de tu casa, al lado contrario del río, hay un tramo en el suelo. Levántalo piedra a piedra."
+PCH_M01_T_PIRCA_HECHO,La pirca está en pie.
+PCH_M01_T_AGUA,"El agua: pregunta a la molendera. Está en los puestos de trueque; cruza el río por las piedras y sigue de frente, cuesta arriba."
+PCH_M01_T_AGUA_PEDIDO,"El agua: tómala de la pila del arrabal, cerca de tu casa."
+PCH_M01_T_AGUA_HECHO,La molendera ya tiene agua.
+PCH_M01_T_LANA,La lana: pregunta a la tejedora. Está en el taller; cruza el río por las piedras y tuerce a la izquierda.
+PCH_M01_T_LANA_PEDIDO,"La lana: el atado está en el mismo taller, a unos pasos de los telares."
+PCH_M01_T_LANA_HECHO,La tejedora ya tiene su lana.
+PCH_M01_T_MAIZ,"El maíz: pregunta al agricultor. Por la mañana está en las chacras de la puerta sur, más allá de los puestos de trueque; por la tarde, en los puestos."
+PCH_M01_T_MAIZ_PEDIDO,"El maíz: carga el que espera junto al almacén del ayllu, siguiendo el río más allá del taller."
+PCH_M01_T_MAIZ_HECHO,El maíz ya está en el almacén.
+PCH_M01_PILA_MIRAR,Mirar la pila
+PCH_M01_PILA_PRONTO,"Agua limpia. A la molendera le hará falta: está en los puestos de trueque, al otro lado del río."
+PCH_M01_LANA_MIRAR,Mirar el atado de lana
+PCH_M01_LANA_PRONTO,"Un atado de lana. Pregunta antes a la tejedora, en los telares de aquí al lado."
+PCH_M01_MAIZ_MIRAR,Mirar el maíz
+PCH_M01_MAIZ_PRONTO,"Maíz sin guardar. Es cosa del agricultor: por la mañana está en la puerta sur; por la tarde, en los puestos de trueque."
+PCH_GUIA_ANOTADO,Está anotado en el diario · J
+PCH_GUIA_QUEDAN,Quedan %d tareas · J
+PCH_GUIA_QUEDA_UNO,Queda una tarea · J
+PCH_M02_T_TRUEQUE,Los puestos de trueque: escucha qué se dice allí.
+PCH_M02_T_TRUEQUE_HECHO,En los puestos preguntan cuánto pesa cada cosa.
+PCH_M02_T_PLAZA,La plaza: escucha qué se dice allí.
+PCH_M02_T_PLAZA_HECHO,En la plaza no se lo creen.
+PCH_M02_T_SANTUARIO,"El santuario, más allá de la plaza: escucha qué se dice junto a él."
+PCH_M02_T_SANTUARIO_HECHO,Del santuario sacaron bultos de noche.
+PCH_M02_T_MIRADOR,Carmenca: sube por el camino del oeste hasta el montón de piedras y mira.
+PCH_M02_T_MIRADOR_HECHO,Desde Carmenca se ven las tiendas.

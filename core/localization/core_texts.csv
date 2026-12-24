@@ -32,6 +32,7 @@ INTERACT_WATER,Tomar agua
 INTERACT_WOOL,Recoger la lana
 INTERACT_MAIZE,Cargar el maíz
 UI_JOURNAL_DONE,hecho
+UI_JOURNAL_STEP_DONE,Hecho. %s
 UI_JOURNAL_BADGE_H,Documentado
 UI_JOURNAL_BADGE_A,Arqueología
 UI_JOURNAL_BADGE_R,Reconstrucción

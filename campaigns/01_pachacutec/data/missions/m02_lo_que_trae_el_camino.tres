@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_definition.gd" id="1_mission"]
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_task.gd" id="4_task"]
 
 [sub_resource type="Resource" id="etapa_mensajero"]
 script = ExtResource("2_stage")
@@ -16,12 +17,37 @@ dialogues = Dictionary[StringName, StringName]({
 })
 notice_key = &"PCH_M02_LLEGADA_AVISO"
 
+[sub_resource type="Resource" id="paso_trueque"]
+script = ExtResource("4_task")
+done_flag = &"m02_rumor_mercado"
+start_key = &"PCH_M02_T_TRUEQUE"
+done_key = &"PCH_M02_T_TRUEQUE_HECHO"
+
+[sub_resource type="Resource" id="paso_plaza"]
+script = ExtResource("4_task")
+done_flag = &"m02_rumor_plaza"
+start_key = &"PCH_M02_T_PLAZA"
+done_key = &"PCH_M02_T_PLAZA_HECHO"
+
+[sub_resource type="Resource" id="paso_santuario"]
+script = ExtResource("4_task")
+done_flag = &"m02_rumor_coricancha"
+start_key = &"PCH_M02_T_SANTUARIO"
+done_key = &"PCH_M02_T_SANTUARIO_HECHO"
+
+[sub_resource type="Resource" id="paso_mirador"]
+script = ExtResource("4_task")
+done_flag = &"m02_mirador"
+start_key = &"PCH_M02_T_MIRADOR"
+done_key = &"PCH_M02_T_MIRADOR_HECHO"
+
 [sub_resource type="Resource" id="etapa_rumores"]
 script = ExtResource("2_stage")
 id = &"rumores"
 title_key = &"PCH_M02_E2_TITULO"
 body_key = &"PCH_M02_E2_CUERPO"
 required_flags = Array[StringName]([&"m02_rumor_mercado", &"m02_rumor_plaza", &"m02_rumor_coricancha", &"m02_mirador"])
+tasks = Array[ExtResource("4_task")]([SubResource("paso_trueque"), SubResource("paso_plaza"), SubResource("paso_santuario"), SubResource("paso_mirador")])
 dialogues = Dictionary[StringName, StringName]({
 &"npc_curaca": &"m02_curaca_dudas",
 &"npc_vecino_16": &"m02_rumor_mercado",

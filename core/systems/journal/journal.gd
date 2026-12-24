@@ -18,6 +18,9 @@ signal quest_completed(entry: JournalEntry)
 ## Sellos de clasificación histórica admitidos ([docs/07](../../../docs/07_convenciones_historicas.md)).
 const BADGES: Array[StringName] = [&"H", &"A", &"R", &"N"]
 
+## Encargo en curso: por él se abre el diario. Vacío = por la primera entrada.
+var current: StringName = &""
+
 var _entries: Array[JournalEntry] = []
 
 
@@ -53,6 +56,19 @@ func complete_quest(entry_id: StringName) -> bool:
 		return false
 	entry.done = true
 	quest_completed.emit(entry)
+	changed.emit()
+	return true
+
+
+## Pone los pasos de un encargo, con su texto de ahora, y cuáles están hechos.
+func set_quest_steps(
+	entry_id: StringName, steps: Array[StringName], finished: Array[StringName]
+) -> bool:
+	var entry: JournalEntry = get_entry(entry_id)
+	if entry == null or entry.kind != JournalEntry.Kind.QUEST:
+		return false
+	entry.steps = steps
+	entry.finished_steps = finished
 	changed.emit()
 	return true
 
