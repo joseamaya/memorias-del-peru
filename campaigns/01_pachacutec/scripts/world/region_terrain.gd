@@ -20,6 +20,8 @@ const RIVER_SHORE_WIDTH: float = 15.0
 const RIVER_RISE: float = 0.12
 const SHORE_COLUMNS: int = 6
 const RIVER_STEP: float = 12.0
+const RIVER_FROM_X: float = -1700.0
+const RIVER_TO_X: float = 1200.0
 const RIVER_COLOR: Color = Color(0.22, 0.42, 0.55)
 const CLOUD_SHADER_PATH: String = "res://shared_assets/materials/nubes.gdshader"
 const CLOUD_RADIUS: float = 6000.0
@@ -105,6 +107,24 @@ func get_river_z(x: float) -> float:
 
 func get_river_width() -> float:
 	return RIVER_WIDTH
+
+
+## Altura del agua en ese punto, o -INF fuera del río. Une las dos orillas como
+## la cinta que se dibuja; por eso en ladera el agua va inclinada.
+func water_level_at(x: float, z: float) -> float:
+	var axis: Vector2 = Vector2(x, _river_z(x))
+	if x < RIVER_FROM_X or x > RIVER_TO_X or absf(z - axis.y) > RIVER_WIDTH:
+		return -INF
+	var along: Vector2 = Vector2(1.0, _river_z(x + 0.5) - _river_z(x - 0.5)).normalized()
+	var across: Vector2 = along.orthogonal() * RIVER_WIDTH * 0.5
+	var away: float = (Vector2(x, z) - axis).dot(across) / across.length_squared()
+	if absf(away) > 1.0:
+		return -INF
+	var center: Vector2 = Vector2(x, z) - across * away
+	var near: Vector2 = center - across
+	var far: Vector2 = center + across
+	var share: float = (away + 1.0) * 0.5
+	return lerpf(height_at(near.x, near.y), height_at(far.x, far.y), share) + RIVER_RISE
 
 
 func get_river_surface_height(x: float) -> float:
@@ -275,11 +295,11 @@ func _build_terrain() -> void:
 ## metro por encima del suelo y desde abajo no se veía.
 func _build_water() -> void:
 	var points: PackedVector3Array = PackedVector3Array()
-	var x: float = -1700.0
-	while x <= 1200.0:
+	var x: float = RIVER_FROM_X
+	while x <= RIVER_TO_X:
 		points.append(Vector3(x, 0.0, _river_z(x)))
 		x += RIVER_STEP
-	points.append(Vector3(1200.0, 0.0, _river_z(1200.0)))
+	points.append(Vector3(RIVER_TO_X, 0.0, _river_z(RIVER_TO_X)))
 	var source: Callable = Callable(self, &"height_at")
 	var shore: MeshInstance3D = BlockoutKit.add_bed(
 		self, points, source, RIVER_SHORE_WIDTH, SHORE_COLUMNS, 0.05

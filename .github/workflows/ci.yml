@@ -191,6 +191,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/river_check.gd 2>&1 | tee /tmp/river.log
           python3 tools/check_output.py /tmp/river.log
 
+      - name: El agua del río frena
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/wading_check.gd 2>&1 | tee /tmp/wading.log
+          python3 tools/check_output.py /tmp/wading.log
+
       - name: Se sabe qué hacer en la primera misión
         run: |
           set -o pipefail
