@@ -90,7 +90,8 @@ func height_at(x: float, z: float) -> float:
 	var quebrada_cut: float = -160.0 * exp(-pow(quebrada / 170.0, 2.0))
 	var paso: float = -90.0 * exp(-pow((x + 1300.0) / 220.0, 2.0) - pow((z - 100.0) / 180.0, 2.0))
 	var puna: float = -50.0 * smoothstep(-1450.0, -1750.0, x)
-	return base + wall + peaks + noise + channel + quebrada_cut + paso + puna
+	var valley: float = ValleyFloor.change_at(x, z, distance, noise, channel)
+	return base + wall + peaks + noise + channel + quebrada_cut + paso + puna + valley
 
 
 func get_terrain() -> Terrain3D:

@@ -704,3 +704,14 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: no evaluadas.
 - Notas de representación: el río del juego es una simplificación de la región y no representa uno concreto. Ningún texto nombra los vados.
 - Estado de verificación: **aprobado (R / N)** por el responsable del proyecto: el aspecto el 2026-12-23 y este texto el 2026-12-24. La aprobación no añade fuente.
+
+### PCH-060 — Los pueblos en el fondo del valle
+- Tipo: geografía / asentamiento
+- Clasificación: R (que los pueblos estuvieran sobre todo en terrazas bajas y laderas suaves) / N (la forma concreta del valle del juego, sus pendientes y el lugar de cada casa)
+- Uso en el juego: `scripts/world/valley_floor.gd` (fondo del valle del Cusco). La prueba `tests/test_house_ground.gd` no admite casas en más de 10°.
+- Fuentes:
+  - Covey, R. A. y otros (2025), «Settlement discontinuity at Ak'awillay and the development of the Inca imperial capital region», *Antiquity* 99 (404), pp. 481-499. Trata el valle de Xaquixaguana, al oeste del Cusco, entre 1000 y 1400: pueblos en terrazas aluviales junto al fondo del valle y en laderas bajas, y algunos en lo alto de lomas. **La introducción se leyó completa; el resto, solo resumido.**
+  - Bauer, B. S. (2004), *Ancient Cuzco: Heartland of the Inca*. Pueblos grandes en las laderas bajas del lado norte de la cuenca, con obras de riego. **Solo se leyeron extractos en línea, sin página.**
+- Discrepancias entre fuentes: también hubo pueblos en lo alto de lomas; no se reproducen en el Cusco del juego.
+- Notas de representación: el límite de 10° es una regla de diseño, no un dato. No se encontró fuente sobre casas comunes en terrazas niveladas en esta zona y época, y no se usan.
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Falta cotejar las dos obras con su página.

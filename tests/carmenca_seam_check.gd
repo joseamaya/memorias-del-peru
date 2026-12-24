@@ -89,8 +89,10 @@ func _run() -> void:
 	quit(0 if steps.is_ok() else 1)
 
 
-## Ejecuta la salida anterior y la salida mala con el margen dado.
+## Ejecuta la salida anterior y la salida mala con el margen dado, también en el
+## jugador: el atasco original se dio con los dos en 0,001.
 func _run_case(margin: float) -> Array[float]:
+	_player.safe_margin = margin
 	for ally: AlliedWarrior in _allies:
 		ally.safe_margin = margin
 	var direction: Vector3 = Vector3(cos(TAU * 4.0 / 8.0), 0.0, sin(TAU * 4.0 / 8.0))
