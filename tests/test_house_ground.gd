@@ -1,8 +1,9 @@
 extends RefCounted
-## Nadie construye en una cuesta: las casas y las cocinas del Cusco están en
-## suelo casi llano, y aplanar el valle no toca Carmenca ni su batalla.
+## Nadie construye en una cuesta: las casas del Cusco y de la llacta están en suelo
+## casi llano, y aplanar el valle no toca Carmenca ni su batalla.
 
 const CITY: Vector3 = Vector3(1200.0, 0.0, 400.0)
+const TOWN: Vector3 = Vector3(300.0, 0.0, 0.0)
 const MAX_DEGREES: float = 10.0
 ## Lo más que baja el suelo de una esquina a otra de la casa.
 const MAX_DROP: float = 1.2
@@ -13,7 +14,6 @@ const CARMENCA: Array[Vector2] = [
 
 
 func test_city_houses_stand_on_gentle_ground() -> bool:
-	var region: CampaignRegion = CampaignRegion.new()
 	var plans: Array[PackedVector3Array] = CuscoBlockout.house_footprints(CITY)
 	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
 		for hut: Vector3 in layout.huts:
@@ -22,26 +22,25 @@ func test_city_houses_stand_on_gentle_ground() -> bool:
 			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 				plan.append(center + Vector3(corner.x, 0.0, corner.y) * 1.6)
 			plans.append(plan)
-	var ok: bool = plans.size() > 50
-	var steepest: float = 0.0
-	for plan: PackedVector3Array in plans:
-		var low: float = INF
-		var high: float = -INF
-		var center: Vector3 = Vector3.ZERO
-		for corner: Vector3 in plan:
-			var height: float = region.height_at(corner.x, corner.z)
-			low = minf(low, height)
-			high = maxf(high, height)
-			center += corner * 0.25
-		var degrees: float = _degrees(region, center)
-		steepest = maxf(steepest, degrees)
-		if degrees > MAX_DEGREES or high - low > MAX_DROP:
-			var spot: Vector3 = center - CITY
-			print("CUESTA casa %.0f, %.0f: %.0f grados" % [spot.x, spot.z, degrees])
-			ok = false
-	print("CUESTA construcciones=%d peor=%.1f grados" % [plans.size(), steepest])
-	region.free()
-	return ok
+	return plans.size() > 50 and _all_gentle(plans, CITY)
+
+
+func test_town_houses_stand_on_gentle_ground() -> bool:
+	var spots: Array[Vector2] = [Vector2(LlactaBlockout.OUTER_RADIUS + 2.0, 0.0)]
+	for angle: float in LlactaBlockout.OUTER_ANGLES:
+		spots.append(Vector2.from_angle(deg_to_rad(angle)) * LlactaBlockout.OUTER_RADIUS)
+	for angle: float in LlactaBlockout.INNER_ANGLES:
+		spots.append(Vector2.from_angle(deg_to_rad(angle)) * LlactaBlockout.INNER_RADIUS)
+	var plans: Array[PackedVector3Array] = []
+	for spot: Vector2 in spots:
+		var out: Vector2 = spot.normalized()
+		var side: Vector2 = out.orthogonal() * LlactaBlockout.HOUSE_SIZE.x * 0.5
+		out *= LlactaBlockout.HOUSE_SIZE.z * 0.5
+		var plan: PackedVector3Array = PackedVector3Array()
+		for corner: Vector2 in [out + side, out - side, -out - side, -out + side]:
+			plan.append(TOWN + Vector3(spot.x + corner.x, 0.0, spot.y + corner.y))
+		plans.append(plan)
+	return plans.size() == 17 and _all_gentle(plans, TOWN)
 
 
 func test_carmenca_keeps_its_ground() -> bool:
@@ -55,3 +54,27 @@ func _degrees(region: CampaignRegion, at: Vector3) -> float:
 	var east: float = region.height_at(at.x + 3.0, at.z) - region.height_at(at.x - 3.0, at.z)
 	var south: float = region.height_at(at.x, at.z + 3.0) - region.height_at(at.x, at.z - 3.0)
 	return rad_to_deg(atan(Vector2(east, south).length() / 6.0))
+
+
+func _all_gentle(plans: Array[PackedVector3Array], origin: Vector3) -> bool:
+	var region: CampaignRegion = CampaignRegion.new()
+	var ok: bool = true
+	var steepest: float = 0.0
+	for plan: PackedVector3Array in plans:
+		var low: float = INF
+		var high: float = -INF
+		var center: Vector3 = Vector3.ZERO
+		for corner: Vector3 in plan:
+			var height: float = region.height_at(corner.x, corner.z)
+			low = minf(low, height)
+			high = maxf(high, height)
+			center += corner * 0.25
+		var degrees: float = _degrees(region, center)
+		steepest = maxf(steepest, degrees)
+		if degrees > MAX_DEGREES or high - low > MAX_DROP:
+			var spot: Vector3 = center - origin
+			print("CUESTA casa %.0f, %.0f: %.0f grados" % [spot.x, spot.z, degrees])
+			ok = false
+	print("CUESTA construcciones=%d peor=%.1f grados" % [plans.size(), steepest])
+	region.free()
+	return ok

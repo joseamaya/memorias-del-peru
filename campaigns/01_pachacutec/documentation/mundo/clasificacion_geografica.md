@@ -9,6 +9,7 @@
 | Elemento | Código | Qué se afirma | Qué no se afirma |
 |---|---|---|---|
 | Cusco preimperial | GD/GR | Centro inca en consolidación; valle y ocupación documentados | Trazado exacto, extensión y población de 1438 |
+| Rellano bajo la llacta | GN | La llacta es ficticia; el tipo de asiento sigue PCH-060 | Todo: lugar, altura y forma |
 | Fondo del valle bajo la ciudad | GR | Los pueblos de la época estaban en terrazas bajas y laderas suaves (PCH-060) | Pendientes y forma concretas |
 | Valle del Huatanay | GD | Geografía real y ocupación prehispánica | Reproducción a escala |
 | Coricancha | GD/GR | Recinto sagrado documentado | Forma exacta en 1438 |

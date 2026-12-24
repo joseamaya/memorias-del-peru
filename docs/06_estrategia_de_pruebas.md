@@ -252,7 +252,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_campaign_state` | Banderas entre escenas |
 | `test_dialogue_panel` | Panel de diálogo y opciones; con el juego en pausa no avanza ni elige |
 | `test_journal_panel` | Diario y detalle de entradas |
-| `test_house_ground` | Las casas y cocinas del Cusco están en suelo casi llano (10° como mucho) y aplanar el valle no toca Carmenca |
+| `test_house_ground` | Las casas del Cusco (con sus cocinas) y las de la llacta están en suelo casi llano (10° como mucho) y aplanar el valle no toca Carmenca |
 | `test_hud_hint` | Aviso contextual |
 | `test_hud_interaction` | El aviso de interacción desaparece al perder el foco |
 | `test_hud_combat` | Viñeta de salud y munición visible solo con la honda; la viñeta se dibuja debajo del texto del HUD (estado, subtítulos, aliento, salud, pausa y final) |

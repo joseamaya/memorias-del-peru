@@ -708,7 +708,7 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 ### PCH-060 — Los pueblos en el fondo del valle
 - Tipo: geografía / asentamiento
 - Clasificación: R (que los pueblos estuvieran sobre todo en terrazas bajas y laderas suaves) / N (la forma concreta del valle del juego, sus pendientes y el lugar de cada casa)
-- Uso en el juego: `scripts/world/valley_floor.gd` (fondo del valle del Cusco). La prueba `tests/test_house_ground.gd` no admite casas en más de 10°.
+- Uso en el juego: `scripts/world/valley_floor.gd` (fondo del valle del Cusco y rellano de la llacta). La prueba `tests/test_house_ground.gd` no admite casas en más de 10°.
 - Fuentes:
   - Covey, R. A. y otros (2025), «Settlement discontinuity at Ak'awillay and the development of the Inca imperial capital region», *Antiquity* 99 (404), pp. 481-499. Trata el valle de Xaquixaguana, al oeste del Cusco, entre 1000 y 1400: pueblos en terrazas aluviales junto al fondo del valle y en laderas bajas, y algunos en lo alto de lomas. **La introducción se leyó completa; el resto, solo resumido.**
   - Bauer, B. S. (2004), *Ancient Cuzco: Heartland of the Inca*. Pueblos grandes en las laderas bajas del lado norte de la cuenca, con obras de riego. **Solo se leyeron extractos en línea, sin página.**
