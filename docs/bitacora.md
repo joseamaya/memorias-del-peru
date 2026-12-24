@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — La llacta se asienta en un rellano
+
+**Motivo:** segunda parte del encargo del valle. Las 17 casas de la llacta estaban en una ladera de 21° a 28°. Aquí la causa no eran las lomas, sino la propia cuesta que baja hacia el este.
+
+**Hecho:** `ValleyFloor.settle_town` abre un rellano de 75 m de radio que cae suave valle abajo y se funde con la ladera hasta los 360 m. La peor casa queda en 6,8°. Ninguna se ha movido.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/valle/llacta_antes_despues.jpg).
+
+**Descartado:** un borde más corto, que dejaba cortes de más de 45° alrededor, y bajar el pueblo hasta la orilla del río, que obligaba a rehacer los caminos.
+
+**Pendiente:** el caserío de la quebrada.
+
 ## 2026-12-24 — El Cusco se asienta en el fondo del valle
 
 **Lo vio el responsable jugando:** había casas en cuestas tan empinadas que parecía que se venían encima. Los pueblos deben estar en el valle.
@@ -24,7 +36,7 @@ Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/va
 
 **Corregido el mismo día:** quitar las juntas redujo los atascos, pero no la causa. El jugador también se clavaba sobre la losa lisa. El juego trabaja a más de 3 400 m de altura, donde los decimales del motor son demasiado gruesos para el margen de choque por defecto (0,001 m). El jugador pasa a 0,02, como ya tenían los guerreros. En un barrido de 80 cruces por vado, los dos que fallaban pasan de 1 y 2 atascos a ninguno.
 
-**Pendiente:** la llacta (sus 16 casas están en más de 15°) y el caserío de la quebrada.
+**Pendiente:** la llacta (sus casas están en más de 15°) y el caserío de la quebrada.
 
 ## 2026-12-24 — Los pasos del jugador vuelven a sonar
 

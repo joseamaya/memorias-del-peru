@@ -1,8 +1,10 @@
 class_name ValleyFloor
 extends RefCounted
-## Fondo de valle donde se asienta el Cusco: apaga las lomas del relieve, deja el
-## río en un cauce tendido y sube suave hacia los lados. Los pueblos de la época
-## estaban en terrazas bajas y laderas suaves (PCH-060). Reconstrucción (R).
+## Suelo donde se asientan los pueblos, que en la época estaban en terrazas bajas y
+## laderas suaves (PCH-060). Reconstrucción (R).
+##
+## En el Cusco apaga las lomas del relieve, deja el río en un cauce tendido y sube
+## suave hacia los lados. En la llacta abre un rellano ancho en la ladera.
 
 const CITY: Vector2 = Vector2(1200.0, 400.0)
 ## Llano hasta aquí; desde [constant EDGE] el relieve es el de siempre. Carmenca,
@@ -15,6 +17,13 @@ const CHANNEL_KEPT: float = 0.4
 ## Lo que sube el valle al alejarse del río.
 const TILT: float = 0.04
 const TILT_FROM: float = 15.0
+const TOWN: Vector2 = Vector2(300.0, 0.0)
+const TOWN_FULL: float = 75.0
+## Ancho a propósito: con un borde corto, la ladera de alrededor pasaba de 45°.
+const TOWN_EDGE: float = 360.0
+const TOWN_HEIGHT: float = 3612.0
+## Caída del rellano hacia el este, valle abajo.
+const TOWN_FALL: float = 0.12
 
 
 ## Cuánto manda el fondo del valle en ese punto del mundo, de 0 a 1.
@@ -30,3 +39,12 @@ static func change_at(x: float, z: float, river: float, hills: float, channel: f
 		return 0.0
 	var rise: float = maxf(river - TILT_FROM, 0.0) * TILT
 	return share * (rise - hills * (1.0 - HILLS_KEPT) - channel * (1.0 - CHANNEL_KEPT))
+
+
+## La altura [param relief] ya con el rellano de la llacta.
+static func settle_town(x: float, z: float, relief: float) -> float:
+	var away: float = Vector2(x, z).distance_to(TOWN)
+	if away >= TOWN_EDGE:
+		return relief
+	var shelf: float = TOWN_HEIGHT - (x - TOWN.x) * TOWN_FALL
+	return lerpf(shelf, relief, smoothstep(TOWN_FULL, TOWN_EDGE, away))
