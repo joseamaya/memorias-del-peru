@@ -154,6 +154,24 @@ Tras la muestra, el responsable pidió seguir con todos. Son 26 puestos en la ca
 | Los puestos y los recorridos de carga están despejados | Sí: `day_turns_check` |
 | Medido | Medio, `noticia`: 71,2 / 68,2 / 70,9 FPS, igual que sin los oficios. 67,6 en `guerra`. Hasta 279 llamadas de dibujo de 350. [Detalle](../08_entorno_y_rendimiento.md) |
 
+### Los vados del río
+
+El río separa el arrabal de la plaza y no había por dónde cruzarlo. [Imagen](../../campaigns/01_pachacutec/documentation/img/rio/vados.jpg).
+
+| Lugar | Función | Medida |
+|---|---|---|
+| Camino principal, junto al arrabal | Entrada a la ciudad | 4,8 m de ancho |
+| Ruta del río, al oeste | Atajo hacia la llacta | 4,8 m |
+| Calle del arrabal | De las casas a la plaza | 2 m, pasaderas |
+
+| Criterio | Resultado |
+|---|---|
+| El aspecto convence | Pendiente del responsable |
+| Ningún vecino cruza por el agua | Sí, en las 88 rutas que cruzan el río: `river_check` |
+| El jugador pasa andando cada vado, de ida y de vuelta | Sí: `river_check` |
+| El agua se apoya en el cauce | Sí: 0,38 m como mucho sobre el suelo, en toda la región |
+| Medido | 276 llamadas de dibujo y 228 MB en `noticia`, igual que sin los vados; 277 en `guerra`. **Los FPS con el equipo en calma no están verificados.** [Detalle](../08_entorno_y_rendimiento.md) |
+
 ## 4. Límites
 
 - **Se para y se consulta** si una zona rompe cualquiera de los límites de §1.

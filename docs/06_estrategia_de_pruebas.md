@@ -297,6 +297,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `trade_check.gd` | Puestos de trueque y almacén (F4 4.7): se llega a cada puesto y a cada cuarto sin atravesar otro; el jugador entra andando bajo los seis techos; anclas y encargos quedan libres |
 | `neighborhood_check.gd` | Barrios del Cusco (F4 4.7): desde la plaza se llega a cada casa, cocina y ancla sin atravesar un muro; muros y cocinas con colisión; una partida guardada dentro de un muro sale al lado |
 | `canal_check.gd` | Acequia del Cusco: rutas entre todas las anclas de la ciudad; todas llegan y ninguna pisa el agua fuera de las losas |
+| `river_check.gd` | Río en el Cusco: el agua se apoya en el cauce, las rutas entre anclas solo lo cruzan por los vados y el jugador anda cada vado de ida y de vuelta |
 | `city_check.gd` | Ciudad habitable: aparición en el arrabal de Chocos-chacona, 10 casas de barrio, plaza del Cusco a 154 m y jugador sobre el terreno; la abertura oeste de la pirca cae sobre el camino principal y se cruza andando, sin saltar |
 | `interiors_check.gd` | Cuatro interiores transitables: sala instanciada fuera del terreno, vestidos distintos, ninguna caja de maqueta a la vista, lecho bajo andino solo en la casa del jugador, leyendas visibles y vuelta exacta a la puerta |
 | `family_home_check.gd` | Volver a casa (F4 4.2.4): quién está dentro por hora y fase, qué dice cada día, vuelta andando a la vista del jugador, casa ajena vacía y guardado/carga |

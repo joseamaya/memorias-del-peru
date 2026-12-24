@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-23 — El río se cruza por vados
+
+**Decisión del responsable:** un vado de piedras grandes, tosco como el resto.
+
+**Hecho:** tres pasos de piedras planas de orilla a orilla. Dos son anchos, donde el camino principal y la ruta del río cruzan el agua. El tercero son pasaderas frente a la calle del arrabal. Los vecinos solo cruzan por ahí y pisan las piedras; el jugador puede vadear por cualquier sitio. [Imagen](../campaigns/01_pachacutec/documentation/img/rio/vados.jpg).
+
+**Por qué ahí las pasaderas:** es por donde cruzaban ya los vecinos. Se probaron 30 m más al este y el peor rodeo entre dos sitios del Cusco subía a 64 m. Donde están es de 54; sin cerrar el río eran 44.
+
+**De paso, el agua:** el río era una lámina a nivel sobre una ladera. En el Cusco quedaba más de un metro por encima de la orilla norte y desde el arrabal no se veía. Ahora va de orilla a orilla siguiendo el suelo, en toda la región.
+
+**De paso, un fallo del motor:** `Geometry2D.is_point_in_polygon` daba por metidos en un muro del taller puntos a 170 m. La función que usa el juego para apartar al jugador de los muros hace ahora su propia comprobación.
+
+**Sin resolver:** el río se corta en seco al este del arrabal, donde termina su trazado. Ya pasaba. El texto de PCH-059 espera visto bueno.
+
 ## 2026-12-23 — Oficios: todos los vecinos
 
 **Decisión del responsable:** extender la muestra a todos.
@@ -62,7 +76,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Hecho:** el puesto pasa 14 m más cerca de las casas. `day_turns_check` comprueba ahora que nadie tenga su sitio en el río, en las tres jornadas y las tres fases; con el dato anterior fallaba con cinco vecinos.
 
-**Sin resolver:** el río separa el arrabal de la plaza sin puente ni vado a la vista, así que quien va de un lado a otro lo cruza andando por el agua. Hace falta decidir cómo se cruza.
+**Sin resolver:** el río separa el arrabal de la plaza sin puente ni vado a la vista, así que quien va de un lado a otro lo cruza andando por el agua. Hace falta decidir cómo se cruza. Resuelto el mismo día con los vados.
 
 ## 2026-12-23 — Quien pide algo lo pide cada día de otra manera
 
