@@ -103,8 +103,13 @@ func _refresh(journal: Journal) -> void:
 		if entry.done:
 			label += "  · " + tr("UI_JOURNAL_DONE")
 		entry_list.add_item(label)
-	entry_list.select(0)
-	_show_entry(0)
+	var first: int = 0
+	for index: int in _entries.size():
+		if _entries[index].id == journal.current:
+			first = index
+	entry_list.select(first)
+	entry_list.ensure_current_is_visible()
+	_show_entry(first)
 
 
 func _show_entry(index: int) -> void:
@@ -117,10 +122,23 @@ func _show_entry(index: int) -> void:
 	detail_badge.text = ""
 	if entry.kind == JournalEntry.Kind.MEMORY and entry.badge != &"":
 		detail_badge.text = _badge_text(entry)
-	detail_body.text = tr(String(entry.body_key))
+	detail_body.text = tr(String(entry.body_key)) + _steps_text(entry)
 	detail_source.text = ""
 	if entry.kind == JournalEntry.Kind.MEMORY and entry.source_key != &"":
 		detail_source.text = tr("UI_JOURNAL_SOURCE") % String(entry.source_key)
+
+
+## Un renglón por paso; lo hecho se dice con una palabra, no solo con un signo.
+func _steps_text(entry: JournalEntry) -> String:
+	if entry.done:
+		return ""
+	var text: String = ""
+	for step: StringName in entry.steps:
+		var line: String = tr(String(step))
+		if entry.finished_steps.has(step):
+			line = tr("UI_JOURNAL_STEP_DONE") % line
+		text += "\n\n– " + line
+	return text
 
 
 ## El sello en palabras: la letra sola no le decía nada al jugador.

@@ -51,10 +51,14 @@ func _run() -> void:
 	var wool: FlagInteractable = _find_spot(mission, &"m01_lana")
 	var maize: FlagInteractable = _find_spot(mission, &"m01_maiz")
 	ok = ok and water != null and wool != null and maize != null
-	ok = ok and not water.is_available() and not maize.is_available()
+	ok = ok and not water.is_usable() and not maize.is_usable()
+	# Usarlo antes no cambia nada: solo dice quién lo va a necesitar.
+	water.interact(world.get_player())
+	ok = ok and not world_state.has_flag(&"m01_agua")
+	ok = ok and world.get_player_hud().hint_label.text == tr("PCH_M01_PILA_PRONTO")
 	world_state.set_flag(&"m01_agua_pedido", 1)
 	world_state.set_flag(&"m01_lana_pedido", 1)
-	ok = ok and water.is_available() and not maize.is_available()
+	ok = ok and water.is_usable() and not maize.is_usable()
 	water.interact(world.get_player())
 	wool.interact(world.get_player())
 	await process_frame

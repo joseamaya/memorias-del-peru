@@ -264,6 +264,8 @@ En fase de guerra, las franjas de campo se sustituyen por refugio o vigilancia. 
 - Las misiones principales no dependen de marcadores flotantes.
 - Las indicaciones son de persona a persona, con hitos y rutas.
 - El diario registra encargos, descubrimientos, personas, lugares y memoria histórica.
+- Un encargo con varias tareas las lista en el diario: dónde se hace cada una, qué falta y qué está hecho. Se abre por la misión en curso.
+- Un objeto que todavía nadie ha pedido no calla: dice quién lo va a necesitar.
 - Las secuencias controladas se reservan para asambleas, batallas, sueños y clímax.
 
 ### 8.3. Mapa y orientación

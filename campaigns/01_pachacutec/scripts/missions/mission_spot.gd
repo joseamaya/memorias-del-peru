@@ -7,6 +7,10 @@ extends Resource
 @export var flag: StringName = &""
 @export var requires_flag: StringName = &""
 @export var text_key: StringName = &""
+## Lo que se lee al usarlo antes de que lo pidan, y con qué rótulo. Sin ello, el
+## punto no responde hasta entonces.
+@export var early_text_key: StringName = &""
+@export var early_notice_key: StringName = &""
 ## Posición local de S1 (X, Z); la altura sale del terreno.
 @export var position: Vector2 = Vector2.ZERO
 @export var size: Vector3 = Vector3.ONE

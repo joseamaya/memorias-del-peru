@@ -20,6 +20,7 @@ var _mission: MissionDefinition = null
 var _stage: int = 0
 var _spots: MissionSpots = null
 var _departure: DepartureColumn = null
+var _guide: MissionGuide = null
 
 
 ## Prepara las misiones. Debe llamarse con el mundo y la población ya creados.
@@ -31,6 +32,10 @@ func setup(world: RegionWorld, population: CityPopulation) -> void:
 	if world_state == null or _catalog == null or _catalog.missions.is_empty():
 		push_error("No se pudieron preparar las misiones: %s" % CATALOG_PATH)
 		return
+	_guide = MissionGuide.new()
+	_guide.name = "Guide"
+	add_child(_guide)
+	_guide.setup(world)
 	world_state.flag_changed.connect(_on_flag_changed)
 	if population != null:
 		if population.is_built():
@@ -65,6 +70,10 @@ func get_spots() -> Node3D:
 	return _spots
 
 
+func get_guide() -> MissionGuide:
+	return _guide
+
+
 ## Retoma la misión donde se guardó. Una partida nueva empieza en la primera.
 func _restore(state: WorldStateService) -> void:
 	var current: int = _find_current(state)
@@ -82,6 +91,7 @@ func _restore(state: WorldStateService) -> void:
 		_enter_stage(1, false)
 		return
 	_restore_journal(_mission, _stage, state)
+	_follow(_mission.get_stage(_stage))
 	_apply_dialogues()
 	_advance_phase()
 
@@ -126,6 +136,7 @@ func _enter_stage(index: int, live: bool) -> void:
 	var journal: Journal = _world.get_journal()
 	if journal != null:
 		journal.add_quest(_mission.journal_id(stage), stage.title_key, stage.body_key)
+	_follow(stage)
 	_advance_phase()
 	_set_dialogues(stage)
 	if not live:
@@ -199,6 +210,17 @@ func _start_departure() -> void:
 	_departure.setup(start, Vector3(-1.0, 0.0, -0.15), region)
 
 
+func _follow(stage: MissionStage) -> void:
+	_guide.follow(stage, _mission.journal_id(stage))
+
+
+## Mirar un encargo antes de tiempo dice quién lo va a necesitar.
+func _on_looked_early(notice_key: StringName) -> void:
+	var hud: PlayerHud = _world.get_player_hud()
+	if hud != null and notice_key != &"":
+		hud.show_hint(tr(String(notice_key)), MissionGuide.NOTICE_SECONDS)
+
+
 func _show_subtitle(key: StringName) -> void:
 	var hud: PlayerHud = _world.get_player_hud()
 	if hud != null:
@@ -213,6 +235,7 @@ func _place_spots() -> void:
 	_spots = MissionSpots.new()
 	_spots.name = "MissionSpots"
 	add_child(_spots)
+	_spots.looked_early.connect(_on_looked_early)
 	_spots.build(_catalog, blockout, _world.get_region())
 
 

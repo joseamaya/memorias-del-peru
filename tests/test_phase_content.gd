@@ -32,6 +32,18 @@ func test_every_text_exists() -> bool:
 	return missing == 0 and used.size() > 100
 
 
+## Una coma sin comillas parte el texto y en pantalla sale cortado.
+func test_no_text_is_cut_by_a_comma() -> bool:
+	for path: String in [TEXTS_PATH, "res://core/localization/core_texts.csv"]:
+		var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+		while not file.eof_reached():
+			var row: PackedStringArray = file.get_csv_line()
+			if row.size() > 2:
+				printerr("CONTENIDO texto cortado por una coma: ", row[0])
+				return false
+	return true
+
+
 func test_every_source_is_approved() -> bool:
 	var registry: String = FileAccess.get_file_as_string(REGISTRY_PATH)
 	var wrong: int = 0

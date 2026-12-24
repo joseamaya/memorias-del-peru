@@ -32,8 +32,22 @@ script = ExtResource("1_4wx0l")
 id = &"encargos"
 speaker_key = &"PCH_NPC_CURACA"
 text_key = &"PCH_M01_CURACA_2"
+next_id = &"donde"
 effects = Array[ExtResource("4_o21ct")]([SubResource("Resource_l4tqo")])
+
+[sub_resource type="Resource" id="nodo_donde"]
+script = ExtResource("1_4wx0l")
+id = &"donde"
+speaker_key = &"PCH_NPC_CURACA"
+text_key = &"PCH_M01_CURACA_3"
+next_id = &"donde_maiz"
+
+[sub_resource type="Resource" id="nodo_donde_maiz"]
+script = ExtResource("1_4wx0l")
+id = &"donde_maiz"
+speaker_key = &"PCH_NPC_CURACA"
+text_key = &"PCH_M01_CURACA_4"
 
 [resource]
 script = ExtResource("5_e8d1y")
-nodes = Array[ExtResource("1_4wx0l")]([SubResource("Resource_5b4w5"), SubResource("Resource_uscmq")])
+nodes = Array[ExtResource("1_4wx0l")]([SubResource("Resource_5b4w5"), SubResource("Resource_uscmq"), SubResource("nodo_donde"), SubResource("nodo_donde_maiz")])

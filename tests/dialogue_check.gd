@@ -82,6 +82,11 @@ func _run() -> void:
 	ok = ok and panel.get_text() != ""
 	# La línea siguiente no tiene opciones: el puntero se vuelve a capturar.
 	ok = ok and panel.get_choice_count() == 0 and not player.mouse.is_choosing()
+	# Reparte el trabajo y, en dos frases más, dice dónde está cada uno.
+	for _line: int in 2:
+		hud.dialogue_advanced.emit()
+		await process_frame
+		ok = ok and presenter.is_active()
 	hud.dialogue_advanced.emit()
 	await process_frame
 	ok = ok and not presenter.is_active()
