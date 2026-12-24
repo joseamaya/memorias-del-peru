@@ -61,6 +61,8 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 
 ## Río y vados
 
+**Estado:** aprobados por el responsable (2026-12-23). [Imagen](img/rio/vados.jpg).
+
 | Elemento | Regla |
 |---|---|
 | Agua | 9 m, de orilla a orilla, 12 cm sobre el suelo; sigue la ladera también a lo ancho |

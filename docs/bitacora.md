@@ -18,7 +18,9 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **De paso, un fallo del motor:** `Geometry2D.is_point_in_polygon` daba por metidos en un muro del taller puntos a 170 m. La función que usa el juego para apartar al jugador de los muros hace ahora su propia comprobación.
 
-**Sin resolver:** el río se corta en seco al este del arrabal, donde termina su trazado. Ya pasaba. El texto de PCH-059 espera visto bueno.
+**Sin resolver:** el río se corta en seco al este del arrabal, donde termina su trazado. Ya pasaba.
+
+**Aprobado por el responsable** el mismo día: el aspecto de los vados. El texto de PCH-059 sigue pendiente.
 
 ## 2026-12-23 — Oficios: todos los vecinos
 

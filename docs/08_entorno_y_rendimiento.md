@@ -262,15 +262,15 @@ La primera versión dibujaba 403 órdenes y 2,59 M de primitivas: cada pase de s
 
 ### Con los vados del río (4.7, 2026-12-23)
 
-`measure_cusco_around`, 1080p, Medio, versiones alternadas. **Otra sesión usaba la gráfica durante las cuatro pasadas de `noticia`** (carga 5–9), así que los FPS solo sirven para comparar entre sí y no cuentan como medida del presupuesto.
+`measure_cusco_around`, 1080p, Medio, versiones alternadas. En `noticia`, equipo en calma (carga 1,0–2,2) salvo en la última pasada, que acabó con carga 7,9.
 
-| Caso | FPS, equipo ocupado | Draw calls, peor punto | Triángulos | Memoria de vídeo |
+| Caso | FPS | 1 % peor | Draw calls, peor punto | Memoria de vídeo |
 |---|---|---|---|---|
-| `noticia`, con vados | 55,0 / 52,6 | 276 | 0,79 M | 228 MB |
-| `noticia`, sin ellos | 53,1 / 57,2 | 276 | 0,79 M | 228 MB |
-| `guerra`, con vados | sin valor (carga 49) | 277 | 0,82 M | 228 MB |
+| `noticia`, con vados | 70,8 / 70,1 | 51,4 / 51,4 | 278 | 228 MB |
+| `noticia`, sin ellos | 70,3 / 67,7 | 51,4 / 48,0 | 278 | 228 MB |
+| `guerra`, con vados (1 pasada, carga 7,9–3,8) | 55,8 | 32,7 | 278 | 228 MB |
 
-Falta repetirlo con el equipo en calma.
+Triángulos: 0,80 millones en `noticia` y 0,82 en `guerra`. **La cifra de `guerra` no vale como medida**: empezó con otra batería de pruebas en marcha y no hay pareja sin vados. Falta repetirla en calma. El perfil Bajo no se midió. Se descartan las pasadas anteriores, hechas con la gráfica ocupada.
 
 ### Con todos los oficios (4.7, 2026-12-23)
 
