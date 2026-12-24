@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — Los refugios de altura, en suelo llano
+
+**Motivo:** última parte del encargo del valle. En la quebrada no hay todavía un caserío, aunque se venía nombrando así: el mapa conceptual lo prevé (4–6 casas), pero no se ha construido. Lo que había era un refugio de pastores a 25°. Al repasar el resto del mapa apareció otro en el paso, a 19°.
+
+**Hecho:** un rellano de 6 m de radio bajo cada uno. Quedan en 9° y 7°, y sus muros tienen cimiento hasta el suelo. El rellano del paso se funde en 60 m: con 30, el suelo atravesaba la nieve de al lado.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/valle/refugios_antes_despues.jpg).
+
+**Se deja como está:** el tambo abandonado de la frontera, a 11°.
+
+**Pendiente:** el caserío es contenido nuevo; necesita su ficha y la aprobación del responsable.
+
 ## 2026-12-24 — La llacta se asienta en un rellano
 
 **Motivo:** segunda parte del encargo del valle. Las 17 casas de la llacta estaban en una ladera de 21° a 28°. Aquí la causa no eran las lomas, sino la propia cuesta que baja hacia el este.
@@ -16,7 +28,7 @@ Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/va
 
 **Descartado:** un borde más corto, que dejaba cortes de más de 45° alrededor, y bajar el pueblo hasta la orilla del río, que obligaba a rehacer los caminos.
 
-**Pendiente:** el caserío de la quebrada.
+**Pendiente:** la quebrada.
 
 ## 2026-12-24 — El Cusco se asienta en el fondo del valle
 
@@ -36,7 +48,7 @@ Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/va
 
 **Corregido el mismo día:** quitar las juntas redujo los atascos, pero no la causa. El jugador también se clavaba sobre la losa lisa. El juego trabaja a más de 3 400 m de altura, donde los decimales del motor son demasiado gruesos para el margen de choque por defecto (0,001 m). El jugador pasa a 0,02, como ya tenían los guerreros. En un barrido de 80 cruces por vado, los dos que fallaban pasan de 1 y 2 atascos a ninguno.
 
-**Pendiente:** la llacta (sus casas están en más de 15°) y el caserío de la quebrada.
+**Pendiente:** la llacta (sus casas están en más de 15°) y la quebrada.
 
 ## 2026-12-24 — Los pasos del jugador vuelven a sonar
 

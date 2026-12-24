@@ -12,6 +12,7 @@ const GRASS: Color = Color(0.42, 0.48, 0.30)
 const DARK: Color = Color(0.10, 0.09, 0.08)
 const WALL: Color = Color(0.72, 0.66, 0.54)
 const ROOF: Color = Color(0.42, 0.34, 0.25)
+const REFUGE_SIZE: Vector3 = Vector3(4.5, 2.2, 3.5)
 
 var _region: CampaignRegion = null
 var _poi_labels: Array[Label3D] = []
@@ -143,9 +144,10 @@ func _build_refuge() -> void:
 	var x: float = 20.0
 	var z: float = 55.0
 	var ground: float = _ground(x, z)
+	BlockoutKit.add_plinth(self, _ground, Vector2(x, z), REFUGE_SIZE, STONE)
 	BlockoutKit.add_box(
 		self,
-		Vector3(4.5, 2.2, 3.5),
+		REFUGE_SIZE,
 		Vector3(x, ground + 1.1, z),
 		WALL,
 		true,
