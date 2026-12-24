@@ -100,7 +100,10 @@ static func footprint(origin: Vector3, margin: float) -> PackedVector3Array:
 
 
 static func _box(parent: Node3D, size: Vector3, at: Vector2, y: float, title: String) -> void:
-	BlockoutKit.add_box(parent, size, Vector3(at.x, y, at.y), STONE, true, Basis.IDENTITY, title)
+	var where: Vector3 = Vector3(at.x, y, at.y)
+	FootstepFloors.mark_stone(
+		BlockoutKit.add_box(parent, size, where, STONE, true, Basis.IDENTITY, title)
+	)
 
 
 ## Cuña maciza bajo los escalones. Antes era una tabla que acababa en el aire.
@@ -116,6 +119,7 @@ static func _build_stair_body(parent: Node3D, ground: Callable, top: float) -> v
 	var body: StaticBody3D = StaticBody3D.new()
 	body.add_child(shape)
 	root.add_child(body)
+	FootstepFloors.mark_stone(body)
 
 
 ## Seis vértices de la cuña: pie, fondo y borde de arriba, a los dos lados. Acaba a

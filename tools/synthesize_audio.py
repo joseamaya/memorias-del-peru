@@ -148,6 +148,32 @@ def impact(duration: float, base: float, rms_db: float) -> np.ndarray:
     return normalize(samples, rms_db)
 
 
+def water_steps() -> None:
+    """Pasos dentro del agua: golpe del pie, chorro del arroyo y goteo."""
+    # Generador propio, para no cambiar los demás sonidos.
+    rng = np.random.default_rng(20261224)
+    _, stream = wavfile.read(OUT / "agua_arroyo.wav")
+    stream = stream.astype(np.float64) / 32768.0
+    if stream.ndim > 1:
+        stream = stream.mean(axis=1)
+    n = int(SR * 0.62)
+    t = np.arange(n) / SR
+    for index in range(3):
+        start = int(rng.integers(0, len(stream) - n))
+        rush = stream[start:start + n] / max(float(np.max(np.abs(stream))), 1e-9)
+        rush = rush + bandpass(rng.normal(0.0, 1.0, n), 500.0, 4200.0) * 0.55
+        samples = rush * (1.0 - np.exp(-t * 90.0)) * np.exp(-t * (8.5 + index))
+        samples += np.sin(2.0 * np.pi * (85.0 + 9.0 * index) * t) * np.exp(-t * 26.0) * 0.5
+        for _ in range(9):
+            at = int(rng.uniform(0.06, 0.42) * SR)
+            tail = t[: n - at]
+            pitch = rng.uniform(520.0, 1500.0) * (1.0 + tail * 5.0)
+            tone = np.sin(2.0 * np.pi * np.cumsum(pitch) / SR)
+            samples[at:] += tone * np.exp(-tail * 62.0) * rng.uniform(0.05, 0.16)
+        samples *= np.minimum(1.0, (t[-1] - t) / 0.05)
+        write(f"pasos_agua_0{index + 1}.wav", normalize(samples, -17.0))
+
+
 def main() -> None:
     write("agua_arroyo.wav", water())
     write("fuego_campamento.wav", fire())
@@ -156,6 +182,7 @@ def main() -> None:
     write("honda_impacto.wav", impact(0.25, 110.0, -12.0))
     write("golpe_porra.wav", impact(0.3, 70.0, -12.0))
     write("respiracion.wav", breath())
+    water_steps()
 
 
 if __name__ == "__main__":

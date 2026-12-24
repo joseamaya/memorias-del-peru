@@ -106,6 +106,7 @@ var _step_cycle: float = 0.0
 var _footstep_index: int = 0
 var _controls_locked: bool = false
 var jump: PlayerJump = PlayerJump.new()
+var wading: PlayerWading = PlayerWading.new()
 var mouse: MouseCapture = MouseCapture.new()
 var _focus_phase: FocusPhase = FocusPhase.NONE
 var _focus_target: Node3D = null
@@ -183,7 +184,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
 	jump.request(Input.is_action_just_pressed("jump"), is_on_floor(), _controls_locked)
-	jump.apply(self, is_on_floor(), _controls_locked)
+	jump.apply(self, is_on_floor(), _controls_locked, wading.jump_factor())
 	_move(delta)
 	_update_focus(delta)
 	_apply_camera(delta)
@@ -382,7 +383,6 @@ func _clear_focus() -> void:
 func _update_focus(delta: float) -> void:
 	if _focus_phase == FocusPhase.NONE:
 		return
-	var smooth: float = 0.0
 	if _focus_phase == FocusPhase.HOLD:
 		if _focus_target != null and _focus_target.is_inside_tree():
 			_focus_to_yaw = _focus_yaw_towards(_focus_target)
@@ -395,7 +395,7 @@ func _update_focus(delta: float) -> void:
 	_focus_elapsed += delta
 	var duration: float = focus_seconds if _focus_phase == FocusPhase.FOCUS else restore_seconds
 	var t: float = clampf(_focus_elapsed / maxf(duration, 0.001), 0.0, 1.0)
-	smooth = t * t * (3.0 - 2.0 * t)
+	var smooth: float = t * t * (3.0 - 2.0 * t)
 	if _focus_phase == FocusPhase.FOCUS:
 		rotation.y = lerp_angle(_focus_from_yaw, _focus_to_yaw, smooth)
 		_pitch = lerpf(_focus_from_pitch, _focus_to_pitch, smooth)
@@ -482,12 +482,12 @@ func _move(delta: float) -> void:
 	var run_pressed: bool = false
 	if not _controls_locked:
 		input_vector = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-		run_pressed = Input.is_action_pressed("run")
+		run_pressed = Input.is_action_pressed("run") and not wading.is_wet()
 	var direction: Vector3 = (transform.basis * Vector3(input_vector.x, 0.0, input_vector.y)).normalized()
 	var has_input: bool = input_vector.length_squared() > 0.0
 	var is_running: bool = update_run_state(has_input, run_pressed, delta)
 	var target_speed: float = run_speed if is_running else walk_speed
-	var target_velocity: Vector3 = direction * target_speed
+	var target_velocity: Vector3 = direction * target_speed * wading.speed_factor()
 	var rate: float = acceleration if has_input else deceleration
 	if not is_on_floor():
 		rate *= air_control
@@ -595,7 +595,7 @@ func _play_footstep() -> void:
 	var audio: AudioManagerService = AudioManagerService.instance()
 	if audio == null:
 		return
-	var stream: AudioStream = next_footstep_stream(_floor_surface())
+	var stream: AudioStream = next_footstep_stream(wading.surface_over(_floor_surface()))
 	if stream == null:
 		return
 	audio.play_sfx(stream, footstep_volume_db)

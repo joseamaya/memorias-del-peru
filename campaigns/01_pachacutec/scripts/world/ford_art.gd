@@ -91,6 +91,7 @@ func _build_body(ford: Vector3) -> void:
 	body.position = origin
 	body.add_child(collision)
 	add_child(body)
+	FootstepFloors.mark_stone(body)
 
 
 func _place(
