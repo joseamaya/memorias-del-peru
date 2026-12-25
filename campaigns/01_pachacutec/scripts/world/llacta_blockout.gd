@@ -1,10 +1,9 @@
 class_name LlactaBlockout
 extends Node3D
-## Blockout de S3 — Llacta del valle.
+## Blockout de S3 — Llacta del valle: plaza, 16 casas, casa de la familia,
+## manantial, acequia, telar, corral, huerto y fogón.
 ##
-## Geometría gris de blockout: plaza, 16 casas, casa de la familia, manantial,
-## acequia, telar, corral, huerto y fogón. No es arte final ni contenido
-## definitivo; las casas se convertirán a malla y colisión propias en F3.
+## Aquí están las huellas y las colisiones; el aspecto lo pone [LlactaArt].
 
 const PLAZA_RADIUS: float = 18.0
 ## La plaza sigue el terreno: un disco plano a la altura del centro flotaba
@@ -17,6 +16,8 @@ const OUTER_RADIUS: float = 34.0
 const INNER_RADIUS: float = 23.0
 const HOUSE_SIZE: Vector3 = Vector3(6.0, 2.6, 4.5)
 const CASA_RUMI_SIZE: Vector3 = Vector3(7.0, 2.8, 5.0)
+## Es menor que la ciudad: más lejos da tiempo a vestirla por partes.
+const DRESS_NEAR: float = 180.0
 const CORRAL_CENTER: Vector2 = Vector2(-55.0, 45.0)
 const CORRAL_SIDE: float = 12.0
 ## Grosor y altura de la pirca del corral.
@@ -40,6 +41,7 @@ var _house_positions: PackedVector3Array = PackedVector3Array()
 var _acequia_points: PackedVector3Array = PackedVector3Array()
 var _poi_labels: Array[Label3D] = []
 var _house_count: int = 0
+var _corral_walls: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -65,7 +67,13 @@ func _ready() -> void:
 			sin(deg_to_rad(80.0)) * OUTER_RADIUS
 		)
 	)
-	BlockoutBatch.merge(self)
+	var dressing: DressingQueue = DressingQueue.new()
+	dressing.name = "Dressing"
+	dressing.near = DRESS_NEAR
+	add_child(dressing)
+	LlactaArt.dress(self, _ground, dressing)
+	dressing.add(BlockoutBatch.merge.bind(self))
+	dressing.start()
 
 
 func get_house_count() -> int:
@@ -219,27 +227,34 @@ func _build_acequia() -> void:
 	mesh.name = "Acequia"
 
 
-func _build_corral() -> void:
-	var center: Vector3 = Vector3(CORRAL_CENTER.x, 0.0, CORRAL_CENTER.y)
+## Los tres lados del corral, de extremo a extremo. El este queda abierto: es la
+## entrada.
+static func corral_sides() -> Array[PackedVector2Array]:
 	var half: float = CORRAL_SIDE * 0.5
 	var north_west: Vector2 = CORRAL_CENTER + Vector2(-half, -half)
 	var south_west: Vector2 = CORRAL_CENTER + Vector2(-half, half)
-	var north_east: Vector2 = CORRAL_CENTER + Vector2(half, -half)
-	var south_east: Vector2 = CORRAL_CENTER + Vector2(half, half)
+	return [
+		PackedVector2Array([north_west, CORRAL_CENTER + Vector2(half, -half)]),
+		PackedVector2Array([south_west, CORRAL_CENTER + Vector2(half, half)]),
+		PackedVector2Array([north_west, south_west]),
+	]
+
+
+func _build_corral() -> void:
 	# La pirca sigue el terreno: con cajas rectas un extremo de cada pared
-	# quedaba enterrado (hasta 3,8 m) y el otro, alto. El lado este queda
-	# abierto: es la entrada.
-	var no_gaps: Array[Vector2] = []
-	var starts: Array[Vector2] = [north_west, south_west, north_west]
-	var ends: Array[Vector2] = [north_east, south_east, south_west]
-	for index: int in starts.size():
-		TerrainWall.build(
-			self, starts[index], ends[index], CORRAL_WALL, STONE, _ground, no_gaps, "Corral"
+	# quedaba enterrado (hasta 3,8 m) y el otro, alto.
+	for side: PackedVector2Array in corral_sides():
+		_corral_walls.append(
+			TerrainWall.build(
+				self, side[0], side[1], CORRAL_WALL, STONE, _ground, [] as Array[Vector2], "Corral"
+			)
 		)
-	_add_label(
-		"POI-05 · Corral de llamas",
-		Vector3(center.x, _ground(center.x, center.z) + 3.0, center.z),
-	)
+	var ground: float = _ground(CORRAL_CENTER.x, CORRAL_CENTER.y)
+	_add_label("POI-05 · Corral de llamas", Vector3(CORRAL_CENTER.x, ground + 3.0, CORRAL_CENTER.y))
+
+
+func get_corral_walls() -> Array[Node3D]:
+	return _corral_walls
 
 
 func _build_telar() -> void:

@@ -37,8 +37,13 @@ const STEP_OUT_TRIES: int = 6
 ## laderas que caen hacia el este.
 @export var furrows_along_z: bool = false
 @export var trails: Array[PackedVector2Array] = []
+@export var trail_width: float = 1.9
 ## Suelos pisados: x, z y radio.
 @export var yards: PackedVector3Array = PackedVector3Array()
+## Gajos y anillos de cada suelo pisado. En suelo sin ondas bastan pocos.
+@export var yard_detail: Vector2i = Vector2i(32, 5)
+## Claros donde no crece nada y cuyo suelo pone otro: x, z y radio.
+@export var clearings: PackedVector3Array = PackedVector3Array()
 @export var trees: PackedVector2Array = PackedVector2Array()
 ## Índices de [member houses] con el fogón encendido.
 @export var smoke: PackedInt32Array = PackedInt32Array()
