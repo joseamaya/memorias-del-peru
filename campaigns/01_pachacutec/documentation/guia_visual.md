@@ -116,6 +116,18 @@ Los genera `pch_vecinos.py`. La ropa se modela con los brazos bajados y cuelga d
 
 Una sala se dibuja en una sola malla, con el lecho aparte: el tope es de 15 draw calls.
 
+## Llacta
+
+**Estado:** aprobada por el responsable (2026-12-24). [Antes y después](img/llacta/antes_despues.jpg). El trazado es un dato: `data/barrios/s3_llacta.tres`.
+
+| Elemento | Regla |
+|---|---|
+| Casas | Las mismas 17, en el mismo sitio; la puerta mira a la plaza. El tamaño se ajusta para tapar justo la caja que choca |
+| Calle | Un anillo de tierra pisada de 3,2 m tras la primera fila de casas, con ramales a la plaza y a los caminos |
+| Corrales, huertos y manantial | Piedra suelta en los corrales, surcos en los huertos y agua a nivel en la pila |
+| Paja | No crece en la plaza, el manantial ni la acequia |
+| Montaje | A trozos si el jugador está a más de 180 m; de golpe si está más cerca |
+
 ## Lo que no se hace
 
 1. Bordes rectos entre camino y hierba.

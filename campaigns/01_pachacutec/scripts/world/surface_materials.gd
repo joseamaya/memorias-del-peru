@@ -10,7 +10,10 @@ enum Layer { STONE, PLASTER, THATCH, WOOD, FABRIC, GRASS, DIRT, ROCK, SOIL }
 
 const SHADER_PATH: String = "res://shared_assets/materials/superficie_triplanar.gdshader"
 const GROUND_SHADER_PATH: String = "res://shared_assets/materials/suelo_pisado.gdshader"
+const SOLID_GROUND_SHADER_PATH: String = "res://shared_assets/materials/suelo_pisado_opaco.gdshader"
 const WATER_SHADER_PATH: String = "res://shared_assets/materials/agua.gdshader"
+## Ancho del borde roto: más adentro, la tierra tapa siempre del todo.
+const PLAZA_RIM: float = 5.2
 const DETAIL_PATH: String = "res://shared_assets/textures/superficies_detalle.webp"
 const NORMAL_PATH: String = "res://shared_assets/textures/superficies_normal.webp"
 ## Repeticiones por metro de cada capa, en el orden de [enum Layer].
@@ -81,6 +84,36 @@ static func plaza_material(center: Vector2, radius: float) -> ShaderMaterial:
 	material.set_shader_parameter("disk", Vector3(center.x, center.y, radius))
 	material.set_shader_parameter("fade", 2.6)
 	return material
+
+
+## Viste una plaza de triángulos sueltos: opaco el centro, que tapa el terreno y
+## ahorra pintarlo, y transparente el borde roto.
+static func cover_plaza(plaza: MeshInstance3D, center: Vector2, radius: float) -> void:
+	var points: PackedVector3Array = plaza.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var middle: Vector3 = plaza.mesh.get_aabb().get_center()
+	var parts: Array[PackedVector3Array] = [PackedVector3Array(), PackedVector3Array()]
+	for index: int in range(0, points.size(), 3):
+		var reach: float = 0.0
+		for corner: int in 3:
+			var away: Vector3 = points[index + corner] - middle
+			reach = maxf(reach, Vector2(away.x, away.z).length())
+		parts[0 if reach < radius - PLAZA_RIM else 1].append_array(points.slice(index, index + 3))
+	var rim: ShaderMaterial = plaza_material(center, radius)
+	var solid: ShaderMaterial = rim.duplicate() as ShaderMaterial
+	solid.shader = load(SOLID_GROUND_SHADER_PATH) as Shader
+	var mesh: ArrayMesh = ArrayMesh.new()
+	for part: int in 2:
+		var normals: PackedVector3Array = PackedVector3Array()
+		normals.resize(parts[part].size())
+		normals.fill(Vector3.UP)
+		var arrays: Array = []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = parts[part]
+		arrays[Mesh.ARRAY_NORMAL] = normals
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		mesh.surface_set_material(part, solid if part == 0 else rim)
+	plaza.mesh = mesh
+	plaza.material_override = null
 
 
 static func water_material() -> ShaderMaterial:
