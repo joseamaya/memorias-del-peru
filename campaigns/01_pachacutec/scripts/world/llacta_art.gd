@@ -50,7 +50,7 @@ static func dress(town: LlactaBlockout, ground: Callable, queue: DressingQueue) 
 	layout.yards = _yards()
 	var plaza: MeshInstance3D = town.get_node("Plaza") as MeshInstance3D
 	var center: Vector2 = Vector2(town.global_position.x, town.global_position.z)
-	plaza.material_override = SurfaceMaterials.plaza_material(center, LlactaBlockout.PLAZA_RADIUS)
+	SurfaceMaterials.cover_plaza(plaza, center, LlactaBlockout.PLAZA_RADIUS)
 	var channel: PackedVector2Array = PackedVector2Array()
 	for point: Vector3 in town.get_acequia_points():
 		channel.append(Vector2(point.x, point.z))

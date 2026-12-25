@@ -36,6 +36,31 @@ func test_looms_stand_in_the_open() -> bool:
 	return ok
 
 
+## El centro opaco no pierde suelo ni llega al borde roto, donde se ve la hierba.
+func test_plaza_core_is_solid_and_rim_blends() -> bool:
+	var radius: float = LlactaBlockout.PLAZA_RADIUS
+	var flat: Callable = func(_x: float, _z: float) -> float: return 0.0
+	var plaza: MeshInstance3D = MeshInstance3D.new()
+	var mesh: ArrayMesh = ArrayMesh.new()
+	mesh.add_surface_from_arrays(
+		Mesh.PRIMITIVE_TRIANGLES,
+		BlockoutKit.disk_arrays(radius, 0.1, flat, 64, 8, Vector2(5.0, -3.0))
+	)
+	plaza.mesh = mesh
+	var before: int = mesh.surface_get_array_len(0)
+	SurfaceMaterials.cover_plaza(plaza, Vector2(5.0, -3.0), radius)
+	var split: ArrayMesh = plaza.mesh as ArrayMesh
+	var ok: bool = split.get_surface_count() == 2
+	ok = ok and split.surface_get_array_len(0) + split.surface_get_array_len(1) == before
+	var core: PackedVector3Array = split.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	ok = ok and not core.is_empty()
+	for point: Vector3 in core:
+		var reach: float = Vector2(point.x, point.z).distance_to(Vector2(5.0, -3.0))
+		ok = ok and reach <= radius - SurfaceMaterials.PLAZA_RIM + 0.01
+	plaza.free()
+	return ok
+
+
 func _is_in_house(at: Vector2, margin: float) -> bool:
 	for house: NeighborhoodArt.Building in LlactaArt.houses():
 		var away: Vector2 = (at - house.at).rotated(house.turn).abs()
