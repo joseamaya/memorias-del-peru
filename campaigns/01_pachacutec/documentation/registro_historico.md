@@ -742,3 +742,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: las de las fichas en que se apoya.
 - Notas de representación: la quebrada es un lugar ficticio. **No se ha consultado una fuente** sobre refugios de pastores, sobre canteras de esta época ni sobre ofrendas dentro de cuevas: el refugio usa el modelo de la cocina del arrabal, la cantera es un afloramiento con bloques sueltos, sin herramientas ni bloques labrados, y la ofrenda de la cueva es ficción.
 - Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-26.
+
+### PCH-064 — El aspecto del paso: refugio, mirador, altar y nieve
+- Tipo: paisaje / arquitectura
+- Clasificación: R (muros de piedra y barro, techo de paja e ichu) / N (el paso, el refugio, el mirador, el altar con su piedra en pie, los montones de piedra junto al camino, la nieve, y el lugar y la forma de todo)
+- Uso en el juego: `scripts/world/paso_art.gd`, `paso_blockout.gd`, `snow_patches.gd`, `data/barrios/s5_paso.tres` y los modelos `pch_shelter`.
+- Fuentes: ninguna nueva. Se apoya en PCH-007 (muros y techos), PCH-012 (ofrenda) y PCH-013 (ichu), con sus fuentes.
+- Discrepancias entre fuentes: las de las fichas en que se apoya.
+- Notas de representación: el paso es un lugar ficticio. **No se ha consultado una fuente** sobre refugios de camino, altares de altura ni montones de piedra en los pasos de esta época: son puesta en escena y no se presentan como documentados. Tampoco se afirma que hubiera nieve a esta altura.
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-26.

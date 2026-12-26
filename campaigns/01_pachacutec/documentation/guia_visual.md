@@ -147,6 +147,20 @@ Una sala se dibuja en una sola malla, con el lecho aparte: el tope es de 15 draw
 | Queñual | Los troncos no cortan los senderos ni el arroyo |
 | Montaje | A trozos si el jugador está a más de 230 m; de golpe si está más cerca |
 
+## Paso
+
+**Estado:** aprobado por el responsable (2026-12-26). [Antes y después](img/paso/antes_despues.jpg). El trazado es un dato: `data/barrios/s5_paso.tres`.
+
+| Elemento | Regla |
+|---|---|
+| Refugio | Tres muros de piedra y techo de paja, abierto al camino; se entra por una rampa de tierra |
+| Mirador | Murete bajo, que no tape el valle |
+| Altar | Una piedra larga en pie, cercada de cantos, con ofrendas |
+| Montones de piedra | Junto al camino, nunca sobre él |
+| Peñas | Las mismas de la quebrada, a 3,2 m o más del eje de cada camino |
+| Nieve | Manchas viejas de borde roto, fuera de los senderos; no es clima |
+| Montaje | Todas las piedras en una sola zona de dibujo: aquí se ve todo desde todas partes |
+
 ## Piloto: antes y después
 
 Mismo sitio y misma hora; a la izquierda, la maqueta.

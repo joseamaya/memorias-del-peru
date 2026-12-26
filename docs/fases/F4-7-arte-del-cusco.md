@@ -197,14 +197,28 @@ Mismo encargo, también adelantado del 4.4: solo el arte. [Imagen](../../campaig
 | Nada flota ni queda enterrado | Sí: `blockout_float_audit` |
 | Medido, a 1080p real | Medio 74,0 y 65,3 FPS; Bajo 59,4 y 58,6, con otro programa ocupando el equipo. 167 draw calls de 180. [Detalle](../08_entorno_y_rendimiento.md) |
 
-**Fuera:** recoger recursos, el caserío y el corral de altura. Falta el paso (S5).
+**Fuera:** recoger recursos, el caserío y el corral de altura.
+
+### El paso (S5)
+
+Mismo encargo, también adelantado del 4.4: solo el arte. [Imagen](../../campaigns/01_pachacutec/documentation/img/paso/antes_despues.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| El aspecto convence | Sí, a juicio del responsable sobre la imagen (2026-12-26) |
+| Los caminos se recorren, también hasta dentro del refugio y al mirador | Sí: nueve tramos con el jugador real, con un guion de un solo uso. `test_paso_art` vigila los montones de piedra |
+| La navegación rodea el refugio y el altar | Sí: `route_network_check` y `region_walkthrough_check` |
+| Nada flota ni queda enterrado | Sí: `blockout_float_audit` |
+| Medido, a 1080p real | Medio 67,4 y 67,1 FPS; Bajo 76,1. 150 draw calls de 150, sin margen. [Detalle](../08_entorno_y_rendimiento.md) |
+
+**Fuera:** niebla, viento, nieve según la estación y gente en el paso.
 
 ## 4. Límites
 
 - **Se para y se consulta** si una zona rompe cualquiera de los límites de §1.
 - Sin descargas ni addons: modelos con script de Blender y las texturas CC0 del repositorio.
 - No se tocan misiones, diálogos ni las casas ya aprobadas del arrabal.
-- **Fuera:** los demás sectores (salvo el arte de la llacta y de la quebrada, pedido después), el audio y Carmenca (4.3), que necesita su propio detalle.
+- **Fuera:** los demás sectores (salvo el arte de la llacta, la quebrada y el paso, pedido después), el audio y Carmenca (4.3), que necesita su propio detalle.
 
 ## 5. Riesgos
 
