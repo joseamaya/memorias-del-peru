@@ -39,6 +39,7 @@ func _ready() -> void:
 func _run() -> void:
 	SaveSandbox.use("measure_cusco_around")
 	Engine.max_fps = 0
+	MeasureWindow.use_1080p(get_window())
 	var phase: StringName = _phase_from_args()
 	var state: WorldStateService = WorldStateService.instance()
 	state.clear()

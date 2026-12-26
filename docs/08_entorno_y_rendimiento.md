@@ -431,4 +431,32 @@ Perfil Medio, 1920×1080 pintados por dentro, seis puntos de la llacta y ocho di
 
 Sin el centro opaco de la plaza daba 51,5–57,6 FPS en tres pasadas. La llacta cumple con poco margen: visto desde la plaza, el terreno se lleva unos 11 ms de los 18 que costaba cada imagen antes de ese arreglo.
 
-**Pendiente: el Cusco no cumple a 1080p real.** Con el mismo método, seis puntos y una sola pasada: **43,3 FPS** de media, entre 21 y 27 ms según el punto, 273 draw calls y 244,9 MB. Las cifras de 60 a 90 FPS de las secciones anteriores se tomaron con `--resolution 1920x1080` y sin anotar el tamaño real de la ventana. Hay que repetirlas antes de dar por cumplido el presupuesto de S1.
+Al medir el Cusco con el mismo método salieron 43,3 FPS: la sección siguiente lo corrige.
+
+### El Cusco, a 1080p real (4.7, 2026-12-26)
+
+`measure_cusco_around` pinta ahora a 1920×1080 por dentro: once puntos y ocho direcciones. Equipo en calma, carga del sistema entre 1 y 2.
+
+| Caso | Antes | Después | 1 % peor | Límite |
+|---|---|---|---|---|
+| Cusco, Medio, `noticia` | 47,5 | **67,9** | 54,9 | ≥ 60 |
+| Cusco, Medio, `guerra` | — | 67,4 | 53,3 | ≥ 60 |
+| Cusco, Bajo, `noticia` | — | 78,5 | 60,0 | ≥ 30 |
+| Batalla, Medio | — | 84,8 | 80,0 | ≥ 60 |
+| Llacta, Medio (2 pasadas) | 63,0 / 63,5 | 74,8 / 74,6 | 60,0 | ≥ 60 |
+
+La primera fila es una pasada de la versión final. Las demás se midieron justo antes de recuperar las versiones lejanas del ichu, que solo quitan trabajo.
+
+En `noticia`: 292 draw calls de 350, 0,97 millones de triángulos de 1,2 y 239 MB de 250.
+
+**Puntos más justos:** el arrabal (16,9 ms, 59 FPS) y el nordeste (16,8 ms). La media cumple; esos dos sitios se quedan a un paso.
+
+Coste en la gráfica desde el arrabal, el nordeste y el sudeste, comparado por parejas en la misma vista (margen de error de unos 0,8 ms):
+
+| Cambio | Ahorro por imagen |
+|---|---|
+| Sombreador del terreno | 2,1–3,2 ms |
+| Ichu con una sola lectura de textura | 0,9–1,4 ms |
+| Ichu con una sola cara por hoja | 1,3–1,5 ms en el arrabal |
+
+**Las cifras «1080p» de las secciones anteriores no son comparables con estas:** se tomaron sin anotar el tamaño real de la ventana.
