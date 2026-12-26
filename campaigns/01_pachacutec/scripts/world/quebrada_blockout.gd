@@ -20,6 +20,8 @@ const OBSTACLES: Array[Vector3] = [
 	Vector3(-66.0, 54.0, 12.0),
 	Vector3(-50.0, 54.0, 12.0),
 	Vector3(20.0, 55.0, 4.5),
+	Vector3(20.0, 102.0, 8.2),
+	Vector3(29.4, 102.3, 4.0),
 ]
 const LABELS: Dictionary[String, Vector2] = {
 	"POI-10 · Terrazas altas de papa": Vector2(-66.0, 55.0),
