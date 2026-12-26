@@ -5,13 +5,13 @@ extends SlopeArt
 ## llamas en el juego (PCH-014).
 ##
 ## Los muros, el sendero y los suelos los pone el trazado del sector. Aquí van
-## los palos de la entrada, un trozo de muro caído y los enseres.
+## los palos de la entrada, los cantos caídos y los enseres.
 
 const CENTER: Vector2 = Vector2(20.0, 102.0)
 ## Hueco de la entrada, que mira ladera abajo, hacia el refugio.
 const GATE: Vector2 = Vector2(18.3, 95.4)
-## Donde el muro perdió piedras.
-const BREACH: Vector2 = Vector2(12.0, 103.4)
+## Donde hay cantos caídos al pie del muro.
+const FALLEN: Vector2 = Vector2(12.0, 103.4)
 const POLE_LENGTH: float = 3.1
 const POLE_WIDTH: float = 0.055
 const POLE_TINT: Color = Color(0.36, 0.27, 0.19)
@@ -37,8 +37,6 @@ static func build(art: SlopeArt, rocks: RockPile) -> void:
 	corral._drop_stones()
 	corral._put("pch_prop_firewood.glb", Vector2(16.2, 96.9), 0.5, 1.0)
 	corral._put(ArrabalArt.JAR, Vector2(17.0, 94.3), 0.4, 1.2)
-	corral._put("pch_prop_bundle.glb", Vector2(24.6, 98.3), 0.9, 1.3)
-	corral._put("pch_prop_bundle.glb", Vector2(25.3, 99.6), 2.2, 1.1)
 
 
 func _lean_poles() -> void:
@@ -68,8 +66,8 @@ func _lean_poles() -> void:
 
 ## Cantos al pie del muro y dos peñas que se aprovecharon como esquina.
 func _drop_stones() -> void:
-	_spill_chips(BREACH, 1.7, 60)
+	_spill_chips(FALLEN, 1.7, 60)
 	for offset: Vector2 in [Vector2(-0.7, 0.4), Vector2(-1.1, -0.9), Vector2(0.9, 0.2)]:
-		_lay(RockPile.Rock.SMALL, BREACH + offset, _rng.randf_range(0.35, 0.55), 0.3)
+		_lay(RockPile.Rock.SMALL, FALLEN + offset, _rng.randf_range(0.35, 0.55), 0.3)
 	_lay(RockPile.Rock.BLOCK, Vector2(26.9, 98.0), 1.15, 0.3)
 	_lay(RockPile.Rock.BLOCK, Vector2(20.4, 109.0), 1.0, 0.3)
