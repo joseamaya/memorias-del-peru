@@ -1,6 +1,6 @@
 extends RefCounted
-## Nadie construye en una cuesta: las casas del Cusco, de la llacta y los dos
-## refugios de altura están en suelo casi llano, y aplanar el valle no toca Carmenca ni su batalla.
+## Nadie construye en una cuesta: las casas del Cusco, de la llacta, del caserío y los
+## dos refugios de altura están en suelo casi llano, y aplanar el valle no toca Carmenca ni su batalla.
 
 const CITY: Vector3 = Vector3(1200.0, 0.0, 400.0)
 const TOWN: Vector3 = Vector3(300.0, 0.0, 0.0)
@@ -49,6 +49,16 @@ func test_refuges_stand_on_gentle_ground() -> bool:
 		_box_plan(Vector3(-1298.0, 0.0, 112.0), PasoBlockout.REFUGE_SIZE),
 	]
 	return _all_gentle(plans, Vector3.ZERO)
+
+
+func test_hamlet_houses_stand_on_gentle_ground() -> bool:
+	var origin: Vector3 = CampaignRegion.SECTORS[CaserioArt.LAYOUT.sector]
+	var plans: Array[PackedVector3Array] = []
+	var count: int = CaserioArt.LAYOUT.homes.size() + CaserioArt.LAYOUT.huts.size()
+	var first: int = CaserioArt.LAYOUT.wall_segments().size()
+	# Las plantas van en orden: muros, casas y cocinas.
+	plans.assign(CaserioArt.LAYOUT.footprints(origin).slice(first, first + count))
+	return plans.size() == 7 and _all_gentle(plans, origin)
 
 
 func test_carmenca_keeps_its_ground() -> bool:

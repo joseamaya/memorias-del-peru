@@ -1,5 +1,5 @@
 extends SceneTree
-## Comprueba el relieve regional de blockout: seis sectores con alturas
+## Comprueba el relieve regional de blockout: siete sectores con alturas
 ## plausibles, rango de cumbres y cauce por debajo de la vega.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region.tscn"
@@ -10,6 +10,7 @@ const HEIGHT_RANGES: Dictionary[StringName, Vector2] = {
 	&"s4_quebrada": Vector2(3800.0, 4050.0),
 	&"s5_paso": Vector2(4000.0, 4300.0),
 	&"s6_frontera": Vector2(3900.0, 4250.0),
+	&"s7_caserio": Vector2(3700.0, 3780.0),
 }
 
 
@@ -30,7 +31,7 @@ func _run() -> void:
 	var terrain: Terrain3D = region.get_terrain()
 	var ok: bool = terrain != null and terrain.data != null
 	ok = ok and terrain.data.get_region_count() > 0
-	ok = ok and region.get_sector_centers().size() == 6
+	ok = ok and region.get_sector_centers().size() == 7
 	for id: StringName in HEIGHT_RANGES.keys():
 		var height: float = region.get_sector_height(id)
 		var range_values: Vector2 = HEIGHT_RANGES[id]
@@ -64,7 +65,7 @@ func _run() -> void:
 	region.queue_free()
 	await process_frame
 	if ok:
-		print("REGION_OK sectors=6")
+		print("REGION_OK sectors=7")
 	else:
 		printerr("REGION_FAIL")
 	quit(0 if ok else 1)

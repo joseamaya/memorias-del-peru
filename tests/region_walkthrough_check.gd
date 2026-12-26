@@ -10,7 +10,7 @@ const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_wo
 const STEP_METERS: float = 20.0
 const WALK_SPEED: float = 2.0
 const ARRIVE_TOLERANCE: float = 3.0
-const LINKS: int = 5
+const LINKS: int = 6
 const POI_DIRECTORY: String = "res://campaigns/01_pachacutec/data/pois"
 ## Lugares que la ruta tiene que rozar para que la comprobación diga algo.
 const MIN_POIS_ON_PATH: int = 3
@@ -22,6 +22,7 @@ const SECTOR_IDS: Array[StringName] = [
 	&"s4_quebrada",
 	&"s5_paso",
 	&"s6_frontera",
+	&"s7_caserio",
 ]
 
 
@@ -121,7 +122,7 @@ func _run() -> void:
 	world.queue_free()
 	await process_frame
 	if ok:
-		print("WALKTHROUGH_OK sectors=6")
+		print("WALKTHROUGH_OK sectors=7")
 	else:
 		printerr("WALKTHROUGH_FAIL")
 	quit(0 if ok else 1)

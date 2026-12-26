@@ -1,7 +1,7 @@
 extends SceneTree
 ## Auditoría de geometría flotante del blockout regional.
 ##
-## Carga los seis sectores y compara cada vértice de sus mallas con la
+## Carga los siete sectores y compara cada vértice de sus mallas con la
 ## superficie del terreno. Un objeto cuyo punto más bajo queda por encima del
 ## terreno es candidato a flotar; el informe permite clasificarlo.
 ##
