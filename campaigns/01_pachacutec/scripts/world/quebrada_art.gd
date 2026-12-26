@@ -55,7 +55,7 @@ static func dress(
 		art._build_quarry,
 		art._line_stream.bind(water),
 		art._scatter_boulders,
-		art._rocks.build,
+		art._rocks.build.bind(queue),
 	]:
 		queue.add(task)
 
