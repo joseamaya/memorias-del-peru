@@ -733,3 +733,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: Cobo dice que los pueblos pequeños no tenían «calles ni plazas» (ver PCH-006 y PCH-016). Por eso la calle se muestra como tierra gastada por el paso, sin trazado ni empedrado.
 - Notas de representación: la maqueta tenía un cilindro de piedra rotulado «Horno de cerámica». Se sustituye por una quema al aire libre: vasijas, ceniza, leña y un cerco de piedras. **No se ha consultado una fuente sobre cómo se cocía la cerámica en esta zona y época**; es una suposición y falta contrastarla.
 - Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-24.
+
+### PCH-063 — El aspecto de la quebrada alta: roca, agua, andenes y refugio
+- Tipo: paisaje / arquitectura
+- Clasificación: R (andenes con muro de piedra seca, refugio de piedra y barro con techo de paja, queñual e ichu) / N (el salto, la poza, la cueva y su ofrenda, la cantera, y el lugar y la forma de todo)
+- Uso en el juego: `scripts/world/quebrada_art.gd`, `quebrada_water.gd`, `contour_terraces.gd`, `rock_pile.gd` y `data/barrios/s4_quebrada.tres`.
+- Fuentes: ninguna nueva. Se apoya en PCH-007 (casas), PCH-008 (andenes), PCH-012 (ofrenda) y PCH-013 (ichu y queñua), con sus fuentes.
+- Discrepancias entre fuentes: las de las fichas en que se apoya.
+- Notas de representación: la quebrada es un lugar ficticio. **No se ha consultado una fuente** sobre refugios de pastores, sobre canteras de esta época ni sobre ofrendas dentro de cuevas: el refugio usa el modelo de la cocina del arrabal, la cantera es un afloramiento con bloques sueltos, sin herramientas ni bloques labrados, y la ofrenda de la cueva es ficción.
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-26.

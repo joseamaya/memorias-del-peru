@@ -460,3 +460,17 @@ Coste en la gráfica desde el arrabal, el nordeste y el sudeste, comparado por p
 | Ichu con una sola cara por hoja | 1,3–1,5 ms en el arrabal |
 
 **Las cifras «1080p» de las secciones anteriores no son comparables con estas:** se tomaron sin anotar el tamaño real de la ventana.
+
+### La quebrada vestida, a 1080p real (4.7, 2026-12-26)
+
+Ocho puntos y ocho direcciones, con una copia de `measure_cusco_around` colocada en S4. Dos pasadas por perfil, alternas. **Otro programa ocupaba el procesador** (carga del sistema entre 4 y 13), así que los FPS son un mínimo y no sirven para comparar Medio con Bajo.
+
+| Medida | Medio | Bajo | Límite |
+|---|---|---|---|
+| FPS de media | 74,0 / 65,3 | 59,4 / 58,6 | ≥ 60 / ≥ 30 |
+| 1 % peor | 55,4 / 47,1 | 37,3 / 33,1 | — |
+| Draw calls, peor punto | 167 | 167 | ≤ 180 (ficha de S4) |
+| Triángulos, peor punto | 0,76 M | 0,71 M | ≤ 1,2 M |
+| Memoria de vídeo | 223,5 MB | 208,8 MB | ≤ 250 MB |
+
+**Tirón al llegar**, andando desde 1.500 m a 40 m/s y sin otra carga: 26,1 y 25,8 ms en el peor fotograma. Montar las rocas de una vez costaba 131 ms; en la maqueta eran 23. Ahora se montan por partes y la colisión de cada modelo sale de 42 puntos en vez de `create_convex_shape`.

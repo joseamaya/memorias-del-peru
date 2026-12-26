@@ -185,12 +185,26 @@ Encargo del responsable del 2026-12-24, adelantado del bloque 4.4: solo el arte.
 
 **Hallazgo:** con ese método de medida el Cusco daba 47,5 FPS, por debajo de los 60. Corregido el 2026-12-26: 67,9 FPS. [Detalle](../08_entorno_y_rendimiento.md).
 
+### La quebrada (S4)
+
+Mismo encargo, también adelantado del 4.4: solo el arte. [Imagen](../../campaigns/01_pachacutec/documentation/img/quebrada/antes_despues.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| El aspecto convence | Sí, a juicio del responsable sobre la imagen (2026-12-26) |
+| Los senderos se recorren, también hasta dentro de la cueva | Sí: 14 recorridos de ida y vuelta con un cuerpo como el del jugador, con un guion de un solo uso. `test_quebrada_art` vigila los árboles |
+| La navegación rodea poza, cueva, andenes y refugio | Sí: `route_network_check` y `region_walkthrough_check` |
+| Nada flota ni queda enterrado | Sí: `blockout_float_audit` |
+| Medido, a 1080p real | Medio 74,0 y 65,3 FPS; Bajo 59,4 y 58,6, con otro programa ocupando el equipo. 167 draw calls de 180. [Detalle](../08_entorno_y_rendimiento.md) |
+
+**Fuera:** recoger recursos, el caserío y el corral de altura. Falta el paso (S5).
+
 ## 4. Límites
 
 - **Se para y se consulta** si una zona rompe cualquiera de los límites de §1.
 - Sin descargas ni addons: modelos con script de Blender y las texturas CC0 del repositorio.
 - No se tocan misiones, diálogos ni las casas ya aprobadas del arrabal.
-- **Fuera:** los demás sectores (salvo el arte de la llacta, pedido después), el audio y Carmenca (4.3), que necesita su propio detalle.
+- **Fuera:** los demás sectores (salvo el arte de la llacta y de la quebrada, pedido después), el audio y Carmenca (4.3), que necesita su propio detalle.
 
 ## 5. Riesgos
 
