@@ -19,6 +19,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	Engine.max_fps = 0
+	MeasureWindow.use_1080p(get_window())
 	var mode: String = "terrain"
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--mode="):

@@ -64,7 +64,7 @@ func get_house_model_count() -> int:
 
 
 ## Oculta las cajas de [param houses]; su colisión se conserva.
-static func hide_boxes(blockout: CuscoBlockout, houses: Array[Vector2]) -> void:
+static func hide_boxes(blockout: Node3D, houses: Array[Vector2]) -> void:
 	for node: Node in blockout.get_children():
 		var piece: Node3D = node as Node3D
 		if piece == null or not str(piece.get_meta(&"blockout_kind", "")) in HIDDEN_KINDS:
@@ -155,9 +155,7 @@ func _dress_ground(blockout: CuscoBlockout) -> void:
 		match str(piece.get_meta(&"blockout_kind", "")):
 			"PlazaArrabal":
 				var center: Vector2 = CuscoBlockout.ARRABAL_CENTER + Vector2(origin.x, origin.z)
-				piece.material_override = SurfaceMaterials.plaza_material(
-					center, CuscoBlockout.ARRABAL_PLAZA_RADIUS
-				)
+				SurfaceMaterials.cover_plaza(piece, center, CuscoBlockout.ARRABAL_PLAZA_RADIUS)
 			"Ribbon" when piece.name != &"AcequiaUrbana":
 				piece.material_override = SurfaceMaterials.trail_material(4.0)
 

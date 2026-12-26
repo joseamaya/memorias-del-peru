@@ -12,6 +12,9 @@ signal finished
 const BUDGET_USEC: int = 4000
 const NEAR: float = 400.0
 
+## A menos de esta distancia se monta de golpe.
+var near: float = NEAR
+
 var _tasks: Array[Callable] = []
 
 
@@ -61,4 +64,4 @@ func _is_player_near() -> bool:
 		return true
 	# En planta: el sector está a cota 0 y el jugador, a más de 3000 m.
 	var away: Vector3 = streamer.get_target().global_position - sector.global_position
-	return Vector2(away.x, away.z).length() < NEAR
+	return Vector2(away.x, away.z).length() < near

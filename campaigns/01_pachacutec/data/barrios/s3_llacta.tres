@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NeighborhoodLayout" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/neighborhood_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+id = &"llacta"
+sector = &"s3_llacta"
+area = Rect2(-62, -68, 128, 132)
+gardens = Array[Rect2]([Rect2(-24.5, -64, 8.8, 7), Rect2(-24.5, -55.6, 8.8, 7)])
+furrows_along_z = true
+yard_detail = Vector2i(18, 2)
+trail_width = 3.2
+trees = PackedVector2Array(-14, -43, -11, -45, 44, -9, 45.5, 8, -43, -15, -42, 20, 5, -44, 40, 27, 3, 44)
+smoke = PackedInt32Array(1, 5, 8, 13, 16)

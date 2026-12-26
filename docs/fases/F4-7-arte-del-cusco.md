@@ -172,12 +172,25 @@ El río separa el arrabal de la plaza y no había por dónde cruzarlo. [Imagen](
 | El agua se apoya en el cauce | Sí: 0,38 m como mucho sobre el suelo, en toda la región |
 | Medido | Medio, en calma: 70,8 y 70,1 FPS en `noticia`; 71,0 y 70,9 en `guerra`. Igual que sin los vados. Hasta 280 llamadas de dibujo de 350. Bajo, sin medir. [Detalle](../08_entorno_y_rendimiento.md) |
 
+### La llacta (S3)
+
+Encargo del responsable del 2026-12-24, adelantado del bloque 4.4: solo el arte. [Imagen](../../campaigns/01_pachacutec/documentation/img/llacta/antes_despues.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| El aspecto convence | Sí, a juicio del responsable sobre la imagen (2026-12-24) |
+| Las casas tapan su colisión y la calle no pisa ninguna | Sí: `test_llacta_art` |
+| Las rutas y el paso siguen libres | Sí: `llacta_blockout_check` |
+| Medido, Medio a 1080p real | 63,0 y 63,5 FPS, 217 draw calls, 0,75 millones de triángulos, 244,5 MB. [Detalle](../08_entorno_y_rendimiento.md) |
+
+**Hallazgo:** con ese método de medida el Cusco daba 47,5 FPS, por debajo de los 60. Corregido el 2026-12-26: 67,9 FPS. [Detalle](../08_entorno_y_rendimiento.md).
+
 ## 4. Límites
 
 - **Se para y se consulta** si una zona rompe cualquiera de los límites de §1.
 - Sin descargas ni addons: modelos con script de Blender y las texturas CC0 del repositorio.
 - No se tocan misiones, diálogos ni las casas ya aprobadas del arrabal.
-- **Fuera:** los demás sectores, el audio y Carmenca (4.3), que necesita su propio detalle.
+- **Fuera:** los demás sectores (salvo el arte de la llacta, pedido después), el audio y Carmenca (4.3), que necesita su propio detalle.
 
 ## 5. Riesgos
 

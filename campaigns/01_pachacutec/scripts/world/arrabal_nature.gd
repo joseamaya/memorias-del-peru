@@ -96,7 +96,7 @@ func use_layout(layout: NeighborhoodLayout) -> void:
 	_layout = layout
 	_area = layout.area
 	_trees.assign(layout.trees)
-	_plazas.assign(layout.yards)
+	_plazas.assign(layout.yards + layout.clearings)
 
 
 func configure(ground: Callable, houses: Array[Vector2], trails: Array[PackedVector2Array]) -> void:
@@ -123,7 +123,8 @@ func is_free(point: Vector2, extra: float = 0.0) -> bool:
 			if near.distance_to(point) < TRAIL_CLEARANCE + extra:
 				return false
 	if _layout != null:
-		return not (_layout.is_built_on(point, 0.35 + extra) or CuscoTrade.is_stall(point, extra))
+		var stall: bool = _layout.sector == &"s1_cusco" and CuscoTrade.is_stall(point, extra)
+		return not (stall or _layout.is_built_on(point, 0.35 + extra))
 	for line: Array in CuscoBlockout.arrabal_pircas():
 		var from: Vector2 = line[0]
 		var to: Vector2 = line[1]
@@ -181,8 +182,9 @@ func _plant_sowing(sowing: Sowing) -> void:
 			SurfaceMaterials.Layer.ROCK, Color(0.46, 0.43, 0.38)
 		)
 	else:
-		meshes = _meshes(ICHU_FILES)
-		material = SurfaceMaterials.vegetation_material(ICHU_BEND)
+		for model: Mesh in _meshes(ICHU_FILES):
+			meshes.append(ThinLeaf.single_sided(model))
+		material = ThinLeaf.material(ICHU_BEND)
 		material.set_shader_parameter("upward_normal", 0.8)
 		material.set_shader_parameter("tint", ICHU_TINT)
 	for key: Vector2i in sowing.chunks:
