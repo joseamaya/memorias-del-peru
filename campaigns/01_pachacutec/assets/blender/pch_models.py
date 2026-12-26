@@ -472,6 +472,81 @@ def trodden_apron(builder, rng, half_x, half_y, reach=(0.9, 1.7), segments=28):
 		builder.blob(at, (size, size * rng.uniform(0.6, 1.0), size * 0.55), rng.choice(["stone_a", "stone_b", "stone_c"]), rng, rows=3, segments=6)
 
 
+def thatch_roof(rng, width, depth, wall_height, ridge_height, thatch_mats, bundles, ruffle):
+	"""Techo de ichu a dos aguas con su armazón de palos."""
+	# Techo de ichu: cada faldón en hiladas solapadas de haces, de la cumbrera
+	# al alero, con mechones colgando en el alero y en los bordes.
+	roof = MeshBuilder()
+	hd = depth * 0.5
+	overhang = 0.5
+	roof_thickness = 0.3
+	angle = math.atan2(ridge_height - wall_height, hd)
+	run = (hd + overhang) / math.cos(angle)
+	tiers = 7
+	roof_len = width + 0.7
+	for side in (-1.0, 1.0):
+		rotation = rot_x(-side * angle)
+		down = rotation @ Vector((0.0, side, 0.0))
+		normal = rotation @ Vector((0.0, 0.0, 1.0))
+		for tier in range(tiers):
+			t0 = run * tier / tiers
+			t1 = run * (tier + 1) / tiers
+			# Cada hilada se apoya sobre la siguiente: escalón visible de ichu.
+			lift = (tiers - tier) * 0.035
+			top = Vector((0.0, 0.0, ridge_height + roof_thickness * 0.5)) + normal * lift
+			# Haces de largo desigual: la hilada no es una tabla recta.
+			x = -roof_len * 0.5
+			while x < roof_len * 0.5 - 0.05:
+				bundle = min(rng.uniform(*bundles), roof_len * 0.5 - x)
+				wobble = rng.uniform(-ruffle, ruffle)
+				reach = rng.uniform(-ruffle * 1.5, ruffle * 2.0)
+				center = top + down * ((t0 + t1 + reach) * 0.5) + normal * wobble + Vector((x + bundle * 0.5, 0.0, 0.0))
+				twist = Matrix.Rotation(rng.uniform(-ruffle * 1.5, ruffle * 1.5), 3, "Z")
+				# Casi todo del mismo tono: el ichu de un techo se corta a la vez.
+				shade = thatch_mats[1] if rng.random() < 0.15 else thatch_mats[0]
+				roof.box(center, (bundle + 0.04, t1 - t0 + 0.12 + reach, roof_thickness), shade, rotation @ twist)
+				x += bundle
+			# Borde inferior de la hilada en mechones de largo desigual; en el
+			# alero, largos y caídos.
+			edge = top + down * t1 + normal * (roof_thickness * 0.1)
+			eave = tier == tiers - 1
+			x = -roof_len * 0.5
+			while x < roof_len * 0.5 - 0.04:
+				tuft = min(rng.uniform(0.08, 0.18) if eave else rng.uniform(0.16, 0.32), roof_len * 0.5 - x)
+				drop = rng.uniform(0.14, 0.36) if eave else rng.uniform(0.03, 0.1)
+				hang = rot_x(-side * rng.uniform(0.25, 0.6)) if eave else Matrix.Identity(3)
+				mat_name = thatch_mats[2] if rng.random() < 0.5 else thatch_mats[(tier + 1) % 2]
+				roof.box(edge + Vector((x + tuft * 0.5, 0.0, 0.0)) + (hang @ down) * (drop * 0.5),
+					(tuft - 0.015, drop + 0.06, roof_thickness * (0.45 if eave else 0.7)), mat_name, hang @ rotation)
+				x += tuft
+		# Mechones en los bordes de los hastiales.
+		for end in (-1.0, 1.0):
+			t = 0.1
+			while t < run:
+				length = rng.uniform(0.1, 0.24)
+				point = Vector((end * (roof_len * 0.5 + length * 0.3), 0.0, ridge_height + roof_thickness * 0.4)) + down * t
+				roof.box(point, (length, rng.uniform(0.1, 0.2), roof_thickness * 0.5), thatch_mats[rng.randrange(3)],
+					rotation @ Matrix.Rotation(end * rng.uniform(-0.3, 0.3), 3, "Y"))
+				t += rng.uniform(0.14, 0.24)
+		# Correas de madera bajo el ichu, que asoman por los hastiales.
+		for k in range(1, 4):
+			t = run * k / 4.0
+			beam = Vector((0.0, 0.0, ridge_height - 0.06)) + down * t - normal * 0.05
+			roof.tube([beam + Vector((-roof_len * 0.5 - 0.18, 0.0, 0.0)), beam + Vector((roof_len * 0.5 + 0.18, 0.0, 0.0))],
+				[0.05, 0.045], 6, lambda r: "wood")
+	# Caballete de la cumbrera: un haz grueso atado.
+	roof.lathe([(0.17, -roof_len * 0.5 - 0.05), (0.2, 0.0), (0.17, roof_len * 0.5 + 0.05)], 9, lambda s, r: thatch_mats[2],
+		axis_frame=Matrix.Translation((0.0, 0.0, ridge_height + roof_thickness + 0.03)) @ Matrix.Rotation(math.pi / 2, 4, "Y"),
+		cap_bottom=True, cap_top=True, radial_fn=lambda s, r: 1.0 + 0.08 * math.sin(s * 2.3 + r))
+	roof.tube([Vector((-roof_len * 0.5 - 0.3, 0.0, ridge_height + 0.02)), Vector((roof_len * 0.5 + 0.3, 0.0, ridge_height + 0.02))],
+		[0.07, 0.065], 7, lambda r: "wood")
+	# Amarres de cuerda sobre el caballete.
+	for i in range(6):
+		x = -roof_len * 0.42 + i * roof_len * 0.168
+		roof.box((x, 0.0, ridge_height + roof_thickness + 0.03), (0.05, 0.4, 0.42), "rope")
+	return roof
+
+
 def build_house(name, rng, width, depth, wall_height, ridge_height, door_center, stone_mats, thatch_mats,
 		plaster=0.0, apron=True, bundles=(0.45, 0.9), ruffle=0.02, door=(0.8, 0.64, 1.55), plaster_mat="mud_plaster"):
 	"""Vivienda rectangular de pirka con techo de ichu a dos aguas.
@@ -565,75 +640,7 @@ def build_house(name, rng, width, depth, wall_height, ridge_height, door_center,
 	batter(core, 0.012)
 	batter(stones, 0.012)
 
-	# Techo de ichu: cada faldón en hiladas solapadas de haces, de la cumbrera
-	# al alero, con mechones colgando en el alero y en los bordes.
-	roof = MeshBuilder()
-	overhang = 0.5
-	roof_thickness = 0.3
-	angle = math.atan2(ridge_height - wall_height, hd)
-	run = (hd + overhang) / math.cos(angle)
-	tiers = 7
-	roof_len = width + 0.7
-	for side in (-1.0, 1.0):
-		rotation = rot_x(-side * angle)
-		down = rotation @ Vector((0.0, side, 0.0))
-		normal = rotation @ Vector((0.0, 0.0, 1.0))
-		for tier in range(tiers):
-			t0 = run * tier / tiers
-			t1 = run * (tier + 1) / tiers
-			# Cada hilada se apoya sobre la siguiente: escalón visible de ichu.
-			lift = (tiers - tier) * 0.035
-			top = Vector((0.0, 0.0, ridge_height + roof_thickness * 0.5)) + normal * lift
-			# Haces de largo desigual: la hilada no es una tabla recta.
-			x = -roof_len * 0.5
-			while x < roof_len * 0.5 - 0.05:
-				bundle = min(rng.uniform(*bundles), roof_len * 0.5 - x)
-				wobble = rng.uniform(-ruffle, ruffle)
-				reach = rng.uniform(-ruffle * 1.5, ruffle * 2.0)
-				center = top + down * ((t0 + t1 + reach) * 0.5) + normal * wobble + Vector((x + bundle * 0.5, 0.0, 0.0))
-				twist = Matrix.Rotation(rng.uniform(-ruffle * 1.5, ruffle * 1.5), 3, "Z")
-				# Casi todo del mismo tono: el ichu de un techo se corta a la vez.
-				shade = thatch_mats[1] if rng.random() < 0.15 else thatch_mats[0]
-				roof.box(center, (bundle + 0.04, t1 - t0 + 0.12 + reach, roof_thickness), shade, rotation @ twist)
-				x += bundle
-			# Borde inferior de la hilada en mechones de largo desigual; en el
-			# alero, largos y caídos.
-			edge = top + down * t1 + normal * (roof_thickness * 0.1)
-			eave = tier == tiers - 1
-			x = -roof_len * 0.5
-			while x < roof_len * 0.5 - 0.04:
-				tuft = min(rng.uniform(0.08, 0.18) if eave else rng.uniform(0.16, 0.32), roof_len * 0.5 - x)
-				drop = rng.uniform(0.14, 0.36) if eave else rng.uniform(0.03, 0.1)
-				hang = rot_x(-side * rng.uniform(0.25, 0.6)) if eave else Matrix.Identity(3)
-				mat_name = thatch_mats[2] if rng.random() < 0.5 else thatch_mats[(tier + 1) % 2]
-				roof.box(edge + Vector((x + tuft * 0.5, 0.0, 0.0)) + (hang @ down) * (drop * 0.5),
-					(tuft - 0.015, drop + 0.06, roof_thickness * (0.45 if eave else 0.7)), mat_name, hang @ rotation)
-				x += tuft
-		# Mechones en los bordes de los hastiales.
-		for end in (-1.0, 1.0):
-			t = 0.1
-			while t < run:
-				length = rng.uniform(0.1, 0.24)
-				point = Vector((end * (roof_len * 0.5 + length * 0.3), 0.0, ridge_height + roof_thickness * 0.4)) + down * t
-				roof.box(point, (length, rng.uniform(0.1, 0.2), roof_thickness * 0.5), thatch_mats[rng.randrange(3)],
-					rotation @ Matrix.Rotation(end * rng.uniform(-0.3, 0.3), 3, "Y"))
-				t += rng.uniform(0.14, 0.24)
-		# Correas de madera bajo el ichu, que asoman por los hastiales.
-		for k in range(1, 4):
-			t = run * k / 4.0
-			beam = Vector((0.0, 0.0, ridge_height - 0.06)) + down * t - normal * 0.05
-			roof.tube([beam + Vector((-roof_len * 0.5 - 0.18, 0.0, 0.0)), beam + Vector((roof_len * 0.5 + 0.18, 0.0, 0.0))],
-				[0.05, 0.045], 6, lambda r: "wood")
-	# Caballete de la cumbrera: un haz grueso atado.
-	roof.lathe([(0.17, -roof_len * 0.5 - 0.05), (0.2, 0.0), (0.17, roof_len * 0.5 + 0.05)], 9, lambda s, r: thatch_mats[2],
-		axis_frame=Matrix.Translation((0.0, 0.0, ridge_height + roof_thickness + 0.03)) @ Matrix.Rotation(math.pi / 2, 4, "Y"),
-		cap_bottom=True, cap_top=True, radial_fn=lambda s, r: 1.0 + 0.08 * math.sin(s * 2.3 + r))
-	roof.tube([Vector((-roof_len * 0.5 - 0.3, 0.0, ridge_height + 0.02)), Vector((roof_len * 0.5 + 0.3, 0.0, ridge_height + 0.02))],
-		[0.07, 0.065], 7, lambda r: "wood")
-	# Amarres de cuerda sobre el caballete.
-	for i in range(6):
-		x = -roof_len * 0.42 + i * roof_len * 0.168
-		roof.box((x, 0.0, ridge_height + roof_thickness + 0.03), (0.05, 0.4, 0.42), "rope")
+	roof = thatch_roof(rng, width, depth, wall_height, ridge_height, thatch_mats, bundles, ruffle)
 
 	if apron:
 		ground = MeshBuilder()
@@ -778,6 +785,75 @@ def build_store(rng):
 
 def build_far_store(_rng):
 	build_far_house("pch_store_far", 3.5, 3.6, 1.75, 3.05, "stone_b", ["thatch_b", "thatch_c"], False)
+
+
+def shelter_walls(core, stones, rng, width, depth, wall_height, ridge_height, opening):
+	"""Tres muros de pirca y dos machones a los lados de la entrada, con piedra
+	por fuera y por dentro."""
+	thickness, hw, hd = 0.6, width * 0.5, depth * 0.5
+	x_axis, y_axis, z_axis = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+	mats = ["stone_a", "stone_b", "stone_c", "stone_warm"]
+	inset = MORTAR_DEPTH
+	stub = (width - opening) * 0.5
+	slope = (ridge_height - wall_height) / hd
+
+	def run(start, axis, normal, length, height, top_fn):
+		"""Un muro: relleno de barro y piedras en las dos caras."""
+		outline = [(0.0, 0.0), (length, 0.0), (length, top_fn(length)), (0.0, top_fn(0.0))]
+		if height > wall_height:
+			outline.insert(3, (length * 0.5, height))
+		core.prism(outline, thickness - inset * 2.0, "mud", (start - normal * (thickness - inset), axis, z_axis, normal))
+		for face, side in ((start, 1.0), (start - normal * thickness, -1.0)):
+			stone_course(stones, rng, length, height, top_fn, (face, axis, z_axis, normal * side), lambda *_: False, mats)
+
+	def flat(_u):
+		return wall_height
+
+	def gable(u):
+		return ridge_height - abs(u - hd) * slope
+
+	run(Vector((-hw, -hd, 0.0)), x_axis, -y_axis, width, wall_height, flat)
+	for side in (-1.0, 1.0):
+		run(Vector((side * hw, -hd, 0.0)), y_axis, x_axis * side, depth, ridge_height, gable)
+		start = -hw if side < 0.0 else hw - stub
+		run(Vector((start, hd, 0.0)), x_axis, y_axis, stub, wall_height, flat)
+		# Canto del machón, visto desde la entrada.
+		edge = Vector((side * opening * 0.5, hd - thickness, 0.0))
+		stone_course(stones, rng, thickness, wall_height, flat, (edge, y_axis, z_axis, x_axis * -side), lambda *_: False, mats)
+
+
+def build_shelter(rng):
+	"""Refugio del paso (PCH-007, R): pirca sin enlucir, techo de ichu y un lado
+	abierto. Dentro, suelo de tierra y paja para dormir."""
+	width, depth, wall_height, ridge_height, opening = 6.0, 4.6, 2.15, 3.55, 3.2
+	core, stones = MeshBuilder(), MeshBuilder()
+	shelter_walls(core, stones, rng, width, depth, wall_height, ridge_height, opening)
+	core.box((0.0, 0.0, 0.03), (width - 0.9, depth - 0.7, 0.03), "earth_trodden")
+	hd = depth * 0.5
+	for k, y in enumerate((hd - 0.16, hd - 0.34, hd - 0.5)):
+		stones.tube([Vector((-opening * 0.5 - 0.35, y, wall_height + 0.03 + 0.01 * k)),
+			Vector((opening * 0.5 + 0.35, y, wall_height + 0.05 - 0.01 * k))], [0.075, 0.065], 7, lambda r: "wood")
+	for x in (-0.55, 0.62):
+		stones.tube([Vector((x, hd - 0.33, 0.0)), Vector((x * 1.04, hd - 0.3, wall_height))], [0.07, 0.055], 7, lambda r: "wood")
+	# Paja extendida contra el fondo.
+	for _ in range(170):
+		at = Vector((rng.uniform(-2.2, 0.9), rng.uniform(-hd + 0.75, -hd + 1.9), rng.uniform(0.05, 0.14)))
+		core.box(at, (rng.uniform(0.25, 0.55), 0.035, 0.02), rng.choice(["thatch_a", "thatch_b", "thatch_c"]),
+			rot_z(rng.uniform(0.0, math.pi)) @ rot_x(rng.uniform(-0.2, 0.2)))
+	roof = thatch_roof(rng, width, depth, wall_height, ridge_height,
+		["thatch_b", "thatch_c", "thatch_a"], (0.16, 0.34), 0.05)
+	collection = bpy.context.scene.collection
+	core.to_object("pch_shelter_walls", collection)
+	stones.to_object("pch_shelter_stones", collection)
+	roof.to_object("pch_shelter_roof", collection)
+
+
+def build_far_shelter(_rng):
+	"""La silueta lleva un vano oscuro donde la de cerca está abierta."""
+	build_far_house("pch_shelter_far", 6.0, 4.6, 2.15, 3.55, "stone_b", ["thatch_b", "thatch_a"], False)
+	dark = MeshBuilder()
+	dark.box((0.0, 2.32, 1.05), (3.1, 0.06, 2.1), "wool_dark")
+	dark.to_object("pch_shelter_far_gap", bpy.context.scene.collection)
 
 
 STALL_POSTS = [(-1.45, -0.95), (1.45, -0.95), (-1.45, 0.95), (1.45, 0.95)]
@@ -1907,6 +1983,8 @@ MODELS = {
 	"pch_kitchen_b_far": build_far_kitchen_b,
 	"pch_sanctuary": build_sanctuary,
 	"pch_sanctuary_far": build_far_sanctuary,
+	"pch_shelter": build_shelter,
+	"pch_shelter_far": build_far_shelter,
 	"pch_store": build_store,
 	"pch_store_far": build_far_store,
 	"pch_stall_a": build_stall_a,

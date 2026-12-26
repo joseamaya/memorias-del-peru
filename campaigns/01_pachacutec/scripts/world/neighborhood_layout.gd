@@ -46,6 +46,8 @@ const STEP_OUT_TRIES: int = 6
 @export var clearings: PackedVector3Array = PackedVector3Array()
 ## Paja: metros entre matas y distancia a la que se ve. Entre casas hay poca.
 @export var ichu: Vector2 = Vector2(1.6, 38.0)
+## Lado de cada mancha de piedras sueltas: más grande, menos llamadas de dibujo.
+@export var stone_patch: float = 40.0
 @export var trees: PackedVector2Array = PackedVector2Array()
 ## Índices de [member houses] con el fogón encendido.
 @export var smoke: PackedInt32Array = PackedInt32Array()

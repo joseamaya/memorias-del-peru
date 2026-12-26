@@ -18,6 +18,10 @@ const BLOCKS_VISIBLE_TO: float = 170.0
 static var _hulls: Dictionary[Rock, PackedVector3Array] = {}
 static var _sources: Dictionary[Rock, Mesh] = {}
 
+## Lado de cada zona. Más grande, menos llamadas de dibujo y peor descarte.
+var chunk: float = CHUNK
+## Esquina desde la que se cuentan las zonas.
+var corner: Vector2 = Vector2.ZERO
 ## Por zona y modelo.
 var _placed: Dictionary[Vector3i, Array] = {}
 ## Lo que falta por hacer sólido, todo del mismo modelo.
@@ -29,7 +33,9 @@ var _next_rock: int = 0
 ## Añade una roca con la base en [param at]. [param turn] son los giros en
 ## radianes: cabeceo, rumbo y alabeo.
 func add(rock: Rock, at: Vector3, turn: Vector3, size: Vector3) -> void:
-	var key: Vector3i = Vector3i(floori(at.x / CHUNK), floori(at.z / CHUNK), rock)
+	var key: Vector3i = Vector3i(
+		floori((at.x - corner.x) / chunk), floori((at.z - corner.y) / chunk), rock
+	)
 	if not _placed.has(key):
 		_placed[key] = []
 	_placed[key].append(Transform3D(Basis.from_euler(turn) * Basis.from_scale(size), at))
