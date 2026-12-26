@@ -23,11 +23,11 @@ const RIVER_STEP: float = 12.0
 const RIVER_FROM_X: float = -1700.0
 const RIVER_TO_X: float = 1200.0
 const RIVER_COLOR: Color = Color(0.22, 0.42, 0.55)
+const TERRAIN_SHADER_PATH: String = "res://shared_assets/materials/terreno_regional.gdshader"
 const CLOUD_SHADER_PATH: String = "res://shared_assets/materials/nubes.gdshader"
 const CLOUD_RADIUS: float = 13500.0
 const TEXTURE_PATH: String = "res://shared_assets/textures/terreno_%s.webp"
 const GRASS_UV_SCALE: float = 0.16
-const ROCK_UV_SCALE: float = 0.09
 const SHORE_COLOR: Color = Color(0.42, 0.36, 0.26)
 
 const SECTORS: Dictionary[StringName, Vector3] = {
@@ -281,6 +281,9 @@ func _build_terrain() -> void:
 	# por debajo, no se ve desde ningún sitio y costaba la quinta parte de la imagen.
 	_terrain.material.world_background = Terrain3DMaterial.NONE
 	_build_terrain_assets()
+	# Después de las texturas: sin ellas, Terrain3D le añade un damero que no compila.
+	_terrain.material.shader_override = load(TERRAIN_SHADER_PATH) as Shader
+	_terrain.material.shader_override_enabled = true
 	var image: Image = Image.create(REGION_SIZE, REGION_SIZE, false, Image.FORMAT_RF)
 	for row: int in REGION_SIZE:
 		for column: int in REGION_SIZE:
@@ -320,19 +323,12 @@ func _build_water() -> void:
 	_water.material_override = SurfaceMaterials.water_material()
 
 
-## Hierba seca en llano y roca en pendiente. Las genera
-## `tools/build_terrain_textures.py` con las texturas CC0 del proyecto; el
-## autoshader de Terrain3D las mezcla según la inclinación.
+## Hierba seca; el mapa de color de [MountainRelief] pone la tierra y la roca. La
+## genera `tools/build_terrain_textures.py` con las texturas CC0 del proyecto.
 func _build_terrain_assets() -> void:
 	var assets: Terrain3DAssets = Terrain3DAssets.new()
-	assets.texture_list = [
-		_texture_asset("hierba", 0, GRASS_UV_SCALE), _texture_asset("roca", 1, ROCK_UV_SCALE)
-	]
+	assets.texture_list = [_texture_asset("hierba", 0, GRASS_UV_SCALE)]
 	_terrain.assets = assets
-	# Manchas anchas de pasto más verde y más seco: sin ellas la ladera es lisa.
-	_terrain.material.set_shader_param(&"auto_slope", 2.1)
-	_terrain.material.set_shader_param(&"macro_variation1", Color(0.78, 0.86, 0.66))
-	_terrain.material.set_shader_param(&"macro_variation2", Color(0.86, 0.76, 0.64))
 
 
 func _texture_asset(ground: String, asset_id: int, uv_scale: float) -> Terrain3DTextureAsset:

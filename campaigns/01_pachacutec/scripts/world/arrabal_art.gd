@@ -155,9 +155,7 @@ func _dress_ground(blockout: CuscoBlockout) -> void:
 		match str(piece.get_meta(&"blockout_kind", "")):
 			"PlazaArrabal":
 				var center: Vector2 = CuscoBlockout.ARRABAL_CENTER + Vector2(origin.x, origin.z)
-				piece.material_override = SurfaceMaterials.plaza_material(
-					center, CuscoBlockout.ARRABAL_PLAZA_RADIUS
-				)
+				SurfaceMaterials.cover_plaza(piece, center, CuscoBlockout.ARRABAL_PLAZA_RADIUS)
 			"Ribbon" when piece.name != &"AcequiaUrbana":
 				piece.material_override = SurfaceMaterials.trail_material(4.0)
 
