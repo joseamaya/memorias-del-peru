@@ -38,7 +38,7 @@ func _run() -> void:
 	for _i: int in 6:
 		await process_frame
 	ok = ok and discovery.is_discovered(&"poi_17")
-	world.set_target_position(Vector3(-1215.0, 0.0, 170.0))
+	world.set_target_position(Vector3(-1169.0, 0.0, -18.0))
 	for _i: int in 6:
 		await process_frame
 	ok = ok and discovery.is_discovered(&"poi_23")

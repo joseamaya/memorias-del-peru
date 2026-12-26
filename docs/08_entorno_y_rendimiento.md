@@ -474,3 +474,19 @@ Ocho puntos y ocho direcciones, con una copia de `measure_cusco_around` colocada
 | Memoria de vídeo | 223,5 MB | 208,8 MB | ≤ 250 MB |
 
 **Tirón al llegar**, andando desde 1.500 m a 40 m/s y sin otra carga: 26,1 y 25,8 ms en el peor fotograma. Montar las rocas de una vez costaba 131 ms; en la maqueta eran 23. Ahora se montan por partes y la colisión de cada modelo sale de 42 puntos en vez de `create_convex_shape`.
+
+### El paso vestido, a 1080p real (4.7, 2026-12-26)
+
+Mismo método que en la quebrada, con ocho puntos de S5 y el equipo sin otra carga. Dos pasadas en Medio y una en Bajo.
+
+| Medida | Medio | Bajo | Límite |
+|---|---|---|---|
+| FPS de media | 67,4 / 67,1 | 76,1 | ≥ 60 / ≥ 30 |
+| 1 % peor | 47,1 / 48,3 | 48,0 | — |
+| Draw calls, peor punto | 150 | 150 | ≤ 150 (ficha de S5) |
+| Triángulos, peor punto | 0,59 M | 0,59 M | ≤ 1,2 M |
+| Memoria de vídeo | 227,8 MB | 213,0 MB | ≤ 250 MB |
+
+**Tirón al llegar**, andando desde 1.500 m a 40 m/s: 28,3 ms en el peor fotograma. **Las draw calls quedan justo en el límite:** lo que se añada al paso, gente incluida, obliga a quitar algo o a revisar la ficha.
+
+**Aparecer de golpe dentro del sector**, como al cargar una partida guardada allí, lo monta de una vez: cerca de 1 s en el primer fotograma, medido sin ventana y con el equipo cargado.

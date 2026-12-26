@@ -46,7 +46,7 @@ func test_town_houses_stand_on_gentle_ground() -> bool:
 func test_refuges_stand_on_gentle_ground() -> bool:
 	var plans: Array[PackedVector3Array] = [
 		_box_plan(Vector3(-680.0, 0.0, 405.0), QuebradaBlockout.REFUGE_SIZE),
-		_box_plan(Vector3(-1295.0, 0.0, 105.0), PasoBlockout.REFUGE_SIZE),
+		_box_plan(Vector3(-1298.0, 0.0, 112.0), PasoBlockout.REFUGE_SIZE),
 	]
 	return _all_gentle(plans, Vector3.ZERO)
 

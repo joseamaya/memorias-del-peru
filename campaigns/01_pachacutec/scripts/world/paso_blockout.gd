@@ -1,15 +1,31 @@
 class_name PasoBlockout
 extends Node3D
-## Blockout de S5 — Paso.
+## S5 — Paso: camino en zigzag, refugio de pirca, mirador sobre el valle y altar
+## de altura.
 ##
-## Zigzag, refugio de pirca, mirador, parapeto, altar de altura y nieve
-## estacional de marcador. Geometría gris, sin clima ni combate.
+## Aquí están los puntos de interés y la colisión del refugio; el aspecto, las
+## rocas y la nieve los pone [PasoArt]. Sin clima ni combate.
 
 const STONE: Color = Color(0.62, 0.58, 0.52)
-const PATH: Color = Color(0.44, 0.38, 0.28)
-const WATER: Color = Color(0.30, 0.48, 0.58)
-const SNOW: Color = Color(0.86, 0.88, 0.90)
-const REFUGE_SIZE: Vector3 = Vector3(6.8, 1.8, 6.0)
+## El refugio abre hacia el camino, que pasa al norte.
+const REFUGE: Vector2 = Vector2(2.0, 12.0)
+const REFUGE_SIZE: Vector3 = Vector3(6.0, 2.15, 4.6)
+const REFUGE_OPENING: float = 3.2
+const REFUGE_WALL: float = 0.6
+## Ancho y largo de la rampa de la entrada.
+const RAMP: Vector2 = Vector2(3.1, 1.3)
+const EARTH: Color = Color(0.36, 0.29, 0.20)
+const MIRADOR: Vector2 = Vector2(131.0, -118.0)
+const ALTAR: Vector2 = Vector2(-80.0, 65.0)
+## Lo que no se cruza andando, para la navegación: x, z y radio.
+const OBSTACLES: Array[Vector3] = [Vector3(2.0, 12.0, 4.0), Vector3(-80.0, 66.4, 2.0)]
+## Es pequeño: más lejos da tiempo a vestirlo por partes.
+const DRESS_NEAR: float = 230.0
+const LABELS: Dictionary[String, Vector2] = {
+	"POI-24 · Refugio de pirca": REFUGE,
+	"POI-23 · Mirador del paso": MIRADOR,
+	"POI-30 · Altar de altura": ALTAR,
+}
 
 var _region: CampaignRegion = null
 var _poi_labels: Array[Label3D] = []
@@ -20,12 +36,17 @@ func _ready() -> void:
 	if _region == null:
 		push_error("PasoBlockout: falta el terreno regional.")
 		return
-	_build_path()
+	for text: String in LABELS:
+		var at: Vector2 = LABELS[text]
+		var spot: Vector3 = Vector3(at.x, _ground(at.x, at.y) + 4.0, at.y)
+		_poi_labels.append(BlockoutKit.add_label(self, text, spot))
 	_build_refuge()
-	_build_mirador()
-	_build_altar()
-	_build_snow()
-	BlockoutBatch.merge(self)
+	var dressing: DressingQueue = DressingQueue.new()
+	dressing.name = "Dressing"
+	dressing.near = DRESS_NEAR
+	add_child(dressing)
+	PasoArt.dress(self, _ground, dressing)
+	dressing.start()
 
 
 func get_poi_count() -> int:
@@ -40,139 +61,59 @@ func get_collision_count() -> int:
 	return find_children("*", "StaticBody3D", true, false).size()
 
 
-func _build_path() -> void:
-	var points: PackedVector3Array = PackedVector3Array(
-		[
-			Vector3(-140.0, 0.0, -80.0),
-			Vector3(-90.0, 0.0, -45.0),
-			Vector3(-40.0, 0.0, -70.0),
-			Vector3(10.0, 0.0, -30.0),
-			Vector3(50.0, 0.0, 10.0),
-			Vector3(95.0, 0.0, 65.0),
-		]
-	)
-	var mesh: MeshInstance3D = BlockoutKit.add_ribbon(self, points, _ground, 2.6, PATH, 0.10)
-	mesh.name = "Zigzag"
+## Altura del piso, como la calcula [NeighborhoodArt] para el modelo.
+func refuge_floor() -> float:
+	var top: float = -INF
+	for side: Vector2 in [Vector2(1, 1), Vector2(1, -1), Vector2(-1, 1), Vector2(-1, -1)]:
+		var corner: Vector2 = REFUGE + side * Vector2(REFUGE_SIZE.x, REFUGE_SIZE.z) * 0.5
+		top = maxf(top, _ground(corner.x, corner.y))
+	return maxf(top, _ground(REFUGE.x, REFUGE.y)) + NeighborhoodArt.LIFT
 
 
+## Muros y piso, ocultos: se ve el modelo.
 func _build_refuge() -> void:
-	var x: float = 5.0
-	var z: float = 5.0
-	var ground: float = _ground(x, z)
-	# Cimiento solo bajo las pircas: entero dejaría un escalón en la entrada.
-	var side: Vector3 = Vector3(0.8, 1.8, 5.0)
-	BlockoutKit.add_plinth(self, _ground, Vector2(x, z - 2.5), Vector3(6.0, 1.8, 5.0), STONE)
-	BlockoutKit.add_plinth(self, _ground, Vector2(x - 3.0, z), side, STONE)
-	BlockoutKit.add_plinth(self, _ground, Vector2(x + 3.0, z), side, STONE)
-	# Las pircas suben a 1,8 m y el techo se apoya en su remate. Con 1,3 m de
-	# muro y el techo a 2,0 m quedaba medio metro de aire y se veía flotando.
-	BlockoutKit.add_box(
-		self,
-		Vector3(6.0, 1.8, 5.0),
-		Vector3(x, ground + 0.9, z - 2.5),
-		STONE,
-		true,
-		Basis.IDENTITY,
-		"Pirca"
-	)
-	BlockoutKit.add_box(
-		self,
-		Vector3(0.8, 1.8, 5.0),
-		Vector3(x - 3.0, ground + 0.9, z),
-		STONE,
-		true,
-		Basis.IDENTITY,
-		"Pirca"
-	)
-	BlockoutKit.add_box(
-		self,
-		Vector3(0.8, 1.8, 5.0),
-		Vector3(x + 3.0, ground + 0.9, z),
-		STONE,
-		true,
-		Basis.IDENTITY,
-		"Pirca"
-	)
-	BlockoutKit.add_box(
-		self,
-		Vector3(6.8, 0.4, 6.0),
-		Vector3(x, ground + 1.95, z),
-		PATH,
-		false,
-		Basis.IDENTITY,
-		"Techo"
-	)
-	_add_label("POI-24 · Refugio de pirca", _label_at(x, z))
+	var half: Vector2 = Vector2(REFUGE_SIZE.x, REFUGE_SIZE.z) * 0.5
+	var thick: float = REFUGE_WALL
+	var stub: float = (REFUGE_SIZE.x - REFUGE_OPENING) * 0.5
+	BlockoutKit.add_plinth(self, _ground, REFUGE, REFUGE_SIZE, STONE)
+	_wall(Vector2(0.0, half.y - thick * 0.5), Vector2(REFUGE_SIZE.x, thick))
+	for side: float in [-1.0, 1.0]:
+		_wall(Vector2(side * (half.x - thick * 0.5), 0.0), Vector2(thick, REFUGE_SIZE.z))
+		var pier: float = side * (half.x - stub * 0.5)
+		_wall(Vector2(pier, -half.y + thick * 0.5), Vector2(stub, thick))
+	_box(Vector2.ZERO, Vector3(REFUGE_SIZE.x, 0.6, REFUGE_SIZE.z), -0.3, "Foundation")
+	for mesh: Node in find_children("*", "MeshInstance3D", true, false):
+		(mesh as MeshInstance3D).visible = false
+	_build_ramp()
 
 
-func _build_mirador() -> void:
-	var x: float = 85.0
-	var z: float = 70.0
-	var ground: float = _ground(x, z)
-	BlockoutKit.add_box(
-		self,
-		Vector3(10.0, 0.6, 8.0),
-		Vector3(x, ground + 0.3, z),
-		STONE,
-		false,
-		Basis.IDENTITY,
-		"Mirador"
-	)
-	BlockoutKit.add_box(
-		self,
-		Vector3(10.0, 1.1, 0.6),
-		Vector3(x, ground + 1.1, z - 3.7),
-		STONE,
-		true,
-		Basis.IDENTITY,
-		"Parapeto"
-	)
-	_add_label("POI-23 · Mirador del paso", _label_at(x, z))
+## Tierra apisonada hasta el piso: el jugador no sube escalones.
+func _build_ramp() -> void:
+	var foot: Vector2 = REFUGE + Vector2(0.0, -REFUGE_SIZE.z * 0.5 - RAMP.y)
+	var low: Vector3 = Vector3(foot.x, _ground(foot.x, foot.y) - 0.04, foot.y)
+	var high: Vector3 = Vector3(REFUGE.x, refuge_floor(), foot.y + RAMP.y + 0.05)
+	var along: Vector3 = low.direction_to(high)
+	var tilt: Basis = Basis(Vector3.RIGHT, -asin(along.y))
+	var size: Vector3 = Vector3(RAMP.x, 0.4, low.distance_to(high))
+	var middle: Vector3 = (low + high) * 0.5 - tilt.y * size.y * 0.5
+	var ramp: Node3D = BlockoutKit.add_box(self, size, middle, STONE, true, tilt, "Rampa")
+	var mesh: MeshInstance3D = ramp.find_children("*", "MeshInstance3D", false, false)[0]
+	mesh.material_override = SurfaceMaterials.layer_material(SurfaceMaterials.Layer.DIRT, EARTH)
 
 
-func _build_altar() -> void:
-	var x: float = -80.0
-	var z: float = 65.0
-	var ground: float = _ground(x, z)
-	BlockoutKit.add_box(
-		self,
-		Vector3(4.5, 0.5, 4.5),
-		Vector3(x, ground + 0.25, z),
-		STONE,
-		false,
-		Basis.IDENTITY,
-		"Altar"
-	)
-	BlockoutKit.add_box(
-		self,
-		Vector3(1.2, 3.0, 1.2),
-		Vector3(x, ground + 2.0, z),
-		SNOW,
-		true,
-		Basis.IDENTITY,
-		"Monolito"
-	)
-	_add_label("POI-30 · Altar de altura", _label_at(x, z))
+func _wall(offset: Vector2, plan: Vector2) -> void:
+	_box(offset, Vector3(plan.x, REFUGE_SIZE.y, plan.y), REFUGE_SIZE.y * 0.5, "Refugio")
 
 
-func _build_snow() -> void:
-	for index: int in 3:
-		var x: float = -40.0 + float(index) * 35.0
-		var z: float = 20.0 - float(index) * 25.0
-		BlockoutKit.add_terrain_disk(
-			self, 7.0, 0.08, SNOW, _ground, 48, 6, Vector2(x, z), "Nieve"
-		)
-
-
-func _add_label(text: String, label_position: Vector3) -> void:
-	_poi_labels.append(BlockoutKit.add_label(self, text, label_position))
-
-
-func _label_at(x: float, z: float) -> Vector3:
-	return Vector3(x, _ground(x, z) + 4.0, z)
+func _box(offset: Vector2, size: Vector3, lift: float, title: String) -> void:
+	var at: Vector2 = REFUGE + offset
+	var spot: Vector3 = Vector3(at.x, refuge_floor() + lift, at.y)
+	BlockoutKit.add_box(self, size, spot, STONE, true, Basis.IDENTITY, title)
 
 
 func _ground(x: float, z: float) -> float:
 	if _region == null:
 		return global_position.y
-	return _region.height_at(global_position.x + x, global_position.z + z)
+	# La del suelo que se ve y se pisa: `height_at` se aparta de ella en los cortes.
+	var point: Vector3 = global_position + Vector3(x, 0.0, z)
+	return TerrainNavmesh.height_at(_region.get_terrain(), point)

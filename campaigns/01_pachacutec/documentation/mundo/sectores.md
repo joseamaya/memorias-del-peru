@@ -69,6 +69,7 @@ Los NPC de cada sector se solapan con los de la región; no se suman todos a la 
 - **POI:** refugio, mirador, pirca de señalización, altar de altura.
 - **Experiencias:** cruzar con niebla, refugiarse, ver el valle desde el mirador, encontrar marcas de otro viajero.
 - **Riesgo:** el viento y la niebla afectan la visibilidad; el jugador puede perderse si no sigue el camino.
+- **Aspecto:** vestido el 2026-12-26 ([PCH-064](../registro_historico.md)). No hay viento, niebla ni nieve que cambie con la estación.
 
 ## 7. S6 — Frontera chanca
 

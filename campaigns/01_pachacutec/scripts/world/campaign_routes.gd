@@ -246,7 +246,7 @@ func _build_navmeshes() -> void:
 
 
 ## Huellas que se recortan del navmesh de un sector: las casas del Cusco, las
-## tiendas del campamento de Carmenca y los sitios de la quebrada. Sin ellas el
+## tiendas del campamento de Carmenca y los sitios de la quebrada y del paso. Sin ellas el
 ## navmesh era solo terreno y un agente podía trazar una ruta a través de una casa.
 func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 	if id == &"s1_cusco":
@@ -266,10 +266,20 @@ func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 		for tent: CampLayout.Tent in CampLayout.tents(CarmencaBattle.CAMP):
 			result.append(_circle_footprint(tent.center, tent.radius + OBSTACLE_MARGIN))
 	if id == &"s4_quebrada":
-		for place: Vector3 in QuebradaBlockout.OBSTACLES:
-			var center: Vector3 = CampaignRegion.SECTORS[id] + Vector3(place.x, 0.0, place.y)
-			result.append(_circle_footprint(center, place.z + OBSTACLE_MARGIN))
+		_append_circles(result, id, QuebradaBlockout.OBSTACLES)
+	if id == &"s5_paso":
+		_append_circles(result, id, PasoBlockout.OBSTACLES)
+		result.append_array(PasoArt.LAYOUT.footprints(CampaignRegion.SECTORS[id], WALL_MARGIN))
 	return result
+
+
+## Huellas redondas de [param places]: x, z y radio, desde el centro del sector.
+func _append_circles(
+	result: Array[PackedVector3Array], id: StringName, places: Array[Vector3]
+) -> void:
+	for place: Vector3 in places:
+		var center: Vector3 = CampaignRegion.SECTORS[id] + Vector3(place.x, 0.0, place.y)
+		result.append(_circle_footprint(center, place.z + OBSTACLE_MARGIN))
 
 
 func _circle_footprint(center: Vector3, radius: float) -> PackedVector3Array:

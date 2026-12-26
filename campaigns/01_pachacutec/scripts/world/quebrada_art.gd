@@ -1,5 +1,5 @@
 class_name QuebradaArt
-extends Node3D
+extends SlopeArt
 ## Aspecto de la quebrada alta: peñas, queñual, arroyo con su salto, cueva con
 ## ofrendas, cantera, andenes de papa y refugio de pastores.
 ##
@@ -13,15 +13,8 @@ const CAVE: Vector2 = Vector2(-113.0, -56.0)
 const QUARRY: Vector2 = Vector2(80.0, 39.0)
 const REFUGE_TURN: float = PI
 const HUT_FILE: String = "pch_kitchen_b"
-const PROPS_VISIBLE_TO: float = 45.0
 ## Rocas sueltas por toda la ladera.
 const BOULDERS: int = 170
-const BOULDER_CLEARANCE: float = 1.4
-
-var _ground: Callable = Callable()
-var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-var _rocks: RockPile = RockPile.new()
-var _nature: ArrabalNature = null
 
 
 ## Deja en [param queue] el vestido de [param gorge].
@@ -54,7 +47,7 @@ static func dress(
 		art._build_cave,
 		art._build_quarry,
 		art._line_stream.bind(water),
-		art._scatter_boulders,
+		art._scatter_boulders.bind(LAYOUT.area, BOULDERS),
 		art._rocks.build.bind(queue),
 	]:
 		queue.add(task)
@@ -160,20 +153,7 @@ func _build_quarry() -> void:
 			_rng.randf_range(0.3, 0.9),
 			0.2
 		)
-	var chips: Array[Transform3D] = []
-	var origin: Vector3 = _on_ground(QUARRY, 0.0)
-	for _i: int in 220:
-		var at: Vector2 = (
-			QUARRY + Vector2.from_angle(_rng.randf_range(0.0, TAU)) * _rng.randf() * 8.0
-		)
-		var size: float = _rng.randf_range(0.08, 0.28)
-		var turn: Basis = Basis.from_euler(Vector3(_rng.randf(), _rng.randf() * TAU, _rng.randf()))
-		turn *= Basis.from_scale(Vector3(size * 1.5, size * 0.6, size))
-		chips.append(Transform3D(turn, _on_ground(at, size * 0.15) - origin))
-	var rubble: MultiMeshInstance3D = DryStone.loose(chips, origin, _rng, 0.8, 1.6)
-	rubble.name = "Chips"
-	rubble.visibility_range_end = 60.0
-	add_child(rubble)
+	_spill_chips(QUARRY, 8.0, 220)
 
 
 ## Cantos en las dos orillas, a trechos.
@@ -194,82 +174,3 @@ func _line_stream(water: QuebradaWater) -> void:
 					var away: float = QuebradaWater.STREAM_WIDTH * 0.5 + _rng.randf_range(0.0, 0.5)
 					var spot: Vector2 = at + along.orthogonal() * side * away
 					_lay(RockPile.Rock.SMALL, spot, _rng.randf_range(0.22, 0.65), 0.35)
-
-
-## Peñas y bloques por la ladera: más donde es empinada, y a corros.
-func _scatter_boulders() -> void:
-	var area: Rect2 = LAYOUT.area
-	for _i: int in BOULDERS:
-		var share: Vector2 = Vector2(_rng.randf(), _rng.randf())
-		var at: Vector2 = area.position + area.size * share
-		var roll: float = _rng.randf()
-		var size: float = _rng.randf_range(0.7, 1.5)
-		if not _nature.is_free(at, BOULDER_CLEARANCE):
-			continue
-		if roll < 0.12:
-			var rock: RockPile.Rock = RockPile.Rock.CRAG if roll < 0.08 else RockPile.Rock.TOWER
-			_lay(rock, at, size * 0.62, 0.42)
-			for _j: int in 3:
-				var near: Vector2 = at + Vector2.from_angle(_rng.randf() * TAU) * 2.6
-				_lay(RockPile.Rock.BLOCK, near, _rng.randf_range(0.5, 1.0), 0.35)
-		else:
-			_lay(RockPile.Rock.BLOCK if roll < 0.5 else RockPile.Rock.SMALL, at, size, 0.35)
-
-
-## Cubre de peñas lo más empinado alrededor de [param center], salvo en [param gap].
-func _cover_cliff(center: Vector2, reach: float, area: Rect2, steep: float, gap: Rect2) -> void:
-	var step: float = 2.5
-	for row: int in ceili(area.size.y / step):
-		for column: int in ceili(area.size.x / step):
-			var jitter: Vector2 = Vector2(_rng.randf_range(-0.7, 0.7), _rng.randf_range(-0.7, 0.7))
-			var at: Vector2 = area.position + Vector2(column, row) * step + jitter
-			var slope: Vector2 = _slope(at)
-			if at.distance_to(center) > reach or slope.length() < steep or gap.has_point(at):
-				continue
-			var tower: bool = _rng.randf() < 0.3
-			var size: float = _rng.randf_range(0.62, 0.95)
-			# La cara ancha mira ladera abajo.
-			var turn: float = -slope.angle() + PI * 0.5 + _rng.randf_range(-0.4, 0.4)
-			_lay(RockPile.Rock.TOWER if tower else RockPile.Rock.CRAG, at, size, 0.5, turn)
-
-
-## Apoya una roca en el suelo, hundida [param sink] de su altura.
-func _lay(rock: RockPile.Rock, at: Vector2, size: float, sink: float, turn: float = NAN) -> void:
-	var heading: float = _rng.randf_range(0.0, TAU) if is_nan(turn) else turn
-	var tall: float = RockPile.source(rock).get_aabb().size.y * size
-	var lean: Vector3 = Vector3(_rng.randf_range(-0.1, 0.1), heading, _rng.randf_range(-0.1, 0.1))
-	_rock(rock, _on_ground(at, -tall * sink), lean, size)
-
-
-func _rock(rock: RockPile.Rock, at: Vector3, turn: Vector3, size: float) -> void:
-	_rocks.add(rock, at, turn, Vector3.ONE * size)
-
-
-func _slope(at: Vector2) -> Vector2:
-	return (
-		Vector2(
-			_height(at + Vector2(1.5, 0.0)) - _height(at - Vector2(1.5, 0.0)),
-			_height(at + Vector2(0.0, 1.5)) - _height(at - Vector2(0.0, 1.5))
-		)
-		/ 3.0
-	)
-
-
-func _put(file: String, at: Vector2, turn: float, size: float) -> void:
-	var prop: MeshInstance3D = PropModel.open(file.get_basename())
-	prop.set_meta(&"blockout_kind", "Enser")
-	prop.position = _on_ground(at, -PropModel.SINK)
-	prop.rotation.y = turn
-	prop.scale = Vector3.ONE * size
-	prop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	prop.visibility_range_end = PROPS_VISIBLE_TO
-	add_child(prop, true)
-
-
-func _on_ground(at: Vector2, lift: float) -> Vector3:
-	return Vector3(at.x, _height(at) + lift, at.y)
-
-
-func _height(at: Vector2) -> float:
-	var height: float = _ground.call(at.x, at.y)
-	return height - global_position.y

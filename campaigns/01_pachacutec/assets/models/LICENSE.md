@@ -37,6 +37,9 @@ script y la misma licencia.
 Las rocas de la quebrada (`pch_rock_a.glb`, `pch_rock_b.glb`, `pch_crag_a.glb`, `pch_crag_b.glb` y
 `pch_crag_slab.glb`) son del 2026-12-26, generadas con `pch_rocas.py`, de autoría y licencia propias.
 
+El refugio del paso (`pch_shelter.glb`, `pch_shelter_far.glb`) es del 2026-12-26, generado con
+`pch_models.py`, de autoría y licencia propias.
+
 La chaquitaclla (`pch_prop_chaquitaclla.glb`) se añadió el 2026-11-18 con el
 mismo generador y licencia propia. Es un prop de madera con punta endurecida y
 sin metal; su forma y fuentes están en la ficha PCH-037 del

@@ -28,12 +28,12 @@ const TOWN_FALL: float = 0.12
 ## Rellanos pequeños, del tamaño de lo que se asienta en ellos: refugio de la
 ## quebrada, refugio del paso, poza del salto de agua y suelo de la cueva.
 const SHELVES: Array[Vector2] = [
-	Vector2(-680.0, 405.0), Vector2(-1295.0, 105.0), Vector2(-688.0, 274.0), Vector2(-813.0, 294.0)
+	Vector2(-680.0, 405.0), Vector2(-1298.0, 112.0), Vector2(-688.0, 274.0), Vector2(-813.0, 294.0)
 ]
-const SHELF_HEIGHTS: Array[float] = [3978.1, 4089.0, 3885.0, 3949.0]
+const SHELF_HEIGHTS: Array[float] = [3978.1, 4088.4, 3885.0, 3949.0]
 ## Lo que cae el suelo por metro hacia el este y hacia el sur.
 const SHELF_FALLS: Array[Vector2] = [
-	Vector2(-0.040, 0.155), Vector2(-0.061, -0.107), Vector2.ZERO, Vector2(-0.05, 0.02)
+	Vector2(-0.040, 0.155), Vector2(-0.02, -0.02), Vector2.ZERO, Vector2(-0.05, 0.02)
 ]
 const SHELF_FULL: float = 6.0
 ## Dónde acaba cada rellano. En el paso es más ancho: con 30 m el suelo atravesaba

@@ -48,6 +48,7 @@ class Sowing:
 	var spacing: float = 1.0
 	var visible_to: float = 0.0
 	var rocks: bool = false
+	var chunk: float = CHUNK
 	var chunks: Dictionary[Vector2i, Array] = {}
 
 	func _init(seed_value: int, gap: float) -> void:
@@ -79,6 +80,8 @@ func enqueue(ground: Callable, houses: Array[Vector2], queue: DressingQueue) -> 
 	var rocks: Sowing = Sowing.new(31, ROCK_SPACING)
 	rocks.visible_to = ROCK_VISIBLE_TO
 	rocks.rocks = true
+	if _layout != null:
+		rocks.chunk = _layout.stone_patch
 	_enqueue_sowing(rocks, queue)
 	queue.add(_plant_quenuas)
 
@@ -166,7 +169,7 @@ func _sow_rows(sowing: Sowing, first: int) -> void:
 			var world: Vector2 = point + Vector2(global_position.x, global_position.z)
 			if region != null and absf(world.y - region.get_river_z(world.x)) < RIVER_CLEARANCE:
 				continue
-			var key: Vector2i = Vector2i(((point - _area.position) / CHUNK).floor())
+			var key: Vector2i = Vector2i(((point - _area.position) / sowing.chunk).floor())
 			if not sowing.chunks.has(key):
 				sowing.chunks[key] = []
 			sowing.chunks[key].append(_placement(point, turn, size, sowing.rocks))

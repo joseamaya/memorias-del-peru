@@ -11,6 +11,6 @@ sector = &"s5_paso"
 classification = "GN"
 trigger = 1
 radius = 18
-position = Vector3(-1215, 0, 170)
+position = Vector3(-1169, 0, -18)
 phase_min = 0
 phase_max = 4

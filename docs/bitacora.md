@@ -6,6 +6,31 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-26 — El paso tiene refugio, mirador y nieve
+
+**Encargo del responsable:** el último sector en maqueta de los tres pedidos, el paso (S5). Aprobó el aspecto sobre una muestra («me convence»). Es solo el arte.
+
+**Hecho:** refugio de piedra en el que se entra, mirador con murete, altar con una piedra en pie, montones de piedra junto al camino, peñas, paja y manchas de nieve. Un modelo nuevo, hecho con `pch_models.py`; ninguna descarga.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/paso/antes_despues.jpg). Ficha histórica: PCH-064, pendiente de firma.
+
+**Cambian de sitio:**
+
+- El mirador (POI-23), unos 190 m, al hombro nordeste. El anterior estaba en una hondonada y no se veía el valle.
+- El refugio (POI-24), 7 m. Pisaba el camino principal.
+- El altar (POI-30) no se mueve, pero se descubre a 20 m en vez de a 12. Con los cambios, el camino a la frontera dejaba de descubrir lugares por el paso.
+
+**Aprendido:**
+
+- El jugador no sube escalones: un piso elevado necesita rampa.
+- En un sitio abierto, partir las piedras en zonas pequeñas no descarta nada y suma llamadas de dibujo: de 196 a 150 al juntarlas, con algún retoque menor.
+
+**Reparto del código:** lo común a las dos laderas, esparcir y asentar rocas, pasa de `QuebradaArt` a `SlopeArt`. La quebrada queda idéntica: 502 elementos comparados uno a uno.
+
+**Fotograma lento, explicado:** algunas mediciones daban uno de unos 125 ms. Sale solo mientras se monta el sector, cuando el guion planta al jugador dentro de golpe. Ya montado, el peor es de 19 ms, y llegando a 40 m/s, de 28 ms. En el juego solo puede darse al cargar una partida guardada en el paso.
+
+**Pendiente:** el caserío de la quebrada y el corral de altura.
+
 ## 2026-12-26 — La quebrada tiene roca, agua y queñual
 
 **Encargo del responsable:** seguir con el resto de construcciones; después de la llacta, la quebrada (S4). Aprobó el aspecto sobre una muestra («me convence»). Es solo el arte: los recursos siguen sin recogerse.
