@@ -31,7 +31,10 @@ static func pick(
 		var at: Vector2 = Vector2(option.y, option.z)
 		var apart: bool = true
 		for other: Vector3 in result:
-			apart = apart and at.distance_to(Vector2(other.x, other.y)) > (other.z + option.w) * 1.2 + GAP
+			apart = (
+				apart
+				and at.distance_to(Vector2(other.x, other.y)) > (other.z + option.w) * 1.2 + GAP
+			)
 		if apart:
 			result.append(Vector3(at.x, at.y, option.w))
 		if result.size() == count:
