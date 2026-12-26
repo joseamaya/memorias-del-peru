@@ -182,8 +182,9 @@ func _plant_sowing(sowing: Sowing) -> void:
 			SurfaceMaterials.Layer.ROCK, Color(0.46, 0.43, 0.38)
 		)
 	else:
-		meshes = _meshes(ICHU_FILES)
-		material = SurfaceMaterials.vegetation_material(ICHU_BEND)
+		for model: Mesh in _meshes(ICHU_FILES):
+			meshes.append(ThinLeaf.single_sided(model))
+		material = ThinLeaf.material(ICHU_BEND)
 		material.set_shader_parameter("upward_normal", 0.8)
 		material.set_shader_parameter("tint", ICHU_TINT)
 	for key: Vector2i in sowing.chunks:

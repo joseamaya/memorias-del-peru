@@ -38,7 +38,7 @@ static func dress(blockout: CuscoBlockout, ground: Callable, queue: DressingQueu
 	art._crossings = CuscoCanal.crossings()
 	var plaza: MeshInstance3D = blockout.get_node("PlazaCusco") as MeshInstance3D
 	var center: Vector2 = Vector2(blockout.global_position.x, blockout.global_position.z)
-	plaza.material_override = SurfaceMaterials.plaza_material(center, CuscoBlockout.PLAZA_RADIUS)
+	SurfaceMaterials.cover_plaza(plaza, center, CuscoBlockout.PLAZA_RADIUS)
 	(blockout.get_node("AcequiaUrbana") as MeshInstance3D).visible = false
 	for task: Callable in [
 		art._build_path, art._build_flags, art._build_rim, art._build_water, art._build_bridges

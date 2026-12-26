@@ -6,6 +6,25 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-26 — El Cusco vuelve a pasar de 60 FPS
+
+**Problema:** medido a 1080p de verdad, el Cusco daba 47,5 FPS en Medio. El presupuesto pide 60.
+
+**Causa:** el terreno costaba unos 10 ms por imagen. El sombreador de Terrain3D está hecho para pintar 32 texturas a mano y mezclaba hasta ocho lecturas por píxel, cuando aquí hay una sola hierba y nada pintado.
+
+**Hecho, sin cambiar el aspecto:**
+
+- `terreno_regional.gdshader`: el sombreador de Terrain3D reducido a lo que se usa. Cerca mezcla cuatro muestras, como antes; desde unos 30 m, una. **Si algún día se pintan texturas o agujeros en el terreno, hay que volver al original.**
+- El centro de las plazas del Cusco y del arrabal es opaco, como el de la llacta.
+- Ichu: cada hoja estaba modelada dos veces, por delante y por detrás. `ThinLeaf` deja una y `hoja_fina.gdshader` la pinta por los dos lados. A media distancia las matas salen algo más finas.
+- Las escenas `measure_*` pintan siempre a 1920×1080 por dentro (`MeasureWindow`), sea cual sea el monitor.
+
+**Resultado:** 67,9 FPS en el Cusco y 74,7 en la llacta. Tabla en [docs/08](08_entorno_y_rendimiento.md).
+
+**Visto de paso:** la roca en las pendientes (`auto_slope`) y las manchas de color (`macro_variation`) de Terrain3D nunca se vieron, porque la mezcla automática no estaba activada; la entrada del 2026-12-24 sobre las montañas decía lo contrario. El color de los cerros sale del mapa de `MountainRelief`. Se retiran esos ajustes y la carga de la textura de roca; los archivos `terreno_roca*.webp` se quedan sin uso.
+
+**Descartado:** bajar la escala de imagen o quitar vegetación, que sí se notan; acortar la sombra del sol y quitar la del terreno, que no ahorraban nada medible.
+
 ## 2026-12-24 — La llacta deja de ser una maqueta
 
 **Encargo del responsable:** mejorar el resto de construcciones. El Cusco ya estaba vestido; faltan la llacta (S3), la quebrada (S4) y el paso (S5). Se empieza por la llacta. Aprobó el aspecto sobre una muestra («me convence»). Es solo el arte de S3, adelantado del bloque 4.4: sin vecinos, misiones ni interiores nuevos.

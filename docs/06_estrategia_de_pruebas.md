@@ -341,6 +341,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_camp_avoidance` | Layout de las doce tiendas, evitación tangencial de un cono y simulación de cada hueco de oleada hasta el centro sin entrar en una tienda |
 | `test_mesh_pile` | Unión de mallas en memoria: conserva caras, sitio y orientación |
 | `test_llacta_art` | Llacta: cada casa tapa la caja que choca y mira a la plaza, la calle no pisa casas y los telares quedan al aire libre |
+| `test_thin_leaf` | Ichu: queda la mitad de las caras y no se pierde ninguna hoja |
 | `test_neighborhood_layout` | Trazado de los barrios: viste casas que existen y deja libres anclas, encargos, pircas de misión, puertas y senderos |
 | `test_terrain_wall` | Muro de blockout que sigue el terreno: tramos sin aberturas, con una y con varias solapadas; coronación a 1,2 m sobre una ladera del 15 %, base que no flota, abertura sin malla ni colisión, una malla y un cuerpo, y colisionadores que siguen la pendiente |
 | `test_save_sandbox` | Raíz de guardado por prueba: cada nombre recibe su carpeta bajo `user://test-saves`, dos raíces no comparten ranuras, `use` borra lo que dejó una ejecución anterior y un nombre con `..` o barras no sale de la base |

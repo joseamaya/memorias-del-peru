@@ -19,6 +19,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	Engine.max_fps = 0
+	MeasureWindow.use_1080p(get_window())
 	for scene_path: String in SCENES:
 		var packed: PackedScene = load(scene_path) as PackedScene
 		if packed == null:

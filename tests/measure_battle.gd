@@ -26,6 +26,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	Engine.max_fps = 0
+	MeasureWindow.use_1080p(get_window())
 	var packed: PackedScene = load(WORLD_SCENE) as PackedScene
 	if packed == null:
 		printerr("No se pudo cargar ", WORLD_SCENE)

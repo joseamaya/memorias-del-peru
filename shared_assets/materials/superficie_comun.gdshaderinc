@@ -98,6 +98,10 @@ void vertex() {
 	BINORMAL = normalize(vec3(0.0, 1.0, 0.0) * abs(n.x) + vec3(0.0, 0.0, -1.0) * abs(n.y) + vec3(0.0, 1.0, 0.0) * abs(n.z));
 	vec3 weights = pow(abs(n), vec3(4.0));
 	tri_weights = weights / max(dot(weights, vec3(1.0)), 0.0001);
+#ifdef THIN_LEAF
+	// Una sola lectura en lugar de tres: en una hoja de un centímetro no se nota.
+	tri_weights = vec3(0.0, 0.0, 1.0);
+#endif
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	tri_pos = (world_projection ? world_pos : VERTEX) * vec3(1.0, -1.0, 1.0);
 	base_layer = fixed_layer >= 0 ? fixed_layer : int(UV.x + 0.5) - 1;
@@ -131,6 +135,10 @@ float rect_mask(vec2 p, vec4 rect, float fade) {
 }
 
 void fragment() {
+#ifdef THIN_LEAF
+	// El motor da la vuelta a la normal por detrás y la hoja saldría negra.
+	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
+#endif
 	vec3 base_color = use_vertex_color ? COLOR.rgb * tint.rgb : tint.rgb;
 	if (base_layer >= 0) {
 		vec4 grade = layer_tint[base_layer];
@@ -144,7 +152,11 @@ void fragment() {
 		float roughness = plain_roughness;
 		vec3 normal_map = vec3(0.5, 0.5, 1.0);
 		float normal_fade = 1.0 - smoothstep(normal_distance * 0.7, normal_distance, length(VERTEX));
+#ifdef THIN_LEAF
+		bool near = false;
+#else
 		bool near = normal_fade > 0.0;
+#endif
 		if (base_layer >= 0 && cloth_uv2) {
 			if (use_textile && cloth_piece > 0) {
 				// Coordenadas continuas para las derivadas (sin el salto de

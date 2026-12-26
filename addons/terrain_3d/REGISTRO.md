@@ -15,3 +15,7 @@ Se conservan Linux, Windows y macOS. Se retiraron los binarios de Android, iOS y
 ## Estado
 
 Instalado para el spike. **No es una adopción definitiva**: la decisión depende de la medición del sector real, el blockout, el navmesh y el presupuesto de rendimiento de [docs/08](../../docs/08_entorno_y_rendimiento.md).
+
+## Obra derivada
+
+`shared_assets/materials/terreno_regional.gdshader` (2026-12-26) es una versión reducida del sombreador que genera Terrain3D 1.1. Conserva su licencia MIT y la autoría original; la simplificación es del proyecto. Se activa como `shader_override` en `region_terrain.gd`.

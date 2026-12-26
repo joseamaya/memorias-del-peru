@@ -183,7 +183,7 @@ Encargo del responsable del 2026-12-24, adelantado del bloque 4.4: solo el arte.
 | Las rutas y el paso siguen libres | Sí: `llacta_blockout_check` |
 | Medido, Medio a 1080p real | 63,0 y 63,5 FPS, 217 draw calls, 0,75 millones de triángulos, 244,5 MB. [Detalle](../08_entorno_y_rendimiento.md) |
 
-**Hallazgo:** con ese método de medida el Cusco da 43 FPS, por debajo de los 60. Las medidas de este bloque están por repetir.
+**Hallazgo:** con ese método de medida el Cusco daba 47,5 FPS, por debajo de los 60. Corregido el 2026-12-26: 67,9 FPS. [Detalle](../08_entorno_y_rendimiento.md).
 
 ## 4. Límites
 
