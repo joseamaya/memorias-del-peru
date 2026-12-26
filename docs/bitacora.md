@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-26 — La quebrada tiene su corral de altura
+
+**Encargo del responsable:** construir el corral que la ficha de la quebrada preveía y faltaba. Aprobó el aspecto sobre una muestra («me convence»).
+
+**Hecho:** cerca de piedra seca irregular con un corral menor adosado, 45 m ladera arriba del refugio de pastores, y un sendero que los une. Es un dato más del trazado de la quebrada; solo los palos, los cantos y los enseres tienen código (`QuebradaCorral`). Se añade al diario como POI-32.
+
+[Imagen](../campaigns/01_pachacutec/documentation/img/quebrada/corral.jpg). Ficha histórica: PCH-065, pendiente de firma.
+
+**El sitio:** no hay suelo llano libre en la quebrada. Se eligió el punto menos empinado cerca del refugio, unos 17°, y el terreno se suaviza a la mitad debajo del corral.
+
+**Está vacío:** no hay llamas en el juego, y su ficha (PCH-014) no tiene una fuente consultada. Ponerlas es otra decisión, y la quebrada tiene tres draw calls de margen.
+
+**Pendiente:** el caserío de la quebrada, aplazado por el responsable.
+
 ## 2026-12-26 — El paso tiene refugio, mirador y nieve
 
 **Encargo del responsable:** el último sector en maqueta de los tres pedidos, el paso (S5). Aprobó el aspecto sobre una muestra («me convence»). Es solo el arte.

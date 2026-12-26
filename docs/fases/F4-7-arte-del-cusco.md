@@ -197,7 +197,16 @@ Mismo encargo, también adelantado del 4.4: solo el arte. [Imagen](../../campaig
 | Nada flota ni queda enterrado | Sí: `blockout_float_audit` |
 | Medido, a 1080p real | Medio 74,0 y 65,3 FPS; Bajo 59,4 y 58,6, con otro programa ocupando el equipo. 167 draw calls de 180. [Detalle](../08_entorno_y_rendimiento.md) |
 
-**Fuera:** recoger recursos, el caserío y el corral de altura.
+**Corral de altura**, añadido el 2026-12-26. [Imagen](../../campaigns/01_pachacutec/documentation/img/quebrada/corral.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| El aspecto convence | Sí, a juicio del responsable sobre la imagen (2026-12-26) |
+| Se entra y se sale andando, y el muro cierra | Sí: ida y vuelta a los dos recintos y 12 direcciones contra el muro del grande, con el jugador real y un guion de un solo uso. `test_quebrada_corral` vigila los huecos |
+| Se descubre y queda en el diario | Sí: POI-32, en `poi_discovery_check` |
+| Medido, a 1080p real | Medio 64,0 FPS; Bajo 72,3. 177 draw calls de 180. [Detalle](../08_entorno_y_rendimiento.md) |
+
+**Fuera:** recoger recursos, el caserío y las llamas.
 
 ### El paso (S5)
 

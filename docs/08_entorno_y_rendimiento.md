@@ -490,3 +490,17 @@ Mismo método que en la quebrada, con ocho puntos de S5 y el equipo sin otra car
 **Tirón al llegar**, andando desde 1.500 m a 40 m/s: 28,3 ms en el peor fotograma. **Las draw calls quedan justo en el límite:** lo que se añada al paso, gente incluida, obliga a quitar algo o a revisar la ficha.
 
 **Aparecer de golpe dentro del sector**, como al cargar una partida guardada allí, lo monta de una vez: cerca de 1 s en el primer fotograma, medido sin ventana y con el equipo cargado.
+
+### La quebrada con el corral de altura, a 1080p real (4.7, 2026-12-26)
+
+Ocho puntos, tres de ellos en el corral, con el equipo libre. Una pasada por perfil. Los puntos no son los mismos que en la medida anterior de la quebrada.
+
+| Medida | Medio | Bajo | Límite |
+|---|---|---|---|
+| FPS de media | 64,0 | 72,3 | ≥ 60 / ≥ 30 |
+| 1 % peor | 48,0 | 52,5 | — |
+| Draw calls, peor punto | 175 | 177 | ≤ 180 (ficha de S4) |
+| Triángulos, peor punto | 0,80 M | 0,80 M | ≤ 1,2 M |
+| Memoria de vídeo | 228,2 MB | 213,4 MB | ≤ 250 MB |
+
+**Tirón al llegar**, a 40 m/s: 32,0 ms en el peor fotograma. **Quedan tres draw calls de margen:** poner animales o gente en la quebrada obliga a quitar algo o a revisar la ficha.

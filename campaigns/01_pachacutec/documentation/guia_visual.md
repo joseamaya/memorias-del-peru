@@ -144,6 +144,7 @@ Una sala se dibuja en una sola malla, con el lecho aparte: el tope es de 15 draw
 | Agua | El arroyo va pegado al suelo, salta en dos caídas a la poza y baja hasta el río |
 | Cueva | Se entra andando por el este; dentro, una ofrenda como las de PCH-012 |
 | Andenes | Cuatro, de una curva de nivel a la siguiente, con muro de piedra seca y papa |
+| Corral de altura | Cerca de piedra seca irregular, con la entrada ladera abajo y los palos apoyados al lado. Sin telas ni enseres de casa. [Imagen](img/quebrada/corral.jpg) |
 | Queñual | Los troncos no cortan los senderos ni el arroyo |
 | Montaje | A trozos si el jugador está a más de 230 m; de golpe si está más cerca |
 
