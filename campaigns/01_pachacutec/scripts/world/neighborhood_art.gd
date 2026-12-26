@@ -1,6 +1,6 @@
 class_name NeighborhoodArt
 extends Node3D
-## Viste un barrio del Cusco a partir de su [NeighborhoodLayout]: las casas de la
+## Viste un barrio o la llacta a partir de su [NeighborhoodLayout]: las casas de la
 ## maqueta, y a su alrededor patios, cocinas, huertos y senderos.
 ##
 ## Casas y cocinas tienen dos modelos: el detallado, de unos 17 000 triángulos, se
@@ -16,7 +16,6 @@ const PLINTH_MARGIN: float = 0.35
 const PLINTH_TINT: Color = Color(0.40, 0.37, 0.32)
 const HOUSE_ROOF: float = 2.1
 const HUT_ROOF: float = 1.5
-const TRAIL_WIDTH: float = 1.9
 const TRAIL_LIFT: float = 0.10
 const YARD_LIFT: float = 0.08
 ## Más del doble del radio mayor: la U de un suelo pisado no pasa de 0,5.
@@ -34,6 +33,8 @@ class Building:
 	## Giro en radianes; con 0 la puerta mira a +Z.
 	var turn: float = 0.0
 	var rise: float = 0.0
+	## Escala del modelo, que está hecho a la medida de las casas del Cusco.
+	var grow: float = 1.0
 
 
 var _ground: Callable = Callable()
@@ -42,9 +43,14 @@ var _far_houses: Array[MeshInstance3D] = []
 
 
 ## Viste [param layout]: oculta ya sus cajas y deja el resto en [param queue]. Se
-## llama antes de fusionar la maqueta.
+## llama antes de fusionar la maqueta. [param placed] trae las casas ya situadas
+## cuando no son las del Cusco, que miran todas al mismo lado.
 static func dress(
-	blockout: CuscoBlockout, layout: NeighborhoodLayout, ground: Callable, queue: DressingQueue
+	blockout: Node3D,
+	layout: NeighborhoodLayout,
+	ground: Callable,
+	queue: DressingQueue,
+	placed: Array[Building] = []
 ) -> NeighborhoodArt:
 	var art: NeighborhoodArt = NeighborhoodArt.new()
 	art.name = "Barrio_%s" % layout.id
@@ -53,6 +59,7 @@ static func dress(
 	var houses: Array[Vector2] = []
 	houses.assign(layout.houses)
 	ArrabalArt.hide_boxes(blockout, houses)
+	art._buildings = placed
 	art._list_buildings(layout)
 	queue.add(art._build_hut_bodies.bind(layout.huts.size()))
 	for building: Building in art._buildings:
@@ -60,16 +67,18 @@ static func dress(
 	for task: Callable in [
 		art._build_plinths,
 		art._build_shadows,
-		art._build_trails.bind(layout.trails),
-		art._build_yards.bind(layout.yards),
+		art._build_trails.bind(layout.trails, layout.trail_width),
+		art._build_yards.bind(layout.yards, layout.yard_detail),
 		art._build_props,
 		art._build_smoke.bind(layout.smoke),
 	]:
 		queue.add(task)
-	var walls: NeighborhoodWalls = NeighborhoodWalls.new()
-	walls.name = "Walls"
-	art.add_child(walls)
-	walls.enqueue(layout, ground, queue)
+	var walls: NeighborhoodWalls = null
+	if not layout.walls.is_empty():
+		walls = NeighborhoodWalls.new()
+		walls.name = "Walls"
+		art.add_child(walls)
+		walls.enqueue(layout, ground, queue)
 	queue.add(art._build_distant.bind(layout, walls))
 	var gardens: NeighborhoodGardens = NeighborhoodGardens.new()
 	gardens.name = "Gardens"
@@ -120,7 +129,8 @@ func _model(file: String, building: Building) -> Node3D:
 		body.get_parent().remove_child(body)
 		body.free()
 	# El modelo mira a −Z y las puertas de la maqueta, a +Z.
-	model.transform = _placed(building, 0.0) * Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
+	var turned: Basis = Basis(Vector3.UP, PI).scaled(Vector3.ONE * building.grow)
+	model.transform = _placed(building, 0.0) * Transform3D(turned, Vector3.ZERO)
 	SurfaceMaterials.apply_to_model(model)
 	for mesh: MeshInstance3D in _meshes(model):
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -136,14 +146,17 @@ func _build_distant(layout: NeighborhoodLayout, walls: NeighborhoodWalls) -> voi
 		var placed: Transform3D = global_transform.affine_inverse() * house.global_transform
 		houses.add(MeshPile.arrays_of(house.mesh), placed)
 	var distant: MeshInstance3D = _merged("Distant", houses)
-	(distant.mesh as ArrayMesh).add_surface_from_arrays(
-		Mesh.PRIMITIVE_TRIANGLES, walls.whole.to_arrays()
-	)
 	distant.set_surface_override_material(0, SurfaceMaterials.model_material())
-	distant.set_surface_override_material(1, NeighborhoodWalls.far_wall_material())
+	var pieces: Array[MeshInstance3D] = _far_houses.duplicate()
+	if walls != null:
+		(distant.mesh as ArrayMesh).add_surface_from_arrays(
+			Mesh.PRIMITIVE_TRIANGLES, walls.whole.to_arrays()
+		)
+		distant.set_surface_override_material(1, NeighborhoodWalls.far_wall_material())
+		pieces.append_array(walls.far_pieces)
 	distant.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	distant.visibility_range_begin = layout.area.size.length() * 0.5 + NEAR
-	for piece: MeshInstance3D in _far_houses + walls.far_pieces:
+	for piece: MeshInstance3D in pieces:
 		piece.visibility_parent = piece.get_path_to(distant)
 
 
@@ -212,24 +225,26 @@ func _build_hidden_base(building: Building, depth: float) -> void:
 	add_child(base, true)
 
 
-func _build_trails(paths: Array[PackedVector2Array]) -> void:
+func _build_trails(paths: Array[PackedVector2Array], width: float) -> void:
 	var surface: MeshPile = MeshPile.new()
 	for trail: PackedVector2Array in paths:
 		var points: PackedVector3Array = PackedVector3Array()
 		for point: Vector2 in trail:
 			points.append(Vector3(point.x, 0.0, point.y))
-		surface.add(BlockoutKit.ribbon_arrays(points, _ground, TRAIL_WIDTH, TRAIL_LIFT))
+		surface.add(BlockoutKit.ribbon_arrays(points, _ground, width, TRAIL_LIFT))
 	var trails: MeshInstance3D = _merged("Trails", surface)
-	trails.material_override = SurfaceMaterials.trail_material(TRAIL_WIDTH)
+	trails.material_override = SurfaceMaterials.trail_material(width)
 	trails.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Suelos pisados en una malla. La distancia al borde va en U, como en las cintas.
-func _build_yards(yards: PackedVector3Array) -> void:
+func _build_yards(yards: PackedVector3Array, detail: Vector2i) -> void:
 	var surface: MeshPile = MeshPile.new()
 	for yard: Vector3 in yards:
 		var center: Vector2 = Vector2(yard.x, yard.y)
-		var arrays: Array = BlockoutKit.disk_arrays(yard.z, YARD_LIFT, _ground, 32, 5, center)
+		var arrays: Array = BlockoutKit.disk_arrays(
+			yard.z, YARD_LIFT, _ground, detail.x, detail.y, center
+		)
 		var edges: PackedVector2Array = PackedVector2Array()
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		for vertex: Vector3 in vertices:

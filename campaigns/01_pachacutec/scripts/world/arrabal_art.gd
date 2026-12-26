@@ -64,7 +64,7 @@ func get_house_model_count() -> int:
 
 
 ## Oculta las cajas de [param houses]; su colisión se conserva.
-static func hide_boxes(blockout: CuscoBlockout, houses: Array[Vector2]) -> void:
+static func hide_boxes(blockout: Node3D, houses: Array[Vector2]) -> void:
 	for node: Node in blockout.get_children():
 		var piece: Node3D = node as Node3D
 		if piece == null or not str(piece.get_meta(&"blockout_kind", "")) in HIDDEN_KINDS:

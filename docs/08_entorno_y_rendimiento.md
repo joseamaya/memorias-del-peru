@@ -122,7 +122,8 @@ Consecuencias de que la referencia tenga GPU integrada:
 3. Tres pasadas por perfil; se publica la mediana y el rango.
 4. Se registran FPS medio y p1, tiempo de frame, draw calls y memoria de vídeo.
 5. La medición se repite al cerrar cada acto y al cambiar la escena.
-6. Las capturas y su revisión siguen el procedimiento de [docs/06](06_estrategia_de_pruebas.md) §4.1.
+6. **La ventana puede ser menor de lo que se pide.** Si el monitor no llega a 1080 líneas, el sistema recorta la ventana y `--resolution 1920x1080` mide menos píxeles. Se comprueba el tamaño real, o se pinta a 1920×1080 por dentro (`content_scale_mode = VIEWPORT` y `content_scale_size`).
+7. Las capturas y su revisión siguen el procedimiento de [docs/06](06_estrategia_de_pruebas.md) §4.1.
 
 ### 4.1. Auditoría de escena
 
@@ -415,3 +416,19 @@ Plaza a las 10:00, 1280×720, 24 vecinos con modelo a la vez delante de la cáma
 | Memoria de texturas | 114 MB | 134 MB |
 
 No se ha repetido `measure_cusco_around` a 1080p con este cambio.
+
+### La llacta vestida, a 1080p real (4.7, 2026-12-24)
+
+Perfil Medio, 1920×1080 pintados por dentro, seis puntos de la llacta y ocho direcciones en cada uno. Pasadas alternas del antes (`main`) y el después, con otro programa usando la gráfica a ratos.
+
+| Medida | Antes | Después | Límite |
+|---|---|---|---|
+| FPS, versión final (2 pasadas) | 65,5 / 84,0 | **63,0 / 63,5** | ≥ 60 |
+| 1 % peor | 43,8 / 67,5 | 50,0 / 48,0 | — |
+| Draw calls, peor punto | 173 | 217 | ≤ 350 |
+| Triángulos, peor punto | 0,51 M | 0,75 M | ≤ 1,2 M |
+| Memoria de vídeo | **267,6 MB** | **244,5 MB** | ≤ 250 MB |
+
+Sin el centro opaco de la plaza daba 51,5–57,6 FPS en tres pasadas. La llacta cumple con poco margen: visto desde la plaza, el terreno se lleva unos 11 ms de los 18 que costaba cada imagen antes de ese arreglo.
+
+**Pendiente: el Cusco no cumple a 1080p real.** Con el mismo método, seis puntos y una sola pasada: **43,3 FPS** de media, entre 21 y 27 ms según el punto, 273 draw calls y 244,9 MB. Las cifras de 60 a 90 FPS de las secciones anteriores se tomaron con `--resolution 1920x1080` y sin anotar el tamaño real de la ventana. Hay que repetirlas antes de dar por cumplido el presupuesto de S1.

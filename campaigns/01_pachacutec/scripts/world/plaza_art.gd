@@ -23,6 +23,8 @@ var _ground: Callable = Callable()
 var _trails: Array[PackedVector2Array] = []
 var _channel: PackedVector2Array = PackedVector2Array()
 var _crossings: Array[Vector2] = []
+var _radius: float = CuscoBlockout.PLAZA_RADIUS
+var _flag_lift: float = 0.105
 
 
 static func dress(blockout: CuscoBlockout, ground: Callable, queue: DressingQueue) -> void:
@@ -44,6 +46,32 @@ static func dress(blockout: CuscoBlockout, ground: Callable, queue: DressingQueu
 		queue.add(task)
 	for part: int in ceili(art._channel_length() / CHUNK):
 		queue.add(art._build_curbs.bind(float(part) * CHUNK))
+
+
+## Viste otra plaza, redonda y con centro en el sector, y su acequia. Los caminos
+## de [param trails] abren huecos en el borde de piedras.
+static func dress_town(
+	town: Node3D,
+	radius: float,
+	trails: Array[PackedVector2Array],
+	channel: PackedVector2Array,
+	ground: Callable,
+	queue: DressingQueue
+) -> PlazaArt:
+	var art: PlazaArt = PlazaArt.new()
+	art.name = "PlazaArt"
+	art._ground = ground
+	art._radius = radius
+	art._flag_lift = 0.075
+	art._trails = trails
+	art._channel = channel
+	town.add_child(art)
+	queue.add(art._build_town_flags)
+	queue.add(art._build_rim)
+	queue.add(art._build_water)
+	for part: int in ceili(art._channel_length() / CHUNK):
+		queue.add(art._build_curbs.bind(float(part) * CHUNK))
+	return art
 
 
 ## Puntos donde un camino cruza la acequia.
@@ -80,15 +108,31 @@ func _build_flags() -> void:
 			if rng.randf() < (0.72 if inside else 0.5) and _to_channel(at) > 1.3:
 				_add_flag(flags, rng, at, Vector2(wide, rng.randf_range(0.5, 0.72)), inside, origin)
 		z += 0.68
-	for _patch: int in 9:
+	_add_patches(flags, rng, origin, 9)
+	_place(flags, origin, rng, "Flags", FLAGS_VISIBLE_TO, 1.9)
+
+
+func _build_town_flags() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 6
+	var flags: Array[Transform3D] = []
+	var origin: Vector3 = _on_ground(Vector2.ZERO, 0.0)
+	_add_patches(flags, rng, origin, 6)
+	_place(flags, origin, rng, "Flags", FLAGS_VISIBLE_TO, 1.9)
+
+
+## Manchas sueltas de losas, entre 8 m del centro y 4 m del borde.
+func _add_patches(
+	flags: Array[Transform3D], rng: RandomNumberGenerator, origin: Vector3, count: int
+) -> void:
+	for _patch: int in count:
 		var middle: Vector2 = Vector2.from_angle(rng.randf_range(0.0, TAU))
-		middle *= rng.randf_range(8.0, 24.0)
+		middle *= rng.randf_range(8.0, _radius - 4.0)
 		for _flag: int in 14:
 			var at: Vector2 = middle + Vector2(rng.randfn(0.0, 1.3), rng.randfn(0.0, 1.3))
 			if absf(at.x) > 2.6 or at.y < -8.5:
 				var size: Vector2 = Vector2(rng.randf_range(0.4, 0.9), rng.randf_range(0.4, 0.7))
 				_add_flag(flags, rng, at, size, true, origin)
-	_place(flags, origin, rng, "Flags", FLAGS_VISIBLE_TO, 1.9)
 
 
 func _add_flag(
@@ -99,7 +143,7 @@ func _add_flag(
 	inside: bool,
 	origin: Vector3
 ) -> void:
-	var lift: float = (0.105 if inside else 0.05) + rng.randf_range(-0.015, 0.015)
+	var lift: float = (_flag_lift if inside else 0.05) + rng.randf_range(-0.015, 0.015)
 	var turn: Basis = _slope(at) * Basis(Vector3.UP, rng.randf_range(-0.25, 0.25))
 	turn = turn * Basis.from_scale(Vector3(size.x, 0.13, size.y))
 	flags.append(Transform3D(turn, _on_ground(at, lift) - origin))
@@ -111,7 +155,7 @@ func _build_rim() -> void:
 	rng.seed = 28
 	var stones: Array[Transform3D] = []
 	var origin: Vector3 = _on_ground(Vector2.ZERO, 0.0)
-	var radius: float = CuscoBlockout.PLAZA_RADIUS
+	var radius: float = _radius
 	var angle: float = 0.0
 	while angle < TAU:
 		var wide: float = rng.randf_range(0.3, 0.8)

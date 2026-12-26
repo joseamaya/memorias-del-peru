@@ -724,3 +724,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna. No se ha consultado un modelo de elevación ni un mapa de la zona.
 - Notas de representación: ningún cerro lleva nombre ni representa un apu concreto. La nieve empieza a unos 4800 m por decisión visual, no por un dato de la época.
 - Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-24.
+
+### PCH-062 — El aspecto de la llacta: calle, patios y quema de cerámica
+- Tipo: arquitectura / vida cotidiana
+- Clasificación: R (casas de piedra y paja agrupadas alrededor de un espacio común, corrales, huertos y alfarería del pueblo) / N (el anillo de la calle, el lugar de cada patio, árbol y fogón, y las medidas de la quema)
+- Uso en el juego: `scripts/world/llacta_art.gd` y `data/barrios/s3_llacta.tres`.
+- Fuentes: ninguna nueva. Se apoya en PCH-006 (llacta), PCH-007 (casas) y PCH-038 (manantial y acequia), con sus fuentes.
+- Discrepancias entre fuentes: Cobo dice que los pueblos pequeños no tenían «calles ni plazas» (ver PCH-006 y PCH-016). Por eso la calle se muestra como tierra gastada por el paso, sin trazado ni empedrado.
+- Notas de representación: la maqueta tenía un cilindro de piedra rotulado «Horno de cerámica». Se sustituye por una quema al aire libre: vasijas, ceniza, leña y un cerco de piedras. **No se ha consultado una fuente sobre cómo se cocía la cerámica en esta zona y época**; es una suposición y falta contrastarla.
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-24.

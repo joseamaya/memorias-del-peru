@@ -6,6 +6,23 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-24 — La llacta deja de ser una maqueta
+
+**Encargo del responsable:** mejorar el resto de construcciones. El Cusco ya estaba vestido; faltan la llacta (S3), la quebrada (S4) y el paso (S5). Se empieza por la llacta. Aprobó el aspecto sobre una muestra («me convence»). Es solo el arte de S3, adelantado del bloque 4.4: sin vecinos, misiones ni interiores nuevos.
+
+**Hecho:** las 17 casas con los modelos del arrabal y la puerta hacia la plaza, una calle de tierra pisada, corrales de piedra suelta, huertos, árboles, humo, plaza con losas, manantial, telares al aire libre y una quema de cerámica. No cambia ninguna colisión, salvo los troncos nuevos. Se reutilizan las piezas de los barrios del Cusco (`NeighborhoodArt`, `PlazaArt`), que ahora admiten otro pueblo.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/llacta/antes_despues.jpg). Ficha histórica: PCH-062, pendiente de firma.
+
+**La ventana de medir no era de 1080p.** El monitor actual del equipo de referencia es de 1600×900 y el sistema recorta la ventana a 1600×831, aunque se pida `--resolution 1920x1080`. Para esta entrega se pintó a 1920×1080 por dentro. Con esa medida, la llacta no llegaba a 60 FPS y hubo que optimizar. **Las cifras «1080p» anteriores no son fiables si se tomaron con este monitor**, y no quedó anotado cuál se usó. El Cusco da 43 FPS con el método nuevo: ver [docs/08](08_entorno_y_rendimiento.md).
+
+**Dos ahorros sin cambio de aspecto:**
+
+- El centro de la plaza de la llacta es opaco y solo el borde roto es transparente. Antes se pintaban el terreno y la tierra, uno sobre otro.
+- El búfer de subida a la gráfica tiene un tope de 16 MB (`rendering_device/staging_buffer/max_size_mb`; el motor trae 128). Crecía al cargar y no se encogía. Afecta a todo el juego: 23 MB menos de memoria de vídeo, y la carga tarda lo mismo.
+
+**Descartado:** subir el límite de 250 MB, o bajar la resolución de las texturas de los vecinos.
+
 ## 2026-12-24 — Vecinos con piel, tela y sombra propias
 
 **Encargo del responsable:** personajes más realistas. Aprobó el resultado sobre una muestra de cuatro («me convencen»); después se rehicieron los 20 aspectos.
