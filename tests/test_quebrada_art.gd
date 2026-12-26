@@ -6,7 +6,7 @@ const LAYOUT: NeighborhoodLayout = QuebradaArt.LAYOUT
 ## Medio cuerpo del jugador con holgura.
 const BODY: float = 0.5
 ## Lo que puede sobresalir una roca de su colisión, en parte de su tamaño.
-const HULL_SLACK: float = 0.12
+const HULL_SLACK: float = 0.05
 
 
 func test_trees_leave_trails_and_stream_clear() -> bool:
@@ -39,9 +39,10 @@ func test_water_goes_down_without_gaps() -> bool:
 	var ok: bool = edge.is_equal_approx(Vector2(QuebradaWater.FALL_X, fall[0].x))
 	for index: int in range(1, fall.size()):
 		ok = ok and fall[index].y < fall[index - 1].y and fall[index].x < fall[index - 1].x
-	var foot: Vector2 = Vector2(QuebradaWater.FALL_X, fall.back().x)
+	var last: Vector2 = fall.back()
+	var foot: Vector2 = Vector2(QuebradaWater.FALL_X, last.x)
 	ok = ok and foot.distance_to(QuebradaWater.POOL) < QuebradaWater.POOL_RADIUS + 0.5
-	return ok and fall.back().y < 0.0
+	return ok and last.y < 0.0
 
 
 func test_rock_hulls_follow_their_models() -> bool:
