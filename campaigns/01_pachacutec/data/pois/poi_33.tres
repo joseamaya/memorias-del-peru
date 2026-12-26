@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PoiDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/world/poi_definition.gd" id="1_poi"]
+
+[resource]
+script = ExtResource("1_poi")
+id = &"poi_33"
+display_name = "Caserío del camino"
+description = "Cinco casas alrededor de un patio, sobre el camino del paso. No se ve a nadie."
+sector = &"s7_caserio"
+classification = "GN"
+trigger = 1
+radius = 26
+position = Vector3(-75, 0, 90)
+phase_min = 0
+phase_max = 4

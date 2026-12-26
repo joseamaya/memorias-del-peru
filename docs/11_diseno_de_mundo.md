@@ -39,7 +39,7 @@ El territorio y sus habitantes existen **más allá de la misión activa**. El j
 |---|---|
 | Duración | 6–8 h de historia principal; 8–12 h con contenido secundario |
 | Región | 2–4 km² de área densa; hasta ~8 km² con wilderness |
-| Campaña 01 | 3,5 × 2,5 km totales; seis sectores |
+| Campaña 01 | 3,5 × 2,5 km totales; siete sectores |
 | Portada | Cuatro campañas visibles; solo la 01 jugable hasta su fase |
 | Inventario | 16 huecos + 3 equipados + almacenamiento en casa |
 | Habilidades | Honda, Mano, Palabra, Oficio y Monte, 0–5 por uso |
@@ -286,7 +286,7 @@ En fase de guerra, las franjas de campo se sustituyen por refugio o vigilancia. 
 | Epílogo político | 2 | 2 | 1 | 2 | 1 |
 | **Total** | **12** | **15** | **12** | **22** | **10** |
 
-Objetivos del rediseño del 2026-11-20. **El 2026-12-21 el responsable fijó 12 misiones principales (3/2/3/2/2)**, en lugar de las 8 iniciales, para cumplir las 6–8 h al ritmo medido en la slice; la cifra se revisa con cronómetro al cerrar la fase 1 ([F4-0-arranque.md](fases/F4-0-arranque.md) §5). El catálogo de la campaña 01 tiene 30 POI; la columna «POI nuevos» cuenta los que se activan por primera vez en cada fase. Los números no son una cuota rígida: si una fase no necesita una secundaria, se recorta antes que rellenarla. Los POI se reparten entre los seis sectores y no todos se marcan.
+Objetivos del rediseño del 2026-11-20. **El 2026-12-21 el responsable fijó 12 misiones principales (3/2/3/2/2)**, en lugar de las 8 iniciales, para cumplir las 6–8 h al ritmo medido en la slice; la cifra se revisa con cronómetro al cerrar la fase 1 ([F4-0-arranque.md](fases/F4-0-arranque.md) §5). El catálogo de la campaña 01 tiene 30 POI; la columna «POI nuevos» cuenta los que se activan por primera vez en cada fase. Los números no son una cuota rígida: si una fase no necesita una secundaria, se recorta antes que rellenarla. Los POI se reparten entre los siete sectores y no todos se marcan.
 
 ## 9. Combate
 
@@ -388,7 +388,7 @@ Los números son provisionales hasta F1. Se mide por sector, no por mapa complet
 
 ### 14.1. Incluido en la primera versión de la campaña 01
 
-- Región total de 3,5 × 2,5 km, con 2–4 km² de área densa; seis sectores.
+- Región total de 3,5 × 2,5 km, con 2–4 km² de área densa; siete sectores.
 - Comunidad principal, Cusco preimperial, quebrada, paso y frontera.
 - 15–20 NPC narrativos y 40–60 de comunidad.
 - Historia principal de 12–16 misiones y 15–20 secundarias.

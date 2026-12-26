@@ -48,6 +48,7 @@ Los tiempos incluyen pendiente y clima; no son una promesa de velocidad del juga
 | S4 — Quebrada alta | 400 × 300 m | GR/GN | Recursos, cueva, pastoreo, descubrimiento |
 | S5 — Paso | 350 × 300 m | GN/GR | Viaje, refugio, peligro, mirador |
 | S6 — Frontera chanca | 400 × 350 m | GN/GR | Conflicto, campamento, tambo, clímax |
+| S7 — Caserío del camino | 164 × 240 m | GN | Descubrimiento, vida de una aldea pequeña |
 
 ## 4. Rutas
 
@@ -73,7 +74,7 @@ Los tiempos incluyen pendiente y clima; no son una promesa de velocidad del juga
 |---|---|---|---|
 | Cusco preimperial | Centro político | GD/GR | Plaza, recinto del Coricancha, ayllus, mercado, talleres |
 | Llacta del valle | Comunidad | GN | 12–18 casas, plaza, casa de la familia, telar, corral, manantial |
-| Caserío de la quebrada | Núcleo secundario | GN | 4–6 casas, pastores, era, corral |
+| Caserío del camino | Núcleo secundario | GN | 5 casas, era, huertos, corral. Está entre la llacta y la quebrada, donde hay suelo llano; sin gente todavía |
 | Tambo abandonado | Lugar histórico | GN/GR | Refugio, marcas de camino, rumores |
 | Campamento chanca | Zona de conflicto | GN | Puestos, fuegos, centinelas, prisioneros |
 | Refugio del paso | Refugio | GN | Pirca, techo, agua, señal de camino |

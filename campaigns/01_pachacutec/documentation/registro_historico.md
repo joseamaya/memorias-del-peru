@@ -760,3 +760,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: las de PCH-021.
 - Notas de representación: **no se ha consultado una fuente** sobre corrales con un recinto menor adosado ni sobre cómo se cerraba la entrada; son puesta en escena. Está vacío porque no hay llamas en el juego (PCH-014).
 - Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-26.
+
+### PCH-066 — El caserío del camino
+- Tipo: asentamiento / arquitectura
+- Clasificación: R (aldea pequeña en una ladera baja y suave; casas de piedra y barro con techo de paja; pirca, huertos y corral) / N (el lugar, el número de casas, su disposición alrededor de un patio, la era y los enseres)
+- Uso en el juego: `scripts/world/caserio_art.gd`, `scripts/world/caserio_blockout.gd`, `data/barrios/s7_caserio.tres` y `data/pois/poi_33.tres`.
+- Fuentes: ninguna nueva. Se apoya en PCH-006 (llacta), PCH-007 (vivienda), PCH-013 (ichu y queñua), PCH-019 (cántaros), PCH-021 (corral), PCH-053 (patios, papa y quinua) y PCH-060 (pueblos en laderas bajas), con sus fuentes y sus límites.
+- Discrepancias entre fuentes: las de las fichas en que se apoya. PCH-060 y PCH-053 esperan todavía su visto bueno.
+- Notas de representación: el caserío es un lugar ficticio y no lleva nombre propio. **No se ha consultado una fuente** sobre eras de esta época en el Cusco: el suelo apisonado con cerco de piedra es puesta en escena. No se ve gente ni animales.
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el sitio y el aspecto sobre una muestra el 2026-12-26.

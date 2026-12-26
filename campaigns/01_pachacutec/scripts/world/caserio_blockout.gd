@@ -8,6 +8,8 @@ extends Node3D
 
 ## Es pequeño: más lejos da tiempo a vestirlo por partes.
 const DRESS_NEAR: float = 180.0
+## Centro del patio.
+const YARD: Vector2 = Vector2(-5.0, 4.0)
 
 var _region: CampaignRegion = null
 
@@ -17,6 +19,8 @@ func _ready() -> void:
 	if _region == null:
 		push_error("CaserioBlockout: falta el terreno regional.")
 		return
+	var label: Vector3 = Vector3(YARD.x, _ground(YARD.x, YARD.y) + 4.0, YARD.y)
+	BlockoutKit.add_label(self, "POI-33 · Caserío del camino", label)
 	var dressing: DressingQueue = DressingQueue.new()
 	dressing.name = "Dressing"
 	dressing.near = DRESS_NEAR

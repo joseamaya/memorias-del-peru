@@ -5,6 +5,7 @@ extends RefCounted
 const LAYOUT: NeighborhoodLayout = CaserioArt.LAYOUT
 ## Hueco del corral, en coordenadas del sector.
 const GATE: Vector2 = Vector2(-28.5, 30.3)
+const POI: PoiDefinition = preload("res://campaigns/01_pachacutec/data/pois/poi_33.tres")
 const PASO: CampaignRoute = preload(
 	"res://campaigns/01_pachacutec/data/routes/r2_ruta_del_paso.tres"
 )
@@ -59,6 +60,27 @@ func test_trails_reach_the_pen_and_the_road() -> bool:
 			road = minf(road, near.distance_to(world))
 	print("CASERÍO sendero a %.1f m del corral y %.1f m del camino" % [pen, road])
 	return pen < 1.0 and road < 2.0
+
+
+## Una partida guardada aquí antes de que hubiera casas no deja a nadie encerrado.
+func test_saved_position_leaves_the_house() -> bool:
+	var region: CampaignRegion = CampaignRegion.new()
+	var origin: Vector3 = CampaignRegion.SECTORS[LAYOUT.sector]
+	var ok: bool = true
+	for home: Vector3 in LAYOUT.homes + LAYOUT.huts:
+		var inside: Vector3 = origin + Vector3(home.x, 0.0, home.y)
+		var out: Vector3 = NeighborhoodLayout.step_out(inside, region)
+		if LAYOUT.is_built_on(Vector2(out.x - origin.x, out.z - origin.z), 0.4, false):
+			printerr("Caserío: encerrado en %s" % home)
+			ok = false
+	region.free()
+	return ok
+
+
+func test_it_is_discovered_from_the_yard() -> bool:
+	var origin: Vector3 = CampaignRegion.SECTORS[LAYOUT.sector]
+	var at: Vector2 = Vector2(POI.position.x - origin.x, POI.position.z - origin.z)
+	return POI.sector == LAYOUT.sector and at.is_equal_approx(CaserioBlockout.YARD)
 
 
 func _is_clear(spot: Vector3, front: float) -> bool:

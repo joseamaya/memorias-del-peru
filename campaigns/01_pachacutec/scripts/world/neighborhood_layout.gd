@@ -14,6 +14,8 @@ const PATHS: Array[String] = [
 	"res://campaigns/01_pachacutec/data/barrios/s1_ladera_este.tres",
 	"res://campaigns/01_pachacutec/data/barrios/s1_taller.tres",
 ]
+## Trazado del caserío, que no es un barrio de la ciudad.
+const HAMLET_PATH: String = "res://campaigns/01_pachacutec/data/barrios/s7_caserio.tres"
 ## Grosor y altura de la pirca de patio.
 const WALL_SIZE: Vector2 = Vector2(0.55, 1.15)
 ## Casa propia del trazado: la de la llacta. No se toma de allí porque su maqueta ya
@@ -138,10 +140,12 @@ static func _is_inside(point: Vector2, outline: PackedVector2Array) -> bool:
 	return true
 
 
-## Saca [param point] (mundo) de un muro o una cocina. Fuera de ellos lo devuelve
+## Saca [param point] (mundo) de un muro, una casa del caserío o una cocina. Fuera de ellos lo devuelve
 ## igual.
 static func step_out(point: Vector3, region: CampaignRegion) -> Vector3:
-	for layout: NeighborhoodLayout in all():
+	var layouts: Array[NeighborhoodLayout] = all()
+	layouts.append(load(HAMLET_PATH) as NeighborhoodLayout)
+	for layout: NeighborhoodLayout in layouts:
 		var center: Vector3 = CampaignRegion.SECTORS[layout.sector]
 		var origin: Vector2 = Vector2(center.x, center.z)
 		var local: Vector2 = Vector2(point.x, point.z) - origin
