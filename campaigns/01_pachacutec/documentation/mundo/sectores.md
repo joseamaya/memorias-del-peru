@@ -58,6 +58,7 @@ Los NPC de cada sector se solapan con los de la región; no se suman todos a la 
 - **POI:** cueva con ofrendas, salto de agua, poza, bosque de queñua, corral de altura.
 - **Experiencias:** descubrir la cueva, seguir el arroyo, encontrar un objeto perdido, refugiarse de la lluvia.
 - **Riesgo:** navegación y pendientes; no hay caminos anchos.
+- **Aspecto:** vestida el 2026-12-26 ([PCH-063](../registro_historico.md)). El corral de altura no está construido y los recursos aún no se recogen.
 
 ## 6. S5 — Paso
 

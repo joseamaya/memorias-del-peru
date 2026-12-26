@@ -14,8 +14,6 @@ const AREA: Rect2 = Rect2(-186.0, -166.0, 140.0, 156.0)
 const CHUNK: float = 40.0
 const ICHU_SPACING: float = 1.15
 const ICHU_VISIBLE_TO: float = 52.0
-const LAYOUT_ICHU_SPACING: float = 1.6
-const LAYOUT_ICHU_VISIBLE_TO: float = 38.0
 const ICHU_TINT: Color = Color(0.72, 0.71, 0.62)
 const ICHU_BEND: float = 0.17
 const ROCK_SPACING: float = 4.6
@@ -72,10 +70,11 @@ var _layout: NeighborhoodLayout = null
 ## Deja en [param queue] la siembra: ichu, piedras y queñuas.
 func enqueue(ground: Callable, houses: Array[Vector2], queue: DressingQueue) -> void:
 	queue.add(func() -> void: configure(ground, houses, _region_trails()))
-	# Entre casas el suelo está pisado: menos ichu, y solo cerca.
-	var walled: bool = _layout != null
-	var ichu: Sowing = Sowing.new(13, LAYOUT_ICHU_SPACING if walled else ICHU_SPACING)
-	ichu.visible_to = LAYOUT_ICHU_VISIBLE_TO if walled else ICHU_VISIBLE_TO
+	var sparse: Vector2 = Vector2(ICHU_SPACING, ICHU_VISIBLE_TO)
+	if _layout != null:
+		sparse = _layout.ichu
+	var ichu: Sowing = Sowing.new(13, sparse.x)
+	ichu.visible_to = sparse.y
 	_enqueue_sowing(ichu, queue)
 	var rocks: Sowing = Sowing.new(31, ROCK_SPACING)
 	rocks.visible_to = ROCK_VISIBLE_TO

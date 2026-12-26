@@ -37,8 +37,9 @@ const INTENTIONAL_KINDS: Array[String] = [
 	"Apacheta",
 	"SobreTerraza",
 ]
-## Marcadores de revisión y agua: no se comparan contra el fondo del cauce.
-const SKIP_KINDS: Array[String] = ["SectorMarker", "Rio", "Rampa", "Acequia"]
+## Marcadores de revisión y agua: no se comparan contra el fondo del cauce, y un
+## salto cae por el aire.
+const SKIP_KINDS: Array[String] = ["SectorMarker", "Rio", "Rampa", "Acequia", "Salto"]
 
 
 func _initialize() -> void:

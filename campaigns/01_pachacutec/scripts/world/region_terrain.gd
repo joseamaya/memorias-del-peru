@@ -94,7 +94,7 @@ func height_at(x: float, z: float) -> float:
 	var valley: float = ValleyFloor.change_at(x, z, distance, noise, channel)
 	var relief: float = base + wall + peaks + noise + channel + quebrada_cut + paso + puna
 	var settled: float = ValleyFloor.settle_town(x, z, relief + valley)
-	return ValleyFloor.settle_refuges(x, z, settled) + MountainRelief.change_at(x, z)
+	return ValleyFloor.settle_shelves(x, z, settled) + MountainRelief.change_at(x, z)
 
 
 func get_terrain() -> Terrain3D:

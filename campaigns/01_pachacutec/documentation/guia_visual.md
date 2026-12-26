@@ -134,6 +134,19 @@ Una sala se dibuja en una sola malla, con el lecho aparte: el tope es de 15 draw
 2. Colores saturados o blancos puros en piedra, paja o plantas.
 3. Un modelo que cambie la huella, la colisión o el paso de lo ya jugable.
 
+## Quebrada
+
+**Estado:** aprobada por el responsable (2026-12-26). [Antes y después](img/quebrada/antes_despues.jpg). El trazado es un dato: `data/barrios/s4_quebrada.tres`.
+
+| Elemento | Regla |
+|---|---|
+| Rocas | Cinco modelos repetidos con giro y tamaño distintos (`RockPile`); lo que mide más de 0,75 m cierra el paso |
+| Agua | El arroyo va pegado al suelo, salta en dos caídas a la poza y baja hasta el río |
+| Cueva | Se entra andando por el este; dentro, una ofrenda como las de PCH-012 |
+| Andenes | Cuatro, de una curva de nivel a la siguiente, con muro de piedra seca y papa |
+| Queñual | Los troncos no cortan los senderos ni el arroyo |
+| Montaje | A trozos si el jugador está a más de 230 m; de golpe si está más cerca |
+
 ## Piloto: antes y después
 
 Mismo sitio y misma hora; a la izquierda, la maqueta.

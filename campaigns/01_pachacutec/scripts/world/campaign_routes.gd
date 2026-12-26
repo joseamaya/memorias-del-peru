@@ -245,9 +245,9 @@ func _build_navmeshes() -> void:
 	# regiones y puede proyectar sus extremos sobre el navmesh.
 
 
-## Huellas que se recortan del navmesh de un sector: las casas del Cusco y las
-## tiendas del campamento de Carmenca. Sin ellas el navmesh era solo terreno y
-## un agente podía trazar una ruta a través de una casa.
+## Huellas que se recortan del navmesh de un sector: las casas del Cusco, las
+## tiendas del campamento de Carmenca y los sitios de la quebrada. Sin ellas el
+## navmesh era solo terreno y un agente podía trazar una ruta a través de una casa.
 func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 	if id == &"s1_cusco":
 		var origin: Vector3 = CampaignRegion.SECTORS[id]
@@ -265,6 +265,10 @@ func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 	if id == &"s2_afueras":
 		for tent: CampLayout.Tent in CampLayout.tents(CarmencaBattle.CAMP):
 			result.append(_circle_footprint(tent.center, tent.radius + OBSTACLE_MARGIN))
+	if id == &"s4_quebrada":
+		for place: Vector3 in QuebradaBlockout.OBSTACLES:
+			var center: Vector3 = CampaignRegion.SECTORS[id] + Vector3(place.x, 0.0, place.y)
+			result.append(_circle_footprint(center, place.z + OBSTACLE_MARGIN))
 	return result
 
 

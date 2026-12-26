@@ -25,15 +25,21 @@ const TOWN_EDGE: float = 360.0
 const TOWN_HEIGHT: float = 3612.0
 ## Caída del rellano hacia el este, valle abajo.
 const TOWN_FALL: float = 0.12
-## Refugio de la quebrada y refugio del paso: dónde, a qué altura y cuánto cae el
-## suelo por metro hacia el este y hacia el sur.
-const REFUGES: Array[Vector2] = [Vector2(-680.0, 405.0), Vector2(-1295.0, 105.0)]
-const REFUGE_HEIGHTS: Array[float] = [3978.1, 4089.0]
-const REFUGE_FALLS: Array[Vector2] = [Vector2(-0.040, 0.155), Vector2(-0.061, -0.107)]
-const REFUGE_FULL: float = 6.0
+## Rellanos pequeños, del tamaño de lo que se asienta en ellos: refugio de la
+## quebrada, refugio del paso, poza del salto de agua y suelo de la cueva.
+const SHELVES: Array[Vector2] = [
+	Vector2(-680.0, 405.0), Vector2(-1295.0, 105.0), Vector2(-688.0, 274.0), Vector2(-813.0, 294.0)
+]
+const SHELF_HEIGHTS: Array[float] = [3978.1, 4089.0, 3885.0, 3949.0]
+## Lo que cae el suelo por metro hacia el este y hacia el sur.
+const SHELF_FALLS: Array[Vector2] = [
+	Vector2(-0.040, 0.155), Vector2(-0.061, -0.107), Vector2.ZERO, Vector2(-0.05, 0.02)
+]
+const SHELF_FULL: float = 6.0
 ## Dónde acaba cada rellano. En el paso es más ancho: con 30 m el suelo atravesaba
-## la nieve de al lado. En la quebrada, más ancho dejaba un corte alrededor.
-const REFUGE_EDGES: Array[float] = [30.0, 60.0]
+## la nieve de al lado. En la quebrada, más ancho dejaba un corte alrededor. En la
+## poza y la cueva el corte se busca: es la pared de roca.
+const SHELF_EDGES: Array[float] = [30.0, 60.0, 17.0, 15.0]
 
 
 ## Cuánto manda el fondo del valle en ese punto del mundo, de 0 a 1.
@@ -60,12 +66,12 @@ static func settle_town(x: float, z: float, relief: float) -> float:
 	return lerpf(shelf, relief, smoothstep(TOWN_FULL, TOWN_EDGE, away))
 
 
-## La altura [param relief] ya con el rellano de cada refugio.
-static func settle_refuges(x: float, z: float, relief: float) -> float:
-	for index: int in REFUGES.size():
-		var offset: Vector2 = Vector2(x, z) - REFUGES[index]
+## La altura [param relief] ya con los rellanos pequeños.
+static func settle_shelves(x: float, z: float, relief: float) -> float:
+	for index: int in SHELVES.size():
+		var offset: Vector2 = Vector2(x, z) - SHELVES[index]
 		var away: float = offset.length()
-		if away < REFUGE_EDGES[index]:
-			var shelf: float = REFUGE_HEIGHTS[index] + offset.dot(REFUGE_FALLS[index])
-			return lerpf(shelf, relief, smoothstep(REFUGE_FULL, REFUGE_EDGES[index], away))
+		if away < SHELF_EDGES[index]:
+			var shelf: float = SHELF_HEIGHTS[index] + offset.dot(SHELF_FALLS[index])
+			return lerpf(shelf, relief, smoothstep(SHELF_FULL, SHELF_EDGES[index], away))
 	return relief

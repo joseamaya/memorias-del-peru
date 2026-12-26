@@ -6,6 +6,26 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-26 — La quebrada tiene roca, agua y queñual
+
+**Encargo del responsable:** seguir con el resto de construcciones; después de la llacta, la quebrada (S4). Aprobó el aspecto sobre una muestra («me convence»). Es solo el arte: los recursos siguen sin recogerse.
+
+**Hecho:** salto en dos caídas con poza y arroyo hasta el río, cueva en la que se entra, cuatro andenes de papa que siguen la ladera, cantera, refugio de pastores, 44 queñuas, paja y rocas sueltas. Cinco modelos de roca nuevos, hechos con `pch_rocas.py`; ninguna descarga.
+
+Comparación: [antes y después](../campaigns/01_pachacutec/documentation/img/quebrada/antes_despues.jpg). Ficha histórica: PCH-063, pendiente de firma.
+
+**Cambia el terreno:** dos rellanos pequeños, bajo la poza y la cueva. El corte que dejan alrededor es la pared de roca.
+
+**Aprendido:**
+
+- `get_height` de Terrain3D devuelve el punto de la rejilla más cercano, sin interpolar: en ladera falla hasta 1,1 m. Para apoyar algo se usa `TerrainNavmesh.height_at`.
+- La malla de navegación sale solo del terreno. Lo que no se cruza andando hay que declararlo en `QuebradaBlockout.OBSTACLES`, o los vecinos trazan rutas a través.
+- Montar todas las rocas de una vez paraba el juego 131 ms. Repartido y con colisiones más baratas, 26 ms.
+
+**Cambio en una comprobación:** `blockout_float_audit` no mira el agua que cae (tipo «Salto»), que está en el aire por definición. Ningún límite se ha aflojado.
+
+**Pendiente:** el paso (S5), el caserío de la quebrada (aplazado por el responsable) y el corral de altura.
+
 ## 2026-12-26 — El Cusco vuelve a pasar de 60 FPS
 
 **Problema:** medido a 1080p de verdad, el Cusco daba 47,5 FPS en Medio. El presupuesto pide 60.
