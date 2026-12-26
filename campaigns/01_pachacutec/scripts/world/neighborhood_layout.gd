@@ -44,6 +44,8 @@ const STEP_OUT_TRIES: int = 6
 @export var yard_detail: Vector2i = Vector2i(32, 5)
 ## Claros donde no crece nada y cuyo suelo pone otro: x, z y radio.
 @export var clearings: PackedVector3Array = PackedVector3Array()
+## Paja: metros entre matas y distancia a la que se ve. Entre casas hay poca.
+@export var ichu: Vector2 = Vector2(1.6, 38.0)
 @export var trees: PackedVector2Array = PackedVector2Array()
 ## Índices de [member houses] con el fogón encendido.
 @export var smoke: PackedInt32Array = PackedInt32Array()

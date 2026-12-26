@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NeighborhoodLayout" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/neighborhood_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+id = &"quebrada"
+sector = &"s4_quebrada"
+area = Rect2(-145, -112, 280, 222)
+trails = Array[PackedVector2Array]([PackedVector2Array(0, 0, 6, 18, 4, 34, 14, 45, 20, 51), PackedVector2Array(6, 18, -18, 30, -40, 36, -60, 44), PackedVector2Array(4, 34, 26, 38, 50, 42, 73, 38), PackedVector2Array(0, 0, 6, -14, 4, -28, -6, -44, -2, -56, -7, -68, 0, -80, 8, -79), PackedVector2Array(-60, -13, -80, -26, -96, -40, -106, -50, -110, -55)])
+trail_width = 1.5
+yards = PackedVector3Array(20, 50, 4, 80, 39, 7, -111, -56, 4.5)
+yard_detail = Vector2i(24, 5)
+trees = PackedVector2Array(-39.4, -42.4, -17.2, -48.7, -25.5, -49.2, -7.2, -28.7, -5.1, -36.3, -17.2, -34.7, -36.2, -29.2, -42.2, -34.9, -12.4, -30.3, -28.4, -13.1, -23, -38.6, -30.6, -35.6, -0.7, -30.8, -21.1, -22.5, -17.2, -13.3, -33, -48.4, -13.3, -37.4, -30.6, -25.1, -20.1, -27.2, -30.2, -17, -16.8, -43, -25.7, -35.4, -20.3, -31.4, -36.7, -20.2, -13.7, -14.2, -32.3, -21.6, -45.8, -33.6, -7.2, -20.7, -0.3, -26.8, -11.7, -25, -36.9, -15.6, -37.4, -34, -15.5, -27.5, 20.5, -41, 8, -49, 22, -57.5, 5.5, -57, 24, -66, 29, 51, 32, 57.5, -104, -66, -105, -45, -95, 38, 88, 52)
+ichu = Vector2(1.15, 52)
+smoke = PackedInt32Array(0)
