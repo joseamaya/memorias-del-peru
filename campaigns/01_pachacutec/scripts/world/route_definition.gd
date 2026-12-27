@@ -11,6 +11,8 @@ extends Resource
 @export var classification: String = "GN"
 ## `path` para caminos; `water` para acequias y canales.
 @export var surface: StringName = &"path"
+## Sale en el mapa del jugador. Un camino oculto se encuentra andando.
+@export var on_map: bool = true
 @export var width: float = 3.0
 @export var points: PackedVector3Array = PackedVector3Array()
 

@@ -118,6 +118,15 @@ func get_journal() -> Array[Dictionary]:
 	return entries
 
 
+## Lugares descubiertos, para el mapa.
+func get_discovered() -> Array[PoiDefinition]:
+	var places: Array[PoiDefinition] = []
+	for id: StringName in _definitions:
+		if _discovered.has(id):
+			places.append(_definitions[id])
+	return places
+
+
 ## Puntos del mapa, solo para POI descubiertos.
 func get_map_points() -> Array[Vector3]:
 	var points: Array[Vector3] = []

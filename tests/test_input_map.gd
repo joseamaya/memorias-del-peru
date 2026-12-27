@@ -13,6 +13,7 @@ func test_input_map() -> bool:
 		&"jump",
 		&"pause",
 		&"journal",
+		&"map",
 		&"attack",
 		&"block",
 		&"weapon_1",
