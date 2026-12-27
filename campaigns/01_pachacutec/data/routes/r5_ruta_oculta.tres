@@ -7,5 +7,6 @@ script = ExtResource("1_route")
 id = &"r5_ruta_oculta"
 display_name = "R5 · Ruta oculta"
 classification = "GN"
+on_map = false
 width = 2.0
 points = PackedVector3Array(-700, 0, 350, -850, 0, 380, -1000, 0, 420, -1150, 0, 450, -1300, 0, 300, -1450, 0, 150, -1650, 0, 0)

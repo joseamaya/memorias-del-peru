@@ -365,6 +365,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/journal_notes_check.gd 2>&1 | tee /tmp/notes.log
           python3 tools/check_output.py /tmp/notes.log
 
+      - name: El mapa del jugador
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/region_map_check.gd 2>&1 | tee /tmp/map.log
+          python3 tools/check_output.py /tmp/map.log
+
       - name: Registro de la partida cronometrada
         run: |
           set -o pipefail

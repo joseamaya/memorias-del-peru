@@ -30,6 +30,10 @@ func follow(stage: MissionStage, entry: StringName) -> void:
 	_write()
 
 
+func get_stage() -> MissionStage:
+	return _stage
+
+
 ## Avisos que aún no se han enseñado.
 func get_pending() -> Array[String]:
 	return _notices.duplicate()
