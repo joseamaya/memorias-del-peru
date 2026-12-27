@@ -518,3 +518,27 @@ Cuatro puntos de S7, girando la vista entera en cada uno. Una pasada por perfil,
 | Memoria de vídeo | 247 MB | 232 MB | ≤ 250 MB |
 
 De las 219, unas 94 son del Cusco y unas 14 de la llacta; el caserío pone unas 40. El sitio vacío ya gastaba 189. **No queda margen para gente** sin recortar antes lo que el Cusco dibuja a más de un kilómetro. En la quebrada y la llacta no suben las draw calls por tener el caserío cargado.
+
+### Una batalla en el arrabal, a 1080p real (4.3.1, 2026-12-26)
+
+Ocho chancas y seis vecinos con modelo, animación, sombra y porra, peleando alrededor del jugador. Ocho direcciones por punto; mediana de tres o cuatro pasadas, solo las que se midieron sin otro programa en la gráfica. Entre pasadas la media varía 0,3 FPS como mucho.
+
+| Punto | Caso | Medio: FPS | 1 % peor | Peor dirección | Gráfica | Bajo: FPS |
+|---|---|---|---|---|---|---|
+| Entrada del oeste | Sin batalla | 63,3 | 55,4 | 57,7 | 14,9 ms | 72,5 |
+| Entrada del oeste | **Batalla** | **60,5** | 55,4 | 55,7 | 15,7 ms | **68,5** |
+| Entrada del oeste | Batalla, vecinos a cubierto | 60,9 | 55,4 | 56,1 | 15,5 ms | 69,4 |
+| Entre las casas | Sin batalla | 65,2 | 55,4 | 58,9 | 14,5 ms | 74,5 |
+| Entre las casas | **Batalla** | **60,9** | 51,4 | 54,4 | 15,6 ms | **69,0** |
+| Entre las casas | Batalla, vecinos a cubierto | 61,6 | 54,2 | 55,4 | 15,3 ms | 69,9 |
+
+| Medida, peor caso en Medio | Batalla | Con mallas simplificadas | Límite |
+|---|---|---|---|
+| Draw calls | 291 | 291 | 350 |
+| Triángulos | **1,71 M** | **1,55 M** | 1,2 M |
+| Memoria de vídeo | 246 MB | 246 MB | 250 MB |
+
+- **La media cumple sin margen.** En la peor dirección baja a 54–56 FPS; sin batalla ya bajaba a 58–59.
+- **Los triángulos se pasan.** Sin batalla ya hay 0,98 M y cada combatiente suma unos 50.000, contando su sombra. Simplificar las mallas (`lod_bias` 0,2, una pasada) gana menos de 1 FPS: no son lo que frena.
+- **Poner a cubierto a los vecinos ahorra 0,2–0,3 ms**, no lo que se esperaba.
+- Los guerreros chancas llevan modelos de vecino, porque los suyos no existen. No se han medido heridos, sonido ni HUD de batalla.

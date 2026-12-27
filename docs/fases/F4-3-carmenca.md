@@ -1,6 +1,6 @@
 # F4 · Bloque 4.3 — Fase 2 completa: Carmenca
 
-**Estado:** **aprobado por el responsable el 2026-12-23** («de acuerdo con todas»: C1–C9); sin empezar, a la espera de su partida de la fase 1 (§9) · **Fecha:** 2026-12-23.
+**Estado:** **aprobado por el responsable el 2026-12-23** («de acuerdo con todas»: C1–C9); en curso desde el 2026-12-26 por encargo del responsable («Con Carmenca»), sin esperar a su partida cronometrada de la fase 1 (§9) · **Fecha:** 2026-12-23.
 **Manda:** [ficha de F4](F4-produccion-campana-01.md) §3 (bloque 4.3) y las decisiones D5, D6, D7 y D8 de [F4-0-arranque.md](F4-0-arranque.md).
 **Qué es:** el detalle que el bloque necesita antes de empezar. Las decisiones están en §2 y sus veredictos en §10.
 
@@ -161,7 +161,9 @@ El estado del mundo sigue en `guerra` hasta la segunda batalla (D8). El cambio l
 
 Con Chrome abierto. La primera fila se midió además con otras pruebas en marcha: puede ser algo pesimista.
 
-**Este es el riesgo principal del bloque.** El arrabal ya baja de 60 FPS sin batalla, y C1 mete allí catorce personajes. Por eso la primera tarea es una prueba con números, antes de escribir contenido. Margen conocido: durante el combate, los vecinos que no pelean están a cubierto y dejan de dibujarse.
+**Este es el riesgo principal del bloque.** El arrabal ya baja de 60 FPS sin batalla, y C1 mete allí catorce personajes. Por eso la primera tarea es una prueba con números, antes de escribir contenido. El margen que se esperaba de poner a cubierto a los vecinos resultó ser de 0,2–0,3 ms.
+
+**Medido el 2026-12-26 (4.3.1):** con batalla, 60,5 FPS en la entrada y 60,9 entre las casas en Medio; 68,5 y 69,0 en Bajo. **C1 es viable en FPS, sin margen**: 54–56 en la peor dirección. Los triángulos llegan a 1,71 M, por encima de los 1,2 M acordados: **pendiente de decisión**. [Tablas](../08_entorno_y_rendimiento.md).
 
 **Límites:** los de la [ficha de F4](F4-produccion-campana-01.md) §6, con 60 FPS en Medio también en el peor momento de la batalla.
 
@@ -171,7 +173,7 @@ Cada una es una rama y un PR.
 
 | # | Tarea | Criterio de aceptación | Cómo se prueba |
 |---|---|---|---|
-| 4.3.1 | **Prueba de rendimiento:** 14 personajes con modelo peleando en la entrada del oeste | ≥ 60 FPS en Medio y ≥ 30 en Bajo. **Si no llega, se para y se decide contigo** | Medición nueva, tres pasadas |
+| 4.3.1 | **Prueba de rendimiento:** 14 personajes con modelo peleando en la entrada del oeste | ≥ 60 FPS en Medio y ≥ 30 en Bajo. **Si no llega, se para y se decide contigo** | Medición nueva, tres pasadas. **Hecha:** cumple en FPS; triángulos por decidir |
 | 4.3.2 | Cuatro entradas y fosos separados | Cada foso cierra un paso; partida antigua sin perder obras | `defense_works_check`; rutas de vecinos |
 | 4.3.3 | Moral y huida | Un grupo se rompe y huye; nadie se queda atascado | Pruebas de moral; recorrido de huida |
 | 4.3.4 | Vecinos que caen heridos | Se retiran y vuelven; con el jugador quieto la línea no gana | `carmenca_flow_check` con su criterio invertido |

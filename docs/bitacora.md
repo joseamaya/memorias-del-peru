@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-26 — 4.3.1: el arrabal aguanta la batalla, sin margen
+
+**Encargo del responsable:** seguir con Carmenca. El detalle pedía esperar a su partida cronometrada de la fase 1; sigue pendiente y no bloquea esta prueba, que no toca contenido.
+
+**Qué se hizo:** una medición (`measure_arrabal_battle`) con ocho chancas y seis vecinos con modelo, peleando de verdad en la entrada del oeste y entre las casas. El juego no cambia.
+
+**Resultado:** 60,5 y 60,9 FPS en Medio, 68,5 y 69,0 en Bajo. Cumple el criterio de la tarea, pero la peor dirección baja a 54–56 y los triángulos llegan a 1,71 M, con 1,2 M de límite.
+
+**Por decidir:** admitir más triángulos solo durante la batalla, o pelear con menos gente. Con mallas simplificadas quedan 1,55 M y se gana menos de 1 FPS; para caber en 1,2 M habría que bajar a unos cinco combatientes.
+
+**Aprendido:** las primeras medidas daban 41–50 FPS porque otra sesión grababa vídeo en la misma gráfica. Solo cuentan las tomadas con la máquina libre.
+
 ## 2026-12-26 — El camino del paso tiene un caserío
 
 **Encargo del responsable:** el caserío que preveía el mapa conceptual, aplazado hasta ahora. Eligió el sitio y aprobó el aspecto sobre una muestra («me convence»).
