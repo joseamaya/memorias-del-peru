@@ -186,6 +186,8 @@ Cada una es una rama y un PR.
 | 4.3.11 | Memoria y fichas históricas | Todo el contenido nuevo con ID, texto y clasificación | `test_phase_content`; enlaces |
 | 4.3.12 | Equilibrio, medición y cierre | Criterio de paso de §8 | `measure_battle` en el arrabal; tu partida |
 
+**Margen de la batalla (decisión del responsable, 2026-12-27):** se gana dentro de este bloque, en el arrabal y no en el mapa. Hoy la entrada va a 59,9 FPS en Medio con el mapa y la memoria de vídeo a 249 MB de 250. Por eso hay que hacer sitio antes de añadir el arte de 4.3.10, y 4.3.12 no se cierra sin ≥ 60 FPS en Medio con el mapa en pantalla y ≤ 250 MB.
+
 **Orden:** 4.3.1 decide si C1 es viable. Después, 4.3.2 a 4.3.6 dejan la batalla jugable en maqueta y **la pruebas tú antes de seguir**: si no divierte, no se viste. Luego, historia (4.3.7 a 4.3.9) y arte (4.3.10).
 
 ## 7. Persistencia
