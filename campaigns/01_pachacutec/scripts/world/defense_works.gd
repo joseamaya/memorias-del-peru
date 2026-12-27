@@ -5,7 +5,7 @@ extends Node
 ## Un foso en cada una de las cuatro entradas ([DefenseEntry]). Antes de construir
 ## se ve abierto; al construirlo se cubre con ramas y púas y el cambio queda en
 ## `WorldState.changes`, así que sobrevive al guardado. La batalla de Carmenca
-## lee esos cambios para desgastar la oleada.
+## lee esos cambios: en una entrada con foso, los primeros caen dentro.
 ##
 ## PCH-039, clasificación H (tradición narrada) / R (puesta en escena).
 

@@ -6,6 +6,33 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-27 — 4.3.5, primera parte: la batalla baja al arrabal
+
+**Decidido por el responsable:** el plan de la 4.3.5. La segunda entrada será la peor preparada entre noroeste y noreste, nunca el vado: allí muere el agricultor, fuera de la vista. Hasta la víspera (4.3.7), la batalla empieza al salir por la entrada del oeste. Va en dos PR: esta trae los momentos 1 y 3; la siguiente, el 2.
+
+**Qué cambia**
+- **La bajada:** cinco chancas y luego seis bajan de Carmenca hasta la entrada del oeste, donde los vecinos sostienen el paso. Se empieza con la honda.
+- **El foso actúa a la vista:** los dos primeros caen dentro y los demás pierden ánimo por verlos. Desaparecen el enemigo que restaba cada obra y el ánimo que quitaba (`loss_per_work`).
+- **La cuesta:** tres grupos esperan camino arriba y despiertan al acercarse. Acaba en el campamento vacío. El estandarte se retira (C9).
+- **Caer repite el momento.** Al romper un grupo se recobran 50 puntos de salud, y cada momento empieza con la salud entera: sin eso, el jugador torpe caía siempre en el segundo grupo.
+
+**Cómo está hecho:** la batalla son datos (`data/batalla/carmenca.tres`): momentos, grupos, caminos y sitios. `carmenca_battle.gd` pasa de 401 líneas a unas 260; los chancas los lleva `BattleHost` y los vecinos, `BattleLine`.
+
+**Lo que se aprendió**
+- **Había que rodear los muros.** Vecinos y chancas iban siempre recto. Ahora, en el arrabal, piden la ruta una vez por segundo (`BattleWalk`).
+- **El enlace entre la ciudad y las afueras atravesaba la pirca** del oeste. Su extremo pasa a estar fuera de la entrada.
+- **Los chancas llegaban metidos unos en otros:** el director del combate sabía separarlos, pero nadie se lo pedía.
+- **Lejos del jugador se usa la altura del terreno** y no solo su colisión, para que nadie lo atraviese.
+- **La línea de vecinos estaba demasiado atrás:** el jugador recibía todos los golpes y ellos, ninguno.
+
+**Equilibrio simulado:** quieto no se gana la bajada, ni con foso. Un jugador torpe que pelea gana los dos momentos sin caer o con una caída.
+
+**Rendimiento, sin dar por bueno:** medido en Medio con otro programa ocupando la máquina. En la entrada del oeste, 50,6 FPS con batalla y 54,7 sin ella; en la cuesta, 61,4. En las mismas condiciones, `measure_arrabal_battle` dio 56,1 donde el día 26 daba 60,5. Hay que repetirlo con la máquina libre; el punto (1050, 305) ya es lento sin batalla.
+
+**Pruebas:** las de movimiento entre tiendas siguen en el campamento con un plan de prueba (`CampPlan`).
+
+**Pendiente:** el momento 2; que los vecinos que no pelean se pongan a cubierto; y la duración, que sin la pausa (4.3.6) queda por debajo de los 10 minutos.
+
 ## 2026-12-27 — 4.3.4: los vecinos caen heridos y la línea ya no gana sola
 
 **Antes:** los chancas solo atacaban al jugador y los vecinos eran invulnerables: con el jugador quieto ganaban en 44 s. **Ahora** (C3, C5) cada chanca va a por quien tenga más cerca. El vecino que recibe demasiado se retira andando, se sienta a la espalda de la línea y vuelve al cerrarse la oleada. Nadie muere.

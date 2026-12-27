@@ -1,25 +1,32 @@
 extends SceneTree
-## La línea de vecinos (F4 4.3.4): caen heridos, se retiran, vuelven y, con el
-## jugador quieto, no ganan la batalla. Con alguien que pelea, sí.
+## La entrada del oeste jugada de verdad (F4 4.3.4 y 4.3.5): con el jugador
+## quieto, los vecinos caen heridos y no se gana; con alguien que pelea, sí.
 ##
-## Se ejecuta con `--fixed-fps 60`: son casi cuatro minutos de batalla.
+##   -- quieto | pelea     juega solo uno de los dos casos
+##
+## Se ejecuta con `--fixed-fps 60`: son casi cinco minutos de batalla.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const SETTLE_FRAMES: int = 600
-const START: Vector3 = CarmencaBattle.CAMP + Vector3(8.0, 0.0, 0.0)
-const SECONDS: float = 110.0
+const START: Vector3 = Vector3(1044.0, 0.0, 313.0)
+## Los pasos de la pirca del oeste: más allá, el jugador torpe no persigue.
+const GATE_X: float = 1034.0
+const SECONDS: float = 150.0
 const HIT_SECONDS: float = 1.4
 const HIT_RANGE: float = 1.5
+const MAX_FALLS: int = 2
 
 var _steps: CheckSteps = CheckSteps.new()
+var _walk: BattleWalk = null
+var _paths: BattlePaths = null
 
 
-## Lo que pasó en una batalla.
+## Lo que pasó en el momento.
 class Result:
 	var won: bool = false
 	var wounded: int = 0
 	var seated: bool = false
-	var returned: bool = false
+	var pit_victims: int = 0
 	var falls: int = 0
 
 
@@ -29,30 +36,37 @@ func _initialize() -> void:
 
 func _run() -> void:
 	SaveSandbox.use("carmenca_line_check")
-	# El caso más favorable a la línea: los cuatro fosos.
-	var idle: Result = await _play(4, false)
-	_steps.check("quieto: no se gana", not idle.won)
-	_steps.check("quieto: toda la línea cae herida", idle.wounded == CarmencaBattle.ALLY_COUNT)
-	_steps.check("los heridos llegan al refugio y se sientan", idle.seated)
-	_steps.check("los heridos vuelven a la línea", idle.returned)
-	var active: Result = await _play(2, true)
-	_steps.check("peleando: se gana", active.won)
-	print("CARMENCA_LINE quieto=%d caídas · peleando=%d caídas" % [idle.falls, active.falls])
+	var cases: PackedStringArray = OS.get_cmdline_user_args()
+	if cases.is_empty() or cases.has("quieto"):
+		# El caso más favorable a la línea: con el foso hecho.
+		var idle: Result = await _play(false)
+		_steps.check("quieto: no se gana", not idle.won and idle.falls > 0)
+		_steps.check("quieto: la línea se queda corta", idle.wounded >= 3)
+		_steps.check("los heridos llegan al refugio y se sientan", idle.seated)
+		_steps.check("dos caen al foso", idle.pit_victims == BattleHost.PIT_VICTIMS)
+	if cases.is_empty() or cases.has("pelea"):
+		var active: Result = await _play(true)
+		_steps.check("peleando: se gana", active.won)
+		_steps.check("peleando: pocas caídas", active.falls <= MAX_FALLS)
 	var ok: bool = _steps.is_ok()
 	_steps.report("CARMENCA_LINE")
 	quit(0 if ok else 1)
 
 
-func _play(works: int, fights: bool) -> Result:
+func _play(fights: bool) -> Result:
 	var result: Result = Result.new()
 	WorldStateService.instance().clear()
 	CampaignStateService.instance().clear()
+	WorldStateService.instance().set_change(&"defensa_1", 1)
 	var world: RegionWorld = (load(SCENE_PATH) as PackedScene).instantiate() as RegionWorld
 	root.add_child(world)
+	_paths = BattlePaths.new(world)
+	_walk = BattleWalk.new(_paths.toward)
 	var ready: bool = await _wait_ready(world)
 	_steps.check("mundo listo", ready)
 	if ready:
-		await _fight(world, works, fights, result)
+		await _fight(world, fights, result)
+	print("CARMENCA_LINE pelea=%s ganado=%s caídas=%d" % [fights, result.won, result.falls])
 	Input.action_release(&"move_forward")
 	world.queue_free()
 	await process_frame
@@ -60,59 +74,64 @@ func _play(works: int, fights: bool) -> Result:
 	return result
 
 
-func _fight(world: RegionWorld, works: int, fights: bool, result: Result) -> void:
+func _fight(world: RegionWorld, fights: bool, result: Result) -> void:
 	var player: PlayerFPS = world.get_player()
+	var combat: PlayerCombat = world.get_player_combat()
 	var battle: CarmencaBattle = world.get_session().get_battle()
-	for index: int in works:
-		var id: StringName = StringName("defensa_%d" % (index + 1))
-		world.get_session().get_defense_works().get_spot(id).interact(player)
-	await process_frame
-	var built: int = world.get_session().get_defense_works().get_built_count()
-	_steps.check("%d fosos" % works, built == works)
-	world.get_player_combat().died.connect(func() -> void: result.falls += 1)
-	var height: float = world.get_region().height_at(START.x, START.z)
-	world.place_player(Vector3(START.x, height + 0.3, START.z), PI * 0.5)
+	combat.died.connect(func() -> void: result.falls += 1)
+	world.place_player(_paths.on_ground(START) + Vector3.UP * 0.3, PI * 0.5)
 	battle.force_start()
+	combat.select_weapon(1)
 	var step: float = 1.0 / float(Engine.physics_ticks_per_second)
 	var elapsed: float = 0.0
 	var next_hit: float = 0.0
-	while elapsed < SECONDS and not result.won:
+	var limit: float = SECONDS * (2.0 if fights else 1.0)
+	while elapsed < limit and not result.won and result.falls <= MAX_FALLS:
 		await physics_frame
 		elapsed += step
-		result.won = battle.get_state() == CarmencaBattle.State.STANDARD
-		_watch_line(battle, result)
-		if fights and _chase(player) and elapsed >= next_hit:
-			if world.get_player_combat().try_attack(0.5) > 0.0:
+		result.won = battle.get_moment_index() > 0
+		_watch(battle, result)
+		# Quieto, la primera derrota ya contesta la pregunta.
+		if not fights and result.falls > 0:
+			return
+		if fights and _chase(player, step) and elapsed >= next_hit:
+			if combat.try_attack(0.5) > 0.0:
 				next_hit = elapsed + HIT_SECONDS
 
 
-func _watch_line(battle: CarmencaBattle, result: Result) -> void:
-	var down: int = CarmencaBattle.ALLY_COUNT - battle.get_standing_allies()
-	result.returned = result.returned or (result.wounded > 0 and down == 0)
+func _watch(battle: CarmencaBattle, result: Result) -> void:
+	var down: int = battle.get_ally_count() - battle.get_standing_allies()
 	result.wounded = maxi(result.wounded, down)
 	for node: Node in get_nodes_in_group(&"allied_warrior"):
 		result.seated = result.seated or (node as AlliedWarrior).is_seated()
+	var pit: Vector3 = DefenseWorks.ENTRIES.find(&"oeste").get_pit_position()
+	var fallen: int = 0
+	for node: Node in get_nodes_in_group(&"chanca_warrior"):
+		var warrior: ChancaWarrior = node as ChancaWarrior
+		if warrior.is_dead() and CampAvoidance.flat_distance(warrior.global_position, pit) < 1.5:
+			fallen += 1
+	result.pit_victims = maxi(result.pit_victims, fallen)
 
 
-## Un jugador torpe: va derecho al más cercano y golpea sin cubrirse.
-func _chase(player: PlayerFPS) -> bool:
+## Un jugador torpe: va al más cercano, golpea sin cubrirse y vuelve al paso.
+func _chase(player: PlayerFPS, delta: float) -> bool:
 	var nearest: ChancaWarrior = null
-	var best: float = INF
+	var best: float = 25.0
 	for node: Node in get_nodes_in_group(&"chanca_warrior"):
 		var warrior: ChancaWarrior = node as ChancaWarrior
 		var distance: float = warrior.global_position.distance_to(player.global_position)
-		if warrior.is_fighting() and distance < best:
+		var inside: bool = warrior.global_position.x > GATE_X
+		if warrior.is_fighting() and inside and distance < best:
 			nearest = warrior
 			best = distance
-	if nearest == null or best <= HIT_RANGE:
+	var goal: Vector3 = nearest.global_position if nearest != null else START
+	var heading: Vector3 = _walk.heading(player.global_position, goal, delta)
+	if CampAvoidance.flat_distance(player.global_position, goal) <= HIT_RANGE:
 		Input.action_release(&"move_forward")
 	else:
 		Input.action_press(&"move_forward")
-	if nearest == null:
-		return false
-	var to: Vector3 = nearest.global_position - player.global_position
-	player.rotation.y = atan2(-to.x, -to.z)
-	return best <= HIT_RANGE + 0.4
+	player.rotation.y = atan2(-heading.x, -heading.z)
+	return nearest != null and best <= HIT_RANGE + 0.4
 
 
 func _wait_ready(world: RegionWorld) -> bool:
@@ -120,9 +139,6 @@ func _wait_ready(world: RegionWorld) -> bool:
 		await process_frame
 		var population: CityPopulation = world.get_population()
 		if population != null and population.is_built() and world.get_session() != null:
-			var from: Vector3 = Vector3(
-				START.x, world.get_region().height_at(START.x, START.z), START.z
-			)
-			if FleeRun.path_between(world, from, BattlePaths.REFUGE).size() > 1:
+			if _paths.flee(_paths.on_ground(START)).size() > 1:
 				return true
 	return false

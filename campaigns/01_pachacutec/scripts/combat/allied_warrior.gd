@@ -4,7 +4,7 @@ extends CharacterBody3D
 ##
 ## Versión mínima y legible: busca al chanca más cercano, se le acerca y golpea.
 ## Si no queda ninguno, vuelve junto al jugador. No muere: cuando recibe
-## demasiado se retira herido y se sienta en el refugio hasta la oleada
+## demasiado se retira herido y se sienta en el refugio hasta el momento
 ## siguiente. Es bloqueo.
 
 signal wounded(ally: AlliedWarrior)
@@ -16,11 +16,16 @@ const ALLY_LAYER: int = 16
 const ATTACK_RANGE: float = 1.8
 const WOUNDED_SPEED: float = 1.9
 const STOP_DISTANCE: float = 1.25
+## Más lejos que esto de quien sigue, va por la ruta.
+const ROUTE_DISTANCE: float = 12.0
+## A quien tiene encima le pega aunque esté fuera de su puesto.
+const OWN_REACH: float = 3.0
 const BODY_COLOR: Color = Color(0.30, 0.45, 0.55)
 const HEAD_COLOR: Color = Color(0.60, 0.52, 0.38)
 
 var player: PlayerFPS = null
 var rules: LineRules = LineRules.new()
+var walk: BattleWalk = BattleWalk.new(Callable())
 
 var _mesh: MeshInstance3D = null
 var _head: MeshInstance3D = null
@@ -30,6 +35,9 @@ var _is_wounded: bool = false
 var _retreat_path: Callable = Callable()
 var _retreat: FleeRun = null
 var _slot: int = 0
+var _post: Vector3 = Vector3.ZERO
+var _post_forward: Vector3 = Vector3.FORWARD
+var _hold_radius: float = 0.0
 var _tents: Array[CampLayout.Tent] = []
 var _formation_forward: Vector3 = Vector3.FORWARD
 var _last_player_position: Vector3 = Vector3.ZERO
@@ -82,6 +90,18 @@ func set_line(value: LineRules, retreat_path: Callable) -> void:
 	_retreat_path = retreat_path
 
 
+## Sostiene un puesto: solo pelea con quien se acerque a él.
+func hold(at: Vector3, forward: Vector3, radius: float) -> void:
+	_post = at
+	_post_forward = forward
+	_hold_radius = radius
+
+
+## Deja el puesto y acompaña al jugador.
+func release() -> void:
+	_hold_radius = 0.0
+
+
 func is_standing() -> bool:
 	return not _is_wounded
 
@@ -125,7 +145,7 @@ func _physics_process(delta: float) -> void:
 	if target != null:
 		_engage(target, delta)
 	elif player != null and is_instance_valid(player):
-		_follow_player()
+		_follow(delta)
 	else:
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -167,7 +187,7 @@ func _sit(value: bool) -> void:
 	_head.position.y = (BODY_HEIGHT - 0.04) * _mesh.scale.y
 
 
-func _engage(target: ChancaWarrior, _delta: float) -> void:
+func _engage(target: ChancaWarrior, delta: float) -> void:
 	var to_target: Vector3 = target.global_position - global_position
 	to_target.y = 0.0
 	var distance: float = to_target.length()
@@ -175,9 +195,10 @@ func _engage(target: ChancaWarrior, _delta: float) -> void:
 	if distance > STOP_DISTANCE:
 		# Cada hueco flanquea por un lado distinto: sin esto, dos aliados con la
 		# misma línea de avance se acercan en paralelo y la separación no basta.
-		var side: Vector3 = Vector3(-direction.z, 0.0, direction.x)
+		var heading: Vector3 = walk.heading(global_position, target.global_position, delta)
+		var side: Vector3 = Vector3(-heading.z, 0.0, heading.x)
 		var flank: float = float(posmod(_slot, 3) - 1) * 0.45
-		var approach: Vector3 = (direction + side * flank).normalized()
+		var approach: Vector3 = (heading + side * flank).normalized()
 		velocity.x = approach.x * AlliedFormation.SPEED
 		velocity.z = approach.z * AlliedFormation.SPEED
 	else:
@@ -189,7 +210,26 @@ func _engage(target: ChancaWarrior, _delta: float) -> void:
 			_cooldown = rules.cooldown
 
 
-func _follow_player() -> void:
+## En su puesto o detrás del jugador, en formación.
+func _follow(delta: float) -> void:
+	if _hold_radius > 0.0:
+		_go_to_spot(_post, _post_forward, delta)
+	else:
+		_follow_player(delta)
+
+
+## Con el hueco lejos puede haber muros en medio: se va por la ruta.
+func _go_to_spot(leader: Vector3, forward: Vector3, delta: float) -> void:
+	var desired: Vector3 = AlliedFormation.follow_velocity(
+		global_position, leader, forward, _slot, _tents
+	)
+	if CampAvoidance.flat_distance(global_position, leader) > ROUTE_DISTANCE:
+		desired = walk.heading(global_position, leader, delta) * AlliedFormation.SPEED
+	velocity.x = desired.x
+	velocity.z = desired.z
+
+
+func _follow_player(delta: float) -> void:
 	var view_forward: Vector3 = -player.global_transform.basis.z
 	# Un teletransporte (derrota, carga o prueba) reinicia el rumbo; si no, la
 	# formación se queda con el de la posición anterior.
@@ -202,11 +242,7 @@ func _follow_player() -> void:
 	_formation_forward = AlliedFormation.stable_forward(
 		view_forward, player.velocity, _formation_forward
 	)
-	var desired: Vector3 = AlliedFormation.follow_velocity(
-		global_position, player.global_position, _formation_forward, _slot, _tents
-	)
-	velocity.x = desired.x
-	velocity.z = desired.z
+	_go_to_spot(player.global_position, _formation_forward, delta)
 
 
 ## Empuja al aliado fuera de sus compañeros para que no se apilen.
@@ -291,10 +327,17 @@ func _nearest_enemy() -> ChancaWarrior:
 		if enemy == null or not enemy.is_fighting():
 			continue
 		var distance: float = global_position.distance_to(enemy.global_position)
-		if distance < best_distance:
+		if distance < best_distance and _is_mine(enemy.global_position, distance):
 			best = enemy
 			best_distance = distance
 	return best
+
+
+## En un puesto no se sale a por quien está lejos de él.
+func _is_mine(at: Vector3, distance: float) -> bool:
+	if _hold_radius <= 0.0 or distance <= OWN_REACH:
+		return true
+	return CampAvoidance.flat_distance(at, _post) <= _hold_radius
 
 
 func _apply_gravity(delta: float) -> void:

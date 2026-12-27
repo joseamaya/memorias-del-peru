@@ -126,7 +126,7 @@ func _run() -> void:
 	var point: Vector3 = CAMP_QUIET_POINT
 	player.global_position = Vector3(point.x, region.height_at(point.x, point.z) + 0.3, point.z)
 	player.rotation.y = 0.0
-	battle.force_start()
+	battle.force_start(CampPlan.build([2, 4, 6], true))
 	steps.check("batalla activa", battle.is_active())
 	steps.check("seis aliados", battle.get_ally_count() == ALLIES)
 	if not steps.is_ok():
@@ -152,8 +152,9 @@ func _run() -> void:
 	var last_gap_ms: int = Time.get_ticks_msec()
 	var deadline: float = float(Time.get_ticks_msec()) + MAX_SECONDS * 1000.0
 	while float(Time.get_ticks_msec()) < deadline:
-		var wave: int = battle.get_wave()
 		var alive: int = battle.get_enemy_count()
+		# La oleada cuenta desde que sale: puede esperar a que haya sitio.
+		var wave: int = battle.get_moment_index() + 1 if alive > 0 else 0
 		if wave > 0 and wave < seen.size() and alive > seen[wave]:
 			seen[wave] = alive
 		if wave > 0 and not wave_since.has(wave):
@@ -175,7 +176,7 @@ func _run() -> void:
 		var gap_delta: float = float(gap_now - last_gap_ms) / 1000.0
 		last_gap_ms = gap_now
 		var in_combat: bool = (
-			battle.get_state() == CarmencaBattle.State.WAVE and battle.get_enemy_count() > 0
+			battle.get_state() == CarmencaBattle.State.FIGHT and battle.get_enemy_count() > 0
 		)
 		if in_combat:
 			# Solo cuenta aliados con objetivo, no a quien sale siguiendo.
@@ -197,7 +198,7 @@ func _run() -> void:
 				combat_contact = true
 		else:
 			combat_gap_low = 0.0
-		if battle.get_state() == CarmencaBattle.State.STANDARD:
+		if battle.get_moment_index() == WAVE_SIZES.size():
 			cleared = true
 			break
 		await physics_frame

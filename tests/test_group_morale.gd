@@ -10,7 +10,7 @@ class Squad:
 	var members: Array[EnemyCombatant] = []
 	var breaks: Array[bool] = []
 
-	func _init(count: int, works: int = 0) -> void:
+	func _init(count: int) -> void:
 		morale.rules = load(RULES_PATH) as MoraleRules
 		morale.broken.connect(func() -> void: breaks.append(true))
 		for _slot: int in count:
@@ -20,7 +20,7 @@ class Squad:
 			member.character.health = 60.0
 			member.add_child(member.character)
 			members.append(member)
-		morale.begin(members, works)
+		morale.begin(members)
 
 	func hit(index: int, damage: float) -> void:
 		members[index].take_damage(damage, damage * morale.rules.loss_per_damage)
@@ -58,21 +58,20 @@ func test_group_breaks_before_everyone_falls() -> bool:
 	return ok
 
 
-func test_wounds_and_works_break_the_group_sooner() -> bool:
-	var fresh: Squad = Squad.new(6)
-	var punished: Squad = Squad.new(6, 4)
-	for squad: Squad in [fresh, punished]:
-		for index: int in 2:
+## Los dos que caen al foso pesan más cuanto menor es el grupo.
+func test_pit_victims_leave_a_small_group_close_to_breaking() -> bool:
+	var ok: bool = true
+	for count: int in [5, 8]:
+		var squad: Squad = Squad.new(count)
+		for index: int in BattleHost.PIT_VICTIMS:
 			squad.hit(index, 60.0)
 		squad.settle()
-	var ok: bool = fresh.standing() == 4 and punished.standing() == 4
-	for squad: Squad in [fresh, punished]:
-		squad.hit(2, 20.0)
+		ok = ok and squad.standing() == count - BattleHost.PIT_VICTIMS
+		# Un golpe más: el grupo de cinco pierde a otro; el de ocho aguanta.
+		squad.hit(2, 48.0)
 		squad.settle()
-	# El mismo golpe: el grupo castigado por los fosos se rompe, el otro no.
-	ok = ok and fresh.standing() == 4 and punished.standing() == 0
-	fresh.free_all()
-	punished.free_all()
+		ok = ok and (squad.standing() == 0) == (count == 5)
+		squad.free_all()
 	return ok
 
 
@@ -125,11 +124,12 @@ func test_flee_run_follows_the_path_and_skips_when_stuck() -> bool:
 func test_refuge_has_room_for_the_line() -> bool:
 	var tents: Array[CampLayout.Tent] = CampLayout.tents(CarmencaBattle.CAMP)
 	var ok: bool = true
+	var center: Vector3 = Vector3(823.0, 0.0, 311.0)
 	for slot: int in AlliedFormation.SLOT_COUNT:
-		var at: Vector3 = BattlePaths.refuge_spot(slot)
+		var at: Vector3 = BattlePaths.refuge_spot(center, slot)
 		ok = ok and CampAvoidance.is_clear(at, tents, 5.0)
 		for other: int in slot:
-			ok = ok and at.distance_to(BattlePaths.refuge_spot(other)) >= 1.6
+			ok = ok and at.distance_to(BattlePaths.refuge_spot(center, other)) >= 1.6
 	return ok
 
 

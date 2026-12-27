@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="BattlePlan" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_group.gd" id="1_group"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_moment.gd" id="2_moment"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_plan.gd" id="3_plan"]
+
+[sub_resource type="Resource" id="bajada_1"]
+script = ExtResource("1_group")
+count = 5
+at = Vector2(845, 302)
+spread = 0.45
+anchor = Vector2(1047, 312)
+route = PackedVector2Array(1000, 290, 1024, 311.5, 1037, 314, 1046, 312)
+
+[sub_resource type="Resource" id="bajada_2"]
+script = ExtResource("1_group")
+count = 6
+at = Vector2(860, 275)
+spread = 0.45
+anchor = Vector2(1047, 312)
+route = PackedVector2Array(1000, 290, 1024, 311.5, 1037, 314, 1046, 312)
+
+[sub_resource type="Resource" id="cuesta_1"]
+script = ExtResource("1_group")
+count = 3
+at = Vector2(985, 280)
+spread = 0.3
+anchor = Vector2(985, 280)
+wake_radius = 26.0
+
+[sub_resource type="Resource" id="cuesta_2"]
+script = ExtResource("1_group")
+count = 4
+at = Vector2(905, 262)
+spread = 0.35
+anchor = Vector2(905, 262)
+wake_radius = 26.0
+early = true
+
+[sub_resource type="Resource" id="cuesta_3"]
+script = ExtResource("1_group")
+count = 4
+at = Vector2(826, 302)
+spread = 0.4
+anchor = Vector2(826, 302)
+wake_radius = 28.0
+early = true
+
+[sub_resource type="Resource" id="bajada"]
+script = ExtResource("2_moment")
+id = &"bajada"
+start_key = &"PCH_BATALLA_BAJADA"
+end_key = &"PCH_BATALLA_HUYEN"
+status_key = &"PCH_BATALLA_BAJADA_ESTADO"
+groups = Array[ExtResource("1_group")]([SubResource("bajada_1"), SubResource("bajada_2")])
+entry = &"oeste"
+line = Vector2(1042, 313)
+facing = Vector2(1020, 311)
+hold_radius = 12.0
+refuge = Vector2(1064, 302)
+respawn = Vector2(1058, 308)
+
+[sub_resource type="Resource" id="cuesta"]
+script = ExtResource("2_moment")
+id = &"cuesta"
+start_key = &"PCH_BATALLA_CUESTA"
+end_key = &"PCH_BATALLA_VICTORIA"
+status_key = &"PCH_BATALLA_CUESTA_ESTADO"
+groups = Array[ExtResource("1_group")]([SubResource("cuesta_1"), SubResource("cuesta_2"), SubResource("cuesta_3")])
+facing = Vector2(985, 280)
+respawn = Vector2(1020, 306)
+goal = Vector2(787, 307)
+goal_radius = 14.0
+
+[resource]
+script = ExtResource("3_plan")
+start = Vector2(1020, 311)
+start_radius = 14.0
+moments = Array[ExtResource("2_moment")]([SubResource("bajada"), SubResource("cuesta")])

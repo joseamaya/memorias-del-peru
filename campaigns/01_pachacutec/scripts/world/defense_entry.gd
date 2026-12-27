@@ -13,6 +13,11 @@ extends Resource
 @export var pit: Vector2 = Vector2.ZERO
 
 
+## Foso en coordenadas de mundo, sin altura.
+func get_pit_position() -> Vector3:
+	return CampaignRegion.SECTORS[&"s1_cusco"] + Vector3(pit.x, 0.0, pit.y)
+
+
 func get_width() -> float:
 	return side_a.distance_to(side_b)
 
