@@ -29,11 +29,11 @@ var _marks: Control = null
 func _ready() -> void:
 	theme = UiTheme.build()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	offset_left = -RADIUS * 2.0 - MARGIN
-	offset_right = -MARGIN
-	offset_top = MARGIN
-	offset_bottom = RADIUS * 2.0 + MARGIN
+	set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	offset_left = MARGIN
+	offset_right = RADIUS * 2.0 + MARGIN
+	offset_top = -RADIUS * 2.0 - MARGIN
+	offset_bottom = -MARGIN
 	var disc: Control = _layer("Disc")
 	# El rectángulo evita pintar fuera; el shader redondea las esquinas.
 	disc.clip_contents = true
@@ -80,10 +80,10 @@ func to_disc(world: Vector2) -> Vector2:
 	return _land.transform * world
 
 
-## Dónde se pinta una marca: en su sitio o, si queda fuera, en el borde.
+## Dónde se pinta una marca: en su sitio o, si queda fuera, junto al borde (sin tapar la N).
 func mark_at(world: Vector2) -> Vector2:
 	var center: Vector2 = Vector2.ONE * RADIUS
-	return center + (to_disc(world) - center).limit_length(RADIUS - GOAL_RADIUS)
+	return center + (to_disc(world) - center).limit_length(RADIUS - NORTH_RADIUS - GOAL_RADIUS)
 
 
 func _place_round() -> void:

@@ -71,6 +71,13 @@ func _check_minimap(world: RegionWorld) -> void:
 	var player: PlayerFPS = world.get_player()
 	var middle: Vector2 = Vector2.ONE * Minimap.RADIUS
 	_steps.check("está a la vista", disc.is_visible_in_tree())
+	var spot: Rect2 = disc.get_global_rect()
+	var screen: Vector2 = disc.get_viewport_rect().size
+	_steps.check(
+		"abajo a la izquierda", spot.end.x < screen.x * 0.5 and spot.position.y > screen.y * 0.5
+	)
+	for other: Control in [ui.hud.stamina_bar, ui.hud.subtitle_label]:
+		_steps.check("sin tapar el HUD", not spot.intersects(other.get_global_rect()))
 	for turn: float in [0.0, 1.3, -2.6]:
 		player.rotation.y = turn
 		await process_frame
