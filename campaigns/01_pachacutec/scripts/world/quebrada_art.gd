@@ -46,6 +46,7 @@ static func dress(
 		art._build_fall_rocks,
 		art._build_cave,
 		art._build_quarry,
+		QuebradaCorral.build.bind(art, art._rocks),
 		art._line_stream.bind(water),
 		art._scatter_boulders.bind(LAYOUT.area, BOULDERS),
 		art._rocks.build.bind(queue),

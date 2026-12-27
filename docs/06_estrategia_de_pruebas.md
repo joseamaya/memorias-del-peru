@@ -122,7 +122,7 @@ Comprobar los blockouts de S4, S5 y S6 y sus rutas:
 godot --headless --path . --script res://tests/frontier_sectors_check.gd
 ```
 
-Comprobar los 30 POI, el diario, el mapa y su persistencia:
+Comprobar los 32 POI, el diario, el mapa y su persistencia:
 
 ```bash
 godot --headless --path . --script res://tests/poi_discovery_check.gd
@@ -342,6 +342,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_mesh_pile` | Unión de mallas en memoria: conserva caras, sitio y orientación |
 | `test_llacta_art` | Llacta: cada casa tapa la caja que choca y mira a la plaza, la calle no pisa casas y los telares quedan al aire libre |
 | `test_quebrada_art` | Quebrada: ningún árbol corta un sendero ni el arroyo, la navegación rodea los andenes, el salto baja sin cortes hasta la poza y la colisión de cada roca sigue su forma |
+| `test_quebrada_corral` | Corral de altura: solo se entra por la puerta, el sendero llega a ella, la navegación rodea los dos recintos y se descubre donde está |
 | `test_paso_art` | Paso: los montones de piedra no cortan ningún camino, el refugio abre a su sendero, la navegación rodea el refugio y el altar, y los tres lugares están donde se descubren |
 | `test_thin_leaf` | Ichu: queda la mitad de las caras y no se pierde ninguna hoja |
 | `test_neighborhood_layout` | Trazado de los barrios: viste casas que existen y deja libres anclas, encargos, pircas de misión, puertas y senderos |
@@ -362,7 +363,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `carmenca_alert_check.gd` | Guardia de la oleada en 13 pasos: 50 m (la oleada avanza, se tolera un chanca bloqueado en la ventana corta); **54/40 m** (el jugador está dentro, pero el chanca queda a 94 m, fuera del radio de visión de 90: la guardia debe forzar la persecución); 120 m con 4 chancas (vuelven al estandarte, no se acercan, no se amontonan y la rama de guardia los devuelve a `APPROACH`); 120 m con 8 chancas (los ocho puestos, `min_gap ≥ 0,9 m`) |
 | `carmenca_seam_check.gd` | Regresión del aliado atascado en la costura de Terrain3D: ejecuta la salida anterior y la mala con `safe_margin = 0,001` y con `0,02`; con 0,001 reproduce **951 fotogramas / 1,51 m** y con 0,02 queda en **0 / 0,04 m** |
 | `frontier_sectors_check.gd` | S4 quebrada, S5 paso y S6 frontera con POI, colisiones y rutas al oeste |
-| `poi_discovery_check.gd` | 30 POI, inicio y proximidad, diario/mapa, fases y persistencia |
+| `poi_discovery_check.gd` | 32 POI, inicio y proximidad, diario/mapa, fases y persistencia |
 | `region_walkthrough_check.gd` | Recorrido Cusco–frontera de 2.758 m y 23 min a pie; seis sectores sin fallos y descubierto todo POI a cuyo radio llega la ruta; la ruta termina en la frontera, no en el punto alcanzable más cercano |
 | `region_review_check.gd` | Cámara cercana, etiquetas de POI ocultas por defecto, tecla H con una etiqueta y vista cenital con T (las de interacción siempre visibles) |
 | `region_player_check.gd` | Jugador en primera persona sobre el terreno, 9 m andados, plaza, streaming, rescate y marcador de S2 oculto |

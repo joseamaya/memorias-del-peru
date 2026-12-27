@@ -26,20 +26,23 @@ const TOWN_HEIGHT: float = 3612.0
 ## Caída del rellano hacia el este, valle abajo.
 const TOWN_FALL: float = 0.12
 ## Rellanos pequeños, del tamaño de lo que se asienta en ellos: refugio de la
-## quebrada, refugio del paso, poza del salto de agua y suelo de la cueva.
+## quebrada, refugio del paso, poza del salto de agua, suelo de la cueva y corral de
+## altura, que conserva la mitad de la cuesta.
 const SHELVES: Array[Vector2] = [
-	Vector2(-680.0, 405.0), Vector2(-1298.0, 112.0), Vector2(-688.0, 274.0), Vector2(-813.0, 294.0)
+	Vector2(-680.0, 405.0), Vector2(-1298.0, 112.0), Vector2(-688.0, 274.0), Vector2(-813.0, 294.0),
+	Vector2(-678.5, 452.0)
 ]
-const SHELF_HEIGHTS: Array[float] = [3978.1, 4088.4, 3885.0, 3949.0]
+const SHELF_HEIGHTS: Array[float] = [3978.1, 4088.4, 3885.0, 3949.0, 3992.8]
 ## Lo que cae el suelo por metro hacia el este y hacia el sur.
 const SHELF_FALLS: Array[Vector2] = [
-	Vector2(-0.040, 0.155), Vector2(-0.02, -0.02), Vector2.ZERO, Vector2(-0.05, 0.02)
+	Vector2(-0.040, 0.155), Vector2(-0.02, -0.02), Vector2.ZERO, Vector2(-0.05, 0.02),
+	Vector2(-0.12, 0.10)
 ]
 const SHELF_FULL: float = 6.0
 ## Dónde acaba cada rellano. En el paso es más ancho: con 30 m el suelo atravesaba
 ## la nieve de al lado. En la quebrada, más ancho dejaba un corte alrededor. En la
 ## poza y la cueva el corte se busca: es la pared de roca.
-const SHELF_EDGES: Array[float] = [30.0, 60.0, 17.0, 15.0]
+const SHELF_EDGES: Array[float] = [30.0, 60.0, 17.0, 15.0, 17.0]
 
 
 ## Cuánto manda el fondo del valle en ese punto del mundo, de 0 a 1.

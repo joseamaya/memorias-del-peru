@@ -751,3 +751,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: las de las fichas en que se apoya.
 - Notas de representación: el paso es un lugar ficticio. **No se ha consultado una fuente** sobre refugios de camino, altares de altura ni montones de piedra en los pasos de esta época: son puesta en escena y no se presentan como documentados. Tampoco se afirma que hubiera nieve a esta altura.
 - Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-26.
+
+### PCH-065 — El corral de altura de la quebrada
+- Tipo: arquitectura / pastoreo
+- Clasificación: R (corral de piedra seca en pastos de altura) / N (el lugar, la forma, el corral menor adosado, los palos de la entrada y los enseres)
+- Uso en el juego: `scripts/world/quebrada_corral.gd`, `data/barrios/s4_quebrada.tres` y `data/pois/poi_32.tres`.
+- Fuentes: ninguna nueva. Se apoya en PCH-021 (corral de pirca seca), con sus fuentes y sus límites: es una analogía regional, no un corral documentado del Cusco de esa fecha.
+- Discrepancias entre fuentes: las de PCH-021.
+- Notas de representación: **no se ha consultado una fuente** sobre corrales con un recinto menor adosado ni sobre cómo se cerraba la entrada; son puesta en escena. Está vacío porque no hay llamas en el juego (PCH-014).
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre una muestra el 2026-12-26.

@@ -58,7 +58,7 @@ Los NPC de cada sector se solapan con los de la región; no se suman todos a la 
 - **POI:** cueva con ofrendas, salto de agua, poza, bosque de queñua, corral de altura.
 - **Experiencias:** descubrir la cueva, seguir el arroyo, encontrar un objeto perdido, refugiarse de la lluvia.
 - **Riesgo:** navegación y pendientes; no hay caminos anchos.
-- **Aspecto:** vestida el 2026-12-26 ([PCH-063](../registro_historico.md)). El corral de altura no está construido y los recursos aún no se recogen.
+- **Aspecto:** vestida el 2026-12-26 ([PCH-063](../registro_historico.md)). El corral de altura se añadió el mismo día ([PCH-065](../registro_historico.md)); está vacío. Los recursos aún no se recogen.
 
 ## 6. S5 — Paso
 
@@ -120,7 +120,7 @@ Si un sector supera el presupuesto, se recorta antes de subir el límite.
 | S1 Cusco | POI-17 a POI-22 | E24, E25 | 5–8 | 30–40 |
 | S2 Afueras | POI-09, POI-15, POI-16 | E05, E13 | 2–3 | 8–12 |
 | S3 Llacta | POI-01 a POI-08 | E01–E08 | 3–5 | 20–30 |
-| S4 Quebrada | POI-10 a POI-14, POI-25 | E09–E12, E14 | 1–2 | 3–6 |
+| S4 Quebrada | POI-10 a POI-14, POI-25, POI-32 | E09–E12, E14 | 1–2 | 3–6 |
 | S5 Paso | POI-23, POI-24, POI-30 | E14–E16 | 1 | 2–5 |
 | S6 Frontera | POI-26 a POI-29 | E17–E21 | 1–2 | 10–20 |
 

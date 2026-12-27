@@ -1,7 +1,7 @@
 class_name QuebradaBlockout
 extends Node3D
-## S4 — Quebrada alta: andenes de papa, queñual, salto de agua, cueva, cantera y
-## refugio de pastores. Los recursos no son todavía interactivos.
+## S4 — Quebrada alta: andenes de papa, queñual, salto de agua, cueva, cantera,
+## refugio de pastores y corral de altura. Los recursos no son todavía interactivos.
 ##
 ## Aquí están los puntos de interés, los andenes y la colisión del refugio; el
 ## aspecto y las rocas los pone [QuebradaArt].
@@ -20,6 +20,8 @@ const OBSTACLES: Array[Vector3] = [
 	Vector3(-66.0, 54.0, 12.0),
 	Vector3(-50.0, 54.0, 12.0),
 	Vector3(20.0, 55.0, 4.5),
+	Vector3(20.0, 102.0, 8.2),
+	Vector3(29.4, 102.3, 4.0),
 ]
 const LABELS: Dictionary[String, Vector2] = {
 	"POI-10 · Terrazas altas de papa": Vector2(-66.0, 55.0),
@@ -27,6 +29,7 @@ const LABELS: Dictionary[String, Vector2] = {
 	"POI-13 · Salto de agua": Vector2(10.0, -70.0),
 	"POI-25 · Cueva con ofrendas": Vector2(-115.0, -55.0),
 	"POI-14 · Cantera de piedra": Vector2(70.0, 35.0),
+	"POI-32 · Corral de altura": QuebradaCorral.CENTER,
 }
 
 var _region: CampaignRegion = null
