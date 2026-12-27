@@ -9,7 +9,7 @@ extends RefCounted
 
 ## Lo que cubre el papel, en metros del mundo (x, z).
 const BOUNDS: Rect2 = Rect2(-1900.0, -700.0, 3400.0, 1900.0)
-const PAPER_PATH: String = "res://campaigns/01_pachacutec/assets/ui/mapa_region.webp"
+const PAPER_PATH: String = "res://campaigns/01_pachacutec/assets/ui/mapa_pendiente.png"
 const RIVER_STEP: float = 20.0
 const CITY: StringName = &"s1_cusco"
 ## Casa del protagonista, desde el centro del Cusco.

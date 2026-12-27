@@ -44,13 +44,17 @@ func _check_open(world: RegionWorld) -> void:
 	var canvas: MapCanvas = ui.map.canvas
 	var middle: Vector2 = canvas.size * 0.5
 	_steps.check("contigo en el centro", canvas.to_paper(sheet.player_at).distance_to(middle) < 2.0)
-	var anchor: Vector2 = middle + Vector2(60.0, 40.0)
-	var held: Vector2 = canvas.to_world(anchor)
-	canvas.zoom(2.0, anchor)
-	_steps.check("acercar no lo desplaza", canvas.to_world(anchor).distance_to(held) < 0.5)
-	await _press(KEY_SPACE)
-	_steps.check("espacio enseña la región", canvas.is_whole_region())
-	_steps.check("sin salto pendiente", world.get_player().is_on_floor())
+	var front: Vector3 = at - world.get_player().global_basis.z * 40.0
+	var ahead: Vector2 = canvas.to_paper(Vector2(front.x, front.z)) - middle
+	_steps.check("y lo que miras, arriba", absf(ahead.x) < 1.0 and ahead.y < -45.0)
+	var reach: float = canvas.get_reach()
+	canvas.zoom(2.0)
+	_steps.check("se acerca", canvas.get_reach() < reach)
+	_steps.check("sin perderte", canvas.to_paper(sheet.player_at).distance_to(middle) < 2.0)
+	var region: MapCanvas = ui.map.region
+	var paper: Rect2 = Rect2(Vector2.ZERO, region.size).grow(1.0)
+	_steps.check("la región cabe entera", paper.has_point(region.to_paper(sheet.bounds.position)))
+	_steps.check("hasta el final", paper.has_point(region.to_paper(sheet.bounds.end)))
 	await _press(KEY_ESCAPE)
 	_steps.check("Esc lo cierra sin pausar", not ui.map.is_open() and not paused)
 	_steps.check("y devuelve el control", not world.get_player().is_controls_locked())

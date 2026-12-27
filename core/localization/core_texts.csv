@@ -15,9 +15,7 @@ UI_TOUR_CLOSE,E para cerrar
 UI_DIALOGUE_ADVANCE,E para continuar
 UI_DIALOGUE_CHOOSE,1–4 para elegir
 UI_MAP_TITLE,Mapa
-UI_MAP_HINT,"M para cerrar · Rueda o + y − para acercar · Arrastra o flechas para moverte · Espacio: toda la región / donde estás"
-UI_MAP_YOU,Estás aquí
-UI_MAP_NOW,Lo que tienes que hacer
+UI_MAP_HINT,Rueda o + y − · Acercar     M · Cerrar
 UI_MAP_NOTHING,Ahora mismo no tienes ningún encargo.
 UI_MAP_HERE,Es aquí mismo.
 UI_MAP_FAR,"Hacia el %s, a unos %d pasos."

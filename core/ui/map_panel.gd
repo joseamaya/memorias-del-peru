@@ -1,15 +1,17 @@
 class_name MapPanel
 extends Control
-## Mapa a pantalla completa: el papel a la izquierda y qué hacer a la derecha.
+## Plano ampliado en el centro de la pantalla: a la izquierda los alrededores,
+## girados hacia donde se mira; a la derecha la región entera y qué hacer.
 ##
 ## Se abre y se cierra con la acción `map` (M). No conoce la campaña: recibe una
 ## [MapSheet] ya rellena.
 
 signal closed
 
-const MARGIN: int = 36
-const SIDE_WIDTH: float = 430.0
-const PAN_STEP: float = 90.0
+const MARGIN: int = 34
+## Lado de la lámina que gira, en partes del alto de la pantalla.
+const SHEET_SHARE: float = 0.75
+const SIDE_WIDTH: float = 520.0
 ## Un paso de persona, en metros.
 const STRIDE: float = 0.7
 const HERE: float = 12.0
@@ -17,6 +19,7 @@ const STEPS_ROUND: float = 10.0
 const EIGHTH: float = TAU / 8.0
 
 var canvas: MapCanvas = null
+var region: MapCanvas = null
 var _heading: Label = null
 var _goals: VBoxContainer = null
 var _sheet: MapSheet = null
@@ -33,8 +36,9 @@ func open(sheet: MapSheet) -> void:
 	_sheet = sheet
 	visible = true
 	canvas.show_sheet(sheet)
+	region.custom_minimum_size.y = SIDE_WIDTH / sheet.bounds.size.aspect()
+	region.show_sheet(sheet)
 	_write_goals()
-	canvas.grab_focus()
 
 
 func close() -> void:
@@ -75,32 +79,20 @@ func way_to(goal: Vector2) -> String:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible or not event.is_pressed():
 		return
-	var middle: Vector2 = canvas.size * 0.5
 	var key: InputEventKey = event as InputEventKey
-	if event.is_action("ui_left") or event.is_action("move_left"):
-		canvas.pan(Vector2.LEFT * PAN_STEP)
-	elif event.is_action("ui_right") or event.is_action("move_right"):
-		canvas.pan(Vector2.RIGHT * PAN_STEP)
-	elif event.is_action("ui_up") or event.is_action("move_forward"):
-		canvas.pan(Vector2.UP * PAN_STEP)
-	elif event.is_action("ui_down") or event.is_action("move_backward"):
-		canvas.pan(Vector2.DOWN * PAN_STEP)
-	elif event.is_action("jump"):
-		_toggle_region()
-	elif key != null and (key.unicode == 43 or key.keycode == KEY_KP_ADD):
-		canvas.zoom(1.0, middle)
-	elif key != null and (key.unicode == 45 or key.keycode == KEY_KP_SUBTRACT):
-		canvas.zoom(-1.0, middle)
+	var wheel: InputEventMouseButton = event as InputEventMouseButton
+	var turned: MouseButton = wheel.button_index if wheel != null else MOUSE_BUTTON_NONE
+	if turned == MOUSE_BUTTON_WHEEL_UP or _is_key(key, 43, KEY_KP_ADD):
+		canvas.zoom(1.0)
+	elif turned == MOUSE_BUTTON_WHEEL_DOWN or _is_key(key, 45, KEY_KP_SUBTRACT):
+		canvas.zoom(-1.0)
 	else:
 		return
 	get_viewport().set_input_as_handled()
 
 
-func _toggle_region() -> void:
-	if canvas.is_whole_region():
-		canvas.look_at_player()
-	else:
-		canvas.look_at_region()
+func _is_key(key: InputEventKey, unicode: int, keypad: Key) -> bool:
+	return key != null and (key.unicode == unicode or key.keycode == keypad)
 
 
 func _write_goals() -> void:
@@ -109,57 +101,74 @@ func _write_goals() -> void:
 	_heading.text = _sheet.heading
 	_heading.visible = not _sheet.heading.is_empty()
 	if _sheet.goals.is_empty():
-		_goals.add_child(_label(tr("UI_MAP_NOTHING"), 20, UiTheme.TEXT_COLOR))
+		_goals.add_child(_label(tr("UI_MAP_NOTHING"), 18, MapMarks.PALE))
 	for index: int in _sheet.goals.size():
 		var goal: MapSheet.Goal = _sheet.goals[index]
 		var text: String = "%d. %s" % [index + 1, goal.text]
 		if goal.at.is_finite():
 			text += "\n" + way_to(goal.at)
-		_goals.add_child(_label(text, 20, UiTheme.TEXT_COLOR))
+		_goals.add_child(_label(text, 18, MapMarks.PALE))
 
 
 func _build() -> void:
-	var dim: ColorRect = ColorRect.new()
-	dim.color = Color(0.0, 0.0, 0.0, 0.92)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	var margin: MarginContainer = MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side: String in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, MARGIN)
-	add_child(margin)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var middle: CenterContainer = CenterContainer.new()
+	middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	middle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(middle)
+	var board: PanelContainer = PanelContainer.new()
+	var back: StyleBoxFlat = StyleBoxFlat.new()
+	back.bg_color = MapMarks.PANEL
+	back.set_content_margin_all(MARGIN)
+	back.content_margin_top = MARGIN * 0.5
+	board.add_theme_stylebox_override("panel", back)
+	board.mouse_filter = Control.MOUSE_FILTER_PASS
+	middle.add_child(board)
 	var column: VBoxContainer = VBoxContainer.new()
-	column.add_theme_constant_override("separation", 12)
-	margin.add_child(column)
+	column.add_theme_constant_override("separation", 10)
+	board.add_child(column)
+	var top: HBoxContainer = HBoxContainer.new()
+	column.add_child(top)
+	top.add_child(_label(tr("UI_MAP_TITLE"), 30, MapMarks.PALE))
+	var hint: Label = _label(tr("UI_MAP_HINT"), 19, MapMarks.PALE)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	hint.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	top.add_child(hint)
 	var row: HBoxContainer = HBoxContainer.new()
-	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 28)
+	row.add_theme_constant_override("separation", MARGIN)
 	column.add_child(row)
 	canvas = MapCanvas.new()
 	canvas.name = "Canvas"
-	canvas.focus_mode = Control.FOCUS_ALL
-	canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(canvas)
 	row.add_child(_side())
-	column.add_child(_label(tr("UI_MAP_HINT"), 18, UiTheme.MUTED_COLOR))
+	resized.connect(_fit)
+	_fit()
+
+
+func _fit() -> void:
+	canvas.custom_minimum_size = Vector2.ONE * roundf(size.y * SHEET_SHARE)
 
 
 func _side() -> Control:
-	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.custom_minimum_size.x = SIDE_WIDTH
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var side: VBoxContainer = VBoxContainer.new()
-	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.custom_minimum_size.x = SIDE_WIDTH
 	side.add_theme_constant_override("separation", 14)
-	scroll.add_child(side)
-	side.add_child(_label(tr("UI_MAP_TITLE"), 30, UiTheme.TEXT_COLOR))
-	side.add_child(_label(tr("UI_MAP_NOW"), 18, UiTheme.MUTED_COLOR))
+	region = MapCanvas.new()
+	region.name = "Region"
+	region.is_region = true
+	side.add_child(region)
 	_heading = _label("", 25, UiTheme.GOLD)
 	side.add_child(_heading)
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	side.add_child(scroll)
 	_goals = VBoxContainer.new()
-	_goals.add_theme_constant_override("separation", 16)
-	side.add_child(_goals)
-	return scroll
+	_goals.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_goals.add_theme_constant_override("separation", 14)
+	scroll.add_child(_goals)
+	return side
 
 
 func _label(text: String, font_size: int, color: Color) -> Label:

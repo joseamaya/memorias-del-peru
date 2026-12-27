@@ -1,22 +1,18 @@
 extends SceneTree
-## Dibuja el fondo del mapa del jugador a partir del relieve de la región.
+## Calcula el suelo del mapa del jugador a partir del relieve de la región.
 ##
 ##   godot --headless --path . -s res://tools/bake_region_map.gd
 ##
-## Se repite si cambia el terreno. Papel, sombra desde el noroeste y curvas de
-## nivel: caminos, río y casas los dibuja el juego encima.
+## Guarda la pendiente en grises (blanco, 90 grados), alisada: el shader del mapa
+## decide con ella qué es llano y qué ladera. Se repite si cambia el terreno.
 
 const REGION: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const METERS: float = 2.0
-const CONTOUR: float = 20.0
-const LIGHT: Vector3 = Vector3(-0.5, 0.75, -0.45)
-const LOW: Color = Color(0.86, 0.79, 0.61)
-const HIGH: Color = Color(0.76, 0.66, 0.50)
-const INK: Color = Color(0.43, 0.32, 0.20)
-const TOP: float = 320.0
 ## La pendiente se mira a esta distancia, en puntos: así no salen los escalones
 ## del relieve lejano.
 const REACH: int = 5
+## Alisado: sin él, el límite entre llano y ladera sale deshilachado.
+const BLUR: int = 6
 
 
 func _initialize() -> void:
@@ -32,37 +28,44 @@ func _run() -> void:
 	var size: Vector2i = Vector2i(RegionMap.BOUNDS.size / METERS)
 	var heights: PackedFloat32Array = PackedFloat32Array()
 	heights.resize((size.x + 1) * (size.y + 1))
-	var lowest: float = INF
 	for row: int in size.y + 1:
 		for column: int in size.x + 1:
 			var at: Vector2 = RegionMap.BOUNDS.position + Vector2(column, row) * METERS
-			var height: float = region.height_at(at.x, at.y)
-			heights[row * (size.x + 1) + column] = height
-			lowest = minf(lowest, height)
-	var image: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGB8)
-	var grain: RandomNumberGenerator = RandomNumberGenerator.new()
-	grain.seed = 7
+			heights[row * (size.x + 1) + column] = region.height_at(at.x, at.y)
+	var slopes: PackedFloat32Array = PackedFloat32Array()
+	slopes.resize(size.x * size.y)
 	for row: int in size.y:
 		for column: int in size.x:
-			var index: int = row * (size.x + 1) + column
-			var here: float = heights[index]
-			var east: float = heights[index + 1]
-			var south: float = heights[index + size.x + 1]
-			var west_east: float = _at(heights, size, column - REACH, row)
-			west_east -= _at(heights, size, column + REACH, row)
-			var north_south: float = _at(heights, size, column, row - REACH)
-			north_south -= _at(heights, size, column, row + REACH)
-			var normal: Vector3 = Vector3(west_east, METERS * REACH * 2.0, north_south)
-			var shade: float = clampf(normal.normalized().dot(LIGHT.normalized()), 0.0, 1.0)
-			var color: Color = LOW.lerp(HIGH, clampf((here - lowest) / TOP, 0.0, 1.0))
-			color *= lerpf(0.72, 1.08, shade) + grain.randf_range(-0.012, 0.012)
-			var band: int = floori(here / CONTOUR)
-			if band != floori(east / CONTOUR) or band != floori(south / CONTOUR):
-				color = color.lerp(INK, 0.28)
-			image.set_pixel(column, row, color)
-	var error: Error = image.save_webp(RegionMap.PAPER_PATH, true, 0.86)
+			var east: float = _at(heights, size, column + REACH, row)
+			east -= _at(heights, size, column - REACH, row)
+			var south: float = _at(heights, size, column, row + REACH)
+			south -= _at(heights, size, column, row - REACH)
+			var rise: float = Vector2(east, south).length() / (METERS * REACH * 2.0)
+			slopes[row * size.x + column] = atan(rise) / (PI * 0.5)
+	for _pass: int in 2:
+		slopes = _blur(slopes, size, Vector2i(1, 0))
+		slopes = _blur(slopes, size, Vector2i(0, 1))
+	var image: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_L8)
+	for row: int in size.y:
+		for column: int in size.x:
+			image.set_pixel(column, row, Color.WHITE * slopes[row * size.x + column])
+	var error: Error = image.save_png(RegionMap.PAPER_PATH)
 	print("MAPA %s %s" % [size, error_string(error)])
 	quit(0 if error == OK else 1)
+
+
+func _blur(from: PackedFloat32Array, size: Vector2i, along: Vector2i) -> PackedFloat32Array:
+	var result: PackedFloat32Array = PackedFloat32Array()
+	result.resize(from.size())
+	for row: int in size.y:
+		for column: int in size.x:
+			var total: float = 0.0
+			for step: int in range(-BLUR, BLUR + 1):
+				var x: int = clampi(column + along.x * step, 0, size.x - 1)
+				var y: int = clampi(row + along.y * step, 0, size.y - 1)
+				total += from[y * size.x + x]
+			result[row * size.x + column] = total / float(BLUR * 2 + 1)
+	return result
 
 
 func _at(heights: PackedFloat32Array, size: Vector2i, column: int, row: int) -> float:
