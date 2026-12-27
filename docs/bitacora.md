@@ -24,7 +24,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 - La barra de aliento pasa a la derecha del mapa.
 - La flecha es roja, así que los encargos son dorados.
 
-**Rendimiento en la batalla:** el mapa suma unas 20 draw calls (314 de 350 en la entrada). Los FPS quedan **sin verificar**: otra sesión ocupó la gráfica todo el rato. En dos pasadas así, con mapa se midió desde 0,2 ms de GPU menos hasta 1,9 ms más. La batalla ya iba a 60 FPS sin holgura, de modo que hay que repetirla con la máquina libre.
+**Rendimiento en la batalla (medido con la gráfica libre, Medio, 1080p, tres pasadas con mapa y cuatro sin él):** el mapa cuesta unos 0,1 ms de GPU y entre 17 y 24 draw calls (314 de 350 en la entrada). Entre las casas, 60,6 FPS con mapa y 60,7 sin él. En la entrada, **59,9 con mapa** y 60,4 sin él: una décima por debajo del objetivo de 60. La memoria de vídeo llega a 249 MB de 250, con mapa y sin él. Propuesta, pendiente del responsable: no tocar el mapa, porque casi no hay nada que ganar en él, y sacar el margen del arrabal al construir el 4.3. Bajo no se ha medido con mapa.
 
 **Visto y sin tocar:** POI-15, «Vado del río», está a unos 70 m del río; POI-01, «Casa de la familia», se confunde con «Tu casa».
 
