@@ -14,7 +14,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Resultado:** 60,5 y 60,9 FPS en Medio, 68,5 y 69,0 en Bajo. Cumple el criterio de la tarea, pero la peor dirección baja a 54–56 y los triángulos llegan a 1,71 M, con 1,2 M de límite.
 
-**Por decidir:** admitir más triángulos solo durante la batalla, o pelear con menos gente. Con mallas simplificadas quedan 1,55 M y se gana menos de 1 FPS; para caber en 1,2 M habría que bajar a unos cinco combatientes.
+**Decisión del responsable:** se admiten hasta 1,8 M de triángulos solo durante la batalla. La alternativa era pelear con menos gente. Con mallas simplificadas quedan 1,55 M y se gana menos de 1 FPS; para caber en 1,2 M habría que bajar a unos cinco combatientes.
 
 **Aprendido:** las primeras medidas daban 41–50 FPS porque otra sesión grababa vídeo en la misma gráfica. Solo cuentan las tomadas con la máquina libre.
 

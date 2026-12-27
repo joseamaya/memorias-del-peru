@@ -163,7 +163,7 @@ Con Chrome abierto. La primera fila se midió además con otras pruebas en march
 
 **Este es el riesgo principal del bloque.** El arrabal ya baja de 60 FPS sin batalla, y C1 mete allí catorce personajes. Por eso la primera tarea es una prueba con números, antes de escribir contenido. El margen que se esperaba de poner a cubierto a los vecinos resultó ser de 0,2–0,3 ms.
 
-**Medido el 2026-12-26 (4.3.1):** con batalla, 60,5 FPS en la entrada y 60,9 entre las casas en Medio; 68,5 y 69,0 en Bajo. **C1 es viable en FPS, sin margen**: 54–56 en la peor dirección. Los triángulos llegan a 1,71 M, por encima de los 1,2 M acordados: **pendiente de decisión**. [Tablas](../08_entorno_y_rendimiento.md).
+**Medido el 2026-12-26 (4.3.1):** con batalla, 60,5 FPS en la entrada y 60,9 entre las casas en Medio; 68,5 y 69,0 en Bajo. **C1 es viable en FPS, sin margen**: 54–56 en la peor dirección. Los triángulos llegan a 1,71 M, por encima de los 1,2 M generales; el responsable admite **hasta 1,8 M solo durante la batalla** (2026-12-26). [Tablas](../08_entorno_y_rendimiento.md).
 
 **Límites:** los de la [ficha de F4](F4-produccion-campana-01.md) §6, con 60 FPS en Medio también en el peor momento de la batalla.
 
@@ -173,7 +173,7 @@ Cada una es una rama y un PR.
 
 | # | Tarea | Criterio de aceptación | Cómo se prueba |
 |---|---|---|---|
-| 4.3.1 | **Prueba de rendimiento:** 14 personajes con modelo peleando en la entrada del oeste | ≥ 60 FPS en Medio y ≥ 30 en Bajo. **Si no llega, se para y se decide contigo** | Medición nueva, tres pasadas. **Hecha:** cumple en FPS; triángulos por decidir |
+| 4.3.1 | **Prueba de rendimiento:** 14 personajes con modelo peleando en la entrada del oeste | ≥ 60 FPS en Medio y ≥ 30 en Bajo. **Si no llega, se para y se decide contigo** | Medición nueva, tres pasadas. **Hecha:** cumple, con 1,8 M de triángulos admitidos en batalla |
 | 4.3.2 | Cuatro entradas y fosos separados | Cada foso cierra un paso; partida antigua sin perder obras | `defense_works_check`; rutas de vecinos |
 | 4.3.3 | Moral y huida | Un grupo se rompe y huye; nadie se queda atascado | Pruebas de moral; recorrido de huida |
 | 4.3.4 | Vecinos que caen heridos | Se retiran y vuelven; con el jugador quieto la línea no gana | `carmenca_flow_check` con su criterio invertido |

@@ -169,7 +169,7 @@ godot --path . --disable-vsync --resolution 1920x1080 \
     res://tests/scenes/measure_battle.tscn -- --profile=1
 ```
 
-Medir una batalla en el arrabal con 14 combatientes con modelo (F4, 4.3.1); falla si, peleando, la media baja de 60 FPS en Medio o de 30 en Bajo, o pasa de 350 draw calls o de 1,2 M de triángulos (hoy falla por esto último, pendiente de decisión):
+Medir una batalla en el arrabal con 14 combatientes con modelo (F4, 4.3.1); falla si, peleando, la media baja de 60 FPS en Medio o de 30 en Bajo, o pasa de 350 draw calls o de 1,8 M de triángulos (excepción de la batalla):
 
 ```bash
 godot --path . --disable-vsync --resolution 1920x1080 \

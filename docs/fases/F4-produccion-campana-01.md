@@ -103,7 +103,7 @@ Se mantiene el de F3 por sector ([docs/08](../08_entorno_y_rendimiento.md) §4.2
 | Métrica | Límite | Dónde se mide |
 |---|---|---|
 | Draw calls por sector | ≤ 350 | `scene_audit.gd` y la escena de medición del sector |
-| Primitivas por sector | ≤ 1,2 M | Escena de medición del sector |
+| Primitivas por sector | ≤ 1,2 M; ≤ 1,8 M solo durante la batalla de Carmenca | Escena de medición del sector |
 | Memoria de vídeo | ≤ 250 MB | Escena de medición del sector |
 | FPS | ≥ 30 Bajo / ≥ 60 Medio, 1080p, UHD 770 | Escena de medición del sector y de cada batalla |
 | Hitch | < 50 ms | `sector_streaming_check.gd` y las batallas |

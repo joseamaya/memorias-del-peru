@@ -28,7 +28,8 @@ const CHANCAS: int = 8
 const RING: float = 9.0
 const TURNS: int = 8
 const BUDGET: int = 350
-const TRIANGLE_BUDGET: int = 1200000
+## Solo durante la batalla; el límite general por sector sigue en 1,2 M.
+const TRIANGLE_BUDGET: int = 1800000
 const TARGETS: Dictionary[int, float] = {0: 30.0, 1: 60.0}
 const SETTLE_FRAMES: int = 600
 const WARMUP_FRAMES: int = 120

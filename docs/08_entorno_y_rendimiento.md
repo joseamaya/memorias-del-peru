@@ -535,10 +535,10 @@ Ocho chancas y seis vecinos con modelo, animación, sombra y porra, peleando alr
 | Medida, peor caso en Medio | Batalla | Con mallas simplificadas | Límite |
 |---|---|---|---|
 | Draw calls | 291 | 291 | 350 |
-| Triángulos | **1,71 M** | **1,55 M** | 1,2 M |
+| Triángulos | 1,71 M | 1,55 M | 1,8 M, solo en batalla |
 | Memoria de vídeo | 246 MB | 246 MB | 250 MB |
 
 - **La media cumple sin margen.** En la peor dirección baja a 54–56 FPS; sin batalla ya bajaba a 58–59.
-- **Los triángulos se pasan.** Sin batalla ya hay 0,98 M y cada combatiente suma unos 50.000, contando su sombra. Simplificar las mallas (`lod_bias` 0,2, una pasada) gana menos de 1 FPS: no son lo que frena.
+- **Los triángulos pasan de los 1,2 M generales.** El responsable admitió el 2026-12-26 hasta 1,8 M solo durante la batalla. Sin batalla ya hay 0,98 M y cada combatiente suma unos 50.000, contando su sombra. Simplificar las mallas (`lod_bias` 0,2, una pasada) gana menos de 1 FPS: no son lo que frena.
 - **Poner a cubierto a los vecinos ahorra 0,2–0,3 ms**, no lo que se esperaba.
 - Los guerreros chancas llevan modelos de vecino, porque los suyos no existen. No se han medido heridos, sonido ni HUD de batalla.
