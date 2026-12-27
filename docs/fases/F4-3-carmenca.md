@@ -163,7 +163,7 @@ Con Chrome abierto. La primera fila se midió además con otras pruebas en march
 
 **Este es el riesgo principal del bloque.** El arrabal ya baja de 60 FPS sin batalla, y C1 mete allí catorce personajes. Por eso la primera tarea es una prueba con números, antes de escribir contenido. El margen que se esperaba de poner a cubierto a los vecinos resultó ser de 0,2–0,3 ms.
 
-**Medido el 2026-12-26 (4.3.1):** con batalla, 60,5 FPS en la entrada y 60,9 entre las casas en Medio; 68,5 y 69,0 en Bajo. **C1 es viable en FPS, sin margen**: 54–56 en la peor dirección. Los triángulos llegan a 1,71 M, por encima de los 1,2 M generales; el responsable admite **hasta 1,8 M solo durante la batalla** (2026-12-26). [Tablas](../08_entorno_y_rendimiento.md).
+**Medido el 2026-12-26 (4.3.1):** con batalla, 60,5 FPS en la entrada y 60,9 entre las casas en Medio; 68,5 y 69,0 en Bajo. **C1 es viable en FPS, sin margen**: 54–56 en la peor dirección. Los triángulos llegan a 1,71 M, por encima de los 1,2 M generales; el responsable admite **hasta 1,8 M solo durante la batalla** (2026-12-26). Con el mapa en pantalla (2026-12-27), la entrada queda en 59,9 FPS, una décima bajo el objetivo. [Tablas](../08_entorno_y_rendimiento.md).
 
 **Límites:** los de la [ficha de F4](F4-produccion-campana-01.md) §6, con 60 FPS en Medio también en el peor momento de la batalla.
 
