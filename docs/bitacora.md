@@ -6,6 +6,27 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-27 — El jugador tiene un mapa
+
+**Encargo del responsable:** «agrega un mapa para guiarnos en el juego, de esa manera sabemos dónde vamos». Aprobó el mapa grande, pidió además uno redondo y permanente como el de una imagen que adjuntó, y lo quiso abajo a la izquierda. Estaba previsto en 4.8 y se adelanta.
+
+**Hecho:** con M se abre el mapa grande; el redondo acompaña siempre, gira con el jugador y deja los encargos lejanos en el borde. Los dos enseñan la posición, el río con sus vados, los caminos, las casas y los encargos en curso.
+
+[Mapa redondo](../campaigns/01_pachacutec/documentation/img/mapa/redondo.jpg) y [mapa grande](../campaigns/01_pachacutec/documentation/img/mapa/grande.jpg).
+
+**Cambia el diseño:** docs/11 pedía un mapa dentro del diario, sin GPS y sin minimapa permanente. Jugando no se entendía adónde ir. La alternativa era un mapa sin posición ni encargos, con la ayuda como opción de accesibilidad; se descartó porque no resolvía el problema. Sigue sin haber marcadores en el mundo ni ruta trazada, y lo no descubierto no tiene nombre. Consecuencia: parte de la orientación pasa del paisaje a la pantalla.
+
+**Decisiones técnicas:**
+
+- El fondo se hornea del terreno con `tools/bake_region_map.gd`; hay que repetirlo si el terreno cambia. Autoría propia.
+- El terreno del redondo se dibuja una vez y luego solo se mueve. Con el recorte de Godot costaba 0,84 ms por fotograma; con un shader circular, unos 0,1.
+- La barra de aliento pasa a la derecha del mapa.
+- La flecha es azul, y no roja como en la imagen, porque el rojo marca los encargos.
+
+**Rendimiento en la batalla:** el mapa suma unas 30 draw calls: 321 en la entrada, con 350 de límite. En una sola pasada limpia, perfil Medio, la entrada dio 60,1 FPS con mapa y 58,4 sin él: la diferencia es ruido. Entre las casas, 59,3 sin mapa; con él solo hay una pasada con la gráfica ocupada (41,9 con y 41,7 sin). El mapa no se nota, pero la batalla ronda los 60 FPS sin holgura y hay que repetirla con la máquina libre.
+
+**Visto y sin tocar:** POI-15, «Vado del río», está a unos 70 m del río; POI-01, «Casa de la familia», se confunde con «Tu casa».
+
 ## 2026-12-26 — 4.3.1: el arrabal aguanta la batalla, sin margen
 
 **Encargo del responsable:** seguir con Carmenca. El detalle pedía esperar a su partida cronometrada de la fase 1; sigue pendiente y no bloquea esta prueba, que no toca contenido.

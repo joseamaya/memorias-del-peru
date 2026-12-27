@@ -32,6 +32,7 @@ Antología de cuatro **RPG históricos de mundo abierto regional** en primera pe
 | Interactuar / avanzar diálogo | E |
 | Continuar tras la tarjeta de fin | E o Intro (R como atajo) |
 | Diario | J |
+| Mapa | M |
 | Saltar | Espacio (reservado, sin implementar) |
 | Pausa / liberar ratón | Escape |
 | Cambiar perfil gráfico (solo desarrollo) | F2 |

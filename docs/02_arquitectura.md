@@ -112,7 +112,7 @@ PlayerFPS (CharacterBody3D)
 
 - `stamina` con coste por terreno, carga y altitud.
 - `carry` y `q'ipi` (almacenamiento) sin sistema de peso.
-- `orientation` (brújula/mapa del diario) y modo guía opcional.
+- `orientation`: `MapSheet` (`core/ui`) es la hoja con caminos, río, casas, lugares y encargos; `MapPanel` la enseña a pantalla completa y `Minimap` en la esquina. La campaña la rellena desde sus datos (`RegionMap`). No guarda nada: sale de los descubrimientos y las misiones.
 - `rest` y `sleep` como acciones de mundo, no de escena lineal.
 - Interacción contextual con NPC, contenedores, puertas, oficios y descubrimientos.
 
