@@ -46,6 +46,7 @@ Se usan **teclas físicas** (`physical_keycode`) para que WASD conserve su posic
 | `jump` | Espacio | Reservado: sin lógica |
 | `pause` | Escape | Procesado por `GameManager` |
 | `journal` | J | Abre y cierra el diario |
+| `map` | M | Abre y cierra el mapa grande |
 | `attack` | Ratón izquierdo | Honda, porra o escudo según el arma activa |
 | `block` | Ratón derecho | Solo el escudo reduce daño |
 | `weapon_1` | 1 | Honda |

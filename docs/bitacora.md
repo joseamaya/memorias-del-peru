@@ -6,6 +6,28 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-27 — El jugador tiene un mapa
+
+**Encargo del responsable:** «agrega un mapa para guiarnos en el juego, de esa manera sabemos dónde vamos». Aprobó el mapa grande, pidió además uno redondo y permanente como el de una imagen que adjuntó, y lo quiso abajo a la izquierda. La primera versión, un papel con sombras y curvas de nivel, no le convenció; señaló como modelo el plano de su proyecto Memorias del Tiempo, y aprobó el rehecho con ese estilo («me convence»). Estaba previsto en 4.8 y se adelanta.
+
+**Hecho:** con M se amplía el mapa; el redondo acompaña siempre, gira con el jugador y deja los encargos lejanos en el borde. Los dos enseñan la posición, el río con sus vados, los caminos, las casas y los encargos en curso.
+
+[Mapa redondo](../campaigns/01_pachacutec/documentation/img/mapa/redondo.jpg) y [mapa ampliado](../campaigns/01_pachacutec/documentation/img/mapa/grande.jpg).
+
+**Cambia el diseño:** docs/11 pedía un mapa dentro del diario, sin GPS y sin minimapa permanente. Jugando no se entendía adónde ir. La alternativa era un mapa sin posición ni encargos, con la ayuda como opción de accesibilidad; se descartó porque no resolvía el problema. Sigue sin haber marcadores en el mundo ni ruta trazada, y lo no descubierto no tiene nombre. Consecuencia: parte de la orientación pasa del paisaje a la pantalla.
+
+**Decisiones técnicas:**
+
+- Del terreno se hornea solo la pendiente, en grises, con `tools/bake_region_map.gd`; un shader decide qué es llano y qué ladera, nítido a cualquier escala. Hay que repetirlo si el terreno cambia. Autoría propia.
+- Agua, caminos, casas y muros van en una sola orden de dibujo, que luego solo se mueve.
+- Del modelo se toman el estilo, los colores y la forma de la flecha (mismo autor, licencia MIT); el código se escribió aquí. No se copian sus viajes con un clic, porque aquí andar es parte del juego, y sí se añaden encargos, que allí no hay.
+- La barra de aliento pasa a la derecha del mapa.
+- La flecha es roja, así que los encargos son dorados.
+
+**Rendimiento en la batalla (medido con la gráfica libre, Medio, 1080p, tres pasadas con mapa y cuatro sin él):** el mapa cuesta unos 0,1 ms de GPU y entre 17 y 24 draw calls (314 de 350 en la entrada). Entre las casas, 60,6 FPS con mapa y 60,7 sin él. En la entrada, **59,9 con mapa** y 60,4 sin él: una décima por debajo del objetivo de 60. La memoria de vídeo llega a 249 MB de 250, con mapa y sin él. Propuesta, pendiente del responsable: no tocar el mapa, porque casi no hay nada que ganar en él, y sacar el margen del arrabal al construir el 4.3. Bajo no se ha medido con mapa.
+
+**Visto y sin tocar:** POI-15, «Vado del río», está a unos 70 m del río; POI-01, «Casa de la familia», se confunde con «Tu casa».
+
 ## 2026-12-26 — 4.3.1: el arrabal aguanta la batalla, sin margen
 
 **Encargo del responsable:** seguir con Carmenca. El detalle pedía esperar a su partida cronometrada de la fase 1; sigue pendiente y no bloquea esta prueba, que no toca contenido.

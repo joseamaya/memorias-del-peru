@@ -11,6 +11,7 @@
 [sub_resource type="Resource" id="paso_pirca"]
 script = ExtResource("4_task")
 done_flag = &"m01_pirca"
+place = Vector2(-88.2, -142)
 start_key = &"PCH_M01_T_PIRCA"
 done_key = &"PCH_M01_T_PIRCA_HECHO"
 
@@ -18,6 +19,7 @@ done_key = &"PCH_M01_T_PIRCA_HECHO"
 script = ExtResource("4_task")
 done_flag = &"m01_agua"
 asked_flag = &"m01_agua_pedido"
+npc = &"npc_molendera"
 start_key = &"PCH_M01_T_AGUA"
 asked_key = &"PCH_M01_T_AGUA_PEDIDO"
 done_key = &"PCH_M01_T_AGUA_HECHO"
@@ -26,6 +28,7 @@ done_key = &"PCH_M01_T_AGUA_HECHO"
 script = ExtResource("4_task")
 done_flag = &"m01_lana"
 asked_flag = &"m01_lana_pedido"
+npc = &"npc_tejedora"
 start_key = &"PCH_M01_T_LANA"
 asked_key = &"PCH_M01_T_LANA_PEDIDO"
 done_key = &"PCH_M01_T_LANA_HECHO"
@@ -34,6 +37,7 @@ done_key = &"PCH_M01_T_LANA_HECHO"
 script = ExtResource("4_task")
 done_flag = &"m01_maiz"
 asked_flag = &"m01_maiz_pedido"
+npc = &"npc_agricultor"
 start_key = &"PCH_M01_T_MAIZ"
 asked_key = &"PCH_M01_T_MAIZ_PEDIDO"
 done_key = &"PCH_M01_T_MAIZ_HECHO"

@@ -6,6 +6,7 @@
 [sub_resource type="Resource" id="etapa_hermana"]
 script = ExtResource("2_stage")
 id = &"hermana"
+npc = &"npc_madre"
 title_key = &"PCH_M03_E1_TITULO"
 body_key = &"PCH_M03_E1_CUERPO"
 required_flags = Array[StringName]([&"m03_hermana"])
@@ -25,6 +26,7 @@ event = &"partida"
 [sub_resource type="Resource" id="etapa_partida"]
 script = ExtResource("2_stage")
 id = &"partida"
+npc = &"npc_curaca"
 title_key = &"PCH_M01_E2_TITULO"
 body_key = &"PCH_M01_E2_CUERPO"
 required_flags = Array[StringName]([&"m01_queda"])

@@ -10,10 +10,24 @@ UI_END_HINT,R para volver a empezar · Esc para salir
 UI_GAME_TITLE,Memorias del Perú
 UI_START,Comenzar
 UI_QUIT,Salir
-UI_CONTROLS_HINT,WASD moverse · Ratón mirar · Mayús correr · E interactuar · J diario · Esc pausa
+UI_CONTROLS_HINT,WASD moverse · Ratón mirar · Mayús correr · E interactuar · J diario · M mapa · Esc pausa
 UI_TOUR_CLOSE,E para cerrar
 UI_DIALOGUE_ADVANCE,E para continuar
 UI_DIALOGUE_CHOOSE,1–4 para elegir
+UI_MAP_TITLE,Mapa
+UI_MAP_HINT,Rueda o + y − · Acercar     M · Cerrar
+UI_MAP_NOTHING,Ahora mismo no tienes ningún encargo.
+UI_MAP_HERE,Es aquí mismo.
+UI_MAP_FAR,"Hacia el %s, a unos %d pasos."
+UI_MAP_NORTH,N
+UI_MAP_DIR_0,este
+UI_MAP_DIR_1,sureste
+UI_MAP_DIR_2,sur
+UI_MAP_DIR_3,suroeste
+UI_MAP_DIR_4,oeste
+UI_MAP_DIR_5,noroeste
+UI_MAP_DIR_6,norte
+UI_MAP_DIR_7,noreste
 UI_JOURNAL_TITLE,Diario
 UI_JOURNAL_HINT,J para cerrar
 UI_JOURNAL_EMPTY,Aún no hay nada escrito.

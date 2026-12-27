@@ -22,6 +22,10 @@ extends Resource
 ## Conversación que toma cada NPC desde esta etapa: ID del NPC → grafo. Vacío =
 ## deja de tener conversación.
 @export var dialogues: Dictionary[StringName, StringName] = {}
+## Para el mapa, en las etapas sin pasos: con quién hay que hablar o a dónde ir
+## (metros desde el centro del Cusco).
+@export var npc: StringName = &""
+@export var place: Vector2 = Vector2.ZERO
 ## Aviso en pantalla y escena que empiezan con la etapa. Solo jugando: al cargar
 ## una partida no se repiten.
 @export var notice_key: StringName = &""

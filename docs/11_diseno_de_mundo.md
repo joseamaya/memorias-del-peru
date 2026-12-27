@@ -270,9 +270,12 @@ En fase de guerra, las franjas de campo se sustituyen por refugio o vigilancia. 
 
 ### 8.3. Mapa y orientación
 
-- Mapa diegético en el diario, dibujado al descubrir.
-- Sin GPS ni iconos flotantes.
-- Modo “guía” opcional para accesibilidad: resalta el objetivo activo, sin sustituir la exploración.
+- Mapa redondo siempre a la vista, abajo a la izquierda: gira con el jugador, la N marca el norte y los encargos lejanos se quedan en el borde. Se quita al conversar, en las cinemáticas y con el diario.
+- Mapa ampliado con M: los alrededores girados hacia donde se mira, la región entera con el norte arriba y los encargos en palabras («hacia el este, a unos N pasos»). No sirve para viajar.
+- Es un plano limpio: suelo llano y ladera, agua, caminos, casas y muros. Flecha roja para el jugador, círculos dorados para los encargos.
+- Los dos enseñan dónde está el jugador y sus encargos en curso. No trazan la ruta: caminos, vados y puertas se buscan en el dibujo.
+- Sin iconos flotantes en el mundo. Las misiones se siguen entendiendo sin mapa, con lo que dicen las personas y el diario.
+- El mapa dibuja la región comprimida del juego, no la geografía real del valle del Cusco.
 - La niebla de guerra no oculta el mundo: oculta nombres y detalles no descubiertos.
 
 ### 8.4. Contenido por fase (campaña 01)
@@ -335,7 +338,7 @@ partida incompatible por versión.
 
 - HUD mínimo: interacción contextual, salud y aliento solo cuando importan, subtítulos y rótulo de lugar.
 - Diario: encargos, descubrimientos, personas, lugares y memoria histórica.
-- Mapa diegético; sin minimapa permanente.
+- Mapa redondo permanente en la esquina y mapa ampliado con M (§8.3).
 - Pausa con opciones, guardado y accesibilidad.
 - Textos legibles a 1080p; alto contraste; sin información que dependa solo del color.
 
@@ -346,7 +349,7 @@ partida incompatible por versión.
 | Portada | Cuatro campañas, solo la 01 jugable | Las otras indican “en diseño” |
 | Pausa | Continuar, guardar, opciones, salir | No hay menús anidados innecesarios |
 | Diario | Encargos, descubrimientos, personas, lugares, memoria | Navegable con teclado y puntero |
-| Mapa | Descubierto, sin GPS; modo guía opcional | No revela lo no visitado |
+| Mapa | Posición, encargos en curso, caminos, río y lugares descubiertos | No nombra lo no visitado ni enseña la ruta oculta |
 | Guardado | Ranuras, fecha, lugar, hora | Confirmación antes de sobrescribir |
 | Opciones | Gráficos, audio, controles, accesibilidad | Cambios aplicados sin reiniciar |
 

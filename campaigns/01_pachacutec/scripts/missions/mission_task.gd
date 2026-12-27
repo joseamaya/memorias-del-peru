@@ -9,6 +9,10 @@ extends Resource
 @export var done_flag: StringName = &""
 ## Bandera que cambia la indicación, por ejemplo al hablar con quien lo pide.
 @export var asked_flag: StringName = &""
+## Para el mapa: con quién hay que hablar antes de que lo pida, y dónde se hace
+## (metros desde el centro del Cusco; cero = lo dice el punto de encargo).
+@export var npc: StringName = &""
+@export var place: Vector2 = Vector2.ZERO
 @export var start_key: StringName = &""
 @export var asked_key: StringName = &""
 @export var done_key: StringName = &""
