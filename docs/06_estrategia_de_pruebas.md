@@ -169,6 +169,15 @@ godot --path . --disable-vsync --resolution 1920x1080 \
     res://tests/scenes/measure_battle.tscn -- --profile=1
 ```
 
+Medir una batalla en el arrabal con 14 combatientes con modelo (F4, 4.3.1); falla si, peleando, la media baja de 60 FPS en Medio o de 30 en Bajo, o pasa de 350 draw calls o de 1,8 M de triángulos (excepción de la batalla):
+
+```bash
+godot --path . --disable-vsync --resolution 1920x1080 \
+    res://tests/scenes/measure_arrabal_battle.tscn -- --profile=1
+```
+
+Con `--capture` guarda además una imagen de cada caso en la carpeta de usuario. Cualquier otro programa que use la gráfica o muchos núcleos falsea la medida: con otra sesión grabando vídeo, el mismo caso bajó de 61 a 41 FPS.
+
 Medir la ciudad como la ve el jugador, en seis puntos y ocho direcciones (`paz`, `noticia` o `guerra`); falla si pasa de 350 draw calls:
 
 ```bash
