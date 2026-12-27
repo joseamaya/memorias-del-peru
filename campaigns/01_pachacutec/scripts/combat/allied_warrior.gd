@@ -116,7 +116,7 @@ func _engage(target: ChancaWarrior, _delta: float) -> void:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		_face(direction)
-		if distance <= ATTACK_RANGE and _cooldown <= 0.0 and not target.is_dead():
+		if distance <= ATTACK_RANGE and _cooldown <= 0.0 and target.is_fighting():
 			target.take_damage(ATTACK_DAMAGE)
 			_cooldown = ATTACK_COOLDOWN
 
@@ -220,7 +220,7 @@ func _nearest_enemy() -> ChancaWarrior:
 	var best_distance: float = 32.0
 	for node: Node in get_tree().get_nodes_in_group(&"chanca_warrior"):
 		var enemy: ChancaWarrior = node as ChancaWarrior
-		if enemy == null or enemy.is_dead() or not is_instance_valid(enemy):
+		if enemy == null or not enemy.is_fighting():
 			continue
 		var distance: float = global_position.distance_to(enemy.global_position)
 		if distance < best_distance:

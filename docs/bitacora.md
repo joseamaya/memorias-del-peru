@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-27 — 4.3.3: los chancas pierden el ánimo y huyen
+
+**Antes:** la moral existía, pero ningún golpe la bajaba; había que derribar a todos. **Ahora** (C4) cada herida y cada compañero caído o huido la bajan. Cuando a uno no le queda, corre, y eso arrastra a los demás.
+
+**Cómo queda:** un grupo de ocho se rompe tras caer cuatro o cinco. Cada foso construido les quita ánimo antes de empezar, sin tope: el tercero y el cuarto ya sirven de algo. Los valores están en `chancas_moral.tres`.
+
+**La huida:** siguen el camino hacia el oeste con la malla de navegación, a 4,4 m/s, y desaparecen a 60 m o fuera de la vista. Quien huye no vuelve, no cuenta para la oleada y los vecinos no lo persiguen; el jugador sí puede alcanzarlo.
+
+**Detalles:** los avisos de la batalla ya no esperan en la cola de subtítulos: decían «Oleada 2» cuando la tercera huía. `carmenca_flow_check` tolera ahora un cruce entre aliados de 0,40 s en vez de 0,25: al huir un chanca, dos vecinos buscan al mismo rival y se acercan 0,27 s sin tocarse.
+
+**Sin resolver:** con el jugador quieto la batalla se sigue ganando (44 s; antes, 41). Es 4.3.4.
+
 ## 2026-12-27 — 4.3.2: cada foso cierra una entrada
 
 **Antes:** los cuatro fosos estaban juntos y no cerraban nada. **Ahora** cada uno está en un paso del arrabal: oeste, noroeste, noreste y vado del camino principal. El responsable aprobó el aspecto sobre [imagen](../campaigns/01_pachacutec/documentation/img/entradas/entradas.jpg).

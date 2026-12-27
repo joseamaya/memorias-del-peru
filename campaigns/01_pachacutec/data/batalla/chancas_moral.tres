@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MoraleRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/systems/combat/morale_rules.gd" id="1_rules"]
+
+[resource]
+script = ExtResource("1_rules")
+loss_per_damage = 0.6
+loss_group = 130.0
+loss_per_work = 8.0
+reaction_seconds = 0.5

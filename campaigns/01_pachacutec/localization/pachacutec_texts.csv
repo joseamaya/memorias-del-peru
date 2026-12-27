@@ -76,6 +76,7 @@ PCH_S01_MIRADOR_AVISO,Has descubierto el mirador de Carmenca
 PCH_S01_FOSO,Cavar y cubrir el foso
 PCH_BATALLA_ESTADO,Chancas: %d · oleada %d de 3
 PCH_BATALLA_OLEADA,Oleada %d
+PCH_BATALLA_HUYEN,¡Corren! Dejan la línea y se van cuesta arriba.
 PCH_BATALLA_ESTANDARTE,Los chancas se retiran al campamento. Toma el estandarte.
 PCH_BATALLA_VICTORIA,Los chancas huyen. Carmenca queda en manos del barrio.
 PCH_BATALLA_DERROTA,Has caído. El barrio aguanta: vuelve a la línea.

@@ -114,6 +114,9 @@ func take_damage(amount: float, morale_loss: float = 0.0) -> void:
 		state = State.DOWN
 		defeated.emit()
 		return
+	# Quien huye sigue huyendo aunque lo alcancen: no vuelve a la pelea.
+	if state == State.FLEEING:
+		return
 	state = State.STAGGERED
 	_stagger = stagger_seconds
 

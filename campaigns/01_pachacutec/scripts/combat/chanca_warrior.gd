@@ -13,7 +13,8 @@ signal hit_player(damage: float)
 const BODY_RADIUS: float = 0.42
 const BODY_HEIGHT: float = 1.75
 const SPEED: float = 2.4
-const FLEE_SPEED: float = 3.1
+## Más que el paso del jugador (3,5) y menos que su carrera (6,5).
+const FLEE_SPEED: float = 4.4
 const GRAVITY: float = 24.0
 const ENEMY_LAYER: int = 8
 const HEALTH: float = 60.0
@@ -25,8 +26,6 @@ const CLUB_COOLDOWN: float = 1.15
 ## Se detiene a esta distancia: el arma alcanza 1,8 m y no debe pegarse al
 ## jugador ni meterse dentro de la cámara.
 const STOP_DISTANCE: float = 1.15
-const BODY_COLOR: Color = Color(0.55, 0.30, 0.22)
-const HEAD_COLOR: Color = Color(0.72, 0.58, 0.38)
 const DEATH_SECONDS: float = 1.4
 ## Radio de guardia alrededor del campamento. La oleada es un asalto al
 ## campamento, no una cacería: fuera de este radio el chanca vuelve al
@@ -62,6 +61,9 @@ var _has_post: bool = false
 var _post_slot: int = 0
 var _post_count: int = 1
 var _outside_guard: bool = false
+var _morale_per_damage: float = 0.0
+var _flee_path: Callable = Callable()
+var _run: FleeRun = null
 
 
 func _ready() -> void:
@@ -89,6 +91,7 @@ func _ready() -> void:
 	combatant.character = character
 	combatant.weapon = _club()
 	combatant.defeated.connect(_on_defeated)
+	combatant.fled.connect(_on_fled)
 	add_to_group(&"chanca_warrior")
 
 
@@ -136,8 +139,24 @@ func set_obstacles(tents: Array[CampLayout.Tent], side_hint: int = 0) -> void:
 		_refresh_post()
 
 
+## Ánimo que le quita cada punto de daño y quién le da la ruta de huida: una
+## función que recibe su posición y devuelve los puntos por los que correr.
+func set_morale(loss_per_damage: float, flee_path: Callable) -> void:
+	_morale_per_damage = loss_per_damage
+	_flee_path = flee_path
+
+
 func is_dead() -> bool:
 	return _dead
+
+
+func is_fleeing() -> bool:
+	return not _dead and combatant.is_fleeing()
+
+
+## ¿Sigue en la pelea? Quien huye ya no cuenta ni se le busca.
+func is_fighting() -> bool:
+	return not _dead and not combatant.is_fleeing()
 
 
 ## ¿El jugador sigue dentro del radio de guardia del campamento?
@@ -167,7 +186,7 @@ func get_health() -> float:
 func take_damage(amount: float) -> void:
 	if _dead or amount <= 0.0:
 		return
-	combatant.take_damage(amount)
+	combatant.take_damage(amount, amount * _morale_per_damage)
 
 
 func _physics_process(delta: float) -> void:
@@ -222,13 +241,40 @@ func _physics_process(delta: float) -> void:
 				if director != null:
 					director.release_token(self)
 		EnemyCombatant.Intent.FLEE:
-			velocity.x = -direction.x * FLEE_SPEED
-			velocity.z = -direction.z * FLEE_SPEED
+			_flee(delta, -direction, distance)
 		_:
 			velocity.x = 0.0
 			velocity.z = 0.0
 	_avoid_obstacles()
 	move_and_slide()
+
+
+## Corre por la ruta de huida; sin ruta, en contra del jugador.
+func _flee(delta: float, away: Vector3, distance: float) -> void:
+	var heading: Vector3 = _run.direction(global_position, delta) if _run != null else Vector3.ZERO
+	if heading.is_zero_approx():
+		heading = away
+	velocity.x = heading.x * FLEE_SPEED
+	velocity.z = heading.z * FLEE_SPEED
+	_face(heading)
+	if _run != null and _run.is_over(distance, _on_screen()):
+		queue_free()
+
+
+func _on_screen() -> bool:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	return camera != null and camera.is_position_in_frustum(global_position + Vector3.UP)
+
+
+func _on_fled() -> void:
+	# Al huir no lo frenan ni el jugador ni las fichas de ataque.
+	collision_mask = 1
+	if director != null:
+		director.unregister(self)
+	var path: PackedVector3Array = PackedVector3Array()
+	if _flee_path.is_valid():
+		path = _flee_path.call(global_position)
+	_run = FleeRun.new(path)
 
 
 ## Vuelve a su puesto del estandarte sin atacar: el objetivo no es el jugador.
@@ -302,34 +348,7 @@ func _on_defeated() -> void:
 
 
 func _build_body() -> void:
-	_mesh = MeshInstance3D.new()
-	_mesh.name = "Body"
-	var capsule: CapsuleMesh = CapsuleMesh.new()
-	capsule.radius = BODY_RADIUS
-	capsule.height = BODY_HEIGHT
-	capsule.radial_segments = 8
-	capsule.rings = 4
-	_mesh.mesh = capsule
-	var cloth: StandardMaterial3D = StandardMaterial3D.new()
-	cloth.albedo_color = BODY_COLOR
-	cloth.roughness = 0.95
-	_mesh.material_override = cloth
-	_mesh.position = Vector3(0.0, BODY_HEIGHT * 0.5, 0.0)
-	add_child(_mesh)
-	var head: MeshInstance3D = MeshInstance3D.new()
-	head.name = "Head"
-	var cap: CylinderMesh = CylinderMesh.new()
-	cap.top_radius = 0.0
-	cap.bottom_radius = 0.24
-	cap.height = 0.26
-	cap.radial_segments = 7
-	head.mesh = cap
-	var head_cloth: StandardMaterial3D = StandardMaterial3D.new()
-	head_cloth.albedo_color = HEAD_COLOR
-	head_cloth.roughness = 0.95
-	head.material_override = head_cloth
-	head.position = Vector3(0.0, BODY_HEIGHT - 0.05, 0.0)
-	add_child(head)
+	_mesh = ChancaBody.build(self, BODY_RADIUS, BODY_HEIGHT)
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	shape.name = "Body"
 	var box: CapsuleShape3D = CapsuleShape3D.new()

@@ -209,6 +209,7 @@ func _phase(
 	battle.force_start()
 	# Prueba: fuerza una oleada concreta para medir los ocho puestos.
 	if wave > 1:
+		battle._clear_enemies()
 		battle._start_wave(wave)
 	var selected: ChancaWarrior = null
 	if opposite_enemy:
