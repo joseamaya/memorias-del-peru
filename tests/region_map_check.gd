@@ -22,6 +22,7 @@ func _run() -> void:
 	root.add_child(world)
 	for _frame: int in SETTLE_FRAMES:
 		await process_frame
+	await _check_minimap(world)
 	await _check_open(world)
 	_check_discovery(world)
 	_check_goals(world)
@@ -61,6 +62,33 @@ func _check_open(world: RegionWorld) -> void:
 	_steps.check("y el diario al mapa", ui.is_journal_open() and not ui.map.is_open())
 	_steps.check("con el jugador quieto", world.get_player().is_controls_locked())
 	ui.toggle_journal()
+
+
+## El redondo: en su esquina, girado hacia donde se mira y con lo lejano en el borde.
+func _check_minimap(world: RegionWorld) -> void:
+	var ui: RegionUi = world.get_node("Interface") as RegionUi
+	var disc: Minimap = ui.minimap.minimap
+	var player: PlayerFPS = world.get_player()
+	var middle: Vector2 = Vector2.ONE * Minimap.RADIUS
+	_steps.check("está a la vista", disc.is_visible_in_tree())
+	for turn: float in [0.0, 1.3, -2.6]:
+		player.rotation.y = turn
+		await process_frame
+		await process_frame
+		var at: Vector3 = player.global_position
+		_steps.check("tú en el centro", disc.to_disc(Vector2(at.x, at.z)).distance_to(middle) < 1.0)
+		var ahead: Vector3 = at - player.global_basis.z * 40.0
+		var shown: Vector2 = disc.to_disc(Vector2(ahead.x, ahead.z)) - middle
+		_steps.check("delante es arriba", absf(shown.x) < 1.0 and shown.y < -45.0)
+	var far: Vector2 = disc.mark_at(Vector2(-1000.0, 0.0))
+	_steps.check("lo lejano queda en el borde", far.distance_to(middle) < Minimap.RADIUS)
+	for toggle: Callable in [ui.toggle_map, ui.toggle_journal]:
+		toggle.call()
+		await process_frame
+		_steps.check("se quita al abrir otra cosa", not disc.visible)
+		toggle.call()
+		await process_frame
+		_steps.check("y vuelve", disc.visible)
 
 
 func _check_discovery(world: RegionWorld) -> void:

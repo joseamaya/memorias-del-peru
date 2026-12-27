@@ -14,6 +14,7 @@ const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
 
 var hud: PlayerHud = null
 var map: MapPanel = null
+var minimap: MinimapFeed = null
 var journal: Journal = null
 var dialogue: DialoguePresenter = null
 var player: PlayerFPS = null
@@ -41,6 +42,10 @@ func setup(player_node: PlayerFPS) -> void:
 	map.name = "Map"
 	layer.add_child(map)
 	map.closed.connect(_on_map_closed)
+	minimap = MinimapFeed.new()
+	minimap.name = "MinimapFeed"
+	add_child(minimap)
+	minimap.setup(get_parent() as RegionWorld, self, layer)
 	hud.journal_closed.connect(_on_journal_closed)
 	combat = PlayerCombat.new()
 	combat.name = "Combat"

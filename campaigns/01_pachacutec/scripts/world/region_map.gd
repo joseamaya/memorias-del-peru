@@ -33,7 +33,7 @@ static func sheet_for(world: RegionWorld) -> MapSheet:
 	var known: Dictionary[StringName, bool] = {CITY: true}
 	_add_places(sheet, world.get_discovery(), known)
 	_add_buildings(sheet, known)
-	_add_goals(sheet, world)
+	refresh_goals(sheet, world)
 	var player: PlayerFPS = world.get_player()
 	if player != null:
 		sheet.player_at = _flat(player.global_position)
@@ -126,7 +126,10 @@ static func _add_llacta(sheet: MapSheet) -> void:
 		sheet.buildings.append(_box(house.at + origin, house.size, -house.turn))
 
 
-static func _add_goals(sheet: MapSheet, world: RegionWorld) -> void:
+## Vuelve a mirar qué queda por hacer y dónde.
+static func refresh_goals(sheet: MapSheet, world: RegionWorld) -> void:
+	sheet.goals.clear()
+	sheet.heading = ""
 	var session: CampaignSession = world.get_session()
 	if session == null or session.get_mission() == null:
 		return
