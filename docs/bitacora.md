@@ -8,22 +8,23 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 ## 2026-12-27 — El jugador tiene un mapa
 
-**Encargo del responsable:** «agrega un mapa para guiarnos en el juego, de esa manera sabemos dónde vamos». Aprobó el mapa grande, pidió además uno redondo y permanente como el de una imagen que adjuntó, y lo quiso abajo a la izquierda. Estaba previsto en 4.8 y se adelanta.
+**Encargo del responsable:** «agrega un mapa para guiarnos en el juego, de esa manera sabemos dónde vamos». Aprobó el mapa grande, pidió además uno redondo y permanente como el de una imagen que adjuntó, y lo quiso abajo a la izquierda. La primera versión, un papel con sombras y curvas de nivel, no le convenció; señaló como modelo el plano de su proyecto Memorias del Tiempo, y aprobó el rehecho con ese estilo («me convence»). Estaba previsto en 4.8 y se adelanta.
 
-**Hecho:** con M se abre el mapa grande; el redondo acompaña siempre, gira con el jugador y deja los encargos lejanos en el borde. Los dos enseñan la posición, el río con sus vados, los caminos, las casas y los encargos en curso.
+**Hecho:** con M se amplía el mapa; el redondo acompaña siempre, gira con el jugador y deja los encargos lejanos en el borde. Los dos enseñan la posición, el río con sus vados, los caminos, las casas y los encargos en curso.
 
-[Mapa redondo](../campaigns/01_pachacutec/documentation/img/mapa/redondo.jpg) y [mapa grande](../campaigns/01_pachacutec/documentation/img/mapa/grande.jpg).
+[Mapa redondo](../campaigns/01_pachacutec/documentation/img/mapa/redondo.jpg) y [mapa ampliado](../campaigns/01_pachacutec/documentation/img/mapa/grande.jpg).
 
 **Cambia el diseño:** docs/11 pedía un mapa dentro del diario, sin GPS y sin minimapa permanente. Jugando no se entendía adónde ir. La alternativa era un mapa sin posición ni encargos, con la ayuda como opción de accesibilidad; se descartó porque no resolvía el problema. Sigue sin haber marcadores en el mundo ni ruta trazada, y lo no descubierto no tiene nombre. Consecuencia: parte de la orientación pasa del paisaje a la pantalla.
 
 **Decisiones técnicas:**
 
-- El fondo se hornea del terreno con `tools/bake_region_map.gd`; hay que repetirlo si el terreno cambia. Autoría propia.
-- El terreno del redondo se dibuja una vez y luego solo se mueve. Con el recorte de Godot costaba 0,84 ms por fotograma; con un shader circular, unos 0,1.
+- Del terreno se hornea solo la pendiente, en grises, con `tools/bake_region_map.gd`; un shader decide qué es llano y qué ladera, nítido a cualquier escala. Hay que repetirlo si el terreno cambia. Autoría propia.
+- Agua, caminos, casas y muros van en una sola orden de dibujo, que luego solo se mueve.
+- Del modelo se toman el estilo, los colores y la forma de la flecha (mismo autor, licencia MIT); el código se escribió aquí. No se copian sus viajes con un clic, porque aquí andar es parte del juego, y sí se añaden encargos, que allí no hay.
 - La barra de aliento pasa a la derecha del mapa.
-- La flecha es azul, y no roja como en la imagen, porque el rojo marca los encargos.
+- La flecha es roja, así que los encargos son dorados.
 
-**Rendimiento en la batalla:** el mapa suma unas 30 draw calls: 321 en la entrada, con 350 de límite. En una sola pasada limpia, perfil Medio, la entrada dio 60,1 FPS con mapa y 58,4 sin él: la diferencia es ruido. Entre las casas, 59,3 sin mapa; con él solo hay una pasada con la gráfica ocupada (41,9 con y 41,7 sin). El mapa no se nota, pero la batalla ronda los 60 FPS sin holgura y hay que repetirla con la máquina libre.
+**Rendimiento en la batalla:** el mapa suma unas 20 draw calls (314 de 350 en la entrada). Los FPS quedan **sin verificar**: otra sesión ocupó la gráfica todo el rato. En dos pasadas así, con mapa se midió desde 0,2 ms de GPU menos hasta 1,9 ms más. La batalla ya iba a 60 FPS sin holgura, de modo que hay que repetirla con la máquina libre.
 
 **Visto y sin tocar:** POI-15, «Vado del río», está a unos 70 m del río; POI-01, «Casa de la familia», se confunde con «Tu casa».
 

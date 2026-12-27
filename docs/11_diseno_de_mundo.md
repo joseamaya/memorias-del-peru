@@ -271,7 +271,8 @@ En fase de guerra, las franjas de campo se sustituyen por refugio o vigilancia. 
 ### 8.3. Mapa y orientación
 
 - Mapa redondo siempre a la vista, abajo a la izquierda: gira con el jugador, la N marca el norte y los encargos lejanos se quedan en el borde. Se quita al conversar, en las cinemáticas y con el diario.
-- Mapa grande con M: región entera o alrededores, con los encargos en palabras («hacia el este, a unos N pasos»).
+- Mapa ampliado con M: los alrededores girados hacia donde se mira, la región entera con el norte arriba y los encargos en palabras («hacia el este, a unos N pasos»). No sirve para viajar.
+- Es un plano limpio: suelo llano y ladera, agua, caminos, casas y muros. Flecha roja para el jugador, círculos dorados para los encargos.
 - Los dos enseñan dónde está el jugador y sus encargos en curso. No trazan la ruta: caminos, vados y puertas se buscan en el dibujo.
 - Sin iconos flotantes en el mundo. Las misiones se siguen entendiendo sin mapa, con lo que dicen las personas y el diario.
 - El mapa dibuja la región comprimida del juego, no la geografía real del valle del Cusco.
@@ -337,7 +338,7 @@ partida incompatible por versión.
 
 - HUD mínimo: interacción contextual, salud y aliento solo cuando importan, subtítulos y rótulo de lugar.
 - Diario: encargos, descubrimientos, personas, lugares y memoria histórica.
-- Mapa redondo permanente en la esquina y mapa grande con M (§8.3).
+- Mapa redondo permanente en la esquina y mapa ampliado con M (§8.3).
 - Pausa con opciones, guardado y accesibilidad.
 - Textos legibles a 1080p; alto contraste; sin información que dependa solo del color.
 
