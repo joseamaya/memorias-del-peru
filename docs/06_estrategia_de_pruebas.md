@@ -78,7 +78,7 @@ Medir carga/descarga repetida de sectores (latencia, hitch y memoria):
 godot --headless --path . --script res://tests/streaming_soak_check.gd
 ```
 
-Comprobar el relieve regional de F2 (seis sectores, cumbres y río):
+Comprobar el relieve regional de F2 (siete sectores, cumbres y río):
 
 ```bash
 godot --headless --path . --script res://tests/region_terrain_check.gd
@@ -92,13 +92,13 @@ godot --headless --path . --script res://tools/blockout_float_audit.gd
 
 El código de salida es `0` solo si la cara inferior de ningún volumen no exento supera los 0,30 m de hueco, ninguna cinta o disco flota y todo techo, toldo, viga o casa elevada tiene una malla de apoyo debajo (solape XZ y tolerancia de 0,35 m). El informe completo queda en `build/evidencia/blockout_float_audit.txt`.
 
-Comprobar el streaming de los seis sectores sobre el terreno continuo:
+Comprobar el streaming de los siete sectores sobre el terreno continuo:
 
 ```bash
 godot --headless --path . --script res://tests/region_streaming_check.gd
 ```
 
-Comprobar las ocho rutas, los seis navmeshes y la continuidad llacta–Cusco–frontera:
+Comprobar las ocho rutas, los siete navmeshes y la continuidad llacta–Cusco–frontera:
 
 ```bash
 godot --headless --path . --script res://tests/route_network_check.gd
@@ -122,7 +122,7 @@ Comprobar los blockouts de S4, S5 y S6 y sus rutas:
 godot --headless --path . --script res://tests/frontier_sectors_check.gd
 ```
 
-Comprobar los 32 POI, el diario, el mapa y su persistencia:
+Comprobar los 33 POI, el diario, el mapa y su persistencia:
 
 ```bash
 godot --headless --path . --script res://tests/poi_discovery_check.gd
@@ -290,9 +290,9 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_sector_streamer` | Celdas, radio de carga, distancia, siempre cargado y registro de definiciones |
 | `sector_streaming_check.gd` | Carga asíncrona de escenas reales, descarga por radio y sector siempre cargado |
 | `streaming_soak_check.gd` | 60 ciclos de carga/descarga: latencia < 150 ms, hitch < 50 ms y memoria estable |
-| `region_terrain_check.gd` | 3,5 × 2,5 km de relieve: seis sectores con alturas plausibles, cumbres y cauce bajo la vega |
-| `region_streaming_check.gd` | Seis sectores cargan por cercanía, se descargan al alejarse y el terreno regional sigue cargado |
-| `route_network_check.gd` | Ocho rutas dibujadas, seis navmeshes con enlaces, rutas continuas a Cusco/frontera y R7 como acequia que termina en el río; las rutas **llegan** a su destino (≤ 3 m): llacta → Cusco, llacta → frontera, Cusco → frontera y afueras → campamento de Carmenca; cruzar de lado a lado cada una de las 38 casas del Cusco da una ruta que la rodea; ningún vértice del navmesh se separa más de 1,2 m del suelo que se pisa |
+| `region_terrain_check.gd` | 3,5 × 2,5 km de relieve: siete sectores con alturas plausibles, cumbres y cauce bajo la vega |
+| `region_streaming_check.gd` | Siete sectores cargan por cercanía, se descargan al alejarse y el terreno regional sigue cargado |
+| `route_network_check.gd` | Ocho rutas dibujadas, siete navmeshes con enlaces, rutas continuas a Cusco/frontera y R7 como acequia que termina en el río; las rutas **llegan** a su destino (≤ 3 m): llacta → Cusco, llacta → frontera, Cusco → frontera y afueras → campamento de Carmenca; cruzar de lado a lado cada una de las 38 casas del Cusco da una ruta que la rodea; ningún vértice del navmesh se separa más de 1,2 m del suelo que se pisa |
 | `llacta_blockout_check.gd` | S3 con 17 casas, 9 POI, 20 colisiones, plaza despejada, acequia sin cruzar casas y rutas al manantial y a las afueras; las tres paredes del corral siguen el terreno (coronación a 1,2 m ± 0,35 m en todo el recorrido) |
 | `cusco_blockout_check.gd` | S1 con 38 casas (28 de ayllu y 10 del arrabal), 7 POI, Coricancha, mercado, talleres, depósitos, acequia entre calles y rutas a afueras y llacta; la planta estática que recorta el navmesh coincide con las 38 casas construidas |
 | `city_dressing_check.gd` | Carga del Cusco (F4 4.7): de lejos se viste en varios fotogramas, con el jugador dentro de golpe, y las dos dejan las mismas piezas |
@@ -343,6 +343,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_llacta_art` | Llacta: cada casa tapa la caja que choca y mira a la plaza, la calle no pisa casas y los telares quedan al aire libre |
 | `test_quebrada_art` | Quebrada: ningún árbol corta un sendero ni el arroyo, la navegación rodea los andenes, el salto baja sin cortes hasta la poza y la colisión de cada roca sigue su forma |
 | `test_quebrada_corral` | Corral de altura: solo se entra por la puerta, el sendero llega a ella, la navegación rodea los dos recintos y se descubre donde está |
+| `test_caserio` | Caserío del camino: ninguna casa ni cocina pisa otra cosa, las puertas y los senderos quedan libres, los senderos llegan al corral y al camino del paso, una partida guardada dentro de una casa sale fuera y el lugar se descubre en el patio |
 | `test_paso_art` | Paso: los montones de piedra no cortan ningún camino, el refugio abre a su sendero, la navegación rodea el refugio y el altar, y los tres lugares están donde se descubren |
 | `test_thin_leaf` | Ichu: queda la mitad de las caras y no se pierde ninguna hoja |
 | `test_neighborhood_layout` | Trazado de los barrios: viste casas que existen y deja libres anclas, encargos, pircas de misión, puertas y senderos |
@@ -363,8 +364,8 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `carmenca_alert_check.gd` | Guardia de la oleada en 13 pasos: 50 m (la oleada avanza, se tolera un chanca bloqueado en la ventana corta); **54/40 m** (el jugador está dentro, pero el chanca queda a 94 m, fuera del radio de visión de 90: la guardia debe forzar la persecución); 120 m con 4 chancas (vuelven al estandarte, no se acercan, no se amontonan y la rama de guardia los devuelve a `APPROACH`); 120 m con 8 chancas (los ocho puestos, `min_gap ≥ 0,9 m`) |
 | `carmenca_seam_check.gd` | Regresión del aliado atascado en la costura de Terrain3D: ejecuta la salida anterior y la mala con `safe_margin = 0,001` y con `0,02`; con 0,001 reproduce **951 fotogramas / 1,51 m** y con 0,02 queda en **0 / 0,04 m** |
 | `frontier_sectors_check.gd` | S4 quebrada, S5 paso y S6 frontera con POI, colisiones y rutas al oeste |
-| `poi_discovery_check.gd` | 32 POI, inicio y proximidad, diario/mapa, fases y persistencia |
-| `region_walkthrough_check.gd` | Recorrido Cusco–frontera de 2.758 m y 23 min a pie; seis sectores sin fallos y descubierto todo POI a cuyo radio llega la ruta; la ruta termina en la frontera, no en el punto alcanzable más cercano |
+| `poi_discovery_check.gd` | 33 POI, inicio y proximidad, diario/mapa, fases y persistencia |
+| `region_walkthrough_check.gd` | Recorrido Cusco–frontera de 2.758 m y 23 min a pie; siete sectores sin fallos y descubierto todo POI a cuyo radio llega la ruta; la ruta termina en la frontera, no en el punto alcanzable más cercano |
 | `region_review_check.gd` | Cámara cercana, etiquetas de POI ocultas por defecto, tecla H con una etiqueta y vista cenital con T (las de interacción siempre visibles) |
 | `region_player_check.gd` | Jugador en primera persona sobre el terreno, 9 m andados, plaza, streaming, rescate y marcador de S2 oculto |
 | `test_navigation_service` | Consulta fuera del árbol, mapa no listo, longitud de ruta y punto más cercano |

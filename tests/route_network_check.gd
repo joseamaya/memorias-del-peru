@@ -4,7 +4,7 @@ extends SceneTree
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const TIMEOUT_SECONDS: float = 5.0
-const LINKS: int = 5
+const LINKS: int = 6
 
 const ARRIVE_TOLERANCE: float = 3.0
 ## Junto a las tiendas del campamento de Carmenca, fuera del antiguo límite de
@@ -37,11 +37,11 @@ func _run() -> void:
 	var ok: bool = routes != null and region != null
 	for _i: int in 10:
 		await process_frame
-	ok = ok and await _wait_map(map, 6)
+	ok = ok and await _wait_map(map, 7)
 	ok = ok and await _wait_links(routes)
 	ok = ok and routes.get_route_count() == 8
 	ok = ok and routes.get_mesh_count() == 8
-	ok = ok and routes.get_region_count() == 6
+	ok = ok and routes.get_region_count() == 7
 	var main_route: CampaignRoute = routes.get_route(&"r1_camino_principal")
 	var river_route: CampaignRoute = routes.get_route(&"r3_ruta_del_rio")
 	var acequia: CampaignRoute = routes.get_route(&"r7_acequia_madre")
@@ -101,7 +101,7 @@ func _run() -> void:
 	world.queue_free()
 	await process_frame
 	if ok:
-		print("ROUTES_OK routes=8 regions=6")
+		print("ROUTES_OK routes=8 regions=7")
 	else:
 		printerr("ROUTES_FAIL")
 	quit(0 if ok else 1)

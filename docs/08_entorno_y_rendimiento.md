@@ -504,3 +504,17 @@ Ocho puntos, tres de ellos en el corral, con el equipo libre. Una pasada por per
 | Memoria de vídeo | 228,2 MB | 213,4 MB | ≤ 250 MB |
 
 **Tirón al llegar**, a 40 m/s: 32,0 ms en el peor fotograma. **Quedan tres draw calls de margen:** poner animales o gente en la quebrada obliga a quitar algo o a revisar la ficha.
+
+### El caserío del camino, a 1080p real (4.7, 2026-12-26)
+
+Cuatro puntos de S7, girando la vista entera en cada uno. Una pasada por perfil, con el Cusco aún cargado a lo lejos, que es el peor caso.
+
+| Medida | Medio | Bajo | Límite |
+|---|---|---|---|
+| FPS de media | 71,0 | 84,3 | ≥ 60 / ≥ 30 |
+| 1 % peor | 55,4 | 66,7 | — |
+| Draw calls, peor punto | 219 | 219 | ≤ 220 (ficha de S7) |
+| Triángulos, peor punto | 0,73 M | 0,73 M | ≤ 1,2 M |
+| Memoria de vídeo | 247 MB | 232 MB | ≤ 250 MB |
+
+De las 219, unas 94 son del Cusco y unas 14 de la llacta; el caserío pone unas 40. El sitio vacío ya gastaba 189. **No queda margen para gente** sin recortar antes lo que el Cusco dibuja a más de un kilómetro. En la quebrada y la llacta no suben las draw calls por tener el caserío cargado.

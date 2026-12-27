@@ -9,6 +9,9 @@ const CITY: Vector2 = Vector2(1200.0, 400.0)
 const CITY_RADIUS: float = 340.0
 ## Hasta dónde puede quedar el borde de la sierra por encima o debajo del terreno.
 const MAX_SEAM: float = 30.0
+## Sectores trazados cuando las montañas ya estaban: se asentaron sobre el relieve
+## nuevo, que es el suyo. Su suelo lo vigila `test_house_ground`.
+const BUILT_LATER: Array[StringName] = [&"s7_caserio"]
 
 
 func test_play_ground_does_not_move() -> bool:
@@ -75,6 +78,8 @@ func _play_spots() -> Array[Vector2]:
 				var spot: Vector2 = from.move_toward(to, step * STEP)
 				spots.append_array([spot, spot + side, spot - side])
 	for id: StringName in CampaignRoutes.SECTOR_BOUNDS:
+		if id in BUILT_LATER:
+			continue
 		var center: Vector3 = CampaignRegion.SECTORS[id]
 		var half: Vector2 = CampaignRoutes.SECTOR_BOUNDS[id]
 		for row: int in int(half.y * 2.0 / STEP) + 1:

@@ -14,6 +14,7 @@
 | S4 Quebrada alta | 400 × 300 m | Recursos y descubrimiento | Baja | 3–6 | 1–2 | 180 draw calls |
 | S5 Paso | 350 × 300 m | Viaje y peligro | Baja | 2–5 | 1 | 150 draw calls |
 | S6 Frontera chanca | 400 × 350 m | Segunda batalla al oeste | Media | 10–20 | 1–2 | 220 draw calls |
+| S7 Caserío del camino | 164 × 240 m | Descubrimiento | Baja | 0 | 0 | 220 draw calls |
 
 Los NPC de cada sector se solapan con los de la región; no se suman todos a la vez. El `NpcDirector` activa solo los cercanos.
 
@@ -81,13 +82,24 @@ Los NPC de cada sector se solapan con los de la región; no se suman todos a la 
 - **Experiencias:** marchar con la expedición, observar el campamento, combatir en la segunda batalla, volver con el botín.
 - **Riesgo:** combate y densidad de NPC; se controla con encuentros authored y LOD.
 
+## 7 bis. S7 — Caserío del camino
+
+- **Clasificación:** GN. Añadido el 2026-12-26, con el sitio elegido por el responsable.
+- **Función:** descubrimiento; una aldea pequeña fuera de la ruta de las misiones.
+- **Contenido:** cinco casas, dos cocinas, patio, era, huertos de papa y quinua, corral y sendero al camino del paso.
+- **Vida:** ninguna todavía. Poner vecinos es otra tarea y necesita recortar draw calls antes: quedan una y tres megas de vídeo de margen.
+- **POI:** el propio caserío.
+- **Riesgo:** desde aquí sigue cargado el Cusco si se viene de él; son más de 90 draw calls.
+- **Aspecto:** vestido el 2026-12-26 ([PCH-066](../registro_historico.md)). No se entra en las casas.
+
 ## 8. Transiciones
 
 | De | A | Tipo | Regla |
 |---|---|---|---|
 | S3 | S2 | Camino | Sin carga; el jugador ve el cambio |
 | S2 | S1 | Camino y puerta | Sin carga exterior; interior aparte |
-| S3 | S4 | Sendero | Sin carga; pendiente |
+| S3 | S7 | Sendero | Sin carga; pendiente |
+| S7 | S4 | Sendero | Sin carga; pendiente |
 | S4 | S5 | Zigzag | Sin carga; clima |
 | S5 | S6 | Paso | Sin carga; control histórico |
 | Cualquiera | Interior | Puerta | Carga aditiva < 0,5 s; retorno a la puerta |
@@ -123,6 +135,7 @@ Si un sector supera el presupuesto, se recorta antes de subir el límite.
 | S4 Quebrada | POI-10 a POI-14, POI-25, POI-32 | E09–E12, E14 | 1–2 | 3–6 |
 | S5 Paso | POI-23, POI-24, POI-30 | E14–E16 | 1 | 2–5 |
 | S6 Frontera | POI-26 a POI-29 | E17–E21 | 1–2 | 10–20 |
+| S7 Caserío | POI-33 | — | 0 | 0 |
 
 El catálogo completo está en [rutas_y_poi.md](rutas_y_poi.md) y [experiencias_de_exploracion.md](experiencias_de_exploracion.md).
 
@@ -136,5 +149,6 @@ El catálogo completo está en [rutas_y_poi.md](rutas_y_poi.md) y [experiencias_
 | S4 Quebrada | Pastoreo | Paso de mensajeros | Escondite | Recursos escasos | Recolección |
 | S5 Paso | Camino abierto | Controles | Peligro | Ruinas | Camino reparado |
 | S6 Frontera | Puna | Exploradores | Campamento | Campo de batalla | Memoria |
+| S7 Caserío | Sin cambios todavía | — | — | — | — |
 
 El cambio de fase se guarda y se ve. No se reconstruye el sector desde cero: se activan y desactivan estados, props y NPC.

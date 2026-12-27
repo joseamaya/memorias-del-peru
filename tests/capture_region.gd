@@ -1,5 +1,5 @@
 extends Node
-## Captura el relieve regional de blockout y sus seis sectores.
+## Captura el relieve regional de blockout y sus siete sectores.
 ##
 ##   godot --path . --resolution 1280x720 res://tests/scenes/capture_region.tscn
 

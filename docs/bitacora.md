@@ -6,6 +6,25 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-26 — El camino del paso tiene un caserío
+
+**Encargo del responsable:** el caserío que preveía el mapa conceptual, aplazado hasta ahora. Eligió el sitio y aprobó el aspecto sobre una muestra («me convence»).
+
+**Hecho:** cinco casas y dos cocinas alrededor de un patio, con era, dos huertos, corral y sendero al camino del paso. Es un sector nuevo, S7, con 220 draw calls de límite, y un lugar del diario, POI-33. Sin modelos ni texturas nuevos.
+
+[Imagen](../campaigns/01_pachacutec/documentation/img/caserio/antes_despues.jpg). Ficha histórica: PCH-066, pendiente de firma.
+
+**El sitio:** se midió la pendiente de toda la zona. En la quebrada los mejores huecos rondan los 9–13°, por encima de los 10° que admite PCH-060. Se propusieron dos sitios fuera: un espolón sobre el río, estrecho, y este rellano, que no obliga a tocar el terreno. Queda más cerca de la llacta que de la quebrada, y por eso se llama «del camino».
+
+**Decisiones técnicas:**
+
+- `NeighborhoodLayout` admite casas propias con giro (`homes`): el dato lo leen el arte, la colisión y el navmesh.
+- El enlace de navegación entre la llacta y la quebrada pasa ahora por el caserío.
+- `test_mountain_relief` exceptúa S7: compara con el suelo anterior a las montañas, y el caserío se trazó sobre el nuevo.
+- Una partida guardada donde ahora hay una casa saca al jugador fuera, como en los barrios.
+
+**Límite:** no queda margen para poner gente. Más de 90 draw calls son del Cusco, que sigue cargado a lo lejos cuando se viene de él.
+
 ## 2026-12-26 — La quebrada tiene su corral de altura
 
 **Encargo del responsable:** construir el corral que la ficha de la quebrada preveía y faltaba. Aprobó el aspecto sobre una muestra («me convence»).

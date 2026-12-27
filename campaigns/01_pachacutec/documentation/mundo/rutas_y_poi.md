@@ -1,7 +1,7 @@
 # Rutas y puntos de interés — campaña 01
 
 - **Versión:** 1.0 — 2026-11-19
-- **Ámbito:** catálogo de rutas y 32 POI de la región.
+- **Ámbito:** catálogo de rutas y 33 POI de la región.
 - **Clasificación:** GD documentado, GR reconstrucción aproximada, GN ficción necesaria.
 
 ## 1. Red de rutas
@@ -55,6 +55,7 @@
 | POI-15 | Vado del río | S2 | GR | Cercano | Atajo, pesca, riesgo | 0–4 |
 | POI-16 | Era y depósito | S3 | GR | Cercano | Moler, almacenar | 0–4 |
 | POI-32 | Corral de altura | S4 | GN/GR | Explorar | Pastorear (sin hacer) | 0–4 |
+| POI-33 | Caserío del camino | S7 | GN | Explorar | Visitar a la gente (sin hacer) | 0–4 |
 
 ### 2.3. Cusco y poder
 
@@ -84,11 +85,11 @@
 
 | Fase | POI disponibles | POI cerrados | Cambio visible |
 |---|---|---|---|
-| 0 — Paz | 1–8, 9–17, 19–20, 23–27, 30, 32 | 21–22, 28–29 | Rutinas y mercado |
-| 1 — Noticia | 1–22, 23–27, 30, 32 | 28–29 | Refugiados, controles |
-| 2 — Guerra | 1–28, 30, 32 | 29 | Empalizadas, ausencias |
-| 3 — Posguerra | 1–27, 29–30, 32 | 28 | Casas vacías, heridos |
-| 4 — Obra | 1–27, 30, 32 | 28–29 | Reparaciones |
+| 0 — Paz | 1–8, 9–17, 19–20, 23–27, 30, 32–33 | 21–22, 28–29 | Rutinas y mercado |
+| 1 — Noticia | 1–22, 23–27, 30, 32–33 | 28–29 | Refugiados, controles |
+| 2 — Guerra | 1–28, 30, 32–33 | 29 | Empalizadas, ausencias |
+| 3 — Posguerra | 1–27, 29–30, 32–33 | 28 | Casas vacías, heridos |
+| 4 — Obra | 1–27, 30, 32–33 | 28–29 | Reparaciones |
 
 ## 4. Reglas de descubrimiento
 

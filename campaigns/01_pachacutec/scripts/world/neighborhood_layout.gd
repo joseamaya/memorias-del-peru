@@ -14,8 +14,13 @@ const PATHS: Array[String] = [
 	"res://campaigns/01_pachacutec/data/barrios/s1_ladera_este.tres",
 	"res://campaigns/01_pachacutec/data/barrios/s1_taller.tres",
 ]
+## Trazado del caserío, que no es un barrio de la ciudad.
+const HAMLET_PATH: String = "res://campaigns/01_pachacutec/data/barrios/s7_caserio.tres"
 ## Grosor y altura de la pirca de patio.
 const WALL_SIZE: Vector2 = Vector2(0.55, 1.15)
+## Casa propia del trazado: la de la llacta. No se toma de allí porque su maqueta ya
+## carga un trazado, y las dos clases no se podrían leer la una a la otra.
+const HOME_SIZE: Vector3 = Vector3(6.0, 2.6, 4.5)
 const HUT_SIZE: Vector3 = Vector3(3.4, 1.8, 2.8)
 const TRUNK: float = 0.35
 ## Lo que se aparta al jugador de un muro si la partida lo dejó dentro.
@@ -30,6 +35,8 @@ const STEP_OUT_TRIES: int = 6
 @export var houses: PackedVector2Array = PackedVector2Array()
 ## Pircas: cada línea es un muro continuo; las entradas son los huecos entre líneas.
 @export var walls: Array[PackedVector2Array] = []
+## Casas que no están en la maqueta: x, z y giro en grados. Con 0 la puerta mira a +Z.
+@export var homes: PackedVector3Array = PackedVector3Array()
 ## Cocinas: x, z y giro en grados. Con 0 la puerta mira a +Z.
 @export var huts: PackedVector3Array = PackedVector3Array()
 @export var gardens: Array[Rect2] = []
@@ -49,7 +56,7 @@ const STEP_OUT_TRIES: int = 6
 ## Lado de cada mancha de piedras sueltas: más grande, menos llamadas de dibujo.
 @export var stone_patch: float = 40.0
 @export var trees: PackedVector2Array = PackedVector2Array()
-## Índices de [member houses] con el fogón encendido.
+## Índices de [member houses] o, si no hay, de [member homes] con el fogón encendido.
 @export var smoke: PackedInt32Array = PackedInt32Array()
 
 ## Plantas ya calculadas, por margen: al sembrar la hierba se consultan miles de
@@ -77,13 +84,16 @@ func wall_segments() -> Array[PackedVector2Array]:
 	return result
 
 
-## Plantas de muros, cocinas, huertos y troncos, ensanchadas por [param margin].
+## Plantas de muros, casas propias, cocinas, huertos y troncos, ensanchadas por [param margin].
 func outlines(margin: float = 0.0, with_gardens: bool = true) -> Array[PackedVector2Array]:
 	var result: Array[PackedVector2Array] = []
 	for segment: PackedVector2Array in wall_segments():
 		var middle: Vector2 = (segment[0] + segment[1]) * 0.5
 		var half: Vector2 = Vector2(segment[0].distance_to(segment[1]), WALL_SIZE.x) * 0.5
 		result.append(_box(middle, half, (segment[1] - segment[0]).angle(), margin))
+	for home: Vector3 in homes:
+		var plan: Vector2 = Vector2(HOME_SIZE.x, HOME_SIZE.z) * 0.5
+		result.append(_box(Vector2(home.x, home.y), plan, -deg_to_rad(home.z), margin))
 	for hut: Vector3 in huts:
 		var size: Vector2 = Vector2(HUT_SIZE.x, HUT_SIZE.z) * 0.5
 		result.append(_box(Vector2(hut.x, hut.y), size, -deg_to_rad(hut.z), margin))
@@ -130,10 +140,12 @@ static func _is_inside(point: Vector2, outline: PackedVector2Array) -> bool:
 	return true
 
 
-## Saca [param point] (mundo) de un muro o una cocina. Fuera de ellos lo devuelve
+## Saca [param point] (mundo) de un muro, una casa del caserío o una cocina. Fuera de ellos lo devuelve
 ## igual.
 static func step_out(point: Vector3, region: CampaignRegion) -> Vector3:
-	for layout: NeighborhoodLayout in all():
+	var layouts: Array[NeighborhoodLayout] = all()
+	layouts.append(load(HAMLET_PATH) as NeighborhoodLayout)
+	for layout: NeighborhoodLayout in layouts:
 		var center: Vector3 = CampaignRegion.SECTORS[layout.sector]
 		var origin: Vector2 = Vector2(center.x, center.z)
 		var local: Vector2 = Vector2(point.x, point.z) - origin

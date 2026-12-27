@@ -40,6 +40,9 @@ class Building:
 var _ground: Callable = Callable()
 var _buildings: Array[Building] = []
 var _far_houses: Array[MeshInstance3D] = []
+## Enseres de todas las puertas en una malla. Solo en lugares pequeños: en un barrio
+## se descartan mejor sueltos.
+var _doorsteps: MeshPile = null
 
 
 ## Viste [param layout]: oculta ya sus cajas y deja el resto en [param queue]. Se
@@ -61,7 +64,9 @@ static func dress(
 	ArrabalArt.hide_boxes(blockout, houses)
 	art._buildings = placed
 	art._list_buildings(layout)
-	queue.add(art._build_hut_bodies.bind(layout.huts.size()))
+	if not layout.homes.is_empty():
+		art._doorsteps = MeshPile.new()
+	queue.add(art._build_hut_bodies.bind(layout.homes.size() + layout.huts.size()))
 	for building: Building in art._buildings:
 		queue.add(art._build_model.bind(building))
 	for task: Callable in [
@@ -100,6 +105,16 @@ func _list_buildings(layout: NeighborhoodLayout) -> void:
 		house.size = CuscoBlockout.HOUSE_SIZE
 		house.rise = HOUSE_ROOF
 		_buildings.append(house)
+	for index: int in layout.homes.size():
+		var spot: Vector3 = layout.homes[index]
+		var home: Building = Building.new()
+		home.file = ArrabalArt.HOUSE_FILES[index % ArrabalArt.HOUSE_FILES.size()].get_basename()
+		home.at = Vector2(spot.x, spot.y)
+		home.size = NeighborhoodLayout.HOME_SIZE
+		home.turn = deg_to_rad(spot.z)
+		home.grow = home.size.x / CuscoBlockout.HOUSE_SIZE.x
+		home.rise = HOUSE_ROOF * home.grow
+		_buildings.append(home)
 	for index: int in layout.huts.size():
 		var spot: Vector3 = layout.huts[index]
 		var hut: Building = Building.new()
@@ -174,6 +189,9 @@ func _build_plinths() -> void:
 	plinths.material_override = SurfaceMaterials.layer_material(
 		SurfaceMaterials.Layer.ROCK, PLINTH_TINT
 	)
+	if _doorsteps != null:
+		# La sombra de la casa ya tapa la suya.
+		plinths.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Siluetas que solo proyectan sombra, como en [ArrabalArt].
@@ -193,7 +211,8 @@ func _build_shadows() -> void:
 	shadows.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
-## Las casas conservan la caja de la maqueta; las cocinas son nuevas.
+## Las casas de la maqueta conservan su caja; las propias del trazado y las cocinas
+## son nuevas y van al final de la lista.
 func _build_hut_bodies(count: int) -> void:
 	for building: Building in _buildings.slice(_buildings.size() - count):
 		var body: StaticBody3D = StaticBody3D.new()
@@ -269,9 +288,23 @@ func _build_props() -> void:
 		_put(building, ArrabalArt.JAR, Vector2(side * 1.35, front), turn, JAR_SCALE)
 		if index % 3 != 1:
 			_put(building, ArrabalArt.FIREWOOD, Vector2(-side * 1.9, front + 0.05), 0.0, 1.0)
+	if _doorsteps == null:
+		return
+	var props: MeshInstance3D = _merged("Doorsteps", _doorsteps)
+	props.material_override = SurfaceMaterials.model_material()
+	props.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	props.visibility_range_end = PROPS_VISIBLE_TO * 2.0
 
 
 func _put(building: Building, file: String, offset: Vector2, turn: float, size: float) -> void:
+	if _doorsteps != null:
+		var spot: Vector2 = building.at + offset.rotated(-building.turn)
+		var facing: Basis = Basis(Vector3.UP, building.turn + turn).scaled(Vector3.ONE * size)
+		var source: MeshInstance3D = PropModel.open(file.get_basename())
+		var place: Vector3 = Vector3(spot.x, _height(spot) - PropModel.SINK, spot.y)
+		_doorsteps.add(MeshPile.arrays_of(source.mesh), Transform3D(facing, place))
+		source.free()
+		return
 	var prop: Node3D = (load(MODEL_DIR + file) as PackedScene).instantiate() as Node3D
 	prop.set_meta(&"blockout_kind", "Enser")
 	var at: Vector2 = building.at + offset.rotated(-building.turn)

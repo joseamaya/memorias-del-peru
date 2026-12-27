@@ -2,9 +2,8 @@ class_name RegionWorld
 extends Node3D
 ## Mundo regional de la campaña 01: terreno continuo y sectores transmitidos.
 ##
-## El relieve siempre está cargado; los sectores aportan props, edificios y NPC.
-## El objetivo se mueve por la región sin cambiar de escena ni mostrar pantallas
-## de carga. `autowalk` es una ayuda de blockout para revisar el recorrido.
+## El relieve siempre está cargado; los sectores aportan props, edificios y NPC, sin
+## pantallas de carga. `autowalk` es una ayuda de blockout para revisar el recorrido.
 
 const SECTOR_DEFINITIONS: Array[String] = [
 	"res://campaigns/01_pachacutec/data/sectors/s1_cusco.tres",
@@ -13,6 +12,7 @@ const SECTOR_DEFINITIONS: Array[String] = [
 	"res://campaigns/01_pachacutec/data/sectors/s4_quebrada.tres",
 	"res://campaigns/01_pachacutec/data/sectors/s5_paso.tres",
 	"res://campaigns/01_pachacutec/data/sectors/s6_frontera.tres",
+	"res://campaigns/01_pachacutec/data/sectors/s7_caserio.tres",
 ]
 
 ## Escena del jugador en primera persona; el mundo regional la instancia cuando

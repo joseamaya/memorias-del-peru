@@ -13,6 +13,7 @@
 | Paso: collado, peñas, nieve y lugar del refugio, el mirador y el altar | GN | Nada: es un lugar ficticio | Todo: lugar, altura y forma |
 | Rellanos de la poza del salto y de la cueva, y cauce del arroyo | GN | Nada: son lugares ficticios | Todo: lugar, altura, caudal y forma de la roca |
 | Rellano bajo el corral de altura | GN | Nada: es un lugar ficticio | Todo: lugar, altura y forma. Conserva la mitad de la cuesta |
+| Rellano del caserío del camino | GN | Que los pueblos ocupaban laderas bajas y suaves ([PCH-060](../registro_historico.md)) | Todo lo demás: lugar, altura y forma. El terreno no se retocó para las casas |
 | Rellano bajo la llacta | GN | La llacta es ficticia; el tipo de asiento sigue PCH-060 | Todo: lugar, altura y forma |
 | Fondo del valle bajo la ciudad | GR | Los pueblos de la época estaban en terrazas bajas y laderas suaves (PCH-060) | Pendientes y forma concretas |
 | Montañas alrededor de la región | GN | Solo el tipo de paisaje: laderas de pasto, quebradas hondas y roca (PCH-061) | Todo: forma, altura y lugar de cada cerro; ninguno representa un apu |

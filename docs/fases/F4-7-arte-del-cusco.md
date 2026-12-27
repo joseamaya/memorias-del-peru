@@ -206,7 +206,7 @@ Mismo encargo, también adelantado del 4.4: solo el arte. [Imagen](../../campaig
 | Se descubre y queda en el diario | Sí: POI-32, en `poi_discovery_check` |
 | Medido, a 1080p real | Medio 64,0 FPS; Bajo 72,3. 177 draw calls de 180. [Detalle](../08_entorno_y_rendimiento.md) |
 
-**Fuera:** recoger recursos, el caserío y las llamas.
+**Fuera:** recoger recursos y las llamas.
 
 ### El paso (S5)
 
@@ -222,12 +222,28 @@ Mismo encargo, también adelantado del 4.4: solo el arte. [Imagen](../../campaig
 
 **Fuera:** niebla, viento, nieve según la estación y gente en el paso.
 
+### El caserío del camino (S7)
+
+El caserío que preveía el mapa conceptual. En la quebrada no hay suelo de 10° o menos para casas; el responsable eligió un rellano natural entre la llacta y la quebrada, con sector propio. [Imagen](../../campaigns/01_pachacutec/documentation/img/caserio/antes_despues.jpg).
+
+| Criterio | Resultado |
+|---|---|
+| El aspecto convence | Sí, a juicio del responsable sobre la imagen (2026-12-26) |
+| Las casas están en suelo casi llano | Sí: 8,2° la peor, en `test_house_ground` |
+| Se llega andando y ninguna casa se atraviesa | Sí: del camino al patio, al corral y a la era, y contra las siete construcciones, con el jugador real y un guion de un solo uso. `test_caserio` vigila puertas y senderos |
+| Se descubre y queda en el diario | Sí: POI-33, en `poi_discovery_check` |
+| La navegación lo rodea y enlaza con los vecinos | Sí: `route_network_check` y `region_walkthrough_check` |
+| Nada flota | Sí: `blockout_float_audit` |
+| Medido, a 1080p real | Medio 71,0 FPS; Bajo 84,3. 219 draw calls de 220. [Detalle](../08_entorno_y_rendimiento.md) |
+
+**Fuera:** vecinos, rutinas, diálogos, interiores y animales.
+
 ## 4. Límites
 
 - **Se para y se consulta** si una zona rompe cualquiera de los límites de §1.
 - Sin descargas ni addons: modelos con script de Blender y las texturas CC0 del repositorio.
 - No se tocan misiones, diálogos ni las casas ya aprobadas del arrabal.
-- **Fuera:** los demás sectores (salvo el arte de la llacta, la quebrada y el paso, pedido después), el audio y Carmenca (4.3), que necesita su propio detalle.
+- **Fuera:** los demás sectores (salvo el arte de la llacta, la quebrada, el paso y el caserío, pedido después), el audio y Carmenca (4.3), que necesita su propio detalle.
 
 ## 5. Riesgos
 

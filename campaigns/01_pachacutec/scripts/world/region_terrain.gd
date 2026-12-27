@@ -37,6 +37,7 @@ const SECTORS: Dictionary[StringName, Vector3] = {
 	&"s4_quebrada": Vector3(-700.0, 0.0, 350.0),
 	&"s5_paso": Vector3(-1300.0, 0.0, 100.0),
 	&"s6_frontera": Vector3(-1650.0, 0.0, 0.0),
+	&"s7_caserio": Vector3(-70.0, 0.0, 86.0),
 }
 
 const SECTOR_COLORS: Dictionary[StringName, Color] = {
@@ -46,6 +47,7 @@ const SECTOR_COLORS: Dictionary[StringName, Color] = {
 	&"s4_quebrada": Color(0.35, 0.55, 0.60),
 	&"s5_paso": Color(0.70, 0.70, 0.75),
 	&"s6_frontera": Color(0.65, 0.35, 0.35),
+	&"s7_caserio": Color(0.75, 0.62, 0.42),
 }
 
 const SECTOR_NAMES: Dictionary[StringName, String] = {
@@ -55,6 +57,7 @@ const SECTOR_NAMES: Dictionary[StringName, String] = {
 	&"s4_quebrada": "S4 · Quebrada alta",
 	&"s5_paso": "S5 · Paso",
 	&"s6_frontera": "S6 · Frontera chanca",
+	&"s7_caserio": "S7 · Caserío del camino",
 }
 
 @export var show_sector_markers: bool = true

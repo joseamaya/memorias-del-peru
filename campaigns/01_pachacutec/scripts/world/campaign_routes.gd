@@ -25,6 +25,8 @@ const SECTOR_BOUNDS: Dictionary[StringName, Vector2] = {
 	&"s4_quebrada": Vector2(200.0, 150.0),
 	&"s5_paso": Vector2(165.0, 150.0),
 	&"s6_frontera": Vector2(200.0, 175.0),
+	# Llega hasta el camino del paso, que cruza por debajo del caserío.
+	&"s7_caserio": Vector2(82.0, 120.0),
 }
 const NAVMESH_STEP: float = 6.0
 const TENT_FOOTPRINT_SIDES: int = 8
@@ -41,6 +43,8 @@ const LINK_POINTS: Array[Vector3] = [
 	Vector3(440.0, 0.0, 80.0),
 	Vector3(570.0, 0.0, 130.0),
 	Vector3(160.0, 0.0, 110.0),
+	Vector3(4.0, 0.0, 131.0),
+	Vector3(-142.0, 0.0, 195.0),
 	Vector3(-520.0, 0.0, 260.0),
 	Vector3(-870.0, 0.0, 330.0),
 	Vector3(-1160.0, 0.0, 190.0),
@@ -246,8 +250,8 @@ func _build_navmeshes() -> void:
 
 
 ## Huellas que se recortan del navmesh de un sector: las casas del Cusco, las
-## tiendas del campamento de Carmenca y los sitios de la quebrada y del paso. Sin ellas el
-## navmesh era solo terreno y un agente podía trazar una ruta a través de una casa.
+## tiendas del campamento de Carmenca y los sitios de la quebrada, del paso y del caserío.
+## Sin ellas el navmesh era solo terreno y un agente podía trazar una ruta a través de una casa.
 func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 	if id == &"s1_cusco":
 		var origin: Vector3 = CampaignRegion.SECTORS[id]
@@ -270,6 +274,8 @@ func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 	if id == &"s5_paso":
 		_append_circles(result, id, PasoBlockout.OBSTACLES)
 		result.append_array(PasoArt.LAYOUT.footprints(CampaignRegion.SECTORS[id], WALL_MARGIN))
+	if id == &"s7_caserio":
+		result.append_array(CaserioArt.LAYOUT.footprints(CampaignRegion.SECTORS[id], WALL_MARGIN))
 	return result
 
 

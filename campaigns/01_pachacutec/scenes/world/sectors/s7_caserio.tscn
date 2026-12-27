@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/caserio_blockout.gd" id="1_caserio"]
+
+[node name="S7Caserio" type="Node3D"]
+position = Vector3(-70, 0, 86)
+script = ExtResource("1_caserio")
