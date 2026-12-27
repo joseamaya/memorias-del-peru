@@ -259,6 +259,7 @@ func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 		var city: Array[PackedVector3Array] = CuscoBlockout.house_footprints(
 			origin, OBSTACLE_MARGIN
 		)
+		city.append_array(CuscoBlockout.pirca_footprints(origin, WALL_MARGIN))
 		city.append(CuscoSanctuary.footprint(origin, OBSTACLE_MARGIN))
 		city.append_array(CuscoCanal.footprints(origin))
 		city.append_array(CuscoRiver.footprints(origin))

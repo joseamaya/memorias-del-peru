@@ -20,6 +20,8 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Lo que se aprendió**
 - **Había que rodear los muros.** Vecinos y chancas iban siempre recto. Ahora, en el arrabal, piden la ruta una vez por segundo (`BattleWalk`).
+- **Las rutas atravesaban las pircas del arrabal.** No estaban en el navmesh, y la primera versión de esta PR daba por hecho que sí. Ya están, y `defense_works_check` comprueba que ninguna ruta cruza un muro. También cambia por dónde salen los vecinos.
+- **Con el foso hecho, por el noroeste y el noreste no cabía nadie.** La pirca norte se acorta 5 m por un lado y 2 m por el otro, y el foso del noreste se corre 2,5 m: las tres entradas miden ahora entre 8 y 9 m. Los fosos ya construidos se conservan.
 - **El enlace entre la ciudad y las afueras atravesaba la pirca** del oeste. Su extremo pasa a estar fuera de la entrada.
 - **Los chancas llegaban metidos unos en otros:** el director del combate sabía separarlos, pero nadie se lo pedía.
 - **Lejos del jugador se usa la altura del terreno** y no solo su colisión, para que nadie lo atraviese.
