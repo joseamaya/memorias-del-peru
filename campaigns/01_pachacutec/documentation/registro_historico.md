@@ -777,4 +777,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna nueva. Se apoya en PCH-039 (cuatro direcciones de ataque en Sarmiento; hoyos con piedra tapados y púas en Cieza), PCH-053 (papa y quinua junto a las casas) y PCH-059 (vados), con sus fuentes y sus límites.
 - Discrepancias entre fuentes: las de PCH-039. Las cuatro entradas son de Sarmiento y los fosos, de Cieza: juntarlos es decisión del juego.
 - Notas de representación: Sarmiento habla de cuatro direcciones contra la ciudad; aquí son cuatro pasos de un solo barrio. El agricultor es un personaje ficticio.
-- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre imagen el 2026-12-27.
+- Estado de verificación: **verificado (R / N)** por el responsable del proyecto el 2026-12-27.

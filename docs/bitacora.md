@@ -10,7 +10,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Antes:** los cuatro fosos estaban juntos y no cerraban nada. **Ahora** cada uno está en un paso del arrabal: oeste, noroeste, noreste y vado del camino principal. El responsable aprobó el aspecto sobre [imagen](../campaigns/01_pachacutec/documentation/img/entradas/entradas.jpg).
 
-**Hecho:** las entradas son datos (`s1_entradas.tres`); un tramo de pirca de 20 m estrecha la del noreste; el agricultor tiene su chacra junto al vado, y sale en el mapa. Los vecinos rodean los fosos. Ficha [PCH-067](../campaigns/01_pachacutec/documentation/registro_historico.md), pendiente de firma.
+**Hecho:** las entradas son datos (`s1_entradas.tres`); un tramo de pirca de 20 m estrecha la del noreste; el agricultor tiene su chacra junto al vado, y sale en el mapa. Los vecinos rodean los fosos. Ficha [PCH-067](../campaigns/01_pachacutec/documentation/registro_historico.md), firmada por el responsable el mismo día.
 
 **Decisión:** la chacra y el foso del sur iban a estar en mitad del arrabal. Una vista aérea enseñó que el río lo cruza, y el paso real es el vado: allí se movieron.
 
