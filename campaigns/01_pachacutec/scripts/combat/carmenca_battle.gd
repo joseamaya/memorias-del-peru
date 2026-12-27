@@ -3,13 +3,13 @@ extends Node
 ## La batalla de Carmenca: tres oleadas, vecinos aliados y el estandarte.
 ##
 ## No simula un ejército: como mucho 8 chancas por oleada y 6 vecinos. Una
-## oleada acaba cuando nadie sigue en pie o los que quedan huyen. Las
-## obras de defensa (3.8) quitan un enemigo por oleada cada una, hasta dos; la
-## manta de la defensa (3.6) reduce el daño recibido. Perder reinicia la oleada,
-## no la partida. Ganar fija `m01_victoria` y cierra la misión.
+## oleada acaba cuando nadie sigue en pie o los que quedan huyen. Las obras de
+## defensa (3.8) quitan un enemigo por oleada cada una, hasta dos; la manta
+## (3.6) reduce el daño recibido. Los vecinos caen heridos, se retiran y vuelven
+## en la oleada siguiente. Perder reinicia la oleada, no la partida. Ganar fija
+## `m01_victoria` y cierra la misión.
 ##
-## La batalla no se serializa: si se guarda durante el combate, al cargar se
-## vuelve a la etapa 3 antes de empezar.
+## No se serializa: al cargar se vuelve a la etapa 3, antes de empezar.
 
 enum State {
 	IDLE,
@@ -23,13 +23,10 @@ enum State {
 ## El estandarte y el radio de activación cuelgan de aquí, no de un punto
 ## intermedio. `carmenca_check` comprueba que ambos centros coinciden.
 const CAMP: Vector3 = Vector3(787.0, 0.0, 307.0)
-## Al caer se vuelve al borde este del campamento, del lado del arrabal y fuera
-## del anillo de aparición (13 m): así ningún chanca nace a la espalda. La
-## oleada se reinicia y el jugador no tiene que recorrer medio valle.
+## Al caer se vuelve al borde este, fuera del anillo de aparición (13 m).
 const DEFEAT_RESPAWN_OFFSET: Vector3 = Vector3(20.0, 0.0, 0.0)
 const DEFEAT_RESPAWN_YAW: float = PI * 0.5
-## La honda no alcanza a menos de 3 m y los chancas se detienen a 1,15 m. La
-## batalla empieza con la porra para que el primer golpe sea posible.
+## Se empieza con la porra: la honda no alcanza a menos de 3 m.
 const START_WEAPON_INDEX: int = 1
 const WAVES: Array[int] = [4, 6, 8]
 const MAX_WORKS_BONUS: int = 2
@@ -45,8 +42,9 @@ const MAX_CHANCAS: int = 8
 const MORALE_RULES: MoraleRules = preload(
 	"res://campaigns/01_pachacutec/data/batalla/chancas_moral.tres"
 )
-## Huyen cuesta arriba, por el camino principal hacia el oeste.
-const FLEE_GOAL: Vector3 = Vector3(600.0, 0.0, 120.0)
+const LINE_RULES: LineRules = preload(
+	"res://campaigns/01_pachacutec/data/batalla/vecinos_linea.tres"
+)
 const MISSION_FLAG: StringName = &"m04_etapa"
 const VICTORY_FLAG: StringName = &"m01_victoria"
 const MANTA_FLAG: StringName = &"s01_manta"
@@ -55,6 +53,7 @@ var _world: RegionWorld = null
 var _works: DefenseWorks = null
 var _director: EncounterDirector = null
 var _morale: GroupMorale = null
+var _paths: BattlePaths = null
 var _standard: Node3D = null
 var _tents: Array[CampLayout.Tent] = []
 var _enemies: Array[ChancaWarrior] = []
@@ -69,6 +68,7 @@ var _last_alive: int = -1
 func setup(world: RegionWorld, works: DefenseWorks) -> void:
 	_world = world
 	_works = works
+	_paths = BattlePaths.new(world)
 	_tents = CampLayout.tents(CAMP)
 	_director = EncounterDirector.new()
 	_director.name = "Director"
@@ -118,9 +118,8 @@ func get_standard_position() -> Vector3:
 
 ## Arranca sin esperar a que el jugador llegue. Para pruebas y capturas.
 func force_start() -> void:
-	if _state != State.IDLE or _has_flag(VICTORY_FLAG):
-		return
-	_start()
+	if _state == State.IDLE and not _has_flag(VICTORY_FLAG):
+		_start()
 
 
 func _process(delta: float) -> void:
@@ -148,10 +147,7 @@ func _check_trigger() -> void:
 		return
 	if state.get_flag(MISSION_FLAG) < 1 or state.get_flag(VICTORY_FLAG) != 0:
 		return
-	var flat: Vector2 = Vector2(
-		player.global_position.x - CAMP.x, player.global_position.z - CAMP.z
-	)
-	if flat.length() <= TRIGGER_RADIUS:
+	if CampAvoidance.flat_distance(player.global_position, CAMP) <= TRIGGER_RADIUS:
 		_start()
 
 
@@ -193,12 +189,6 @@ func _has_room(index: int) -> bool:
 	return _enemies.size() + _wave_count(index) <= MAX_CHANCAS
 
 
-## Por dónde corre quien huye desde [param from].
-func get_flee_path(from: Vector3) -> PackedVector3Array:
-	var goal: Vector3 = Vector3(FLEE_GOAL.x, _ground(FLEE_GOAL.x, FLEE_GOAL.z), FLEE_GOAL.z)
-	return FleeRun.path_between(_world, from, goal)
-
-
 func _spawn_enemy(slot: int, count: int) -> ChancaWarrior:
 	var player: PlayerFPS = _world.get_player()
 	var origin: Vector3 = player.global_position if player != null else CAMP
@@ -214,7 +204,7 @@ func _spawn_enemy(slot: int, count: int) -> ChancaWarrior:
 	warrior.set_anchor(CAMP, slot, count)
 	warrior.set_obstacles(_tents, slot)
 	warrior.set_director(_director)
-	warrior.set_morale(MORALE_RULES.loss_per_damage, get_flee_path)
+	warrior.set_morale(MORALE_RULES.loss_per_damage, _paths.flee)
 	warrior.tree_exited.connect(_forget_enemy.bind(warrior))
 	_enemies.append(warrior)
 	return warrior
@@ -236,10 +226,24 @@ func _spawn_allies() -> void:
 		_world.add_child(ally)
 		ally.setup(player, point, slot)
 		ally.set_obstacles(_tents)
+		ally.set_line(LINE_RULES, _paths.refuge)
+		ally.wounded.connect(_on_ally_wounded)
 		_allies.append(ally)
 
 
+## Vecinos que siguen en la línea.
+func get_standing_allies() -> int:
+	return _allies.filter(func(ally: AlliedWarrior) -> bool: return ally.is_standing()).size()
+
+
+func _on_ally_wounded(_ally: AlliedWarrior) -> void:
+	_subtitle(&"PCH_BATALLA_HERIDO")
+	_last_alive = -1
+
+
 func _on_wave_cleared() -> void:
+	for ally: AlliedWarrior in _allies:
+		ally.recover()
 	if _wave < WAVES.size():
 		_next_wave = _wave + 1
 		_state = State.BETWEEN
@@ -257,11 +261,7 @@ func _check_standard() -> void:
 	var player: PlayerFPS = _world.get_player()
 	if player == null or _standard == null:
 		return
-	var flat: Vector2 = Vector2(
-		player.global_position.x - _standard.global_position.x,
-		player.global_position.z - _standard.global_position.z
-	)
-	if flat.length() <= STANDARD_RADIUS:
+	if CampAvoidance.flat_distance(player.global_position, CAMP) <= STANDARD_RADIUS:
 		_victory()
 
 
@@ -329,7 +329,7 @@ func _refresh_status() -> void:
 	if alive <= 0:
 		hud.set_status("")
 		return
-	hud.set_status(tr("PCH_BATALLA_ESTADO") % [alive, _wave])
+	hud.set_status(tr("PCH_BATALLA_ESTADO") % [alive, get_standing_allies(), _wave])
 
 
 func _alive_enemies() -> int:

@@ -6,5 +6,5 @@
 script = ExtResource("1_rules")
 loss_per_damage = 0.6
 loss_group = 130.0
-loss_per_work = 8.0
+loss_per_work = 5.0
 reaction_seconds = 0.5

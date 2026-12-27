@@ -15,14 +15,13 @@ const BODY_HEIGHT: float = 1.75
 const SPEED: float = 2.4
 ## Más que el paso del jugador (3,5) y menos que su carrera (6,5).
 const FLEE_SPEED: float = 4.4
+## Cada cuánto vuelve a mirar a quién tiene más cerca.
+const RIVAL_SECONDS: float = 0.4
 const GRAVITY: float = 24.0
 const ENEMY_LAYER: int = 8
 const HEALTH: float = 60.0
 const MORALE: float = 100.0
-const CLUB_DAMAGE_MIN: float = 9.0
-const CLUB_DAMAGE_MAX: float = 15.0
 const CLUB_RANGE: float = 1.8
-const CLUB_COOLDOWN: float = 1.15
 ## Se detiene a esta distancia: el arma alcanza 1,8 m y no debe pegarse al
 ## jugador ni meterse dentro de la cámara.
 const STOP_DISTANCE: float = 1.15
@@ -64,6 +63,8 @@ var _outside_guard: bool = false
 var _morale_per_damage: float = 0.0
 var _flee_path: Callable = Callable()
 var _run: FleeRun = null
+var _rival: AlliedWarrior = null
+var _since_rival: float = INF
 
 
 func _ready() -> void:
@@ -89,7 +90,7 @@ func _ready() -> void:
 	combatant.alert_radius = ALERT_RADIUS
 	add_child(combatant)
 	combatant.character = character
-	combatant.weapon = _club()
+	combatant.weapon = ChancaBody.club(CLUB_RANGE)
 	combatant.defeated.connect(_on_defeated)
 	combatant.fled.connect(_on_fled)
 	add_to_group(&"chanca_warrior")
@@ -199,7 +200,8 @@ func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player) or combat == null:
 		move_and_slide()
 		return
-	var to_target: Vector3 = player.global_position - global_position
+	_pick_rival(delta)
+	var to_target: Vector3 = _rival_position() - global_position
 	to_target.y = 0.0
 	var distance: float = to_target.length()
 	var direction: Vector3 = to_target.normalized() if distance > 0.01 else Vector3.FORWARD
@@ -233,15 +235,9 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0.0
 			velocity.z = 0.0
 			_face(direction)
-			if _can_attack_now() and distance <= CLUB_RANGE:
-				var damage: float = combatant.try_attack(distance)
-				if damage > 0.0 and not combat.is_dead():
-					combat.take_damage(damage)
-					hit_player.emit(damage)
-				if director != null:
-					director.release_token(self)
+			_strike(distance)
 		EnemyCombatant.Intent.FLEE:
-			_flee(delta, -direction, distance)
+			_flee(delta, -direction)
 		_:
 			velocity.x = 0.0
 			velocity.z = 0.0
@@ -250,13 +246,14 @@ func _physics_process(delta: float) -> void:
 
 
 ## Corre por la ruta de huida; sin ruta, en contra del jugador.
-func _flee(delta: float, away: Vector3, distance: float) -> void:
+func _flee(delta: float, away: Vector3) -> void:
 	var heading: Vector3 = _run.direction(global_position, delta) if _run != null else Vector3.ZERO
 	if heading.is_zero_approx():
 		heading = away
 	velocity.x = heading.x * FLEE_SPEED
 	velocity.z = heading.z * FLEE_SPEED
 	_face(heading)
+	var distance: float = global_position.distance_to(player.global_position)
 	if _run != null and _run.is_over(distance, _on_screen()):
 		queue_free()
 
@@ -304,6 +301,48 @@ func _avoid_obstacles() -> void:
 	)
 	velocity.x = adjusted.x
 	velocity.z = adjusted.z
+
+
+## El rival es quien tenga más cerca: el jugador o un vecino en pie.
+func _pick_rival(delta: float) -> void:
+	_since_rival += delta
+	if _since_rival < RIVAL_SECONDS and (_rival == null or _has_rival()):
+		return
+	_since_rival = 0.0
+	_rival = null
+	var best: float = global_position.distance_to(player.global_position)
+	for node: Node in get_tree().get_nodes_in_group(&"allied_warrior"):
+		var ally: AlliedWarrior = node as AlliedWarrior
+		var distance: float = global_position.distance_to(ally.global_position)
+		if ally.is_standing() and distance < best:
+			_rival = ally
+			best = distance
+
+
+func _has_rival() -> bool:
+	return is_instance_valid(_rival) and _rival.is_standing()
+
+
+func _rival_position() -> Vector3:
+	return _rival.global_position if _has_rival() else player.global_position
+
+
+## Contra el jugador se piden fichas; contra un vecino, cada uno a lo suyo.
+func _strike(distance: float) -> void:
+	if distance > CLUB_RANGE:
+		return
+	if _has_rival():
+		if combatant.can_attack():
+			_rival.take_damage(combatant.try_attack(distance))
+		return
+	if not _can_attack_now():
+		return
+	var damage: float = combatant.try_attack(distance)
+	if damage > 0.0 and not combat.is_dead():
+		combat.take_damage(damage)
+		hit_player.emit(damage)
+	if director != null:
+		director.release_token(self)
 
 
 ## Con director, solo dos chancas atacan a la vez.
@@ -358,19 +397,3 @@ func _build_body() -> void:
 	shape.position = Vector3(0.0, BODY_HEIGHT * 0.5, 0.0)
 	_body = shape
 	add_child(shape)
-
-
-func _club() -> CombatWeapon:
-	var weapon: CombatWeapon = CombatWeapon.new()
-	weapon.kind = CombatWeapon.Kind.CLUB
-	weapon.damage_min = CLUB_DAMAGE_MIN
-	weapon.damage_max = CLUB_DAMAGE_MAX
-	weapon.range_min = 0.7
-	weapon.range_max = CLUB_RANGE
-	weapon.charge_full_seconds = 0.6
-	weapon.stamina_cost = 0.0
-	weapon.cooldown_seconds = CLUB_COOLDOWN
-	weapon.windup_seconds = 0.28
-	weapon.active_seconds = 0.12
-	weapon.recovery_seconds = 0.35
-	return weapon
