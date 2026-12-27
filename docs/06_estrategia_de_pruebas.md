@@ -307,7 +307,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `city_dressing_check.gd` | Carga del Cusco (F4 4.7): de lejos se viste en varios fotogramas, con el jugador dentro de golpe, y las dos dejan las mismas piezas |
 | `sanctuary_check.gd` | Plaza, acequia y santuario (F4 4.7): el jugador sube la escalinata andando y entra en la terraza; el pie no cuelga; la acequia lleva agua y tiene pasos |
 | `trade_check.gd` | Puestos de trueque y almacén (F4 4.7): se llega a cada puesto y a cada cuarto sin atravesar otro; el jugador entra andando bajo los seis techos; anclas y encargos quedan libres |
-| `neighborhood_check.gd` | Barrios del Cusco (F4 4.7): desde la plaza se llega a cada casa, cocina y ancla sin atravesar un muro; muros y cocinas con colisión; una partida guardada dentro de un muro sale al lado |
+| `neighborhood_check.gd` | Barrios del Cusco (F4 4.7): desde la plaza se llega a cada casa, cocina y ancla sin atravesar un muro; muros y cocinas con colisión; una partida guardada dentro de un muro sale al lado; ninguna de esas rutas pisa un foso |
 | `canal_check.gd` | Acequia del Cusco: rutas entre todas las anclas de la ciudad; todas llegan y ninguna pisa el agua fuera de las losas |
 | `river_check.gd` | Río en el Cusco: el agua se apoya en el cauce, las rutas entre anclas solo lo cruzan por los vados y el jugador anda cada vado de ida y de vuelta |
 | `city_check.gd` | Ciudad habitable: aparición en el arrabal de Chocos-chacona, 10 casas de barrio, plaza del Cusco a 154 m y jugador sobre el terreno; la abertura oeste de la pirca cae sobre el camino principal y se cruza andando, sin saltar |
@@ -354,6 +354,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `test_quebrada_art` | Quebrada: ningún árbol corta un sendero ni el arroyo, la navegación rodea los andenes, el salto baja sin cortes hasta la poza y la colisión de cada roca sigue su forma |
 | `test_quebrada_corral` | Corral de altura: solo se entra por la puerta, el sendero llega a ella, la navegación rodea los dos recintos y se descubre donde está |
 | `test_caserio` | Caserío del camino: ninguna casa ni cocina pisa otra cosa, las puertas y los senderos quedan libres, los senderos llegan al corral y al camino del paso, una partida guardada dentro de una casa sale fuera y el lugar se descubre en el patio |
+| `test_defense_entries` | Entradas del arrabal: cada foso cierra la suya, conservan el ID guardado, están a más de 45 m, no pisan casas, árboles, anclas, camino ni chacra, y los surcos caben dentro del cerco |
 | `test_paso_art` | Paso: los montones de piedra no cortan ningún camino, el refugio abre a su sendero, la navegación rodea el refugio y el altar, y los tres lugares están donde se descubren |
 | `test_thin_leaf` | Ichu: queda la mitad de las caras y no se pierde ninguna hoja |
 | `test_neighborhood_layout` | Trazado de los barrios: viste casas que existen y deja libres anclas, encargos, pircas de misión, puertas y senderos |

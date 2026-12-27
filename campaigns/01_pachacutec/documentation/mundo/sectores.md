@@ -26,6 +26,7 @@ Los NPC de cada sector se solapan con los de la región; no se suman todos a la 
 - **Vida:** mercado de mañana, talleres, reuniones, mensajeros, guardia.
 - **POI:** Coricancha, plaza, mercado, casa del curaca cusqueño, taller de textil, almacén del ayllu, arrabal de Chocos-chacona.
 - **Experiencias:** vivir el arrabal, escuchar rumores, comprar/vender, presenciar la partida de Viracocha, defender las entradas, visitar el santuario.
+- **Entradas del arrabal:** oeste (abertura del camino a Carmenca), noroeste (esquina de los dos muros), noreste (final del muro norte) y vado (camino principal). Cada una tiene su foso; junto al vado está la chacra del agricultor ([PCH-067](../registro_historico.md)).
 - **Riesgo:** sector más caro; multitud y sombras. Se mide a mediodía.
 - **Límite:** muralla/pirca y quebrada; no se puede salir por el fondo visual.
 

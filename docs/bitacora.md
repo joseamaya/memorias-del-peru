@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-27 — 4.3.2: cada foso cierra una entrada
+
+**Antes:** los cuatro fosos estaban juntos y no cerraban nada. **Ahora** cada uno está en un paso del arrabal: oeste, noroeste, noreste y vado del camino principal. El responsable aprobó el aspecto sobre [imagen](../campaigns/01_pachacutec/documentation/img/entradas/entradas.jpg).
+
+**Hecho:** las entradas son datos (`s1_entradas.tres`); un tramo de pirca de 20 m estrecha la del noreste; el agricultor tiene su chacra junto al vado, y sale en el mapa. Los vecinos rodean los fosos. Ficha [PCH-067](../campaigns/01_pachacutec/documentation/registro_historico.md), pendiente de firma.
+
+**Decisión:** la chacra y el foso del sur iban a estar en mitad del arrabal. Una vista aérea enseñó que el río lo cruza, y el paso real es el vado: allí se movieron.
+
+**Consecuencias:** los ID no cambian, así que una partida antigua conserva sus fosos, en el sitio nuevo. Los pasos de los extremos del río quedan sin foso. En la batalla siguen contando dos fosos como mucho hasta 4.3.5.
+
+**Rendimiento:** la batalla va a 60,3 FPS en la entrada y a **59,9 entre las casas**, en Medio y con el mapa: una décima bajo el objetivo. Vídeo, 249 MB de 250 ([docs/08](08_entorno_y_rendimiento.md)).
+
 ## 2026-12-27 — El jugador tiene un mapa
 
 **Encargo del responsable:** «agrega un mapa para guiarnos en el juego, de esa manera sabemos dónde vamos». Aprobó el mapa grande, pidió además uno redondo y permanente como el de una imagen que adjuntó, y lo quiso abajo a la izquierda. La primera versión, un papel con sombras y curvas de nivel, no le convenció; señaló como modelo el plano de su proyecto Memorias del Tiempo, y aprobó el rehecho con ese estilo («me convence»). Estaba previsto en 4.8 y se adelanta.

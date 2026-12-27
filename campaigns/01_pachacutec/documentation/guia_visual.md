@@ -146,6 +146,7 @@ Una sala se dibuja en una sola malla, con el lecho aparte: el tope es de 15 draw
 | Andenes | Cuatro, de una curva de nivel a la siguiente, con muro de piedra seca y papa |
 | Corral de altura | Cerca de piedra seca irregular, con la entrada ladera abajo y los palos apoyados al lado. Sin telas ni enseres de casa. [Imagen](img/quebrada/corral.jpg) |
 | Caserío del camino | Casas con la puerta al patio común y vista al valle; era con cerco bajo, huertos con pirca y corral aparte. Piedras sueltas, sin peñas grandes. [Imagen](img/caserio/antes_despues.jpg) |
+| Entradas del arrabal | Cada paso, estrechado por muro, cerco o vado, con un foso en medio; el camino principal queda libre. La chacra del agricultor, cercada, junto al vado. [Imagen](img/entradas/entradas.jpg) |
 | Queñual | Los troncos no cortan los senderos ni el arroyo |
 | Montaje | A trozos si el jugador está a más de 230 m; de golpe si está más cerca |
 

@@ -769,3 +769,12 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: las de las fichas en que se apoya. PCH-060 y PCH-053 esperan todavía su visto bueno.
 - Notas de representación: el caserío es un lugar ficticio y no lleva nombre propio. **No se ha consultado una fuente** sobre eras de esta época en el Cusco: el suelo apisonado con cerco de piedra es puesta en escena. No se ve gente ni animales.
 - Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el sitio y el aspecto sobre una muestra el 2026-12-26.
+
+### PCH-067 — Las cuatro entradas del arrabal y la chacra del vado
+- Tipo: lugar / obra de defensa / agricultura
+- Clasificación: R (defensa por cuatro entradas con un foso tapado en cada una; pirca de borde; chacra cercada con papa y quinua) / N (cuáles son las entradas en el terreno del juego, el tramo de pirca del noreste, y el sitio, la medida y el dueño de la chacra)
+- Uso en el juego: `data/defensa/s1_entradas.tres`, `scripts/world/defense_works.gd`, `data/barrios/s1_chacra.tres` y `scripts/world/farm_art.gd`.
+- Fuentes: ninguna nueva. Se apoya en PCH-039 (cuatro direcciones de ataque en Sarmiento; hoyos con piedra tapados y púas en Cieza), PCH-053 (papa y quinua junto a las casas) y PCH-059 (vados), con sus fuentes y sus límites.
+- Discrepancias entre fuentes: las de PCH-039. Las cuatro entradas son de Sarmiento y los fosos, de Cieza: juntarlos es decisión del juego.
+- Notas de representación: Sarmiento habla de cuatro direcciones contra la ciudad; aquí son cuatro pasos de un solo barrio. El agricultor es un personaje ficticio.
+- Estado de verificación: **pendiente** del visto bueno del responsable del proyecto. Aprobó el aspecto sobre imagen el 2026-12-27.
