@@ -37,7 +37,7 @@ func test_pircas_keep_their_openings() -> bool:
 	var north_from: Vector2 = pircas[1][0]
 	var north_gaps: Array[Vector2] = pircas[1][2]
 	var gate: float = west_from.y + (west_gaps[0].x + west_gaps[0].y) * 0.5
-	var ok: bool = pircas.size() == 2 and is_equal_approx(gate, CuscoBlockout.ARRABAL_GATE.y)
+	var ok: bool = pircas.size() == 3 and is_equal_approx(gate, CuscoBlockout.ARRABAL_GATE.y)
 	ok = ok and is_equal_approx(west_gaps[0].y - west_gaps[0].x, CuscoBlockout.ARRABAL_GATE_WIDTH)
 	var breach: Vector2 = north_gaps[0] + Vector2(north_from.x, north_from.x)
 	return ok and breach.is_equal_approx(CuscoBlockout.ARRABAL_PIRCA_BREACH)

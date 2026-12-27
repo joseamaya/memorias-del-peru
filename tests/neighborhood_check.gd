@@ -77,6 +77,7 @@ func _check_paths(layout: NeighborhoodLayout) -> void:
 		if Vector2(end.x - goal.x, end.z - goal.z).length() > ARRIVE:
 			_fail("la ruta a %s se queda corta" % title)
 		_check_clear(layout, path, title)
+		_check_pits(path, title)
 		_paths += 1
 
 
@@ -92,6 +93,17 @@ func _check_clear(layout: NeighborhoodLayout, path: PackedVector3Array, title: S
 					return
 			if layout.is_built_on(spot, 0.2, false):
 				_fail("la ruta a %s atraviesa un muro" % title)
+				return
+
+
+## Los vecinos rodean los fosos de las cuatro entradas.
+func _check_pits(path: PackedVector3Array, title: String) -> void:
+	for index: int in range(1, path.size()):
+		var steps: int = maxi(ceili(path[index - 1].distance_to(path[index]) / SAMPLE), 1)
+		for step: int in steps + 1:
+			var point: Vector3 = path[index - 1].lerp(path[index], float(step) / float(steps))
+			if DefenseWorks.is_pit(Vector2(point.x - ORIGIN.x, point.z - ORIGIN.z), -0.3):
+				_fail("la ruta a %s pisa un foso" % title)
 				return
 
 

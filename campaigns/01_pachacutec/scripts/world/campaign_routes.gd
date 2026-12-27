@@ -264,6 +264,10 @@ func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 		city.append_array(CuscoTrade.footprints(origin, WALL_MARGIN))
 		for layout: NeighborhoodLayout in NeighborhoodLayout.all():
 			city.append_array(layout.footprints(origin, WALL_MARGIN))
+		for entry: DefenseEntry in DefenseWorks.ENTRIES.entries:
+			var pit: Vector3 = origin + Vector3(entry.pit.x, 0.0, entry.pit.y)
+			city.append(_circle_footprint(pit, DefenseWorks.MOUND_RADIUS))
+		city.append_array(FarmArt.LAYOUT.footprints(origin, WALL_MARGIN))
 		return city
 	var result: Array[PackedVector3Array] = []
 	if id == &"s2_afueras":

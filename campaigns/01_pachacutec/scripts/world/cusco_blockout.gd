@@ -37,6 +37,8 @@ const ARRABAL_PIRCA_BREACH: Vector2 = Vector2(-90.0, -86.4)
 ## pasaban por encima del muro.
 const ARRABAL_GATE: Vector2 = Vector2(-164.0, -88.4)
 const ARRABAL_GATE_WIDTH: float = 8.0
+## Tramo que estrecha la entrada del noreste, frente al final de la pirca norte.
+const ARRABAL_PIRCA_EAST: Array[Vector2] = [Vector2(-57.0, -142.6), Vector2(-57.0, -122.0)]
 const HOUSE_X: Array[float] = [-135.0, -105.0, -75.0, -45.0, 45.0, 75.0, 105.0, 135.0]
 const HOUSE_Z: Array[float] = [-105.0, -75.0, -45.0, 45.0, 75.0, 105.0]
 
@@ -78,6 +80,7 @@ func _ready() -> void:
 	FordArt.dress(self, _ground, _dressing)
 	SanctuaryArt.dress(self, _ground, _dressing)
 	TradeArt.dress(self, _ground, _dressing)
+	FarmArt.dress(self, _ground, _dressing)
 	WorkSiteArt.dress(self, _ground, _dressing)
 	for layout: NeighborhoodLayout in NeighborhoodLayout.all():
 		NeighborhoodArt.dress(self, layout, _ground, _dressing)
@@ -164,9 +167,11 @@ static func arrabal_pircas() -> Array[Array]:
 	var gates: Array[Vector2] = [Vector2(gate, gate) + Vector2(-0.5, 0.5) * ARRABAL_GATE_WIDTH]
 	var north: Vector2 = Vector2(ARRABAL_CENTER.x - 48.0, ARRABAL_PIRCA_NORTH_Z)
 	var breach: Array[Vector2] = [ARRABAL_PIRCA_BREACH - Vector2(north.x, north.x)]
+	var none: Array[Vector2] = []
 	return [
 		[west, west + Vector2(0.0, 84.0), gates],
 		[north, north + Vector2(96.0, 0.0), breach],
+		[ARRABAL_PIRCA_EAST[0], ARRABAL_PIRCA_EAST[1], none],
 	]
 
 

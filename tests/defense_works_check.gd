@@ -112,8 +112,8 @@ func _run() -> void:
 	steps.check("sigue cerrado", spot2 != null and not spot2.is_available())
 
 	# Construir los tres restantes y contar.
-	for work: Dictionary in DefenseWorks.WORKS:
-		var id: StringName = work["id"]
+	for entry: DefenseEntry in DefenseWorks.ENTRIES.entries:
+		var id: StringName = entry.work_id
 		var next: ChangeInteractable = works2.get_spot(id) if works2 != null else null
 		if next != null and next.is_available():
 			next.interact(world2.get_player())
