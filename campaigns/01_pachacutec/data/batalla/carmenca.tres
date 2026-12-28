@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_group.gd" id="1_group"]
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_moment.gd" id="2_moment"]
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_plan.gd" id="3_plan"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_pause.gd" id="4_pause"]
 
 [sub_resource type="Resource" id="bajada_1"]
 script = ExtResource("1_group")
@@ -46,6 +47,23 @@ anchor = Vector2(826, 302)
 wake_radius = 28.0
 early = true
 
+[sub_resource type="Resource" id="respiro"]
+script = ExtResource("4_pause")
+start_key = &"PCH_PAUSA_INICIO"
+status_key = &"PCH_PAUSA_ESTADO"
+wall_from = Vector2(1036, 307.4)
+wall_to = Vector2(1036, 313.4)
+course_keys = Array[StringName]([&"PCH_PAUSA_TAPAR", &"PCH_PIRCA_HILADA_2", &"PCH_PIRCA_HILADA_3"])
+wall_done_key = &"PCH_PAUSA_TAPAR_HECHO"
+guard_post = Vector2(1042, 313)
+pile = Vector2(1056, 312)
+drop = Vector2(1046, 314)
+take_key = &"PCH_PAUSA_PIEDRAS_COGER"
+give_key = &"PCH_PAUSA_PIEDRAS_DAR"
+stones_done_key = &"PCH_PAUSA_PIEDRAS_HECHO"
+help_key = &"PCH_PAUSA_HERIDO"
+help_done_key = &"PCH_PAUSA_HERIDO_HECHO"
+
 [sub_resource type="Resource" id="bajada"]
 script = ExtResource("2_moment")
 id = &"bajada"
@@ -57,8 +75,9 @@ entry = &"oeste"
 line = Vector2(1042, 313)
 facing = Vector2(1020, 311)
 hold_radius = 12.0
-refuge = Vector2(1064, 302)
+refuge = Vector2(1052, 300)
 respawn = Vector2(1058, 308)
+pause = SubResource("respiro")
 
 [sub_resource type="Resource" id="noroeste_1"]
 script = ExtResource("1_group")
@@ -71,7 +90,7 @@ flees_back = true
 
 [sub_resource type="Resource" id="noroeste_2"]
 script = ExtResource("1_group")
-count = 5
+count = 4
 at = Vector2(985, 180)
 spread = 0.4
 anchor = Vector2(1051, 280)
@@ -89,7 +108,7 @@ flees_back = true
 
 [sub_resource type="Resource" id="noreste_2"]
 script = ExtResource("1_group")
-count = 5
+count = 4
 at = Vector2(1165, 160)
 spread = 0.4
 anchor = Vector2(1127, 282)

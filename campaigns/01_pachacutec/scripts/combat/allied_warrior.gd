@@ -5,7 +5,7 @@ extends CharacterBody3D
 ## Versión mínima y legible: busca al chanca más cercano, se le acerca y golpea.
 ## Si no queda ninguno, vuelve junto al jugador. No muere: cuando recibe
 ## demasiado se retira herido y se sienta en el refugio hasta el momento
-## siguiente. Es bloqueo.
+## siguiente.
 
 signal wounded(ally: AlliedWarrior)
 
@@ -26,6 +26,8 @@ const HEAD_COLOR: Color = Color(0.60, 0.52, 0.38)
 var player: PlayerFPS = null
 var rules: LineRules = LineRules.new()
 var walk: BattleWalk = BattleWalk.new(Callable())
+## Solo quien recibió piedras en la pausa.
+var sling: AllySling = null
 
 var _mesh: MeshInstance3D = null
 var _head: MeshInstance3D = null
@@ -117,13 +119,23 @@ func take_damage(amount: float) -> void:
 	_taken += amount
 	if _taken < rules.health:
 		return
-	_is_wounded = true
-	collision_mask = 1
 	var path: PackedVector3Array = PackedVector3Array()
 	if _retreat_path.is_valid():
 		path = _retreat_path.call(global_position, _slot)
-	_retreat = FleeRun.new(path)
+	_fall_out(path)
 	wounded.emit(self)
+
+
+## Sigue herido, ya sentado en [param at].
+func rest(at: Vector3) -> void:
+	global_position = at
+	_fall_out(PackedVector3Array())
+
+
+func _fall_out(path: PackedVector3Array) -> void:
+	_is_wounded = true
+	collision_mask = 1
+	_retreat = FleeRun.new(path)
 
 
 ## Vuelve a la línea, curado.
@@ -141,6 +153,8 @@ func _physics_process(delta: float) -> void:
 		_walk_to_refuge(delta)
 		return
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	if sling != null:
+		sling.advance(delta, self)
 	var target: ChancaWarrior = _nearest_enemy()
 	if target != null:
 		_engage(target, delta)
@@ -348,10 +362,8 @@ func _apply_gravity(delta: float) -> void:
 
 
 func _face(direction: Vector3) -> void:
-	if direction.length_squared() < 0.001:
-		return
-	var yaw: float = atan2(-direction.x, -direction.z)
-	rotation.y = lerp_angle(rotation.y, yaw, 0.2)
+	if direction.length_squared() >= 0.001:
+		rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), 0.2)
 
 
 func _build_body() -> void:
@@ -363,27 +375,20 @@ func _build_body() -> void:
 	capsule.radial_segments = 8
 	capsule.rings = 4
 	_mesh.mesh = capsule
-	var cloth: StandardMaterial3D = StandardMaterial3D.new()
-	cloth.albedo_color = BODY_COLOR
-	cloth.roughness = 0.95
-	_mesh.material_override = cloth
+	_mesh.material_override = BlockoutKit.material(BODY_COLOR)
 	_mesh.position = Vector3(0.0, BODY_HEIGHT * 0.5, 0.0)
 	add_child(_mesh)
-	var head: MeshInstance3D = MeshInstance3D.new()
-	head.name = "Head"
+	_head = MeshInstance3D.new()
+	_head.name = "Head"
 	var cap: CylinderMesh = CylinderMesh.new()
 	cap.top_radius = 0.0
 	cap.bottom_radius = 0.22
 	cap.height = 0.24
 	cap.radial_segments = 7
-	head.mesh = cap
-	var head_cloth: StandardMaterial3D = StandardMaterial3D.new()
-	head_cloth.albedo_color = HEAD_COLOR
-	head_cloth.roughness = 0.95
-	head.material_override = head_cloth
-	head.position = Vector3(0.0, BODY_HEIGHT - 0.04, 0.0)
-	add_child(head)
-	_head = head
+	_head.mesh = cap
+	_head.material_override = BlockoutKit.material(HEAD_COLOR)
+	_head.position = Vector3(0.0, BODY_HEIGHT - 0.04, 0.0)
+	add_child(_head)
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	shape.name = "Collider"
 	var box: CapsuleShape3D = CapsuleShape3D.new()
