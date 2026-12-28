@@ -119,6 +119,42 @@ func test_walk_goes_straight_unless_a_wall_forces_a_detour() -> bool:
 	return ok and clear.heading(Vector3.ZERO, Vector3(4, 0, 0), 0.1).x > 0.9
 
 
+## Los heridos y quien vuelve tras caer no pueden acabar dentro de una casa.
+func test_refuges_and_returns_are_outdoors() -> bool:
+	var houses: Array[PackedVector3Array] = CuscoBlockout.house_footprints(
+		CampaignRegion.SECTORS[&"s1_cusco"], AlliedWarrior.BODY_RADIUS
+	)
+	var ok: bool = true
+	for moment: BattleMoment in _all_moments():
+		var spots: Array[Vector3] = [Vector3(moment.respawn.x, 0.0, moment.respawn.y)]
+		if moment.refuge != Vector2.ZERO:
+			var center: Vector3 = Vector3(moment.refuge.x, 0.0, moment.refuge.y)
+			for slot: int in BattleLine.COUNT:
+				spots.append(BattlePaths.refuge_spot(center, slot))
+		for spot: Vector3 in spots:
+			for house: PackedVector3Array in houses:
+				var inside: bool = spot.x > house[0].x and spot.x < house[2].x
+				inside = inside and spot.z > house[0].z and spot.z < house[2].z
+				if inside:
+					printerr("%s: %s cae dentro de una casa" % [moment.id, spot])
+				ok = ok and not inside
+	return ok
+
+
+## La pausa va después de la bajada, con sus textos y sitio para trabajar.
+func test_the_pause_is_complete() -> bool:
+	var pause: BattlePause = PLAN.moments[0].pause
+	var ok: bool = pause != null and PLAN.moments[1].pause == null
+	var keys: Array[StringName] = [
+		pause.start_key, pause.status_key, pause.wall_done_key, pause.take_key, pause.give_key
+	]
+	keys.append_array([pause.stones_done_key, pause.help_key, pause.help_done_key])
+	keys.append_array(pause.course_keys)
+	for key: StringName in keys:
+		ok = ok and TranslationServer.translate(key) != key
+	return ok and pause.choices == 2 and pause.wall_from.distance_to(pause.wall_to) < 6.5
+
+
 func _all_moments() -> Array[BattleMoment]:
 	var result: Array[BattleMoment] = []
 	for moment: BattleMoment in PLAN.moments:

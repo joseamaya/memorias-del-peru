@@ -122,6 +122,9 @@ func _check_first_moment() -> void:
 	_fell_all()
 	var next: Callable = func() -> bool:
 		return _battle.get_moment_index() == 1 and _battle.get_state() == CarmencaBattle.State.FIGHT
+	var rest: Callable = func() -> bool: return _battle.get_tasks().is_open()
+	_steps.check("hay un respiro", await _until(rest, 4.0))
+	_battle.get_tasks().close()
 	_steps.check("cede otra entrada", await _until(next, 10.0))
 
 
@@ -137,11 +140,14 @@ func _check_entry() -> void:
 	var second: Callable = func() -> bool: return _battle.get_group_count() == 2
 	_steps.check("llega el segundo grupo a la entrada", await _until(second, 8.0))
 	var back: Vector2 = _battle.get_moment().fall_back
+	# Sin tapar el oeste, dos se quedan allí de guardia: el resto es quien retrocede.
+	var line: BattleLine = _battle.get_line()
+	var going: int = line.count() - line.count_guards()
+	_steps.check("dos guardan el oeste", line.count_guards() == 2)
 	var inside: Callable = func() -> bool:
-		return get_nodes_in_group(&"allied_warrior").all(
-			func(one: AlliedWarrior) -> bool:
-				return Vector2(one.global_position.x, one.global_position.z).distance_to(back) < 9.0
-		)
+		var near: Callable = func(one: AlliedWarrior) -> bool:
+			return Vector2(one.global_position.x, one.global_position.z).distance_to(back) < 9.0
+		return get_nodes_in_group(&"allied_warrior").filter(near).size() == going
 	_steps.check("los vecinos retroceden", await _until(inside, 12.0))
 	_fell_all()
 	var slope: Callable = func() -> bool:
