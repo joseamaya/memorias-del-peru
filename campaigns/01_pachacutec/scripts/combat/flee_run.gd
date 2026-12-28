@@ -6,7 +6,10 @@ extends RefCounted
 ## escena cuando está lejos del jugador, o cuando lleva demasiado rato y no se
 ## le ve.
 
-const REACH: float = 1.5
+## Corto: con más, se corta la esquina y se topa con el muro que se rodea.
+const REACH: float = 0.5
+## El último punto no tiene esquina, y puede estar ocupado.
+const END_REACH: float = 1.5
 const STUCK_SECONDS: float = 1.0
 const STUCK_DISTANCE: float = 0.6
 ## A esta distancia ya no se le echa en falta.
@@ -37,11 +40,15 @@ func direction(at: Vector3, delta: float) -> Vector3:
 			_index += 1
 		_checked_at = at
 		_since_check = 0.0
-	while _index < _path.size() and _flat(_path[_index] - at).length() < REACH:
+	while _index < _path.size() and _flat(_path[_index] - at).length() < _reach():
 		_index += 1
 	if _index >= _path.size():
 		return Vector3.ZERO
 	return _flat(_path[_index] - at).normalized()
+
+
+func _reach() -> float:
+	return END_REACH if _index == _path.size() - 1 else REACH
 
 
 ## ¿Puede desaparecer sin que se note?
