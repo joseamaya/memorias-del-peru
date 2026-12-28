@@ -5,8 +5,8 @@ const PLAN: BattlePlan = CarmencaBattle.PLAN
 
 
 func test_every_moment_is_complete() -> bool:
-	var ok: bool = PLAN.moments.size() >= 2
-	for moment: BattleMoment in PLAN.moments:
+	var ok: bool = PLAN.moments.size() == 3
+	for moment: BattleMoment in _all_moments():
 		ok = ok and moment.id != &"" and not moment.groups.is_empty()
 		ok = ok and moment.respawn != Vector2.ZERO and moment.facing != Vector2.ZERO
 		for key: StringName in [moment.start_key, moment.end_key, moment.status_key]:
@@ -18,7 +18,7 @@ func test_every_moment_is_complete() -> bool:
 
 func test_groups_fit_and_guard_a_place() -> bool:
 	var ok: bool = true
-	for moment: BattleMoment in PLAN.moments:
+	for moment: BattleMoment in _all_moments():
 		for group: BattleGroup in moment.groups:
 			ok = ok and group.count <= BattleHost.MAX_CHANCAS
 			ok = ok and group.at != Vector2.ZERO and group.anchor != Vector2.ZERO
@@ -29,9 +29,39 @@ func test_groups_fit_and_guard_a_place() -> bool:
 
 func test_defended_entries_exist() -> bool:
 	var ok: bool = PLAN.moments[0].entry == &"oeste"
-	for moment: BattleMoment in PLAN.moments:
+	for moment: BattleMoment in _all_moments():
 		if moment.entry != &"":
 			ok = ok and DefenseWorks.ENTRIES.find(moment.entry) != null
+	return ok
+
+
+## Cede la que no tenga foso; con las dos igual, la del noroeste.
+func test_the_worst_prepared_entry_gives_way() -> bool:
+	var moment: BattleMoment = PLAN.moments[1]
+	var pits: Array[StringName] = []
+	var has_pit: Callable = func(id: StringName) -> bool: return pits.has(id)
+	var ok: bool = moment.weakest(has_pit).entry == &"noroeste"
+	pits.assign([&"noroeste"])
+	ok = ok and moment.weakest(has_pit).entry == &"noreste"
+	pits.assign([&"noreste"])
+	ok = ok and moment.weakest(has_pit).entry == &"noroeste"
+	pits.assign([&"noroeste", &"noreste"])
+	return ok and moment.weakest(has_pit).entry == &"noroeste"
+
+
+## En el vado muere el agricultor, y no se ve.
+func test_nobody_fights_at_the_ford() -> bool:
+	return _all_moments().all(func(one: BattleMoment) -> bool: return one.entry != &"sur")
+
+
+## Al ceder, los vecinos quedan más adentro, no más cerca del paso.
+func test_the_line_falls_back_inwards() -> bool:
+	var ok: bool = true
+	for moment: BattleMoment in [PLAN.moments[1], PLAN.moments[1].twin]:
+		var pit: Vector3 = DefenseWorks.ENTRIES.find(moment.entry).get_pit_position()
+		var gate: Vector2 = Vector2(pit.x, pit.z)
+		ok = ok and moment.fall_back.distance_to(gate) > moment.line.distance_to(gate) + 8.0
+		ok = ok and TranslationServer.translate(moment.fall_back_key) != moment.fall_back_key
 	return ok
 
 
@@ -87,3 +117,12 @@ func test_walk_goes_straight_unless_a_wall_forces_a_detour() -> bool:
 		return PackedVector3Array([from, to])
 	var clear: BattleWalk = BattleWalk.new(direct)
 	return ok and clear.heading(Vector3.ZERO, Vector3(4, 0, 0), 0.1).x > 0.9
+
+
+func _all_moments() -> Array[BattleMoment]:
+	var result: Array[BattleMoment] = []
+	for moment: BattleMoment in PLAN.moments:
+		result.append(moment)
+		if moment.twin != null:
+			result.append(moment.twin)
+	return result

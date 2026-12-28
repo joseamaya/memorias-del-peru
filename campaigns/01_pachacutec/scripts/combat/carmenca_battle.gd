@@ -38,6 +38,8 @@ var _host: BattleHost = null
 var _line: BattleLine = null
 var _state: State = State.IDLE
 var _moment: int = 0
+## El momento en curso, ya elegida la entrada. Repetirlo no la cambia.
+var _current: BattleMoment = null
 var _group: int = 0
 var _delay: float = 0.0
 var _status: String = ""
@@ -81,7 +83,7 @@ func get_moment_index() -> int:
 
 
 func get_moment() -> BattleMoment:
-	return _plan.moments[_moment]
+	return _current if _current != null else _plan.moments[_moment]
 
 
 ## Grupos del momento que ya han salido.
@@ -118,7 +120,7 @@ func _process(delta: float) -> void:
 		State.BETWEEN:
 			_delay -= delta
 			if _delay <= 0.0:
-				_begin_moment(_moment)
+				_begin_moment()
 
 
 func _check_trigger() -> void:
@@ -134,11 +136,16 @@ func _start(moment: int) -> void:
 	combat.select_weapon(START_WEAPON_INDEX)
 	combat.set_damage_scale(MANTA_SCALE if _has_flag(MANTA_FLAG) else 1.0)
 	_world.get_player_hud().show_hint(tr("PCH_BATALLA_ARMA"), 7.0)
-	_begin_moment(moment)
+	_choose(moment)
+	_begin_moment()
 
 
-func _begin_moment(index: int) -> void:
+func _choose(index: int) -> void:
 	_moment = index
+	_current = _plan.moments[index].weakest(_has_pit)
+
+
+func _begin_moment() -> void:
 	_group = 0
 	_delay = 0.0
 	_state = State.FIGHT
@@ -160,6 +167,9 @@ func _advance_moment(delta: float) -> void:
 				_host.spawn(group, _pit_for(moment))
 				_group += 1
 				_delay = GROUP_DELAY
+				if _group == 2 and moment.fall_back != Vector2.ZERO:
+					_line.fall_back(moment)
+					_subtitle(moment.fall_back_key)
 	_refresh_status()
 	var is_quiet: bool = _host.count_awake() == 0
 	if is_quiet and _was_fighting:
@@ -176,9 +186,12 @@ func _advance_moment(delta: float) -> void:
 func _pit_for(moment: BattleMoment) -> DefenseEntry:
 	if _group > 0:
 		return null
-	var entry: DefenseEntry = DefenseWorks.ENTRIES.find(moment.entry)
-	var state: WorldStateService = WorldStateService.instance()
-	return entry if entry != null and state.has_change(entry.work_id) else null
+	return DefenseWorks.ENTRIES.find(moment.entry) if _has_pit(moment.entry) else null
+
+
+func _has_pit(id: StringName) -> bool:
+	var entry: DefenseEntry = DefenseWorks.ENTRIES.find(id)
+	return entry != null and WorldStateService.instance().has_change(entry.work_id)
 
 
 func _end_moment() -> void:
@@ -186,7 +199,7 @@ func _end_moment() -> void:
 		_victory()
 		return
 	_subtitle(get_moment().end_key)
-	_moment += 1
+	_choose(_moment + 1)
 	_state = State.BETWEEN
 	_delay = MOMENT_DELAY
 
