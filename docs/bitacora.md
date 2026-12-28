@@ -6,6 +6,30 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-28 — 4.3.6: la pausa
+
+**Decidido por el responsable:** el plan de la 4.3.6. Entre la bajada y la entrada que cede hay un respiro en la entrada del oeste: tres tareas y **tiempo para dos**. Acaba al terminar la segunda, o a los dos minutos; ese límite no se enseña en pantalla.
+
+| Tarea | Si se hace | Si no |
+|---|---|---|
+| Tapar la entrada del oeste | Todos van a la otra entrada | Dos vecinos se quedan de guardia |
+| Llevar piedras | El jugador vuelve a 12 y dos vecinos usan honda | Sigue con las que le queden |
+| Sacar a los heridos | Vuelven a la línea | Faltan en el momento 2 |
+
+**Reglas:** siempre van al menos tres vecinos. Caer en el momento 2 lo repite con lo que se hizo en la pausa y con las piedras que se tenían al empezarlo. En la cuesta vuelven a ser seis, y el muro desaparece.
+
+**Cómo está hecho:** la pausa son datos (`BattlePause`, dentro de `carmenca.tres`): sitios, tiempos, cuántos guardan y cuántos tiran. `PauseTasks` lleva las tareas; `EntryBarricade`, el muro, y `AllySling`, la honda del vecino, que necesita ver al chanca. El reparto lo decide `BattleLine`.
+
+**Lo que se aprendió**
+- **El refugio de los heridos de la bajada estaba dentro de una casa** (1064, 302) y no se podía llegar a ellos. Pasa a (1052, 300), y una prueba exige que todos los refugios queden al aire libre.
+- **La segunda entrada era demasiado para quien no levantaba a los heridos.** Con cinco y cinco chancas, el jugador simulado caía una vez con varias parejas. El segundo grupo **pasa de cinco a cuatro**, así que la cifra de la entrega anterior queda superada.
+
+**Equilibrio simulado, con cinco y cuatro** (una partida por caso, ocho peleando): se gana siempre. Cinco, sin caídas, en 71–76 s. Tres, con una caída antes de ganar: sin hacer nada y con dos heridos, en las dos entradas; y con muro y piedras pero dos heridos sin levantar, en el noreste. Quieto no se gana en ninguna de las tres probadas, aun con muro, piedras y ningún herido.
+
+**Rendimiento:** **sin verificar.** La tarjeta gráfica estaba ocupada por otros trabajos en todas las medidas. En esas condiciones, el mismo sitio dio 36,0 FPS antes de la batalla y 38,8 y 42,3 en la pausa: no se aprecia un coste propio de la pausa, pero la cifra absoluta no vale. Hay que repetirla con la máquina libre; el objetivo de 60 sigue siendo de la 4.3.12.
+
+**Límites:** el muro no borra el foso: en la pausa aún se puede cavar. Los personajes de la batalla siguen siendo de maqueta, y la duración queda por debajo de los 10–15 minutos previstos. Falta la prueba humana.
+
 ## 2026-12-27 — 4.3.5, segunda parte: la entrada que cede
 
 **Qué se añade:** el momento 2, entre la bajada y la cuesta. Los chancas entran por el noroeste o el noreste: **por la que no tenga foso**; con las dos igual, por el noroeste. Se elige al empezar el momento, y caer no la cambia.
