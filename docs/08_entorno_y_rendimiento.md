@@ -571,6 +571,6 @@ Corro de trece vecinos, Cusi Yupanqui y tres capitanes, visto desde dentro a 108
 | La plaza sin nadie | 0,84 M | 15,7 ms |
 
 - La columna de la gráfica es la mediana de ocho pasadas alternas en la misma vista.
-- **No se cumplen los 60 FPS:** con 20 ms son unos 50. La plaza vacía ya está en el límite y el corro añade unos 4 ms.
+- **No se cumplen los 60 FPS:** con 20 ms son unos 50. El responsable lo aceptó el 2026-12-30, solo para el discurso. La plaza vacía ya está en el límite y el corro añade unos 4 ms.
 - Draw calls: 271 de 350. En Bajo, 52 FPS en la peor dirección, sobre 30.
 - Falta repetirla con la gráfica libre.

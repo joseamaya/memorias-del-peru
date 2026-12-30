@@ -23,7 +23,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 - Los honderos se suman a los dos que consiguen piedras en la pausa. Con los cuatro tirando y foso, el jugador quieto sigue perdiendo.
 - Ganar la batalla y despertar el día de la batalla guardan ahora la partida.
 
-**Rendimiento:** los vecinos se simplifican antes con la distancia (`lod_bias` 0,35). El discurso baja de 1,32 a 1,08 M de triángulos, pero **no llega a 60 FPS**: [medición](08_entorno_y_rendimiento.md).
+**Rendimiento:** los vecinos se simplifican antes con la distancia (`lod_bias` 0,35). El discurso baja de 1,32 a 1,08 M de triángulos, pero **no llega a 60 FPS**, sino a unos 50: [medición](08_entorno_y_rendimiento.md). El responsable lo aceptó, solo para el discurso; la alternativa era reducir el corro.
 
 ## 2026-12-30 — 4.3.7a: las reglas de la víspera
 
