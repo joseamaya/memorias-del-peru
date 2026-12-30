@@ -10,12 +10,12 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Encargo del responsable:** redactar el guion de la 4.3.8. La prueba humana de la batalla **sigue pendiente**.
 
-**Qué se propone:** el [guion](fases/F4-3-8-dia-siguiente.md), sin código todavía. Chanan cuenta a los suyos, el vado sin el agricultor, los heridos y lo que cada uno recuerda. Seis decisiones (A1–A6), **pendientes**.
+**Qué se propone:** el [guion](fases/F4-3-8-dia-siguiente.md), sin código todavía. Chanan cuenta a los suyos, el vado sin el agricultor, los heridos y lo que cada uno recuerda. Seis decisiones (A1–A6), **aceptadas todas** por el responsable ese mismo día.
 
 **Lo que se encontró al prepararlo**
 - Tras ganar, el agricultor recupera su rutina y Chanan sigue recitando los fosos de la víspera.
 - El turno del agua puede llegar a la batalla sin decidir: los finales son cuatro, no tres.
-- La decisión de la cuesta (perseguir o volver) no se llegó a hacer. Se propone quitarla.
+- La decisión de la cuesta (perseguir o volver) no se llegó a hacer. Se quita.
 - El registro no tiene fuentes sobre cómo se velaba o enterraba a un vecino. El guion no muestra ningún rito.
 
 ## 2026-12-30 — 4.3.7b: la gente de la víspera

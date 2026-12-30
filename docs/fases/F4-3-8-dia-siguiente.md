@@ -1,6 +1,6 @@
 # F4 · 4.3.8 — El coste y el día siguiente
 
-**Estado:** **propuesta**, a la espera de las decisiones A1–A6 · **Fecha:** 2026-12-30. Sin código todavía.
+**Estado:** **aprobado por el responsable el 2026-12-30** («apruebo las seis»: A1–A6); en curso · **Fecha:** 2026-12-30.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §2 (C2 y C3), §3 (M05, «Vuelta») y §4, y la decisión D6 de [F4-0-arranque.md](F4-0-arranque.md). Lo aprobado allí no se vuelve a preguntar: muere el agricultor, fuera de la vista y sin depender de cómo se juegue.
 **Qué es:** el guion de la vuelta al arrabal y de los días siguientes, y el plan de la entrega.
 
@@ -197,11 +197,11 @@ Son canon y los decides tú, sobre todo la cuenta de Chanan y lo que piensa Yaur
 
 | # | Recomendación del agente | Veredicto |
 |---|---|---|
-| A1 | No se ve el cuerpo ni se muestra un rito | Pendiente |
-| A2 | No se dice si el foso habría servido | Pendiente |
-| A3 | De uno a cuatro heridos, tres días | Pendiente |
-| A4 | Sin decisión en la cuesta | Pendiente |
-| A5 | Chacra que se seca y fosos hundidos | Pendiente |
-| A6 | Los textos de §3 | Pendiente |
+| A1 | No se ve el cuerpo ni se muestra un rito | Aceptada |
+| A2 | No se dice si el foso habría servido | Aceptada |
+| A3 | De uno a cuatro heridos, tres días | Aceptada |
+| A4 | Sin decisión en la cuesta | Aceptada |
+| A5 | Chacra que se seca y fosos hundidos | Aceptada |
+| A6 | Los textos de §3 | Aceptada |
 
 **Clasificación:** el agricultor, su muerte, los heridos y todas las conversaciones son ficción (N). Las dos versiones sobre el jefe chanca y la huida se apoyan en PCH-039. Tendrán ficha propia en el [registro](../../campaigns/01_pachacutec/documentation/registro_historico.md) con la entrega. No se ha buscado ninguna fuente nueva.
