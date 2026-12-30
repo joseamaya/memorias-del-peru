@@ -37,9 +37,15 @@ func take_post(moment: BattleMoment) -> void:
 	for ally: AlliedWarrior in _allies:
 		ally.recover()
 		if moment.hold_radius > 0.0:
-			ally.hold(_line_of(moment), _forward_of(moment), moment.hold_radius)
+			_hold(ally, moment, moment.line)
 		else:
 			ally.release()
+
+
+## La entrada cede: los que siguen en pie se rehacen más adentro.
+func fall_back(moment: BattleMoment) -> void:
+	for ally: AlliedWarrior in _allies:
+		_hold(ally, moment, moment.fall_back)
 
 
 func clear() -> void:
@@ -53,8 +59,8 @@ func _spawn(moment: BattleMoment) -> void:
 	var center: Vector3 = player.global_position
 	var forward: Vector3 = -player.global_transform.basis.z
 	if moment.hold_radius > 0.0:
-		center = _line_of(moment)
-		forward = _forward_of(moment)
+		center = _ground(moment.line)
+		forward = _forward(moment, moment.line)
 	var spots: Array[Vector3] = AlliedFormation.follow_spots(center, forward, _obstacles)
 	for slot: int in COUNT:
 		var ally: AlliedWarrior = AlliedWarrior.new()
@@ -68,10 +74,14 @@ func _spawn(moment: BattleMoment) -> void:
 		_allies.append(ally)
 
 
-func _line_of(moment: BattleMoment) -> Vector3:
-	return _paths.on_ground(Vector3(moment.line.x, 0.0, moment.line.y))
+func _hold(ally: AlliedWarrior, moment: BattleMoment, at: Vector2) -> void:
+	ally.hold(_ground(at), _forward(moment, at), moment.hold_radius)
 
 
-func _forward_of(moment: BattleMoment) -> Vector3:
-	var to: Vector2 = (moment.facing - moment.line).normalized()
+func _ground(at: Vector2) -> Vector3:
+	return _paths.on_ground(Vector3(at.x, 0.0, at.y))
+
+
+func _forward(moment: BattleMoment, from: Vector2) -> Vector3:
+	var to: Vector2 = (moment.facing - from).normalized()
 	return Vector3(to.x, 0.0, to.y)

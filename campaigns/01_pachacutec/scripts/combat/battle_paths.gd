@@ -22,6 +22,19 @@ func flee(from: Vector3) -> PackedVector3Array:
 	return FleeRun.path_between(_world, from, on_ground(FLEE_GOAL))
 
 
+## Salida por la entrada que forzaron: el paso, y de vuelta a donde salieron.
+## [param route] es su camino de ida; su segundo punto está ya fuera del muro.
+func flee_back(from: Vector3, group: BattleGroup) -> PackedVector3Array:
+	var home: Vector3 = on_ground(group.get_center())
+	var gate: Vector3 = on_ground(Vector3(group.route[1].x, 0.0, group.route[1].y))
+	var path: PackedVector3Array = PackedVector3Array()
+	if CampAvoidance.flat_distance(from, home) > CampAvoidance.flat_distance(gate, home):
+		path = FleeRun.path_between(_world, from, gate)
+		path.append(on_ground(Vector3(group.route[0].x, 0.0, group.route[0].y)))
+	path.append(home)
+	return path
+
+
 ## Camino hasta alguien. Vacío en campo abierto: se va recto.
 func toward(from: Vector3, target: Vector3) -> PackedVector3Array:
 	if maxf(from.x, target.x) < WALLS_FROM_X:

@@ -29,6 +29,7 @@ func _run() -> void:
 		await _check_start()
 		await _check_pit_and_defeat()
 		await _check_first_moment()
+		await _check_entry()
 		await _check_slope()
 		await _check_reload()
 	print("CARMENCA fin=", _battle != null and _battle.is_finished())
@@ -63,6 +64,7 @@ func _check_start() -> void:
 	works.get_spot(PIT_WORK).interact(_world.get_player())
 	await _seconds(0.5)
 	_steps.check("foso construido", works.is_built(PIT_WORK))
+	WorldStateService.instance().set_change(&"defensa_3", 1)
 	_steps.check("abrir el foso no empieza la batalla", not _battle.is_active())
 	_place(CAMP + Vector3(20.0, 0.0, 0.0))
 	await _seconds(0.5)
@@ -120,7 +122,31 @@ func _check_first_moment() -> void:
 	_fell_all()
 	var next: Callable = func() -> bool:
 		return _battle.get_moment_index() == 1 and _battle.get_state() == CarmencaBattle.State.FIGHT
-	_steps.check("empieza la cuesta", await _until(next, 10.0))
+	_steps.check("cede otra entrada", await _until(next, 10.0))
+
+
+## Con el foso del noroeste hecho cede la del noreste, y caer no la cambia.
+func _check_entry() -> void:
+	_steps.check("cede la peor preparada", _battle.get_moment().entry == &"noreste")
+	WorldStateService.instance().set_change(&"defensa_4", 1)
+	_world.get_player_combat().take_damage(1000000.0)
+	var again: Callable = func() -> bool: return _battle.get_enemy_count() == _group(0).count
+	_steps.check("caer repite la entrada", await _until(again, 6.0))
+	_steps.check("en el mismo sitio", _battle.get_moment().entry == &"noreste")
+	_fell_all()
+	var second: Callable = func() -> bool: return _battle.get_group_count() == 2
+	_steps.check("llega el segundo grupo a la entrada", await _until(second, 8.0))
+	var back: Vector2 = _battle.get_moment().fall_back
+	var inside: Callable = func() -> bool:
+		return get_nodes_in_group(&"allied_warrior").all(
+			func(one: AlliedWarrior) -> bool:
+				return Vector2(one.global_position.x, one.global_position.z).distance_to(back) < 9.0
+		)
+	_steps.check("los vecinos retroceden", await _until(inside, 12.0))
+	_fell_all()
+	var slope: Callable = func() -> bool:
+		return _battle.get_moment_index() == 2 and _battle.get_state() == CarmencaBattle.State.FIGHT
+	_steps.check("empieza la cuesta", await _until(slope, 10.0))
 
 
 ## La cuesta: esperan, caer la repite, y acaba en el campamento vacío.
@@ -131,7 +157,7 @@ func _check_slope() -> void:
 	_steps.check("esperan en la cuesta", _waiting() > 0)
 	combat.take_damage(1000000.0)
 	await _seconds(0.2)
-	_steps.check("caer repite la cuesta", _battle.get_moment_index() == 1)
+	_steps.check("caer repite la cuesta", _battle.get_moment_index() == 2)
 	var back: Callable = func() -> bool: return _battle.get_group_count() >= 2
 	_steps.check("vuelven a esperar", await _until(back, 8.0))
 	_place(Vector3(_group(0).at.x + 14.0, 0.0, _group(0).at.y))

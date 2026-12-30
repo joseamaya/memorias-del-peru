@@ -60,6 +60,75 @@ hold_radius = 12.0
 refuge = Vector2(1064, 302)
 respawn = Vector2(1058, 308)
 
+[sub_resource type="Resource" id="noroeste_1"]
+script = ExtResource("1_group")
+count = 5
+at = Vector2(985, 180)
+spread = 0.4
+anchor = Vector2(1048, 268)
+route = PackedVector2Array(1030, 238, 1044, 254, 1046, 262)
+flees_back = true
+
+[sub_resource type="Resource" id="noroeste_2"]
+script = ExtResource("1_group")
+count = 5
+at = Vector2(985, 180)
+spread = 0.4
+anchor = Vector2(1051, 280)
+route = PackedVector2Array(1030, 238, 1044, 254, 1046, 262, 1051, 278)
+flees_back = true
+
+[sub_resource type="Resource" id="noreste_1"]
+script = ExtResource("1_group")
+count = 5
+at = Vector2(1165, 160)
+spread = 0.4
+anchor = Vector2(1135, 268)
+route = PackedVector2Array(1146, 238, 1140.5, 254, 1138, 264)
+flees_back = true
+
+[sub_resource type="Resource" id="noreste_2"]
+script = ExtResource("1_group")
+count = 5
+at = Vector2(1165, 160)
+spread = 0.4
+anchor = Vector2(1127, 282)
+route = PackedVector2Array(1146, 238, 1140.5, 254, 1138, 264, 1129, 278)
+flees_back = true
+
+[sub_resource type="Resource" id="cede_noreste"]
+script = ExtResource("2_moment")
+id = &"cede_noreste"
+start_key = &"PCH_BATALLA_NORESTE"
+end_key = &"PCH_BATALLA_RESISTE"
+status_key = &"PCH_BATALLA_NORESTE_ESTADO"
+groups = Array[ExtResource("1_group")]([SubResource("noreste_1"), SubResource("noreste_2")])
+entry = &"noreste"
+line = Vector2(1135, 268)
+facing = Vector2(1140, 252)
+hold_radius = 16.0
+fall_back = Vector2(1126, 284)
+fall_back_key = &"PCH_BATALLA_CEDE"
+refuge = Vector2(1100, 288)
+respawn = Vector2(1132, 274)
+
+[sub_resource type="Resource" id="cede_noroeste"]
+script = ExtResource("2_moment")
+id = &"cede_noroeste"
+start_key = &"PCH_BATALLA_NOROESTE"
+end_key = &"PCH_BATALLA_RESISTE"
+status_key = &"PCH_BATALLA_NOROESTE_ESTADO"
+groups = Array[ExtResource("1_group")]([SubResource("noroeste_1"), SubResource("noroeste_2")])
+entry = &"noroeste"
+twin = SubResource("cede_noreste")
+line = Vector2(1048, 268)
+facing = Vector2(1042, 252)
+hold_radius = 16.0
+fall_back = Vector2(1052, 283)
+fall_back_key = &"PCH_BATALLA_CEDE"
+refuge = Vector2(1076, 290)
+respawn = Vector2(1052, 274)
+
 [sub_resource type="Resource" id="cuesta"]
 script = ExtResource("2_moment")
 id = &"cuesta"
@@ -76,4 +145,4 @@ goal_radius = 14.0
 script = ExtResource("3_plan")
 start = Vector2(1020, 311)
 start_radius = 14.0
-moments = Array[ExtResource("2_moment")]([SubResource("bajada"), SubResource("cuesta")])
+moments = Array[ExtResource("2_moment")]([SubResource("bajada"), SubResource("cede_noroeste"), SubResource("cuesta")])

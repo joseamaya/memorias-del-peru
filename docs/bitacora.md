@@ -6,6 +6,24 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-27 — 4.3.5, segunda parte: la entrada que cede
+
+**Qué se añade:** el momento 2, entre la bajada y la cuesta. Los chancas entran por el noroeste o el noreste: **por la que no tenga foso**; con las dos igual, por el noroeste. Se elige al empezar el momento, y caer no la cambia.
+
+**Cómo se juega:** cinco chancas y luego otros cinco. Al llegar los segundos, los vecinos retroceden hasta las casas. Si las dos entradas tienen foso, dos caen dentro.
+
+**Cómo está hecho:** un momento puede tener un gemelo en otra entrada (`twin`) y un segundo puesto (`fall_back`). Todo sigue en `carmenca.tres`.
+
+**Lo que se aprendió**
+- **Al romperse, huían hacia dentro del barrio:** la única ruta a las afueras salía por el oeste. Ahora se van por donde entraron (`flees_back`).
+- **El puesto de los vecinos tiene que llegar más lejos aquí:** con 12 m salían tarde y el jugador peleaba solo. Con 16 m, el jugador simulado gana sin caer.
+
+**Equilibrio simulado:** peleando se gana en 69–78 s, sin caídas, con foso y sin él. Quieto no se gana en ninguna de las dos entradas.
+
+**Rendimiento, por debajo del objetivo:** en Medio, 1080p, con la batalla en marcha, 58,0 FPS en el noroeste y 57,8 en el noreste; 50,6 y 48,6 en la peor dirección. 311 draw calls, 0,97 M de triángulos y 246 MB como mucho. Una pasada por entrada, con personajes de maqueta: los definitivos pesarán más. Queda para la 4.3.12, que no se cierra sin 60.
+
+**Pendiente:** Chanan Cury Coca debía aguantar entre las casas y **no aparece todavía**; el texto no la nombra para no prometerla.
+
 ## 2026-12-27 — 4.3.5, primera parte: la batalla baja al arrabal
 
 **Decidido por el responsable:** el plan de la 4.3.5. La segunda entrada será la peor preparada entre noroeste y noreste, nunca el vado: allí muere el agricultor, fuera de la vista. Hasta la víspera (4.3.7), la batalla empieza al salir por la entrada del oeste. Va en dos PR: esta trae los momentos 1 y 3; la siguiente, el 2.
@@ -34,7 +52,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Pruebas:** las de movimiento entre tiendas siguen en el campamento con un plan de prueba (`CampPlan`).
 
-**Pendiente:** el momento 2; que los vecinos que no pelean se pongan a cubierto; y la duración, que sin la pausa (4.3.6) queda por debajo de los 10 minutos.
+**Pendiente:** que los vecinos que no pelean se pongan a cubierto; y la duración, que sin la pausa (4.3.6) queda por debajo de los 10 minutos.
 
 ## 2026-12-27 — 4.3.4: los vecinos caen heridos y la línea ya no gana sola
 

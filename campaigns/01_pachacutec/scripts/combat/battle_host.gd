@@ -105,7 +105,8 @@ func _spawn_one(group: BattleGroup, slot: int) -> ChancaWarrior:
 	warrior.set_anchor(group.get_anchor(), slot, group.count)
 	warrior.set_obstacles(_obstacles, slot)
 	warrior.set_director(_director)
-	warrior.set_morale(MORALE_RULES.loss_per_damage, _paths.flee)
+	var way_out: Callable = _paths.flee_back.bind(group) if group.flees_back else _paths.flee
+	warrior.set_morale(MORALE_RULES.loss_per_damage, way_out)
 	warrior.set_ground(_paths.on_ground)
 	warrior.walk = BattleWalk.new(_paths.toward, slot)
 	warrior.march = ChancaMarch.new(group.route, group.wake_radius)

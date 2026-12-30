@@ -16,6 +16,9 @@ extends Resource
 ## Sale sin esperar a que caiga el grupo anterior, si hay sitio.
 @export var early: bool = false
 
+## Al romperse salen por donde entraron. Si no, huyen por el camino de Carmenca.
+@export var flees_back: bool = false
+
 
 func get_anchor() -> Vector3:
 	return Vector3(anchor.x, 0.0, anchor.y)

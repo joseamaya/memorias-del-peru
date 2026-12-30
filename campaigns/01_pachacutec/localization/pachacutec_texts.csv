@@ -77,6 +77,12 @@ PCH_S01_FOSO,Cavar y cubrir el foso
 PCH_BATALLA_ESTADO,Chancas: %d · vecinos en pie: %d
 PCH_BATALLA_BAJADA,"¡Ya bajan! Vuelve adentro: el barrio aguanta en la entrada del oeste."
 PCH_BATALLA_BAJADA_ESTADO,Bajan por el camino de Carmenca
+PCH_BATALLA_NOROESTE,"¡Entran por el noroeste, donde se juntan las dos pircas! Sigue el muro hacia el norte."
+PCH_BATALLA_NOROESTE_ESTADO,"Ve a la esquina de las dos pircas, al noroeste"
+PCH_BATALLA_NORESTE,"¡Entran por el noreste, donde acaba la pirca del norte! Cruza el arrabal, hacia el este."
+PCH_BATALLA_NORESTE_ESTADO,"Ve al final de la pirca del norte, al noreste"
+PCH_BATALLA_CEDE,"¡No aguantan! Atrás, entre las casas."
+PCH_BATALLA_RESISTE,El arrabal resiste. Ya no entra nadie.
 PCH_BATALLA_CUESTA,"Vuelven a su campamento. ¡Tras ellos, cuesta arriba!"
 PCH_BATALLA_CUESTA_ESTADO,Sube por el camino hasta el campamento
 PCH_BATALLA_HUYEN,¡Corren! Dejan la línea y se van cuesta arriba.
