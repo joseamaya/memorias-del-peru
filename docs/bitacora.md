@@ -13,7 +13,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 - **El agricultor** está en su chacra, junto al vado. Se guarda cuál de las tres respuestas le dio Yauri, para 4.3.8.
 - **Los dos honderos** van a donde se les diga y tiran allí desde el principio. Se puede cambiar hasta dormir.
 - **Chanan** hace el recuento de las cuatro entradas, una línea por cada una.
-- **La despedida** con la madre y la hermana es opcional. **Sus textos son una propuesta pendiente** del responsable.
+- **La despedida** con la madre y la hermana es opcional. No estaba escrita en el guion; el responsable aprobó sus textos ese mismo día.
 - **Las entradas** tienen un capitán toda la tarde y más vecinos desde las 17:00. A las 18:00 ya es de noche y no se verían.
 - **En la batalla, quien no pelea se mete en la casa más cercana.** El agricultor no.
 

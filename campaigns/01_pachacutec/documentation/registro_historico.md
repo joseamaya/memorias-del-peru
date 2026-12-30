@@ -793,4 +793,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Uso en el juego: `data/missions/m04_vispera.tres`, `data/dialogues/m04_*.tres`, `data/npcs/npc_cusi.tres`, `data/npcs/npc_capitan_*.tres` y `scripts/world/eve_night.gd`.
 - Fuentes: ninguna nueva. Se apoya en PCH-001 y PCH-039 (quién dirigió la defensa y por dónde) y en PCH-024 (la honda), con sus fuentes y sus límites.
 - Notas de representación: ninguna crónica del registro conserva estas palabras. El aspecto de Cusi Yupanqui y de sus capitanes es provisional: usan modelos del barrio hasta 4.3.10. No se presenta como dato en la Memoria.
-- Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó los textos de la ficha de la entrega el 2026-12-30, salvo los de la despedida, que se escribieron después.
+- Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó los textos de la entrega el 2026-12-30, incluidos los de la despedida.
