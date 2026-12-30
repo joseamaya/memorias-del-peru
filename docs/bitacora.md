@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-27 — 4.3.4: los vecinos caen heridos y la línea ya no gana sola
+
+**Antes:** los chancas solo atacaban al jugador y los vecinos eran invulnerables: con el jugador quieto ganaban en 44 s. **Ahora** (C3, C5) cada chanca va a por quien tenga más cerca. El vecino que recibe demasiado se retira andando, se sienta a la espalda de la línea y vuelve al cerrarse la oleada. Nadie muere.
+
+**Valores** (`vecinos_linea.tres`): aguantan 60 y pegan 4 cada 1,4 s; antes, 12 cada 1,2 s. El ánimo que quita cada foso baja de 8 a 5, porque con cuatro fosos la línea volvía a ganar sola.
+
+**Cómo se eligieron:** simulando la batalla con un jugador quieto y con otro torpe, que va al más cercano y nunca se cubre. Quieto no gana en ninguno de los 9 casos (0, 2 y 4 fosos; tres posiciones). Peleando gana en los 6 (0 y 2 fosos), con entre cero y tres caídas y en 34–108 s. Con 5 de daño ya se ganaba quieto en cinco de las seis combinaciones con fosos: hay poco margen y el equilibrio fino sigue siendo de 4.3.12.
+
+**En pantalla:** el estado dice cuántos vecinos siguen en pie, y un aviso cuando uno se retira.
+
+**Consecuencia:** `carmenca_flow_check` ya no exige que los aliados cierren las oleadas; mide su movimiento. Su margen de cruce vuelve a 0,25 s: con los chancas repartidos no hace falta el de 0,40.
+
+**Pendiente:** que alguien tenga que sacar al herido para que vuelva es de la pausa (4.3.6).
+
 ## 2026-12-27 — 4.3.3: los chancas pierden el ánimo y huyen
 
 **Antes:** la moral existía, pero ningún golpe la bajaba; había que derribar a todos. **Ahora** (C4) cada herida y cada compañero caído o huido la bajan. Cuando a uno no le queda, corre, y eso arrastra a los demás.
@@ -14,7 +28,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **La huida:** siguen el camino hacia el oeste con la malla de navegación, a 4,4 m/s, y desaparecen a 60 m o fuera de la vista. Quien huye no vuelve, no cuenta para la oleada y los vecinos no lo persiguen; el jugador sí puede alcanzarlo.
 
-**Detalles:** los avisos de la batalla ya no esperan en la cola de subtítulos: decían «Oleada 2» cuando la tercera huía. `carmenca_flow_check` tolera ahora un cruce entre aliados de 0,40 s en vez de 0,25: al huir un chanca, dos vecinos buscan al mismo rival y se acercan 0,27 s sin tocarse.
+**Detalles:** los avisos de la batalla ya no esperan en la cola de subtítulos: decían «Oleada 2» cuando la tercera huía. `carmenca_flow_check` tolera (hasta 4.3.4) un cruce entre aliados de 0,40 s en vez de 0,25: al huir un chanca, dos vecinos buscan al mismo rival y se acercan 0,27 s sin tocarse.
 
 **Sin resolver:** con el jugador quieto la batalla se sigue ganando (44 s; antes, 41). Es 4.3.4.
 

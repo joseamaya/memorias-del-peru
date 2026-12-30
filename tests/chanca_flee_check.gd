@@ -17,6 +17,8 @@ const START_OFFSETS: Array[Vector3] = [
 ]
 
 var _steps: CheckSteps = CheckSteps.new()
+## Se guarda: un Callable no mantiene viva a su referencia.
+var _paths: BattlePaths = null
 
 
 ## Un chanca que huye y lo que ha avanzado.
@@ -39,6 +41,7 @@ func _run() -> void:
 	var world: RegionWorld = (load(SCENE_PATH) as PackedScene).instantiate() as RegionWorld
 	root.add_child(world)
 	_steps.check("mundo listo", await _wait_ready(world))
+	_paths = BattlePaths.new(world)
 	if _steps.is_ok():
 		await _check_routes(world)
 		await _check_wave(world)
@@ -110,7 +113,7 @@ func _spawn_runner(world: RegionWorld, flat: Vector3) -> ChancaWarrior:
 	var at: Vector3 = Vector3(flat.x, world.get_region().height_at(flat.x, flat.z) + 0.1, flat.z)
 	warrior.setup(world.get_player(), world.get_player_combat(), at)
 	warrior.set_obstacles(CampLayout.tents(CAMP))
-	warrior.set_morale(0.0, world.get_session().get_battle().get_flee_path)
+	warrior.set_morale(0.0, _paths.flee)
 	warrior.combatant.flee()
 	warrior.character.change_morale(-100.0)
 	return warrior
@@ -163,6 +166,6 @@ func _wait_ready(world: RegionWorld) -> bool:
 			var from: Vector3 = Vector3(
 				CAMP.x, world.get_region().height_at(CAMP.x, CAMP.z), CAMP.z
 			)
-			if routes.get_navmesh_path(from, CarmencaBattle.FLEE_GOAL).size() > 1:
+			if routes.get_navmesh_path(from, BattlePaths.FLEE_GOAL).size() > 1:
 				return true
 	return false

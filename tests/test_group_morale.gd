@@ -60,14 +60,14 @@ func test_group_breaks_before_everyone_falls() -> bool:
 
 func test_wounds_and_works_break_the_group_sooner() -> bool:
 	var fresh: Squad = Squad.new(6)
-	var punished: Squad = Squad.new(6, 3)
+	var punished: Squad = Squad.new(6, 4)
 	for squad: Squad in [fresh, punished]:
 		for index: int in 2:
 			squad.hit(index, 60.0)
 		squad.settle()
 	var ok: bool = fresh.standing() == 4 and punished.standing() == 4
 	for squad: Squad in [fresh, punished]:
-		squad.hit(2, 14.0)
+		squad.hit(2, 20.0)
 		squad.settle()
 	# El mismo golpe: el grupo castigado por los fosos se rompe, el otro no.
 	ok = ok and fresh.standing() == 4 and punished.standing() == 0
@@ -118,6 +118,18 @@ func test_flee_run_follows_the_path_and_skips_when_stuck() -> bool:
 		run.direction(Vector3(5.0, 0.0, 0.0), 0.1)
 	ok = ok and run.direction(Vector3(5.0, 0.0, 0.0), 0.1).z > 0.5
 	ok = ok and run.direction(Vector3(10.0, 0.0, 9.5), 0.1).is_zero_approx()
+	return ok
+
+
+## Seis heridos caben en el refugio sin pisarse y lejos de las tiendas.
+func test_refuge_has_room_for_the_line() -> bool:
+	var tents: Array[CampLayout.Tent] = CampLayout.tents(CarmencaBattle.CAMP)
+	var ok: bool = true
+	for slot: int in AlliedFormation.SLOT_COUNT:
+		var at: Vector3 = BattlePaths.refuge_spot(slot)
+		ok = ok and CampAvoidance.is_clear(at, tents, 5.0)
+		for other: int in slot:
+			ok = ok and at.distance_to(BattlePaths.refuge_spot(other)) >= 1.6
 	return ok
 
 

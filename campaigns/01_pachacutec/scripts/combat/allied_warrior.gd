@@ -3,24 +3,32 @@ extends CharacterBody3D
 ## Vecino que sale a la defensa junto al jugador.
 ##
 ## Versión mínima y legible: busca al chanca más cercano, se le acerca y golpea.
-## Si no queda ninguno, vuelve junto al jugador. No muere: los chancas van a por
-## el jugador, y una IA de aliados completa no cabe en la slice. Es bloqueo.
+## Si no queda ninguno, vuelve junto al jugador. No muere: cuando recibe
+## demasiado se retira herido y se sienta en el refugio hasta la oleada
+## siguiente. Es bloqueo.
+
+signal wounded(ally: AlliedWarrior)
 
 const BODY_RADIUS: float = 0.38
 const BODY_HEIGHT: float = 1.72
 const GRAVITY: float = 24.0
 const ALLY_LAYER: int = 16
 const ATTACK_RANGE: float = 1.8
-const ATTACK_DAMAGE: float = 12.0
-const ATTACK_COOLDOWN: float = 1.2
+const WOUNDED_SPEED: float = 1.9
 const STOP_DISTANCE: float = 1.25
 const BODY_COLOR: Color = Color(0.30, 0.45, 0.55)
 const HEAD_COLOR: Color = Color(0.60, 0.52, 0.38)
 
 var player: PlayerFPS = null
+var rules: LineRules = LineRules.new()
 
 var _mesh: MeshInstance3D = null
+var _head: MeshInstance3D = null
 var _cooldown: float = 0.0
+var _taken: float = 0.0
+var _is_wounded: bool = false
+var _retreat_path: Callable = Callable()
+var _retreat: FleeRun = null
 var _slot: int = 0
 var _tents: Array[CampLayout.Tent] = []
 var _formation_forward: Vector3 = Vector3.FORWARD
@@ -67,8 +75,51 @@ func _ignore_tent_collisions() -> void:
 			add_collision_exception_with(body)
 
 
+## Aguante de la línea y quién da la ruta al refugio: una función que recibe la
+## posición y el hueco y devuelve los puntos.
+func set_line(value: LineRules, retreat_path: Callable) -> void:
+	rules = value
+	_retreat_path = retreat_path
+
+
+func is_standing() -> bool:
+	return not _is_wounded
+
+
+## ¿Ha llegado herido al refugio?
+func is_seated() -> bool:
+	return _is_wounded and _mesh.scale.y < 1.0
+
+
+func take_damage(amount: float) -> void:
+	if _is_wounded or amount <= 0.0:
+		return
+	_taken += amount
+	if _taken < rules.health:
+		return
+	_is_wounded = true
+	collision_mask = 1
+	var path: PackedVector3Array = PackedVector3Array()
+	if _retreat_path.is_valid():
+		path = _retreat_path.call(global_position, _slot)
+	_retreat = FleeRun.new(path)
+	wounded.emit(self)
+
+
+## Vuelve a la línea, curado.
+func recover() -> void:
+	_taken = 0.0
+	_is_wounded = false
+	_retreat = null
+	collision_mask = 3
+	_sit(false)
+
+
 func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
+	if _is_wounded:
+		_walk_to_refuge(delta)
+		return
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	var target: ChancaWarrior = _nearest_enemy()
 	if target != null:
@@ -99,6 +150,23 @@ func _avoid_obstacles() -> void:
 	velocity.z = adjusted.z
 
 
+func _walk_to_refuge(delta: float) -> void:
+	var heading: Vector3 = _retreat.direction(global_position, delta)
+	velocity.x = heading.x * WOUNDED_SPEED
+	velocity.z = heading.z * WOUNDED_SPEED
+	_face(heading)
+	_sit(heading.is_zero_approx())
+	_avoid_obstacles()
+	move_and_slide()
+
+
+## Maqueta: sentado, la cápsula baja a la mitad.
+func _sit(value: bool) -> void:
+	_mesh.scale.y = 0.55 if value else 1.0
+	_mesh.position.y = BODY_HEIGHT * 0.5 * _mesh.scale.y
+	_head.position.y = (BODY_HEIGHT - 0.04) * _mesh.scale.y
+
+
 func _engage(target: ChancaWarrior, _delta: float) -> void:
 	var to_target: Vector3 = target.global_position - global_position
 	to_target.y = 0.0
@@ -117,8 +185,8 @@ func _engage(target: ChancaWarrior, _delta: float) -> void:
 		velocity.z = 0.0
 		_face(direction)
 		if distance <= ATTACK_RANGE and _cooldown <= 0.0 and target.is_fighting():
-			target.take_damage(ATTACK_DAMAGE)
-			_cooldown = ATTACK_COOLDOWN
+			target.take_damage(rules.damage)
+			_cooldown = rules.cooldown
 
 
 func _follow_player() -> void:
@@ -272,6 +340,7 @@ func _build_body() -> void:
 	head.material_override = head_cloth
 	head.position = Vector3(0.0, BODY_HEIGHT - 0.04, 0.0)
 	add_child(head)
+	_head = head
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	shape.name = "Collider"
 	var box: CapsuleShape3D = CapsuleShape3D.new()
