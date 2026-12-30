@@ -29,6 +29,10 @@
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_hermana.tres" id="28_hermana"]
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecina_pirca.tres" id="29_vecina"]
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_vecino_pirca.tres" id="30_vecino"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_cusi.tres" id="v_cusi"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_capitan_1.tres" id="v_capitan_1"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_capitan_2.tres" id="v_capitan_2"]
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/npcs/npc_capitan_3.tres" id="v_capitan_3"]
 [ext_resource type="Script" path="res://core/npc/population_definition.gd" id="26_571if"]
 [ext_resource type="Script" path="res://core/npc/work_spot.gd" id="spot"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_batan.glb" id="batan"]
@@ -275,6 +279,244 @@ anchor_id = &"patio_este"
 at = Vector2(101.45, 69.5)
 facing = Vector2(102.1, 69.5)
 
+[sub_resource type="Resource" id="plaza_cusi"]
+script = ExtResource("spot")
+id = &"plaza_cusi"
+anchor_id = &"arrabal"
+at = Vector2(-112, -113)
+facing = Vector2(-112, -104)
+
+[sub_resource type="Resource" id="plaza_capitan_1"]
+script = ExtResource("spot")
+id = &"plaza_capitan_1"
+anchor_id = &"arrabal"
+at = Vector2(-115, -114.6)
+facing = Vector2(-115, -104)
+
+[sub_resource type="Resource" id="plaza_capitan_2"]
+script = ExtResource("spot")
+id = &"plaza_capitan_2"
+anchor_id = &"arrabal"
+at = Vector2(-112, -115.8)
+facing = Vector2(-112, -104)
+
+[sub_resource type="Resource" id="plaza_capitan_3"]
+script = ExtResource("spot")
+id = &"plaza_capitan_3"
+anchor_id = &"arrabal"
+at = Vector2(-109, -114.8)
+facing = Vector2(-109, -104)
+
+[sub_resource type="Resource" id="plaza_chanan"]
+script = ExtResource("spot")
+id = &"plaza_chanan"
+anchor_id = &"arrabal"
+at = Vector2(-107.2, -111.6)
+facing = Vector2(-112, -108.5)
+
+[sub_resource type="Resource" id="corro_agricultor"]
+script = ExtResource("spot")
+id = &"corro_agricultor"
+anchor_id = &"arrabal"
+at = Vector2(-117.3, -110.18)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_anciano"]
+script = ExtResource("spot")
+id = &"corro_anciano"
+anchor_id = &"arrabal"
+at = Vector2(-115.86, -108.4)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_vecina_pirca"]
+script = ExtResource("spot")
+id = &"corro_vecina_pirca"
+anchor_id = &"arrabal"
+at = Vector2(-113.95, -107.33)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_nino"]
+script = ExtResource("spot")
+id = &"corro_nino"
+anchor_id = &"arrabal"
+at = Vector2(-110.05, -107.33)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_tejedora"]
+script = ExtResource("spot")
+id = &"corro_tejedora"
+anchor_id = &"arrabal"
+at = Vector2(-108.14, -108.4)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_molendera"]
+script = ExtResource("spot")
+id = &"corro_molendera"
+anchor_id = &"arrabal"
+at = Vector2(-106.7, -110.18)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_vecino_02"]
+script = ExtResource("spot")
+id = &"corro_vecino_02"
+anchor_id = &"arrabal"
+at = Vector2(-118.28, -107.73)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_vecino_03"]
+script = ExtResource("spot")
+id = &"corro_vecino_03"
+anchor_id = &"arrabal"
+at = Vector2(-116.22, -105.97)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_vecino_08"]
+script = ExtResource("spot")
+id = &"corro_vecino_08"
+anchor_id = &"arrabal"
+at = Vector2(-113.84, -105.01)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_vecino_13"]
+script = ExtResource("spot")
+id = &"corro_vecino_13"
+anchor_id = &"arrabal"
+at = Vector2(-110.16, -105.01)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_vecino_14"]
+script = ExtResource("spot")
+id = &"corro_vecino_14"
+anchor_id = &"arrabal"
+at = Vector2(-107.78, -105.97)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="corro_vecino_15"]
+script = ExtResource("spot")
+id = &"corro_vecino_15"
+anchor_id = &"arrabal"
+at = Vector2(-105.72, -107.73)
+facing = Vector2(-112, -113)
+
+[sub_resource type="Resource" id="chacra_vado"]
+script = ExtResource("spot")
+id = &"chacra_vado"
+anchor_id = &"chacra_vado"
+at = Vector2(-119.3, -46.5)
+facing = Vector2(-118.9, -55)
+
+[sub_resource type="Resource" id="espera_hondero_1"]
+script = ExtResource("spot")
+id = &"espera_hondero_1"
+anchor_id = &"arrabal"
+at = Vector2(-116.6, -100.2)
+facing = Vector2(-115, -102)
+
+[sub_resource type="Resource" id="espera_hondero_2"]
+script = ExtResource("spot")
+id = &"espera_hondero_2"
+anchor_id = &"arrabal"
+at = Vector2(-114.4, -99.4)
+facing = Vector2(-115, -102)
+
+[sub_resource type="Resource" id="entrada_oeste_capitan"]
+script = ExtResource("spot")
+id = &"entrada_oeste_capitan"
+anchor_id = &"entrada_oeste"
+at = Vector2(-160.6, -94.6)
+facing = Vector2(-174, -88)
+
+[sub_resource type="Resource" id="entrada_oeste_hondero_1"]
+script = ExtResource("spot")
+id = &"entrada_oeste_hondero_1"
+anchor_id = &"entrada_oeste"
+at = Vector2(-158.2, -82.4)
+facing = Vector2(-174, -88)
+
+[sub_resource type="Resource" id="entrada_oeste_hondero_2"]
+script = ExtResource("spot")
+id = &"entrada_oeste_hondero_2"
+anchor_id = &"entrada_oeste"
+at = Vector2(-156.2, -83)
+facing = Vector2(-174, -88)
+
+[sub_resource type="Resource" id="entrada_oeste_vecino_1"]
+script = ExtResource("spot")
+id = &"entrada_oeste_vecino_1"
+anchor_id = &"entrada_oeste"
+at = Vector2(-157, -95.6)
+facing = Vector2(-174, -88)
+
+[sub_resource type="Resource" id="entrada_oeste_vecino_2"]
+script = ExtResource("spot")
+id = &"entrada_oeste_vecino_2"
+anchor_id = &"entrada_oeste"
+at = Vector2(-154.6, -90.2)
+facing = Vector2(-174, -88)
+
+[sub_resource type="Resource" id="entrada_noroeste_capitan"]
+script = ExtResource("spot")
+id = &"entrada_noroeste_capitan"
+anchor_id = &"entrada_noroeste"
+at = Vector2(-153, -139.4)
+facing = Vector2(-159, -153)
+
+[sub_resource type="Resource" id="entrada_noroeste_hondero_1"]
+script = ExtResource("spot")
+id = &"entrada_noroeste_hondero_1"
+anchor_id = &"entrada_noroeste"
+at = Vector2(-152.6, -136.4)
+facing = Vector2(-159, -153)
+
+[sub_resource type="Resource" id="entrada_noroeste_hondero_2"]
+script = ExtResource("spot")
+id = &"entrada_noroeste_hondero_2"
+anchor_id = &"entrada_noroeste"
+at = Vector2(-154.4, -134.8)
+facing = Vector2(-159, -153)
+
+[sub_resource type="Resource" id="entrada_noroeste_vecino_1"]
+script = ExtResource("spot")
+id = &"entrada_noroeste_vecino_1"
+anchor_id = &"entrada_noroeste"
+at = Vector2(-157, -133.4)
+facing = Vector2(-159, -153)
+
+[sub_resource type="Resource" id="entrada_noreste_capitan"]
+script = ExtResource("spot")
+id = &"entrada_noreste_capitan"
+anchor_id = &"entrada_noreste"
+at = Vector2(-68, -139)
+facing = Vector2(-61, -153)
+
+[sub_resource type="Resource" id="entrada_noreste_hondero_1"]
+script = ExtResource("spot")
+id = &"entrada_noreste_hondero_1"
+anchor_id = &"entrada_noreste"
+at = Vector2(-66.8, -136.2)
+facing = Vector2(-61, -153)
+
+[sub_resource type="Resource" id="entrada_noreste_hondero_2"]
+script = ExtResource("spot")
+id = &"entrada_noreste_hondero_2"
+anchor_id = &"entrada_noreste"
+at = Vector2(-64.6, -135.2)
+facing = Vector2(-61, -153)
+
+[sub_resource type="Resource" id="entrada_noreste_vecino_1"]
+script = ExtResource("spot")
+id = &"entrada_noreste_vecino_1"
+anchor_id = &"entrada_noreste"
+at = Vector2(-61, -134.4)
+facing = Vector2(-61, -153)
+
+[sub_resource type="Resource" id="vado_vecino"]
+script = ExtResource("spot")
+id = &"vado_vecino"
+anchor_id = &"chacra_vado"
+at = Vector2(-114.4, -49.6)
+facing = Vector2(-118, -62)
+
 [resource]
 script = ExtResource("26_571if")
 sector = &"s1_cusco"
@@ -293,8 +535,16 @@ anchors = Dictionary[StringName, Vector2]({
 &"patio_oeste": Vector2(82.5, 70),
 &"plaza": Vector2(0, 10),
 &"puerta_sur": Vector2(18, 132),
-&"taller": Vector2(58, -44)
+&"taller": Vector2(58, -44),
+&"chacra_vado": Vector2(-119, -46),
+&"entrada_noreste": Vector2(-62, -134),
+&"entrada_noroeste": Vector2(-156, -134),
+&"entrada_oeste": Vector2(-155.6, -87),
+&"refugio_arrabal": Vector2(-112, -123.8),
+&"refugio_camino": Vector2(-138, -93.8),
+&"refugio_este": Vector2(-86, -93.8),
+&"refugio_taller": Vector2(60, -50.8)
 })
-indoor_anchors = Array[StringName]([&"casa", &"casa_ayllu"])
-spots = Array[ExtResource("spot")]([SubResource("telar_oeste"), SubResource("telar_este"), SubResource("taller_lana"), SubResource("batan_mercado"), SubResource("mercado_grano"), SubResource("mercado_cantaros"), SubResource("mercado_batan_sur"), SubResource("acarreo_almacen"), SubResource("almacen_bajo"), SubResource("almacen_grano"), SubResource("este_huerto_a"), SubResource("este_huerto_b"), SubResource("este_batan"), SubResource("este_grano"), SubResource("oeste_huerto_a"), SubResource("oeste_huerto_b"), SubResource("arrabal_lena"), SubResource("arrabal_grano"), SubResource("arrabal_batan"), SubResource("camino_lena"), SubResource("camino_costales"), SubResource("sur_chacra_a"), SubResource("sur_chacra_b"), SubResource("sur_chacra_c"), SubResource("patio_oeste_huerto"), SubResource("patio_este_huerto")])
-npcs = Array[ExtResource("1_lx7u2")]([ExtResource("2_a0sge"), ExtResource("3_rdcko"), ExtResource("4_nel5q"), ExtResource("5_i8jrr"), ExtResource("6_5rn5b"), ExtResource("7_bavia"), ExtResource("8_tnu5t"), ExtResource("9_stlnx"), ExtResource("10_3nomh"), ExtResource("11_u6cmy"), ExtResource("12_mcopl"), ExtResource("13_0ev41"), ExtResource("14_eomra"), ExtResource("15_nd0i7"), ExtResource("16_7aees"), ExtResource("17_2ocky"), ExtResource("18_qcn56"), ExtResource("19_qijtl"), ExtResource("20_18k6w"), ExtResource("21_j6mk0"), ExtResource("22_mmbhy"), ExtResource("23_yghl6"), ExtResource("24_itl38"), ExtResource("25_bh1id"), ExtResource("27_madre"), ExtResource("28_hermana"), ExtResource("29_vecina"), ExtResource("30_vecino")])
+indoor_anchors = Array[StringName]([&"casa", &"casa_ayllu", &"refugio_arrabal", &"refugio_camino", &"refugio_este", &"refugio_taller"])
+spots = Array[ExtResource("spot")]([SubResource("telar_oeste"), SubResource("telar_este"), SubResource("taller_lana"), SubResource("batan_mercado"), SubResource("mercado_grano"), SubResource("mercado_cantaros"), SubResource("mercado_batan_sur"), SubResource("acarreo_almacen"), SubResource("almacen_bajo"), SubResource("almacen_grano"), SubResource("este_huerto_a"), SubResource("este_huerto_b"), SubResource("este_batan"), SubResource("este_grano"), SubResource("oeste_huerto_a"), SubResource("oeste_huerto_b"), SubResource("arrabal_lena"), SubResource("arrabal_grano"), SubResource("arrabal_batan"), SubResource("camino_lena"), SubResource("camino_costales"), SubResource("sur_chacra_a"), SubResource("sur_chacra_b"), SubResource("sur_chacra_c"), SubResource("patio_oeste_huerto"), SubResource("patio_este_huerto"), SubResource("plaza_cusi"), SubResource("plaza_capitan_1"), SubResource("plaza_capitan_2"), SubResource("plaza_capitan_3"), SubResource("plaza_chanan"), SubResource("corro_agricultor"), SubResource("corro_anciano"), SubResource("corro_vecina_pirca"), SubResource("corro_nino"), SubResource("corro_tejedora"), SubResource("corro_molendera"), SubResource("corro_vecino_02"), SubResource("corro_vecino_03"), SubResource("corro_vecino_08"), SubResource("corro_vecino_13"), SubResource("corro_vecino_14"), SubResource("corro_vecino_15"), SubResource("chacra_vado"), SubResource("espera_hondero_1"), SubResource("espera_hondero_2"), SubResource("entrada_oeste_capitan"), SubResource("entrada_oeste_hondero_1"), SubResource("entrada_oeste_hondero_2"), SubResource("entrada_oeste_vecino_1"), SubResource("entrada_oeste_vecino_2"), SubResource("entrada_noroeste_capitan"), SubResource("entrada_noroeste_hondero_1"), SubResource("entrada_noroeste_hondero_2"), SubResource("entrada_noroeste_vecino_1"), SubResource("entrada_noreste_capitan"), SubResource("entrada_noreste_hondero_1"), SubResource("entrada_noreste_hondero_2"), SubResource("entrada_noreste_vecino_1"), SubResource("vado_vecino")])
+npcs = Array[ExtResource("1_lx7u2")]([ExtResource("2_a0sge"), ExtResource("3_rdcko"), ExtResource("4_nel5q"), ExtResource("5_i8jrr"), ExtResource("6_5rn5b"), ExtResource("7_bavia"), ExtResource("8_tnu5t"), ExtResource("9_stlnx"), ExtResource("10_3nomh"), ExtResource("11_u6cmy"), ExtResource("12_mcopl"), ExtResource("13_0ev41"), ExtResource("14_eomra"), ExtResource("15_nd0i7"), ExtResource("16_7aees"), ExtResource("17_2ocky"), ExtResource("18_qcn56"), ExtResource("19_qijtl"), ExtResource("20_18k6w"), ExtResource("21_j6mk0"), ExtResource("22_mmbhy"), ExtResource("23_yghl6"), ExtResource("24_itl38"), ExtResource("25_bh1id"), ExtResource("27_madre"), ExtResource("28_hermana"), ExtResource("29_vecina"), ExtResource("30_vecino"), ExtResource("v_cusi"), ExtResource("v_capitan_1"), ExtResource("v_capitan_2"), ExtResource("v_capitan_3")])

@@ -3,17 +3,33 @@
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_definition.gd" id="1_mission"]
 [ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/missions/mission_stage.gd" id="2_stage"]
 
+[sub_resource type="Resource" id="etapa_discurso"]
+script = ExtResource("2_stage")
+id = &"discurso"
+title_key = &"PCH_M04_E1_TITULO"
+body_key = &"PCH_M04_E1_CUERPO"
+required_flags = Array[StringName]([&"m04_discurso"])
+phase = &"guerra"
+dialogues = Dictionary[StringName, StringName]({
+&"npc_curaca": &"m04_curaca_anuncio"
+})
+place = Vector2(-112, -106)
+notice_key = &"PCH_M01_GUERRA_AVISO"
+
 [sub_resource type="Resource" id="etapa_tarde"]
 script = ExtResource("2_stage")
 id = &"vispera"
 title_key = &"PCH_M04_TITULO"
 body_key = &"PCH_M04_CUERPO"
 required_flags = Array[StringName]([&"m04_dormir"])
-phase = &"guerra"
-notice_key = &"PCH_M01_GUERRA_AVISO"
+dialogues = Dictionary[StringName, StringName]({
+&"npc_curaca": &"m04_recuento",
+&"npc_vecino_03": &"m04_honderos",
+&"npc_vecino_13": &"m04_honderos"
+})
 
 [resource]
 script = ExtResource("1_mission")
 id = &"m04"
 title_key = &"PCH_M04_TITULO"
-stages = Array[ExtResource("2_stage")]([SubResource("etapa_tarde")])
+stages = Array[ExtResource("2_stage")]([SubResource("etapa_discurso"), SubResource("etapa_tarde")])

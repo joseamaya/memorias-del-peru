@@ -37,6 +37,18 @@ func resolve(anchor_id: StringName, home: StringName) -> StringName:
 	return home if not has(anchor_id) and has(home) else anchor_id
 
 
+## La puerta más cercana a un ancla, o ella misma si no hay ninguna.
+func nearest_door(anchor_id: StringName) -> StringName:
+	var best: StringName = anchor_id
+	var best_distance: float = INF
+	for door: StringName in _indoor:
+		var distance: float = center(door).distance_to(center(anchor_id))
+		if distance < best_distance:
+			best = door
+			best_distance = distance
+	return best
+
+
 ## Puesto del NPC número [param index] en un ancla.
 func goal_for(index: int, anchor_id: StringName) -> Vector3:
 	var goal: Vector3 = _points.get(anchor_id, Vector3.ZERO)

@@ -1,9 +1,9 @@
 extends RefCounted
-## Vecinos con modelo: los 28 tienen el suyo, una sola pieza por persona y un
+## Vecinos con modelo: los 32 tienen el suyo, una sola pieza por persona y un
 ## clip para cada gesto del horario.
 
 const FOLDER: String = "res://campaigns/01_pachacutec/data/npcs"
-const TOTAL: int = 28
+const TOTAL: int = 32
 const GESTURES: Array[StringName] = [&"idle", &"walk", &"converse", &"work", &"rest", &"guard"]
 const MAX_TRIANGLES: int = 25000
 ## La memoria de vídeo se reparte entre los 20 aspectos.

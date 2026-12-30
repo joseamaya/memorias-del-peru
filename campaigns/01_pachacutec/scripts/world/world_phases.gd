@@ -42,8 +42,21 @@ const STORE_FULL: int = 3
 ## primera, 0, es la de la rutina sin condición.
 const DAY_KEY: StringName = &"jornada"
 const DAY_TURNS: int = 3
+## En qué momento está la víspera de Carmenca ([method EveNight.moment]) y a qué
+## entrada se mandó a los honderos.
+const EVE_KEY: StringName = &"vispera"
+const SLINGERS_KEY: StringName = &"honderos"
 ## Decisiones que cambian la calle o lo que se cuenta en ella.
-const DECISION_FLAGS: Array[StringName] = [NEWS_FLAG, SISTER_FLAG, WALL_FLAG, STORE_FLAG]
+const DECISION_FLAGS: Array[StringName] = [
+	NEWS_FLAG,
+	SISTER_FLAG,
+	WALL_FLAG,
+	STORE_FLAG,
+	EveNight.SPEECH_FLAG,
+	EveNight.SLINGERS_FLAG,
+	EveNight.DONE_FLAG,
+	CarmencaBattle.VICTORY_FLAG,
+]
 
 
 ## Índice de la fase, o -1 si el nombre no está en la lista.
@@ -62,6 +75,8 @@ static func conditions_for(index: int, state: WorldStateService) -> Dictionary[S
 		LEFT_KEY: 1 if left else 0,
 		WALL_KEY: state.get_flag(WALL_FLAG),
 		STORE_KEY: state.get_flag(STORE_FLAG),
+		EVE_KEY: EveNight.moment(state),
+		SLINGERS_KEY: state.get_flag(EveNight.SLINGERS_FLAG),
 	}
 
 

@@ -558,3 +558,19 @@ La misma prueba de 4.3.1, con el mapa redondo en pantalla y sin otro programa en
 - Peor caso en batalla: 314 draw calls de 350, 1,71 M de triángulos de 1,8 M y **249,2 MB de vídeo de 250**. Como antes de este cambio.
 - Todo el Cusco en guerra, sin batalla (`measure_cusco_around --phase=guerra`, una pasada): 67,2 FPS, 323 draw calls, 0,94 M de triángulos y 244 MB.
 - El margen se gana dentro del bloque 4.3, según la decisión del responsable del 2026-12-27.
+
+### El discurso en la plaza del arrabal (4.3.7b, 2026-12-30)
+
+Corro de trece vecinos, Cusi Yupanqui y tres capitanes, visto desde dentro a 1080p, en Medio, con el mapa. **Había otros programas usando la gráfica:** los FPS son orientativos; los triángulos y los draw calls, no.
+
+| Caso | Triángulos, peor dirección | Gráfica, mirando al corro |
+|---|---|---|
+| Antes de simplificar | 1,32 M | — |
+| Con `lod_bias` 0,35 en los vecinos | **1,08 M** de 1,2 M | 20,0 ms |
+| Lo mismo, sin los tres capitanes | — | 20,1 ms |
+| La plaza sin nadie | 0,84 M | 15,7 ms |
+
+- La columna de la gráfica es la mediana de ocho pasadas alternas en la misma vista.
+- **No se cumplen los 60 FPS:** con 20 ms son unos 50. La plaza vacía ya está en el límite y el corro añade unos 4 ms.
+- Draw calls: 271 de 350. En Bajo, 52 FPS en la peor dirección, sobre 30.
+- Falta repetirla con la gráfica libre.

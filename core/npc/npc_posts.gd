@@ -10,6 +10,8 @@ const CONVERSE: StringName = &"converse"
 
 ## Puestos de oficio del sector, ya en el mundo.
 var spots: Dictionary[StringName, WorkSpot] = {}
+## Todos a la casa más cercana, sea la hora que sea.
+var sheltered: bool = false
 
 var _anchors: NpcAnchors = null
 var _targets: Dictionary[StringName, StringName] = {}
@@ -21,6 +23,7 @@ var _count: int = 0
 var _minute: int = -1
 var _conditions: Dictionary[StringName, int] = {}
 var _absent: Dictionary[StringName, bool] = {}
+var _was_sheltered: bool = false
 
 
 func setup(anchors: NpcAnchors) -> void:
@@ -38,12 +41,14 @@ func update(
 		and definitions.size() == _count
 		and conditions == _conditions
 		and absent == _absent
+		and sheltered == _was_sheltered
 	):
 		return
 	_minute = minute
 	_count = definitions.size()
 	_conditions = conditions.duplicate()
 	_absent = absent.duplicate()
+	_was_sheltered = sheltered
 	_partners.clear()
 	_taken.clear()
 	var waiting: Dictionary[StringName, StringName] = {}
@@ -52,6 +57,10 @@ func update(
 		var anchor: StringName = _anchors.resolve(
 			definition.get_anchor(minute, conditions), definition.home_anchor
 		)
+		if sheltered and not definition.stays_out:
+			_targets[id] = _anchors.nearest_door(anchor)
+			_activities[id] = &"rest"
+			continue
 		_targets[id] = anchor
 		_activities[id] = definition.get_activity(minute, conditions)
 		var entry: ScheduleEntry = definition.get_entry(minute, conditions)

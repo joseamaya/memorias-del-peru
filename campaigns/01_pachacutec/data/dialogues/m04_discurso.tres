@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="DialogueGraph" format=3]
+
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_effect.gd" id="4_effect"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_graph.gd" id="5_graph"]
+
+[sub_resource type="Resource" id="start"]
+script = ExtResource("1_node")
+id = &"start"
+speaker_key = &"PCH_NPC_CUSI"
+text_key = &"PCH_M04_DISCURSO_1"
+next_id = &"cuatro"
+
+[sub_resource type="Resource" id="cuatro"]
+script = ExtResource("1_node")
+id = &"cuatro"
+speaker_key = &"PCH_NPC_CUSI"
+text_key = &"PCH_M04_DISCURSO_2"
+next_id = &"miedo"
+
+[sub_resource type="Resource" id="efecto_1"]
+script = ExtResource("4_effect")
+key = &"m04_discurso"
+
+[sub_resource type="Resource" id="miedo"]
+script = ExtResource("1_node")
+id = &"miedo"
+speaker_key = &"PCH_NPC_CUSI"
+text_key = &"PCH_M04_DISCURSO_3"
+effects = Array[ExtResource("4_effect")]([SubResource("efecto_1")])
+
+[resource]
+script = ExtResource("5_graph")
+nodes = Array[ExtResource("1_node")]([SubResource("start"), SubResource("cuatro"), SubResource("miedo")])

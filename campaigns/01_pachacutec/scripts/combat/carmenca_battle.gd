@@ -161,6 +161,7 @@ func _start(moment: int) -> void:
 	combat.select_weapon(START_WEAPON_INDEX)
 	combat.set_damage_scale(MANTA_SCALE if _has_flag(MANTA_FLAG) else 1.0)
 	_world.get_player_hud().show_hint(tr("PCH_BATALLA_ARMA"), 7.0)
+	_line.set_sling_post(EveNight.slinger_post())
 	_line.call_everyone()
 	_stones = combat.loadout.ammo()
 	_choose(moment)

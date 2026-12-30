@@ -32,7 +32,7 @@ PCH_M01_MENSAJERO_PREGUNTA,¿Y tú?
 PCH_M01_MENSAJERO_2,Yo llevo la palabra. Tú decides si te quedas.
 PCH_M01_PARTIDA_1,"Se han ido. El inca, los orejones, los que tenían con qué cargar. Quedamos los del barrio y los que no tenemos a dónde ir."
 PCH_M01_PARTIDA_QUEDO,Me quedo.
-PCH_M01_PARTIDA_2,Entonces ayuda a preparar el barrio.
+PCH_M01_PARTIDA_2,"Entonces ayuda a preparar el barrio. Cusi Yupanqui viene a hablarnos. Cuando el sol esté alto, en la plaza del arrabal."
 PCH_M01_DIARIO_TITULO,La mañana del arrabal
 PCH_M01_DIARIO_CUERPO,"La curáca pide ayuda antes de que oscurezca: agua, lana y maíz."
 PCH_M01_TITULO,La ciudad que se queda
@@ -42,7 +42,44 @@ PCH_M01_E2_TITULO,La partida
 PCH_M01_E2_CUERPO,El inca abandona la ciudad con los suyos. Habla con Chanan Cury Coca: quedarse también se decide.
 PCH_M01_E3_TITULO,Carmenca
 PCH_M04_TITULO,La víspera
-PCH_M04_CUERPO,"Mañana bajan los chancas. Al arrabal se entra por cuatro sitios: el oeste, el noroeste, el noreste y el vado del sur. Hay luz para tres fosos. Cuando acabes, duerme en casa."
+PCH_M04_CUERPO,"Mañana bajan los chancas. Al arrabal se entra por cuatro sitios: el oeste, el noroeste, el noreste y el vado del sur. Hay luz para tres fosos. El agricultor está en su chacra, junto al vado, y dos honderos esperan en la plaza a que alguien les diga dónde ponerse. Cuando acabes, duerme en casa."
+PCH_NPC_CUSI,Cusi Yupanqui
+PCH_NPC_HONDERO,Hondero
+PCH_M04_E1_TITULO,Cusi Yupanqui en la plaza
+PCH_M04_E1_CUERPO,"Cusi Yupanqui viene a hablar al barrio. Estará en la plaza del arrabal con el sol alto, desde media mañana hasta media tarde."
+PCH_M04_ANUNCIO,"Cusi Yupanqui viene a hablarnos. Cuando el sol esté alto, en la plaza del arrabal."
+PCH_M04_DISCURSO_1,Mi padre se ha ido y se ha llevado a los que mandaban. No he venido a mandaros en su lugar. He venido porque me quedo.
+PCH_M04_DISCURSO_2,"Mañana bajan. A este barrio se entra por cuatro sitios, y no tenemos gente para cuatro."
+PCH_M04_DISCURSO_3,"No os pido que no tengáis miedo. Os pido que mañana, cuando miréis al lado, haya alguien."
+PCH_M04_TARDE,El barrio se reparte el trabajo
+PCH_M04_AGRICULTOR_1,"Mañana me quedo aquí, en el vado. Esta es mi chacra. No voy a mirar desde otro sitio cómo la pisan."
+PCH_M04_AGRICULTOR_R1,Quédate en la tuya.
+PCH_M04_AGRICULTOR_R1_2,Eso pensaba hacer. Pero me gusta oírlo.
+PCH_M04_AGRICULTOR_R2,Ven con nosotros al oeste.
+PCH_M04_AGRICULTOR_R2_2,"No. Si me llevas, voy a estar mirando hacia aquí."
+PCH_M04_AGRICULTOR_R3,No sé qué decirte.
+PCH_M04_AGRICULTOR_R3_2,Pues no digas nada. Ayúdame con esta piedra.
+PCH_M04_HONDEROS_1,Somos dos y tiramos lejos. ¿Dónde nos quieres?
+PCH_M04_HONDEROS_NOROESTE,"Al noroeste, donde se juntan las pircas."
+PCH_M04_HONDEROS_NORESTE,"Al noreste, donde acaba la pirca del norte."
+PCH_M04_HONDEROS_OESTE,"Con todos, en el oeste."
+PCH_M04_OESTE_TAPADO,El oeste está tapado.
+PCH_M04_OESTE_ABIERTO,El oeste sigue abierto.
+PCH_M04_NOROESTE_TAPADO,El noroeste está tapado.
+PCH_M04_NOROESTE_ABIERTO,El noroeste sigue abierto.
+PCH_M04_NORESTE_TAPADO,El noreste está tapado.
+PCH_M04_NORESTE_ABIERTO,El noreste sigue abierto.
+PCH_M04_SUR_TAPADO,"En el vado se queda el agricultor, con foso."
+PCH_M04_SUR_ABIERTO,"En el vado se queda el agricultor, y no hay foso."
+PCH_M04_DESPEDIDA_MADRE_1,Tienes tierra hasta en los codos. Siéntate un momento.
+PCH_M04_DESPEDIDA_MADRE_R,Mañana salgo temprano.
+PCH_M04_DESPEDIDA_MADRE_2,Ya lo sé. Dejo la olla puesta para cuando vuelvas.
+PCH_M04_DESPEDIDA_SOLA_1,Hoy he sacado dos cuencos. Siéntate un momento.
+PCH_M04_DESPEDIDA_HERMANA_1,¿Puedo ir mañana?
+PCH_M04_DESPEDIDA_HERMANA_R,No. Quédate con ella.
+PCH_M04_DESPEDIDA_HERMANA_2,Entonces llévate mis piedras. Son las redondas.
+PCH_MAPA_AGRICULTOR,"El agricultor, en su chacra"
+PCH_MAPA_HONDEROS,Los dos honderos
 PCH_M04_FOSO_OESTE,Foso de la entrada del oeste
 PCH_M04_FOSO_SUR,"Foso del vado, al sur"
 PCH_M04_FOSO_NOROESTE,"Foso del noroeste, donde se juntan las pircas"

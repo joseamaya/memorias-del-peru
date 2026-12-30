@@ -25,6 +25,12 @@ static func decide_sister(choice: int = WorldPhases.SISTER_STAYS) -> void:
 	WorldStateService.instance().set_flag(WorldPhases.SISTER_FLAG, choice)
 
 
+## Pasa el discurso de M04: empieza la tarde de la víspera.
+static func hear_speech() -> void:
+	WorldStateService.instance().set_flag(EveNight.SPEECH_FLAG, 1)
+
+
 ## Termina M04: ya es el día de la batalla.
 static func sleep_eve() -> void:
+	hear_speech()
 	EveNight.wake()

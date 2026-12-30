@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="NpcDefinition" format=3]
+
+[ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_cusi.tres" id="look"]
+[ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_entry"]
+[ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_npc"]
+
+[sub_resource type="Resource" id="discurso"]
+script = ExtResource("1_entry")
+start_minute = 600
+end_minute = 900
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"plaza_cusi"
+conditions = Dictionary[StringName, int]({
+&"vispera": 1
+})
+
+[sub_resource type="Resource" id="posada"]
+script = ExtResource("1_entry")
+anchor_id = &"refugio_camino"
+activity = &"rest"
+
+[resource]
+script = ExtResource("2_npc")
+id = &"npc_cusi"
+name_key = &"PCH_NPC_CUSI"
+tier = 0
+look = ExtResource("look")
+home_anchor = &"refugio_camino"
+work_anchor = &"arrabal"
+schedule = Array[ExtResource("1_entry")]([SubResource("discurso"), SubResource("posada")])
+dialogue_id = &"m04_discurso"

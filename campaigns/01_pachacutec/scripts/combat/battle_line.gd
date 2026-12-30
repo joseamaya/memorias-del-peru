@@ -5,6 +5,8 @@ extends Node
 signal shortened
 
 const COUNT: int = AlliedFormation.SLOT_COUNT
+## Los honderos que se reparten la víspera (M04).
+const SLINGERS: int = 2
 const RULES: LineRules = preload("res://campaigns/01_pachacutec/data/batalla/vecinos_linea.tres")
 
 var _world: RegionWorld = null
@@ -15,6 +17,8 @@ var _allies: Array[AlliedWarrior] = []
 var _going: Array[int] = []
 var _guards: Array[int] = []
 var _slingers: int = 0
+## Entrada donde la víspera se puso a los honderos: allí tiran desde el principio.
+var _sling_post: StringName = &""
 var _guard_post: Vector2 = Vector2.ZERO
 
 
@@ -47,6 +51,10 @@ func count_slingers() -> int:
 
 func get_wounded() -> Array[AlliedWarrior]:
 	return _allies.filter(func(ally: AlliedWarrior) -> bool: return not ally.is_standing())
+
+
+func set_sling_post(entry: StringName) -> void:
+	_sling_post = entry
 
 
 ## Todos a la vez: así empiezan la batalla y la cuesta.
@@ -83,6 +91,7 @@ func take_post(moment: BattleMoment) -> void:
 	_paths.refuge_center = Vector3(moment.refuge.x, 0.0, moment.refuge.y)
 	if _allies.is_empty():
 		_spawn(moment)
+	var throwers: int = _slingers + (SLINGERS if moment.entry == _sling_post else 0)
 	for slot: int in _allies.size():
 		var ally: AlliedWarrior = _allies[slot]
 		ally.sling = null
@@ -93,7 +102,7 @@ func take_post(moment: BattleMoment) -> void:
 		if not _going.has(slot):
 			continue
 		ally.recover()
-		if _going.find(slot) < _slingers:
+		if _going.find(slot) < throwers:
 			ally.sling = AllySling.new(RULES, slot)
 		if moment.hold_radius > 0.0:
 			_hold(ally, moment, moment.line)

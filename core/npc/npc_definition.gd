@@ -26,6 +26,8 @@ enum Tier {
 @export var dialogue_id: StringName = &""
 ## Conversaciones que cambian con el día y la fase; vacío = siempre la misma.
 @export var talks: Array[NpcTalk] = []
+## No entra en casa cuando los demás se encierran ([member NpcPosts.sheltered]).
+@export var stays_out: bool = false
 
 
 ## Entrada activa para el minuto y las condiciones del mundo, o `null`.

@@ -32,6 +32,17 @@ start_minute = 1020
 anchor_id = &"ayllu_oeste"
 activity = &"rest"
 
+[sub_resource type="Resource" id="discurso"]
+script = ExtResource("1_8nkw3")
+start_minute = 600
+end_minute = 900
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"corro_molendera"
+conditions = Dictionary[StringName, int]({
+&"vispera": 1
+})
+
 [resource]
 script = ExtResource("2_m7t6k")
 id = &"npc_molendera"
@@ -39,5 +50,5 @@ name_key = &"PCH_NPC_MOLENDERA"
 look = ExtResource("look")
 home_anchor = &"ayllu_oeste"
 work_anchor = &"mercado"
-schedule = Array[ExtResource("1_8nkw3")]([SubResource("Resource_567nu"), SubResource("Resource_ts47t"), SubResource("Resource_ryld2"), SubResource("Resource_78gob")])
+schedule = Array[ExtResource("1_8nkw3")]([SubResource("discurso"), SubResource("Resource_567nu"), SubResource("Resource_ts47t"), SubResource("Resource_ryld2"), SubResource("Resource_78gob")])
 dialogue_id = &"m01_molendera"

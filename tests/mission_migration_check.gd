@@ -3,6 +3,8 @@ extends SceneTree
 ## la antigua `m01` y otra tras la victoria. Cada una se retoma en su misión, con
 ## su diario, su fase y sus conversaciones, y se vuelve a guardar. Las de la
 ## versión 2 (F4 4.3.7) se guardaron cuando `m04` era la batalla.
+##
+##   -- v1 | v2 | despues     juega solo uno de los casos
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const CAMPAIGN: StringName = &"01_pachacutec"
@@ -18,7 +20,7 @@ const EXPECTED: Dictionary[String, Dictionary] = {
 		"id": &"m04",
 		"phase": &"guerra",
 		"done": [&"m01_arrabal", &"m03_hermana", &"m03_partida"],
-		"open": &"m04_vispera",
+		"open": &"m04_discurso",
 	},
 	"victoria":
 	{
@@ -33,9 +35,9 @@ const V2_EXPECTED: Dictionary[String, Dictionary] = {
 	"la_partida":
 	{"id": &"m03", "phase": &"noticia", "done": [], "open": &"m03_hermana", "pits": 0},
 	"carmenca_2_fosos":
-	{"id": &"m04", "phase": &"guerra", "done": [], "open": &"m04_vispera", "pits": 2},
+	{"id": &"m04", "phase": &"guerra", "done": [], "open": &"m04_discurso", "pits": 2},
 	"carmenca_4_fosos":
-	{"id": &"m04", "phase": &"guerra", "done": [], "open": &"m04_vispera", "pits": 4},
+	{"id": &"m04", "phase": &"guerra", "done": [], "open": &"m04_discurso", "pits": 4},
 	"victoria":
 	{"id": &"m05", "phase": &"guerra", "done": [&"m05_carmenca"], "open": &"", "pits": 1},
 }
@@ -48,12 +50,16 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	SaveSandbox.use("mission_migration_check")
-	for name: String in OldSaves.V1_NAMES:
-		await _check_old_save(name)
-	for name: String in OldSaves.V2_NAMES:
-		await _check_old_save(name, true)
-	await _check_mission_added_later()
+	var cases: PackedStringArray = OS.get_cmdline_user_args()
+	SaveSandbox.use("mission_migration_check" + "_".join(cases))
+	if cases.is_empty() or cases.has("v1"):
+		for name: String in OldSaves.V1_NAMES:
+			await _check_old_save(name)
+	if cases.is_empty() or cases.has("v2"):
+		for name: String in OldSaves.V2_NAMES:
+			await _check_old_save(name, true)
+	if cases.is_empty() or cases.has("despues"):
+		await _check_mission_added_later()
 	WorldStateService.instance().clear()
 	CampaignStateService.instance().clear()
 	var ok: bool = _steps.is_ok()
@@ -90,8 +96,8 @@ func _check_old_save(source: String, is_v2: bool = false) -> void:
 	var talks: Dictionary[StringName, StringName] = {
 		&"m01": &"m01_curaca",
 		&"m03": &"m03_curaca_casa",
-		&"m04": &"m01_curaca_partida",
-		&"m05": &"m01_curaca_partida",
+		&"m04": &"m04_curaca_anuncio",
+		&"m05": EveRecount.GRAPH,
 	}
 	var talk: StringName = talks[id]
 	_steps.check(

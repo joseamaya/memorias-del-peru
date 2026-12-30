@@ -43,6 +43,7 @@ func _process(_delta: float) -> void:
 	var clock: WorldClockService = WorldClockService.instance()
 	if clock == null:
 		return
+	_director.posts.sheltered = _is_battle()
 	sync_clock(clock)
 	_refresh_talks(clock)
 
@@ -141,6 +142,11 @@ func _is_busy() -> bool:
 		return true
 	if _world.get_interiors() != null and _world.get_interiors().is_inside():
 		return true
+	return _is_battle()
+
+
+## Mientras se pelea, quien no pelea se queda en casa.
+func _is_battle() -> bool:
 	var session: CampaignSession = _world.get_session()
 	return session != null and session.get_battle() != null and session.get_battle().is_active()
 

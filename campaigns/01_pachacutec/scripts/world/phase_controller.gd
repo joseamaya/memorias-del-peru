@@ -62,6 +62,11 @@ func get_prop_count(sector: StringName) -> int:
 	return props.get_child_count() if props != null else 0
 
 
+## Aplica ya las decisiones pendientes, sin esperar al siguiente fotograma.
+func refresh() -> void:
+	_apply(WorldPhases.ORDER[_index])
+
+
 ## El cambio suele llegar en mitad de una conversación. Se guarda cuando termina,
 ## con la misma regla que el guardado manual.
 func _process(_delta: float) -> void:

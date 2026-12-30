@@ -16,6 +16,8 @@ const CITY: StringName = &"s1_cusco"
 const HOME: Vector2 = Vector2(-88.0, -120.0)
 const HOME_KEY: String = "PCH_MAPA_TU_CASA"
 const WALL_WIDTH: float = 1.0
+## Uno de los dos honderos: esperan juntos.
+const SLINGER: StringName = &"npc_vecino_03"
 ## Trazados que no son barrios de la ciudad.
 const OUTER_LAYOUTS: Array[String] = [
 	"res://campaigns/01_pachacutec/data/barrios/s4_quebrada.tres",
@@ -145,8 +147,8 @@ static func refresh_goals(sheet: MapSheet, world: RegionWorld) -> void:
 	if stage == null:
 		return
 	sheet.heading = TranslationServer.translate(stage.title_key)
-	if EveNight.is_eve():
-		_add_eve_goals(sheet)
+	if EveNight.is_afternoon():
+		_add_eve_goals(sheet, world)
 		return
 	if stage.tasks.is_empty():
 		var at: Vector2 = _spot_of(world, stage.npc, stage.place)
@@ -163,13 +165,21 @@ static func refresh_goals(sheet: MapSheet, world: RegionWorld) -> void:
 		sheet.add_goal(_spot_of(world, npc, place), text)
 
 
-## La víspera: los fosos que aún se pueden cavar y, siempre, dónde dormir.
-static func _add_eve_goals(sheet: MapSheet) -> void:
+## La víspera: los fosos que aún se pueden cavar, con quién falta hablar y,
+## siempre, dónde dormir.
+static func _add_eve_goals(sheet: MapSheet, world: RegionWorld) -> void:
 	var city: Vector2 = _flat(CampaignRegion.SECTORS[CITY])
 	if EveNight.has_light():
 		for entry: DefenseEntry in DefenseWorks.ENTRIES.entries:
 			if not WorldStateService.instance().has_change(entry.work_id):
 				sheet.add_goal(city + entry.pit, TranslationServer.translate(entry.goal_key))
+	var state: WorldStateService = WorldStateService.instance()
+	if not state.has_flag(EveNight.FARMER_FLAG):
+		var farm: Vector2 = _spot_of(world, EveNight.FARMER, Vector2.ZERO)
+		sheet.add_goal(farm, TranslationServer.translate("PCH_MAPA_AGRICULTOR"))
+	if not state.has_flag(EveNight.SLINGERS_FLAG):
+		var waiting: Vector2 = _spot_of(world, SLINGER, Vector2.ZERO)
+		sheet.add_goal(waiting, TranslationServer.translate("PCH_MAPA_HONDEROS"))
 	sheet.add_goal(city + HOME, TranslationServer.translate("PCH_M04_CASA"))
 
 
