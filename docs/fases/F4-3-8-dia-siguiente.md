@@ -158,6 +158,16 @@ Las tres conversaciones que duran cambian cada día, como el resto del barrio. E
 | El vecino del vado | Vengo por las mañanas. No sé bien a qué. | Por aquí ya solo cruza gente de casa. |
 | La molendera | Hoy aparté agua para su chacra. Luego me acordé. | El agua pasa y nadie pregunta de quién es. |
 
+**Añadidos en 4.3.8b, como propuesta.** La madre y la hermana también cambian cada día, y el guion solo traía la primera frase:
+
+| Quién | Segunda jornada | Tercera jornada |
+|---|---|---|
+| La madre | He dormido con la puerta abierta. Hacía días que no. | Vuelvo a tejer despacio. Ya no hay ruido que tapar. |
+| La madre, si la hermana se fue | Su cuenco sigue en su sitio. Ahora puede volver. | Si ves pasar a alguien hacia allá, dile que estamos. |
+| La hermana | Ya no me asusto cuando se cae algo. Casi nunca. | He vuelto a juntar piedras redondas. Para jugar, esta vez. |
+
+En la calle, las cuatro parejas de frases se reparten entre el día de la batalla y las tres jornadas. El resto del rato, y quienes trabajan, dicen frases que ya existían de antes de la guerra.
+
 ## 5. Estado y persistencia
 
 | ID | Tipo | Se fija en | Efecto |
@@ -165,6 +175,7 @@ Las tres conversaciones que duran cambian cada día, como el resto del barrio. E
 | `m01_victoria` | Bandera que ya existe | Fin de la batalla | Desde aquí falta el agricultor. No se renombra |
 | `m05_dia` | Bandera: el día de la victoria | Fin de la batalla | De ella salen el mismo día, los tres días de heridos y la chacra |
 | `m05_heridos` | Bandera, 1–4 | Fin de la batalla | Cuántos vecinos quedan heridos |
+| `defensa_1`…`defensa_4` | Cambio que ya existe: 1, hecho; **2, hundido** | Fin de la batalla | Los fosos hechos de las dos entradas donde se peleó. 4.3.9 los repara |
 | `m05_cuenta` | Bandera | Con Chanan | Cierra M05 |
 | `m04_agricultor`, `s01_agua_*` | Ya existen | — | Solo se leen |
 
@@ -187,7 +198,7 @@ Las tres conversaciones que duran cambian cada día, como el resto del barrio. E
 | PR | Contenido | Criterio | Prueba |
 |---|---|---|---|
 | **4.3.8a** La ausencia. **Hecha** (2026-12-30), sin tu prueba | El agricultor deja de estar; la cuenta de Chanan y el cierre de M05; la chacra y el vado; el agua sin decidir; el diario y el mapa | No aparece en ningún lugar, hora ni jornada; una partida ganada con la versión anterior también lo cumple; ninguna conversación queda sin salida | `dia_siguiente_check` nuevo, por cada final del agua y cada respuesta de la víspera; `mission_migration_check` ampliado |
-| **4.3.8b** El barrio | Heridos, conversaciones de los días siguientes, frases de calle, fosos hundidos y chacra seca | La ausencia se nota sin abrir el diario; los heridos cuadran con A3 y se van al tercer día; se guarda y se carga entre medias | `dia_siguiente_check` con cada cuenta de heridos; capturas; medición del arrabal |
+| **4.3.8b** El barrio. **Hecha** (2026-12-30), sin tu prueba | Heridos, conversaciones de los días siguientes, frases de calle, fosos hundidos y chacra seca | La ausencia se nota sin abrir el diario; los heridos cuadran con A3 y se van al tercer día; se guarda y se carga entre medias | `dia_siguiente_check` con cada cuenta de heridos; capturas; medición del arrabal |
 
 **Archivos principales:** `core/npc/npc_definition.gd` y `npc_director.gd` (la ausencia, sin conocer la campaña), `world_phases.gd`, `carmenca_battle.gd`, `side_activities.gd`, `store_account.gd`, `data/missions/m05_carmenca.tres`, los datos de los vecinos, los diálogos y los textos. `npc_director.gd` está a dos líneas del límite: habrá que sacar algo de él.
 

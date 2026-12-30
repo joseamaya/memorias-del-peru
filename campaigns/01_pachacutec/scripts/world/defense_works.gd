@@ -22,6 +22,9 @@ const PIT_SIZE: float = 3.2
 const MOUND_RADIUS: float = 2.9
 const OPEN_MODEL: String = "pch_pit_open"
 const COVERED_MODEL: String = "pch_pit_covered"
+const SUNK_MODEL: String = "pch_pit_sunk"
+## Valor del cambio de un foso sobre el que ya se peleó: la tapa cedió.
+const SUNK: int = 2
 
 
 ## Piezas de un punto construible.
@@ -29,6 +32,7 @@ class Site:
 	var root: Node3D = null
 	var open: Node3D = null
 	var built: Node3D = null
+	var sunk: Node3D = null
 	var spot: ChangeInteractable = null
 
 
@@ -76,6 +80,15 @@ static func count_built() -> int:
 	return count
 
 
+## Hunde los fosos hechos de las entradas [param fought].
+static func sink(fought: Array[StringName]) -> void:
+	var state: WorldStateService = WorldStateService.instance()
+	for id: StringName in fought:
+		var entry: DefenseEntry = ENTRIES.find(id)
+		if entry != null and state.has_change(entry.work_id):
+			state.set_change(entry.work_id, SUNK)
+
+
 func get_spot(id: StringName) -> ChangeInteractable:
 	var site: Site = _sites.get(id)
 	return site.spot if site != null else null
@@ -84,6 +97,11 @@ func get_spot(id: StringName) -> ChangeInteractable:
 func is_built(id: StringName) -> bool:
 	var site: Site = _sites.get(id)
 	return site != null and site.built != null and site.built.visible
+
+
+func is_sunk(id: StringName) -> bool:
+	var site: Site = _sites.get(id)
+	return site != null and site.sunk != null
 
 
 func _on_sector_loaded(id: StringName, _node: Node3D) -> void:
@@ -154,9 +172,12 @@ func _show_built(id: StringName) -> void:
 	var site: Site = _sites.get(id)
 	if site == null:
 		return
+	var is_broken: bool = WorldStateService.instance().get_change(id) == SUNK
 	site.open.visible = false
-	site.built.visible = true
+	site.built.visible = not is_broken
 	site.spot.highlight_target = site.built
+	if is_broken and site.sunk == null:
+		site.sunk = _build(site.root, SUNK_MODEL, "Sunk")
 
 
 ## Sitio de la obra, inclinado como el terreno: en llano quedaría un pedestal.

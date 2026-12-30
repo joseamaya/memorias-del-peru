@@ -12,12 +12,16 @@ const STEP: float = 0.7
 const VISIBLE_TO: float = 38.0
 const SOIL_TINT: Color = Color(0.36, 0.28, 0.20)
 const BEND: float = 0.05
+## Matas que se pierden al secarse del todo.
+const DRY_LOSS: float = 0.35
 
 var _ground: Callable = Callable()
 ## Los surcos corren a lo largo de Z.
 var _turned: bool = false
 var _soil: SurfaceTool = SurfaceTool.new()
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _patches: Array[MultiMeshInstance3D] = []
+var _dryness: float = 0.0
 
 
 ## Deja en [param queue] un huerto por tarea y, al final, la tierra de todos.
@@ -29,6 +33,24 @@ func enqueue(layout: NeighborhoodLayout, ground: Callable, queue: DressingQueue)
 	for index: int in layout.gardens.size():
 		queue.add(_add_garden.bind(_flip(layout.gardens[index]), index % CROPS.size()))
 	queue.add(_add_beds)
+
+
+## De 0, regado, a 1, seco. Vale también para lo que aún no se ha plantado.
+func set_dryness(value: float) -> void:
+	_dryness = clampf(value, 0.0, 1.0)
+	for patch: MultiMeshInstance3D in _patches:
+		_dry(patch)
+
+
+func get_dryness() -> float:
+	return _dryness
+
+
+func _dry(patch: MultiMeshInstance3D) -> void:
+	var material: ShaderMaterial = patch.material_override as ShaderMaterial
+	material.set_shader_parameter("wither", _dryness)
+	var total: int = patch.multimesh.instance_count
+	patch.multimesh.visible_instance_count = roundi(total * (1.0 - DRY_LOSS * _dryness))
 
 
 ## Un grupo de matas por huerto: los que quedan a la espalda no se dibujan.
@@ -95,6 +117,14 @@ func _plant(file: String, spots: Array[Transform3D]) -> void:
 	crop.transform_format = MultiMesh.TRANSFORM_3D
 	crop.mesh = source.mesh
 	crop.instance_count = spots.size()
+	# Barajadas: al secarse se pierden matas sueltas y no el final del huerto.
+	var order: RandomNumberGenerator = RandomNumberGenerator.new()
+	order.seed = spots.size()
+	for index: int in range(spots.size() - 1, 0, -1):
+		var other: int = order.randi_range(0, index)
+		var moved: Transform3D = spots[index]
+		spots[index] = spots[other]
+		spots[other] = moved
 	for index: int in spots.size():
 		crop.set_instance_transform(index, spots[index])
 	model.free()
@@ -106,6 +136,9 @@ func _plant(file: String, spots: Array[Transform3D]) -> void:
 	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	patch.visibility_range_end = VISIBLE_TO
 	add_child(patch)
+	_patches.append(patch)
+	if _dryness > 0.0:
+		_dry(patch)
 
 
 ## Con los surcos girados se trabaja con X y Z cambiados y aquí se deshace.

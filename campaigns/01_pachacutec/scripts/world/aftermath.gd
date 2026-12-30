@@ -8,6 +8,13 @@ extends Node
 
 const DAY_FLAG: StringName = &"m05_dia"
 const COUNT_FLAG: StringName = &"m05_cuenta"
+const WOUNDED_FLAG: StringName = &"m05_heridos"
+const MAX_WOUNDED: int = 4
+## Días que los heridos pasan junto a las casas, contando el de la batalla.
+const WOUNDED_DAYS: int = 3
+## Cuánto se ha secado la chacra según los días pasados; el último, para siempre.
+const DRYNESS: Array[float] = [0.0, 0.45, 0.45, 1.0]
+const GARDENS: NodePath = ^"Chacra/Gardens"
 ## Cuánto hace de la batalla, para los datos.
 const NOT_YET: int = 0
 const SAME_DAY: int = 1
@@ -40,8 +47,33 @@ static func has_begun() -> bool:
 static func moment(state: WorldStateService) -> int:
 	if not state.has_flag(CarmencaBattle.VICTORY_FLAG):
 		return NOT_YET
+	return LATER if days_since(state) > 0 else SAME_DAY
+
+
+## Días pasados desde la victoria; 0 el mismo día o si no consta.
+static func days_since(state: WorldStateService) -> int:
 	var won_on: int = state.get_flag(DAY_FLAG)
-	return LATER if won_on > 0 and WorldClockService.instance().get_day() > won_on else SAME_DAY
+	return maxi(WorldClockService.instance().get_day() - won_on, 0) if won_on > 0 else 0
+
+
+## Vecinos heridos que se ven hoy. Una partida ganada sin la cuenta tiene uno.
+static func wounded(state: WorldStateService) -> int:
+	if not state.has_flag(CarmencaBattle.VICTORY_FLAG) or days_since(state) >= WOUNDED_DAYS:
+		return 0
+	return clampi(state.get_flag(WOUNDED_FLAG), 1, MAX_WOUNDED)
+
+
+## Lo que deja la batalla al ganarla: los fosos hundidos donde se peleó y los
+## heridos. Uno siempre, uno por cada otra entrada sin foso y uno si la pausa acabó
+## con alguien sin levantar.
+static func leave_marks(fought: Array[StringName], left_wounded: bool) -> void:
+	var state: WorldStateService = WorldStateService.instance()
+	var count: int = 2 if left_wounded else 1
+	for entry: DefenseEntry in DefenseWorks.ENTRIES.entries:
+		if not fought.has(entry.id) and not state.has_change(entry.work_id):
+			count += 1
+	state.set_flag(WOUNDED_FLAG, mini(count, MAX_WOUNDED))
+	DefenseWorks.sink(fought)
 
 
 func get_tool() -> FarmTool:
@@ -56,6 +88,7 @@ func _process(_delta: float) -> void:
 	_day = day
 	if has_begun():
 		_session.get_phases().request_refresh()
+		_dry_farm()
 
 
 func _on_flag_changed(key: StringName, value: int) -> void:
@@ -66,6 +99,7 @@ func _on_flag_changed(key: StringName, value: int) -> void:
 func _on_sector_loaded(id: StringName, _node: Node3D) -> void:
 	if id == RegionMap.CITY:
 		_place_tool()
+		_dry_farm()
 
 
 ## Una partida ganada antes de que existiera el día empieza a contar hoy.
@@ -81,6 +115,17 @@ func _refresh() -> void:
 			MEMORY, MEMORY_TITLE, MEMORY_BODY, MEMORY_BADGE, MEMORY_SOURCE
 		)
 	_place_tool()
+	_dry_farm()
+
+
+func _dry_farm() -> void:
+	var city: Node3D = _world.get_streamer().get_loaded_node(RegionMap.CITY)
+	if city == null or not has_begun():
+		return
+	var gardens: NeighborhoodGardens = city.get_node_or_null(GARDENS) as NeighborhoodGardens
+	if gardens != null:
+		var days: int = days_since(WorldStateService.instance())
+		gardens.set_dryness(DRYNESS[mini(days, DRYNESS.size() - 1)])
 
 
 func _place_tool() -> void:

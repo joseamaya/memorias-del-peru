@@ -106,6 +106,50 @@ conditions = Dictionary[StringName, int]({
 &"vispera": 2
 })
 
+[sub_resource type="Resource" id="herido_1"]
+script = ExtResource("1_q8wqc")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"arrabal"
+activity = &"rest"
+spot_id = &"herido_1"
+conditions = Dictionary[StringName, int]({
+&"heridos": 1
+})
+
+[sub_resource type="Resource" id="herido_2"]
+script = ExtResource("1_q8wqc")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"arrabal"
+activity = &"rest"
+spot_id = &"herido_1"
+conditions = Dictionary[StringName, int]({
+&"heridos": 2
+})
+
+[sub_resource type="Resource" id="herido_3"]
+script = ExtResource("1_q8wqc")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"arrabal"
+activity = &"rest"
+spot_id = &"herido_1"
+conditions = Dictionary[StringName, int]({
+&"heridos": 3
+})
+
+[sub_resource type="Resource" id="herido_4"]
+script = ExtResource("1_q8wqc")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"arrabal"
+activity = &"rest"
+spot_id = &"herido_1"
+conditions = Dictionary[StringName, int]({
+&"heridos": 4
+})
+
 [resource]
 script = ExtResource("2_yuyfl")
 id = &"npc_vecino_15"
@@ -113,4 +157,4 @@ tier = 2
 look = ExtResource("look")
 home_anchor = &"plaza"
 work_anchor = &"taller"
-schedule = Array[ExtResource("1_q8wqc")]([SubResource("discurso"), SubResource("anochecer"), SubResource("m02_0"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_xbagf"), SubResource("Resource_jfcrg"), SubResource("Resource_16uxh"), SubResource("Resource_0qhnr")])
+schedule = Array[ExtResource("1_q8wqc")]([SubResource("herido_1"), SubResource("herido_2"), SubResource("herido_3"), SubResource("herido_4"), SubResource("discurso"), SubResource("anochecer"), SubResource("m02_0"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_xbagf"), SubResource("Resource_jfcrg"), SubResource("Resource_16uxh"), SubResource("Resource_0qhnr")])

@@ -102,6 +102,28 @@ conditions = Dictionary[StringName, int]({
 })
 dialogue_ids = Array[StringName]([&"m04_madre"])
 
+[sub_resource type="Resource" id="vuelta"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 1
+})
+dialogue_ids = Array[StringName]([&"m05_madre"])
+
+[sub_resource type="Resource" id="despues_sola"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"hermana": 1
+})
+dialogue_ids = Array[StringName]([&"m05_madre_sola_despues"])
+
+[sub_resource type="Resource" id="despues"]
+script = ExtResource("2_talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2
+})
+dialogue_ids = Array[StringName]([&"m05_madre_despues"])
+
 [resource]
 script = ExtResource("3_npc")
 id = &"npc_madre"
@@ -111,4 +133,4 @@ home_anchor = &"casa"
 work_anchor = &"casa"
 schedule = Array[ExtResource("1_entry")]([SubResource("franja_sola"), SubResource("franja_0"), SubResource("franja_1"), SubResource("franja_2"), SubResource("franja_3"), SubResource("franja_4")])
 dialogue_id = &"casa_madre_paz_1"
-talks = Array[ExtResource("2_talk")]([SubResource("despedida_sola"), SubResource("despedida"), SubResource("charla_sola_noticia"), SubResource("charla_sola_guerra"), SubResource("charla_paz"), SubResource("charla_noticia"), SubResource("charla_guerra")])
+talks = Array[ExtResource("2_talk")]([SubResource("vuelta"), SubResource("despues_sola"), SubResource("despues"), SubResource("despedida_sola"), SubResource("despedida"), SubResource("charla_sola_noticia"), SubResource("charla_sola_guerra"), SubResource("charla_paz"), SubResource("charla_noticia"), SubResource("charla_guerra")])

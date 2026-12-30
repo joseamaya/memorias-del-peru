@@ -51,6 +51,9 @@ var _group: int = 0
 var _delay: float = 0.0
 var _status: String = ""
 var _was_fighting: bool = false
+## Entradas donde se ha peleado, y si la pausa acabó con alguien sin levantar.
+var _fought: Array[StringName] = []
+var _left_wounded: bool = false
 
 
 func setup(world: RegionWorld) -> void:
@@ -164,6 +167,8 @@ func _start(moment: int) -> void:
 	_line.set_sling_post(EveNight.slinger_post())
 	_line.call_everyone()
 	_stones = combat.loadout.ammo()
+	_fought.clear()
+	_left_wounded = false
 	_choose(moment)
 	_begin_moment()
 
@@ -171,6 +176,8 @@ func _start(moment: int) -> void:
 func _choose(index: int) -> void:
 	_moment = index
 	_current = _plan.moments[index].weakest(_has_pit)
+	if _current.entry != &"":
+		_fought.append(_current.entry)
 
 
 func _begin_moment() -> void:
@@ -246,6 +253,7 @@ func _end_moment() -> void:
 ## Llaman desde la otra entrada. Lo hecho en la pausa vale aunque se repita.
 func _on_pause_finished() -> void:
 	var has_stones: bool = _tasks.has_done(PauseTasks.Task.STONES)
+	_left_wounded = not _line.get_wounded().is_empty()
 	_line.call_after_pause(_pause, _tasks.has_done(PauseTasks.Task.WALL), has_stones)
 	if has_stones:
 		_stones = maxi(_stones, _pause.stones)
@@ -257,6 +265,7 @@ func _on_pause_finished() -> void:
 func _victory() -> void:
 	_state = State.FINISHED
 	_tasks.clear()
+	Aftermath.leave_marks(_fought, _left_wounded)
 	WorldStateService.instance().set_flag(VICTORY_FLAG, 1)
 	_subtitle(get_moment().end_key)
 	var combat: PlayerCombat = _world.get_player_combat()

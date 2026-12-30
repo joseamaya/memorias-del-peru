@@ -1362,6 +1362,38 @@ def build_pit_covered(rng):
 	b.to_object("pch_pit_covered", bpy.context.scene.collection, smooth=True)
 
 
+def build_pit_sunk(rng):
+	"""Hoyo tras la batalla: la tapa cedió y las ramas, la paja y las púas quedaron
+	rotas dentro o tiradas en el borde (PCH-039, R)."""
+	b = MeshBuilder()
+	pit_mound(b, rng, 0.34)
+	for _ in range(20):
+		angle, reach = rng.uniform(0, 2 * math.pi), rng.uniform(0.0, 0.9)
+		size = rng.uniform(0.09, 0.17)
+		b.blob(Vector((math.cos(angle) * reach, math.sin(angle) * reach, 0.05 + size * 0.5)), (size * 1.2, size, size * 0.8), rng.choice(["stone_a", "stone_b"]), rng, rows=3, segments=6)
+	for k in range(11):
+		angle = 2 * math.pi * k / 11 + rng.uniform(-0.25, 0.25)
+		out = Vector((math.cos(angle), math.sin(angle), 0.0))
+		side = Vector((-out.y, out.x, 0.0)) * rng.uniform(-0.45, 0.45)
+		rim = out * rng.uniform(1.6, 2.0) + Vector((0.0, 0.0, 0.4))
+		tip = out * rng.uniform(0.25, 0.8) + side + Vector((0.0, 0.0, rng.uniform(0.1, 0.2)))
+		b.tube([rim, (rim + tip) * 0.5 + Vector((0.0, 0.0, 0.03)), tip], [0.045, 0.04, 0.025], 6, lambda r: "quenua_bark")
+	for _ in range(46):
+		angle, reach = rng.uniform(0, 2 * math.pi), 1.15 * math.sqrt(rng.random())
+		at = Vector((math.cos(angle) * reach, math.sin(angle) * reach, 0.13 + reach * 0.09 + rng.uniform(0.0, 0.05)))
+		b.box(at, (rng.uniform(0.3, 0.6), rng.uniform(0.08, 0.16), 0.03), rng.choice(["thatch_b", "thatch_c", "ichu_base"]), Matrix.Rotation(rng.uniform(0, math.pi), 3, "Z") @ Matrix.Rotation(rng.uniform(-0.35, 0.35), 3, "X"))
+	for k in range(12):
+		angle = 2 * math.pi * k / 12 + rng.uniform(-0.1, 0.1)
+		out = Vector((math.cos(angle), math.sin(angle), 0.0))
+		foot = out * 1.95 + Vector((0.0, 0.0, 0.1))
+		if k % 3 == 0:
+			b.tube([foot, foot + out * 0.32 + Vector((0.0, 0.0, rng.uniform(0.5, 0.7)))], [0.04, 0.004], 6, lambda r: "wood_light")
+		else:
+			lean = Vector((-out.y, out.x, 0.0)) * rng.uniform(-0.6, 0.6) + out * 0.35
+			b.tube([foot + Vector((0.0, 0.0, 0.12)), foot + lean + Vector((0.0, 0.0, 0.02))], [0.04, 0.004], 6, lambda r: "wood_light")
+	b.to_object("pch_pit_sunk", bpy.context.scene.collection, smooth=True)
+
+
 def build_potato(rng):
 	"""Mata de papa: hojas anchas a ras del surco."""
 	builder = MeshBuilder(double_sided=True)
@@ -2013,6 +2045,7 @@ MODELS = {
 	"pch_basin": build_basin,
 	"pch_pit_open": build_pit_open,
 	"pch_pit_covered": build_pit_covered,
+	"pch_pit_sunk": build_pit_sunk,
 	"pch_crop_potato": build_potato,
 	"pch_crop_quinoa": build_quinoa,
 	"pch_pedestal": build_pedestal,
