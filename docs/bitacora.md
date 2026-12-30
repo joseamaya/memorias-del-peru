@@ -6,6 +6,17 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.7: guion propuesto de la víspera
+
+**Encargo del responsable:** seguir con el 4.3. La ficha del bloque pedía su prueba de la batalla antes de la historia; esa prueba **sigue pendiente** y se deja escrito.
+
+**Qué se propone:** el [guion de M04](fases/F4-3-7-vispera.md), sin código todavía. Discurso de Cusi Yupanqui, luz para tres fosos de cuatro, dos honderos que repartir, la conversación con el agricultor y dormir para empezar la batalla. Seis decisiones por contestar (V1–V6).
+
+**Lo que se encontró al prepararlo**
+- «Esta noche no se duerme», que dice Chanan al quedarse, contradice que dormir empiece la batalla. Se propone otra frase.
+- `m04` es hoy la batalla: separarla en dos misiones exige la versión 3 del guardado.
+- Levantar una pirca en la víspera repetiría la tarea de la pausa (4.3.6). Se propone quitarla.
+
 ## 2026-12-30 — El relieve de los personajes, a la mitad
 
 **Por qué:** la batalla de Carmenca usaba 249 MB de vídeo de 250, y faltan los modelos chancas (4.3.10). El responsable pidió ganar el margen dentro del 4.3.
