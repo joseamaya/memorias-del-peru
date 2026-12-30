@@ -540,6 +540,7 @@ Ocho chancas y seis vecinos con modelo, animación, sombra y porra, peleando alr
 
 - **La media cumple sin margen.** En la peor dirección baja a 54–56 FPS; sin batalla ya bajaba a 58–59.
 - **Con el mapa en pantalla (2026-12-27, Medio, tres pasadas):** 59,9 FPS en la entrada y 60,6 entre las casas; sin mapa, 60,4 y 60,7. Cuesta unos 0,1 ms de GPU y hasta 24 draw calls (314 de 350). La entrada queda una décima bajo el objetivo: falta ganar margen. La memoria de vídeo es de 249 MB, con mapa y sin él.
+- **Con el relieve de los personajes a 512 (2026-12-30, Medio):** la memoria de vídeo baja de 249 a **235 MB** en el peor punto. El tiempo de GPU no cambia (15,7–15,8 ms).
 - **Los triángulos pasan de los 1,2 M generales.** El responsable admitió el 2026-12-26 hasta 1,8 M solo durante la batalla. Sin batalla ya hay 0,98 M y cada combatiente suma unos 50.000, contando su sombra. Simplificar las mallas (`lod_bias` 0,2, una pasada) gana menos de 1 FPS: no son lo que frena.
 - **Poner a cubierto a los vecinos ahorra 0,2–0,3 ms**, no lo que se esperaba.
 - Los guerreros chancas llevan modelos de vecino, porque los suyos no existen. No se han medido heridos, sonido ni HUD de batalla.

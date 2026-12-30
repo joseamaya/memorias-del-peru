@@ -6,6 +6,20 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — El relieve de los personajes, a la mitad
+
+**Por qué:** la batalla de Carmenca usaba 249 MB de vídeo de 250, y faltan los modelos chancas (4.3.10). El responsable pidió ganar el margen dentro del 4.3.
+
+**Qué cambia:** los doce mapas de relieve se importan a 512 y no a 1024 (`process/size_limit`). Los originales siguen a 2048 en el repositorio: se deshace cambiando ese número. El responsable lo aprobó viendo la [comparación](../campaigns/01_pachacutec/documentation/img/personajes_relieve/a_la_mitad.jpg).
+
+**Qué se nota:** a 2 m, casi nada; la túnica clara pierde una trama de rayas que era un defecto. A 75 cm desaparece el tejido fino y los surcos de los gorros se ven más gruesos.
+
+**Memoria:** las texturas de la escena del arrabal bajan de 54,8 a 42,8 MB. En la batalla se pasa de 249 a **235 MB** en el peor punto: quedan 15 para el arte de 4.3.10.
+
+**FPS, sin cambio, como se esperaba:** 59,5 en la entrada y 60,1 entre las casas, con mapa y en Medio, en la mejor de dos o tres pasadas. Hubo otros programas a ratos y varias pasadas salieron bajas, así que esas décimas no sirven para comparar con la medida del 27. El tiempo de GPU es el mismo, 15,7–15,8 ms. Llegar a 60 en la entrada sigue pendiente (4.3.12).
+
+**Descartado:** bajar también el mapa de sombras del sol a 1024. Ahorra 7,6 MB, pero las sombras se ven en todo el juego.
+
 ## 2026-12-28 — 4.3.6: la pausa
 
 **Decidido por el responsable:** el plan de la 4.3.6. Entre la bajada y la entrada que cede hay un respiro en la entrada del oeste: tres tareas y **tiempo para dos**. Acaba al terminar la segunda, o a los dos minutos; ese límite no se enseña en pantalla.
