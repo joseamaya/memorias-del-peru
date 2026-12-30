@@ -34,6 +34,10 @@ extends Resource
 @export var goal: Vector2 = Vector2.ZERO
 @export_range(0.0, 40.0, 0.5, "suffix:m") var goal_radius: float = 0.0
 
+@export_group("Después")
+## Respiro antes del momento siguiente. Vacío: se encadenan.
+@export var pause: BattlePause = null
+
 
 ## La peor preparada de las dos entradas. [param has_pit] recibe un ID de entrada.
 func weakest(has_pit: Callable) -> BattleMoment:

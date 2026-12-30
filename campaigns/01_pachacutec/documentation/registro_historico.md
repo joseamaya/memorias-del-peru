@@ -778,3 +778,11 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Discrepancias entre fuentes: las de PCH-039. Las cuatro entradas son de Sarmiento y los fosos, de Cieza: juntarlos es decisión del juego.
 - Notas de representación: Sarmiento habla de cuatro direcciones contra la ciudad; aquí son cuatro pasos de un solo barrio. El agricultor es un personaje ficticio.
 - Estado de verificación: **verificado (R / N)** por el responsable del proyecto el 2026-12-27.
+
+### PCH-068 — La pausa de la batalla: tapar, llevar piedras y levantar heridos
+- Tipo: acontecimiento / obra de defensa
+- Clasificación: N (que hubiera un respiro, que se tapara una entrada con piedra seca y que los vecinos se repartieran así el trabajo) / R (la honda en manos de vecinos)
+- Uso en el juego: `data/batalla/carmenca.tres`, `scripts/combat/pause_tasks.gd`, `entry_barricade.gd` y `ally_sling.gd`.
+- Fuentes: ninguna nueva. Se apoya en PCH-024 (la honda, en la batalla que cuenta Pachacuti Yamqui) y PCH-039 (defensa por entradas).
+- Notas de representación: ninguna crónica del registro cuenta esta pausa. No se presenta como dato en la Memoria.
+- Estado de verificación: **pendiente** de la firma del responsable del proyecto.

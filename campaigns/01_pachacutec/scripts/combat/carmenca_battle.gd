@@ -13,6 +13,7 @@ enum State {
 	IDLE,
 	FIGHT,
 	BETWEEN,
+	PAUSE,
 	FINISHED,
 }
 
@@ -23,6 +24,8 @@ const CAMP: Vector3 = Vector3(787.0, 0.0, 307.0)
 const START_WEAPON_INDEX: int = 0
 const MOMENT_DELAY: float = 5.0
 const GROUP_DELAY: float = 4.0
+## Lo que tardan en llamar desde la otra entrada al acabar la pausa.
+const CALL_DELAY: float = 3.0
 const DEFEAT_DELAY: float = 2.5
 const MANTA_SCALE: float = 0.85
 ## Salud que se recobra al romper un grupo: la batalla es larga y no hay otra cura.
@@ -36,6 +39,10 @@ var _world: RegionWorld = null
 var _plan: BattlePlan = PLAN
 var _host: BattleHost = null
 var _line: BattleLine = null
+var _tasks: PauseTasks = null
+var _pause: BattlePause = null
+## Piedras al empezar el momento: caer las devuelve.
+var _stones: int = 0
 var _state: State = State.IDLE
 var _moment: int = 0
 ## El momento en curso, ya elegida la entrada. Repetirlo no la cambia.
@@ -59,6 +66,12 @@ func setup(world: RegionWorld) -> void:
 	add_child(_line)
 	_line.setup(world, paths, obstacles)
 	_line.shortened.connect(_subtitle.bind(&"PCH_BATALLA_HERIDO"))
+	_tasks = PauseTasks.new()
+	_tasks.name = "Tasks"
+	add_child(_tasks)
+	_tasks.setup(paths, _line)
+	_tasks.task_done.connect(_subtitle)
+	_tasks.finished.connect(_on_pause_finished)
 	world.get_player_combat().died.connect(_on_player_died)
 	# Una partida cargada después de ganar no vuelve a empezar la batalla.
 	if _has_flag(VICTORY_FLAG):
@@ -66,7 +79,7 @@ func setup(world: RegionWorld) -> void:
 
 
 func is_active() -> bool:
-	return _state == State.FIGHT or _state == State.BETWEEN
+	return _state != State.IDLE and _state != State.FINISHED
 
 
 func is_finished() -> bool:
@@ -103,6 +116,14 @@ func get_standing_allies() -> int:
 	return _line.count_standing()
 
 
+func get_tasks() -> PauseTasks:
+	return _tasks
+
+
+func get_line() -> BattleLine:
+	return _line
+
+
 ## Arranca sin esperar a que el jugador llegue. Para pruebas y capturas, que
 ## pueden traer su propio plan y empezar en otro momento.
 func force_start(plan: BattlePlan = PLAN, moment: int = 0) -> void:
@@ -121,6 +142,10 @@ func _process(delta: float) -> void:
 			_delay -= delta
 			if _delay <= 0.0:
 				_begin_moment()
+		State.PAUSE:
+			_tasks.advance(delta)
+			if _state == State.PAUSE:
+				_set_status(tr(_pause.status_key) % [_tasks.get_done_count(), _pause.choices])
 
 
 func _check_trigger() -> void:
@@ -136,6 +161,8 @@ func _start(moment: int) -> void:
 	combat.select_weapon(START_WEAPON_INDEX)
 	combat.set_damage_scale(MANTA_SCALE if _has_flag(MANTA_FLAG) else 1.0)
 	_world.get_player_hud().show_hint(tr("PCH_BATALLA_ARMA"), 7.0)
+	_line.call_everyone()
+	_stones = combat.loadout.ammo()
 	_choose(moment)
 	_begin_moment()
 
@@ -151,6 +178,7 @@ func _begin_moment() -> void:
 	_state = State.FIGHT
 	_was_fighting = false
 	_world.get_player_combat().revive()
+	_world.get_player_combat().loadout.set_ammo(_stones)
 	_line.take_post(get_moment())
 	_subtitle(get_moment().start_key)
 	_advance_moment(0.0)
@@ -195,17 +223,39 @@ func _has_pit(id: StringName) -> bool:
 
 
 func _end_moment() -> void:
+	var end_key: StringName = get_moment().end_key
 	if _moment + 1 >= _plan.moments.size():
 		_victory()
 		return
-	_subtitle(get_moment().end_key)
+	_stones = _world.get_player_combat().loadout.ammo()
+	_pause = get_moment().pause
 	_choose(_moment + 1)
+	if _pause != null:
+		_state = State.PAUSE
+		_tasks.open(_pause)
+		_subtitle(_pause.start_key)
+		return
+	_subtitle(end_key)
+	_tasks.clear()
+	_line.call_everyone()
 	_state = State.BETWEEN
 	_delay = MOMENT_DELAY
 
 
+## Llaman desde la otra entrada. Lo hecho en la pausa vale aunque se repita.
+func _on_pause_finished() -> void:
+	var has_stones: bool = _tasks.has_done(PauseTasks.Task.STONES)
+	_line.call_after_pause(_pause, _tasks.has_done(PauseTasks.Task.WALL), has_stones)
+	if has_stones:
+		_stones = maxi(_stones, _pause.stones)
+	_state = State.BETWEEN
+	_delay = CALL_DELAY
+	_set_status("")
+
+
 func _victory() -> void:
 	_state = State.FINISHED
+	_tasks.clear()
 	WorldStateService.instance().set_flag(VICTORY_FLAG, 1)
 	_subtitle(get_moment().end_key)
 	var combat: PlayerCombat = _world.get_player_combat()
@@ -222,6 +272,8 @@ func _victory() -> void:
 func _on_player_died() -> void:
 	if not is_active():
 		return
+	if _state == State.PAUSE:
+		_tasks.close()
 	_host.clear()
 	# Los vecinos se rehacen: se quedaban donde cayó el jugador.
 	_line.clear()

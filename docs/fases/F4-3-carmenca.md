@@ -178,7 +178,7 @@ Cada una es una rama y un PR.
 | 4.3.3 | Moral y huida | Un grupo se rompe y huye; nadie se queda atascado | Pruebas de moral; recorrido de huida. **Hecha** (2026-12-27): `test_group_morale` y `chanca_flee_check` |
 | 4.3.4 | Vecinos que caen heridos | Se retiran y vuelven; con el jugador quieto la línea no gana | `carmenca_flow_check` con su criterio invertido. **Hecha** (2026-12-27): el criterio va aparte, en `carmenca_line_check` |
 | 4.3.5 | Batalla por momentos, descrita en datos | Los tres momentos y la derrota se juegan enteros; `carmenca_battle.gd` se reparte, porque ya tiene 400 líneas | `carmenca_check` rehecho. **Hecha** (2026-12-27), sin tu prueba. Cede la peor preparada entre noroeste y noreste. Falta Chanan Cury Coca en la pelea |
-| 4.3.6 | La pausa y el oficio | Cada acción se nota en el momento siguiente | Recorrido por cada pareja de acciones |
+| 4.3.6 | La pausa y el oficio | Cada acción se nota en el momento siguiente | `pause_check`: cada pareja de acciones, y ninguna. **Hecha** (2026-12-28), sin tu prueba |
 | 4.3.7 | M04, la víspera | Se juega sin marcador; las cuatro entradas se leen antes de dormir | Recorrido; guardar y cargar a media víspera |
 | 4.3.8 | El coste y el día siguiente | El agricultor falta en todas partes; los textos cubren los tres finales del agua | Recorrido por desenlace; carga posterior |
 | 4.3.9 | Secundarias, encargo, acontecimientos y POI | Cada desenlace deja huella visible y guardada | Recorrido por desenlace |

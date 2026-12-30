@@ -77,6 +77,15 @@ PCH_S01_FOSO,Cavar y cubrir el foso
 PCH_BATALLA_ESTADO,Chancas: %d · vecinos en pie: %d
 PCH_BATALLA_BAJADA,"¡Ya bajan! Vuelve adentro: el barrio aguanta en la entrada del oeste."
 PCH_BATALLA_BAJADA_ESTADO,Bajan por el camino de Carmenca
+PCH_PAUSA_INICIO,"Se retiran, pero volverán. Hay tiempo para dos cosas: tapar esta entrada, llevar piedras o levantar a los heridos."
+PCH_PAUSA_ESTADO,"Un respiro: tapa la entrada, lleva piedras o levanta a los heridos (%d de %d)"
+PCH_PAUSA_TAPAR,Tapar la entrada: poner la primera hilada
+PCH_PAUSA_TAPAR_HECHO,La entrada queda tapada. Nadie tiene que quedarse a guardarla.
+PCH_PAUSA_PIEDRAS_COGER,Coger piedras para las hondas
+PCH_PAUSA_PIEDRAS_DAR,Repartir las piedras entre los vecinos
+PCH_PAUSA_PIEDRAS_HECHO,Dos vecinos sacan la honda. Tú también llevas piedras.
+PCH_PAUSA_HERIDO,Ayudar a levantarse
+PCH_PAUSA_HERIDO_HECHO,Los heridos vuelven a la línea.
 PCH_BATALLA_NOROESTE,"¡Entran por el noroeste, donde se juntan las dos pircas! Sigue el muro hacia el norte."
 PCH_BATALLA_NOROESTE_ESTADO,"Ve a la esquina de las dos pircas, al noroeste"
 PCH_BATALLA_NORESTE,"¡Entran por el noreste, donde acaba la pirca del norte! Cruza el arrabal, hacia el este."
