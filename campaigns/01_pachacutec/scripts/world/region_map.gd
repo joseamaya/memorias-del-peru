@@ -145,6 +145,9 @@ static func refresh_goals(sheet: MapSheet, world: RegionWorld) -> void:
 	if stage == null:
 		return
 	sheet.heading = TranslationServer.translate(stage.title_key)
+	if EveNight.is_eve():
+		_add_eve_goals(sheet)
+		return
 	if stage.tasks.is_empty():
 		var at: Vector2 = _spot_of(world, stage.npc, stage.place)
 		sheet.add_goal(at, TranslationServer.translate(stage.body_key))
@@ -158,6 +161,16 @@ static func refresh_goals(sheet: MapSheet, world: RegionWorld) -> void:
 			place = _errand_place(mission, task)
 		var text: String = TranslationServer.translate(task.text_for(flags))
 		sheet.add_goal(_spot_of(world, npc, place), text)
+
+
+## La víspera: los fosos que aún se pueden cavar y, siempre, dónde dormir.
+static func _add_eve_goals(sheet: MapSheet) -> void:
+	var city: Vector2 = _flat(CampaignRegion.SECTORS[CITY])
+	if EveNight.has_light():
+		for entry: DefenseEntry in DefenseWorks.ENTRIES.entries:
+			if not WorldStateService.instance().has_change(entry.work_id):
+				sheet.add_goal(city + entry.pit, TranslationServer.translate(entry.goal_key))
+	sheet.add_goal(city + HOME, TranslationServer.translate("PCH_M04_CASA"))
 
 
 ## Dónde está el punto que completa el paso.

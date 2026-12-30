@@ -9,11 +9,13 @@ extends Node
 ##
 ## PCH-039, clasificación H (tradición narrada) / R (puesta en escena).
 
+signal dug
+signal refused
+
 const ENTRIES: DefenseEntrySet = preload(
 	"res://campaigns/01_pachacutec/data/defensa/s1_entradas.tres"
 )
 
-const REQUIRED_FLAG: StringName = &"m01_queda"
 const TEXT_KEY: StringName = &"PCH_S01_FOSO"
 const PIT_SIZE: float = 3.2
 ## Hasta dónde llega la tierra sacada del foso.
@@ -60,6 +62,10 @@ func get_work_count() -> int:
 
 
 func get_built_count() -> int:
+	return count_built()
+
+
+static func count_built() -> int:
 	var state: WorldStateService = WorldStateService.instance()
 	if state == null:
 		return 0
@@ -116,13 +122,14 @@ func _add_site(entry: DefenseEntry, blockout: CuscoBlockout, region: CampaignReg
 	var open: Node3D = _build(root, OPEN_MODEL, "Open")
 	var built: Node3D = _build(root, COVERED_MODEL, "Built")
 	built.visible = false
-	var spot: ChangeInteractable = ChangeInteractable.new()
+	var spot: PitInteractable = PitInteractable.new()
 	spot.name = "Interact"
 	spot.change_id = id
-	spot.requires_flag = REQUIRED_FLAG
 	spot.text_key = TEXT_KEY
 	spot.interact_size = Vector3(PIT_SIZE, 0.9, PIT_SIZE)
 	spot.highlight_target = open
+	spot.built.connect(func(_id: StringName) -> void: dug.emit())
+	spot.refused.connect(refused.emit)
 	root.add_child(spot)
 	var site: Site = Site.new()
 	site.root = root

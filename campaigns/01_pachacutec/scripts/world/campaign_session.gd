@@ -31,6 +31,7 @@ var _walls: WallRepairs = null
 var _errands: DailyErrands = null
 var _camp: CampWatch = null
 var _phases: PhaseController = null
+var _eve: EveNight = null
 var _pending_npcs: Dictionary = {}
 var _last_save_ok: bool = false
 var _restored: bool = false
@@ -47,8 +48,7 @@ func setup(world: RegionWorld, player: PlayerFPS, population: CityPopulation) ->
 ## Prepara el aviso de pantalla y aplica la carga pendiente, si la hay.
 func begin() -> void:
 	_overlay = SleepOverlay.new()
-	_overlay.name = "SleepOverlay"
-	add_child(_overlay)
+	_adopt(_overlay, "SleepOverlay")
 	if _population != null:
 		_population.built.connect(_on_population_built)
 	_restored = _restore()
@@ -84,12 +84,19 @@ func rest_until_morning() -> bool:
 	var rest: Vector2i = RestCycle.apply(WorldClockService.instance())
 	if rest == Vector2i.ZERO:
 		return false
-	_refresh_population()
+	if _population != null:
+		_population.settle(WorldClockService.instance())
+	EveNight.wake()
 	_last_save_ok = save_auto()
 	if _overlay != null:
 		_overlay.show_rest(rest.x, rest.y, _last_save_ok)
 	_log(&"rest", "dia=%d" % rest.x)
 	return true
+
+
+## Lo pregunta el lecho antes de dormir.
+func confirm_rest() -> bool:
+	return _eve.confirm_rest()
 
 
 ## Guarda el estado completo en la ranura automática. Devuelve si se escribió.
@@ -206,77 +213,70 @@ func get_phases() -> PhaseController:
 ## restaurarla, y el mundo tiene que enterarse.
 func _build_phases() -> void:
 	_phases = PhaseController.new()
-	_phases.name = "Phases"
-	add_child(_phases)
+	_adopt(_phases, "Phases")
 	_phases.setup(_world, _population, self)
+
+
+func _adopt(node: Node, title: String) -> void:
+	node.name = title
+	add_child(node)
 
 
 func _build_battle() -> void:
 	_battle = CarmencaBattle.new()
-	_battle.name = "Battle"
-	add_child(_battle)
+	_adopt(_battle, "Battle")
 	_battle.setup(_world)
 
 
 func _build_defense_works() -> void:
 	_defense = DefenseWorks.new()
-	_defense.name = "DefenseWorks"
-	add_child(_defense)
+	_adopt(_defense, "DefenseWorks")
 	_defense.setup(_world)
+	_eve = EveNight.new()
+	_adopt(_eve, "EveNight")
+	_eve.setup(_world, self)
 
 
 func _build_discovery_notes() -> void:
 	_notes = DiscoveryNotes.new()
-	_notes.name = "DiscoveryNotes"
-	add_child(_notes)
+	_adopt(_notes, "DiscoveryNotes")
 	_notes.setup(_world)
 
 
 func _build_wall_repairs() -> void:
 	_walls = WallRepairs.new()
-	_walls.name = "WallRepairs"
-	add_child(_walls)
+	_adopt(_walls, "WallRepairs")
 	_walls.setup(_world)
 	var dispute: WallDispute = WallDispute.new()
-	dispute.name = "WallDispute"
-	add_child(dispute)
+	_adopt(dispute, "WallDispute")
 	dispute.setup(_world)
 
 
 func _build_camp_watch() -> void:
 	_camp = CampWatch.new()
-	_camp.name = "CampWatch"
-	add_child(_camp)
+	_adopt(_camp, "CampWatch")
 	_camp.setup(_world)
 
 
 func _build_family_home() -> void:
 	var home: FamilyHome = FamilyHome.new()
-	home.name = "FamilyHome"
-	add_child(home)
+	_adopt(home, "FamilyHome")
 	home.setup(_world, _population)
 
 
 func _build_side_activities() -> void:
 	_side = SideActivities.new()
-	_side.name = "SideActivities"
-	add_child(_side)
+	_adopt(_side, "SideActivities")
 	_side.setup(_world, _population)
 	var store: StoreAccount = StoreAccount.new()
-	store.name = "StoreAccount"
-	add_child(store)
+	_adopt(store, "StoreAccount")
 	store.setup(_world, _population)
 
 
 func _build_mission() -> void:
 	_mission = MissionController.new()
-	_mission.name = "Mission"
-	add_child(_mission)
+	_adopt(_mission, "Mission")
 	_mission.setup(_world, _population)
-
-
-func get_save_slot() -> StringName:
-	return SAVE_SLOT
 
 
 func _restore() -> bool:
@@ -333,16 +333,6 @@ func _apply_player(payload: Dictionary) -> void:
 	var yaw: float = _to_float(payload.get("yaw", 0.0))
 	# Una partida anterior a los barrios pudo quedar donde ahora hay un muro.
 	_world.place_player(NeighborhoodLayout.step_out(point, _world.get_region()), yaw)
-
-
-## Despierta a la ciudad: los NPC vuelven a su ancla de la nueva hora.
-func _refresh_population() -> void:
-	var director: NpcDirector = _director()
-	if director == null:
-		return
-	_population.sync_clock(WorldClockService.instance())
-	director.teleport_to_goal()
-	director.update_lod()
 
 
 func _on_population_built() -> void:

@@ -43,6 +43,11 @@ func show_rest(day: int, minute: int, saved: bool) -> void:
 	_show(tr(String(REST_TITLE_KEY)), detail)
 
 
+## Aviso de que ha pasado el tiempo en un trabajo. [param title] ya traducido.
+func show_passage(title: String, day: int, minute: int) -> void:
+	_show(title, tr(String(DETAIL_KEY)) % [day, format_minute(minute)])
+
+
 ## Aviso de partida cargada.
 ## [param place] es el lugar guardado con la partida; vacío en las antiguas.
 func show_loaded(day: int, minute: int, place: String = "") -> void:

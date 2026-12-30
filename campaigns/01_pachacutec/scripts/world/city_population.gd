@@ -56,6 +56,13 @@ func sync_clock(clock: WorldClockService) -> void:
 	_director.set_time(clock.get_minute_of_day())
 
 
+## Tras un salto de hora, cada vecino aparece ya en su sitio.
+func settle(clock: WorldClockService) -> void:
+	sync_clock(clock)
+	_director.teleport_to_goal()
+	_director.update_lod()
+
+
 func get_director() -> NpcDirector:
 	return _director
 

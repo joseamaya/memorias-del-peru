@@ -1,0 +1,151 @@
+{
+	"campaign": "01_pachacutec",
+	"clock": {
+		"day": 3,
+		"minute": 700.388973666667,
+		"paused": false
+	},
+	"player": {
+		"campaign": {
+			"data": {},
+			"flags": {}
+		},
+		"npcs": {
+			"minute": 700,
+			"npcs": {
+				"npc_agricultor": {
+					"anchor": "puerta_sur",
+					"position": [
+						1223.94995117188,
+						3429.80151367188,
+						530.0
+					]
+				},
+				"npc_anciano": {
+					"anchor": "coricancha",
+					"position": [
+						1199.24719238281,
+						3423.5322265625,
+						464.800567626953
+					]
+				},
+				"npc_curaca": {
+					"anchor": "arrabal",
+					"position": [
+						1089.59997558594,
+						3418.57592773438,
+						294.0
+					]
+				},
+				"npc_hermana": {
+					"anchor": "casa",
+					"position": [
+						1112.0,
+						3417.25390625,
+						284.200012207031
+					]
+				},
+				"npc_madre": {
+					"anchor": "arrabal_calle",
+					"position": [
+						1085.64196777344,
+						3416.89331054688,
+						319.354064941406
+					]
+				},
+				"npc_mensajero": {
+					"anchor": "camino_oeste",
+					"position": [
+						1053.42443847656,
+						3422.11572265625,
+						299.721313476562
+					]
+				},
+				"npc_molendera": {
+					"anchor": "mercado",
+					"position": [
+						1134.80004882812,
+						3424.75610351562,
+						456.799987792969
+					]
+				},
+				"npc_nino": {
+					"anchor": "arrabal",
+					"position": [
+						1090.79992675781,
+						3418.45874023438,
+						294.0
+					]
+				},
+				"npc_principal": {
+					"anchor": "depositos",
+					"position": [
+						1198.93566894531,
+						3423.62133789062,
+						465.959411621094
+					]
+				},
+				"npc_tejedora": {
+					"anchor": "taller",
+					"position": [
+						1260.34899902344,
+						3416.453125,
+						360.490997314453
+					]
+				},
+				"npc_vecina_pirca": {
+					"anchor": "patio_oeste",
+					"position": [
+						1278.34997558594,
+						3427.69677734375,
+						469.0
+					]
+				},
+				"npc_vecino_pirca": {
+					"anchor": "patio_este",
+					"position": [
+						1301.44995117188,
+						3429.22827148438,
+						469.5
+					]
+				}
+			}
+		},
+		"place": "Plaza del Cusco",
+		"position": [
+			1088.0,
+			3417.83129882812,
+			294.0
+		],
+		"yaw": -2.32826900482178
+	},
+	"saved_at": "2026-12-30T18:25:24",
+	"slot": "auto",
+	"version": 2,
+	"world": {
+		"changes": {},
+		"discoveries": [
+			"poi_01",
+			"poi_02"
+		],
+		"flags": {
+			"m01_agua": 1,
+			"m01_etapa": 1,
+			"m01_fin": 1,
+			"m01_lana": 1,
+			"m01_maiz": 1,
+			"m01_pirca": 1,
+			"m02_aviso": 2,
+			"m02_etapa": 3,
+			"m02_fin": 1,
+			"m02_mirador": 1,
+			"m02_noticia": 1,
+			"m02_rumor_coricancha": 1,
+			"m02_rumor_mercado": 1,
+			"m02_rumor_plaza": 1,
+			"m03_etapa": 1
+		},
+		"npcs": {},
+		"phase": "noticia"
+	}
+}

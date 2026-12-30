@@ -31,7 +31,7 @@ const MANTA_SCALE: float = 0.85
 ## Salud que se recobra al romper un grupo: la batalla es larga y no hay otra cura.
 const BREATH: float = 50.0
 const SUBTITLE_SECONDS: float = 6.0
-const MISSION_FLAG: StringName = &"m04_etapa"
+const MISSION_FLAG: StringName = &"m05_etapa"
 const VICTORY_FLAG: StringName = &"m01_victoria"
 const MANTA_FLAG: StringName = &"s01_manta"
 

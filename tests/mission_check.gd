@@ -100,7 +100,7 @@ func _run() -> void:
 	ok = ok and world_state.get_flag(&"m01_queda") == 1
 	ok = ok and mission.get_mission_id() == &"m04"
 	ok = ok and world_state.get_phase() == &"guerra"
-	ok = ok and journal.is_done(&"m03_partida") and journal.has(&"m04_carmenca")
+	ok = ok and journal.is_done(&"m03_partida") and journal.has(&"m04_vispera")
 
 	# Guardar a mitad de la etapa 3 y cargar en otra instancia del mundo.
 	ok = ok and world.get_session().save_auto()
@@ -118,13 +118,16 @@ func _run() -> void:
 	ok = ok and mission2 != null and journal2 != null
 	ok = ok and mission2.get_mission_id() == &"m04"
 	ok = ok and journal2.is_done(&"m01_arrabal") and journal2.is_done(&"m03_partida")
-	ok = ok and journal2.has(&"m04_carmenca") and not journal2.is_done(&"m04_carmenca")
+	ok = ok and journal2.has(&"m04_vispera") and not journal2.is_done(&"m04_vispera")
 	ok = ok and WorldStateService.instance().get_phase() == &"guerra"
 
-	# La etapa 3 la cierra la batalla (3.9) con su bandera.
+	# Dormir la víspera abre la batalla, que se cierra con su bandera.
+	MissionSkip.sleep_eve()
+	await process_frame
+	ok = ok and mission2.get_mission_id() == &"m05" and journal2.is_done(&"m04_vispera")
 	WorldStateService.instance().set_flag(&"m01_victoria", 1)
 	await process_frame
-	ok = ok and journal2.is_done(&"m04_carmenca")
+	ok = ok and journal2.is_done(&"m05_carmenca")
 
 	print(
 		"MISSION id=",

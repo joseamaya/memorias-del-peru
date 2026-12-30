@@ -23,3 +23,8 @@ static func finish_news(told: int = WorldPhases.NEWS_CURACA_ONLY) -> void:
 ## Pasa la primera etapa de M03. Por defecto la hermana se queda.
 static func decide_sister(choice: int = WorldPhases.SISTER_STAYS) -> void:
 	WorldStateService.instance().set_flag(WorldPhases.SISTER_FLAG, choice)
+
+
+## Termina M04: ya es el día de la batalla.
+static func sleep_eve() -> void:
+	EveNight.wake()

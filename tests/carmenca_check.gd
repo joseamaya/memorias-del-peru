@@ -52,8 +52,7 @@ func _reach_mission() -> void:
 	await _seconds(0.2)
 	state.set_flag(&"m01_queda", 1)
 	await _seconds(0.2)
-	_steps.check("misión de Carmenca", state.get_flag(&"m04_etapa") == 1)
-	_steps.check("diario con Carmenca", _world.get_journal().has(&"m04_carmenca"))
+	_steps.check("empieza la víspera", state.get_flag(&"m04_etapa") == 1)
 	state.set_flag(&"s01_manta", 1)
 
 
@@ -66,6 +65,13 @@ func _check_start() -> void:
 	_steps.check("foso construido", works.is_built(PIT_WORK))
 	WorldStateService.instance().set_change(&"defensa_3", 1)
 	_steps.check("abrir el foso no empieza la batalla", not _battle.is_active())
+	_place(OUTSIDE_GATE)
+	await _seconds(0.5)
+	_steps.check("la víspera no se pelea", not _battle.is_active())
+	_place(Vector3(1075.0, 0.0, 300.0))
+	MissionSkip.sleep_eve()
+	await _seconds(0.2)
+	_steps.check("diario con Carmenca", _world.get_journal().has(&"m05_carmenca"))
 	_place(CAMP + Vector3(20.0, 0.0, 0.0))
 	await _seconds(0.5)
 	_steps.check("en el campamento no empieza", not _battle.is_active())
@@ -124,6 +130,8 @@ func _check_first_moment() -> void:
 		return _battle.get_moment_index() == 1 and _battle.get_state() == CarmencaBattle.State.FIGHT
 	var rest: Callable = func() -> bool: return _battle.get_tasks().is_open()
 	_steps.check("hay un respiro", await _until(rest, 4.0))
+	var pit: ChangeInteractable = _world.get_session().get_defense_works().get_spot(&"defensa_4")
+	_steps.check("en la pausa ya no se cava", not pit.is_available())
 	_battle.get_tasks().close()
 	_steps.check("cede otra entrada", await _until(next, 10.0))
 
@@ -179,7 +187,7 @@ func _check_slope() -> void:
 	_place(CAMP + Vector3(9.0, 0.0, 4.0))
 	_steps.check("acaba en el campamento", await _until(_battle.is_finished, 4.0))
 	_steps.check("bandera de victoria", WorldStateService.instance().has_flag(&"m01_victoria"))
-	_steps.check("diario cerrado", _world.get_journal().is_done(&"m04_carmenca"))
+	_steps.check("diario cerrado", _world.get_journal().is_done(&"m05_carmenca"))
 	_steps.check("desarmado", not combat.is_armed())
 	_steps.check("curado", is_equal_approx(combat.get_health(), 120.0))
 	var overlook: Node = _world.get_streamer().get_loaded_node(&"s2_afueras").get_node_or_null(
@@ -199,7 +207,7 @@ func _check_reload() -> void:
 	_steps.check("carga pedida", manager.request_load(CAMPAIGN, SaveManagerService.AUTO_SLOT))
 	_steps.check("mundo recargado", await _open_world())
 	_steps.check("victoria conservada", _battle.is_finished())
-	_steps.check("diario conservado", _world.get_journal().is_done(&"m04_carmenca"))
+	_steps.check("diario conservado", _world.get_journal().is_done(&"m05_carmenca"))
 	_place(OUTSIDE_GATE)
 	await _seconds(0.5)
 	_steps.check("no se repite", _battle.is_finished())

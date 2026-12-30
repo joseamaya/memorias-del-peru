@@ -12,7 +12,7 @@ extends Node
 
 const SAVE_DIR: String = "user://saves"
 ## 1: F1–F4 4.1. 2: la campaña 01 separa su primera misión en tres (F4 4.2.3).
-const SCHEMA_VERSION: int = 2
+const SCHEMA_VERSION: int = 3
 const MAX_NAME_LENGTH: int = 32
 const JSON_EXTENSION: String = ".json"
 const TEMP_SUFFIX: String = ".tmp"
