@@ -2,7 +2,7 @@ class_name ChancaWarrior
 extends CharacterBody3D
 ## Guerrero chanca de bloqueo: se acerca, ataca con porra y cae.
 ##
-## La campaña lo instancia en las oleadas y le pasa el jugador y su combate.
+## Lo instancia [BattleHost], que le pasa el jugador y su combate.
 ## No conoce la batalla ni el HUD: pide la intención a [EnemyCombatant], se
 ## mueve sobre el terreno y aplica su golpe al jugador. La malla es una cápsula
 ## de blockout con un casco de tela, nada definitivo.
@@ -13,30 +13,21 @@ signal hit_player(damage: float)
 const BODY_RADIUS: float = 0.42
 const BODY_HEIGHT: float = 1.75
 const SPEED: float = 2.4
-const FLEE_SPEED: float = 3.1
+## Más que el paso del jugador (3,5) y menos que su carrera (6,5).
+const FLEE_SPEED: float = 4.4
+## Cada cuánto vuelve a mirar a quién tiene más cerca.
+const RIVAL_SECONDS: float = 0.4
 const GRAVITY: float = 24.0
 const ENEMY_LAYER: int = 8
 const HEALTH: float = 60.0
 const MORALE: float = 100.0
-const CLUB_DAMAGE_MIN: float = 9.0
-const CLUB_DAMAGE_MAX: float = 15.0
 const CLUB_RANGE: float = 1.8
-const CLUB_COOLDOWN: float = 1.15
 ## Se detiene a esta distancia: el arma alcanza 1,8 m y no debe pegarse al
 ## jugador ni meterse dentro de la cámara.
 const STOP_DISTANCE: float = 1.15
-const BODY_COLOR: Color = Color(0.55, 0.30, 0.22)
-const HEAD_COLOR: Color = Color(0.72, 0.58, 0.38)
 const DEATH_SECONDS: float = 1.4
-## Radio de guardia alrededor del campamento. La oleada es un asalto al
-## campamento, no una cacería: fuera de este radio el chanca vuelve al
-## estandarte en vez de perseguir al jugador por la región. Al volver el
-## jugador, reanuda la persecución.
-const GUARD_RADIUS: float = 60.0
-## Margen de histéresis al volver a entrar: sin él, un jugador que camina
-## alrededor de los 60 m hace que la oleada alterna entre perseguir y volver
-## en cada fotograma.
-const GUARD_HYSTERESIS: float = 5.0
+const APART_SPEED: float = 3.0
+const PIT_DEPTH: float = 0.5
 ## Radio de visión inicial del combatiente. Dentro de la guardia manda la
 ## guardia: si `think` devuelve IDLE, se fuerza APPROACH porque el jugador
 ## puede estar a 120 m (los dos en extremos opuestos de los 60 m). Fuera de la
@@ -48,6 +39,8 @@ var combat: PlayerCombat = null
 var character: CharacterState = null
 var combatant: EnemyCombatant = null
 var director: EncounterDirector = null
+var walk: BattleWalk = BattleWalk.new(Callable())
+var march: ChancaMarch = ChancaMarch.new()
 
 var _mesh: MeshInstance3D = null
 var _body: CollisionShape3D = null
@@ -55,13 +48,13 @@ var _dead: bool = false
 var _death_elapsed: float = 0.0
 var _tents: Array[CampLayout.Tent] = []
 var _side_hint: int = 0
-var _anchor: Vector3 = Vector3.ZERO
-var _has_anchor: bool = false
-var _post: Vector3 = Vector3.ZERO
-var _has_post: bool = false
-var _post_slot: int = 0
-var _post_count: int = 1
-var _outside_guard: bool = false
+var _guard: ChancaGuard = null
+var _ground: Callable = Callable()
+var _morale_per_damage: float = 0.0
+var _flee_path: Callable = Callable()
+var _run: FleeRun = null
+var _rival: AlliedWarrior = null
+var _since_rival: float = INF
 
 
 func _ready() -> void:
@@ -87,8 +80,9 @@ func _ready() -> void:
 	combatant.alert_radius = ALERT_RADIUS
 	add_child(combatant)
 	combatant.character = character
-	combatant.weapon = _club()
+	combatant.weapon = ChancaBody.club(CLUB_RANGE)
 	combatant.defeated.connect(_on_defeated)
+	combatant.fled.connect(_on_fled)
 	add_to_group(&"chanca_warrior")
 
 
@@ -106,57 +100,48 @@ func set_director(value: EncounterDirector) -> void:
 		director.register(self)
 
 
-## Fija el punto al que vuelve la oleada cuando el jugador sale de la guardia:
-## el estandarte del campamento. Cada chanca recibe además un puesto propio
-## fuera de las tiendas para no amontonarse en el centro.
+## Fija la zona que guarda: si el jugador se aleja, vuelve a su puesto.
 func set_anchor(value: Vector3, slot: int = 0, count: int = 1) -> void:
-	_anchor = value
-	_has_anchor = true
-	_outside_guard = false
-	_post_slot = slot
-	_post_count = maxi(count, 1)
-	_refresh_post()
+	_guard = ChancaGuard.new(value, slot, count, _tents)
 
 
-## Recalcula el puesto con las tiendas actuales. `set_anchor` puede llamarse
-## antes de `set_obstacles`; este refresco resuelve el puesto contra las huellas.
-func _refresh_post() -> void:
-	if not _has_anchor:
-		return
-	var posts: Array[Vector3] = ChancaPosts.positions(_anchor, _post_count, _tents)
-	_post = posts[clampi(_post_slot, 0, posts.size() - 1)]
-	_has_post = true
+## De dónde saca la altura del suelo. Lejos del jugador, el terreno no tiene
+## colisión y caería a través de él.
+func set_ground(value: Callable) -> void:
+	_ground = value
 
 
 ## Declara las tiendas que debe rodear. `side_hint` desempata el lado estable.
 func set_obstacles(tents: Array[CampLayout.Tent], side_hint: int = 0) -> void:
 	_tents = tents
 	_side_hint = side_hint
-	if _has_anchor:
-		_refresh_post()
+	if _guard != null:
+		_guard.refresh(tents)
+
+
+## Ánimo que le quita cada punto de daño y quién le da la ruta de huida: una
+## función que recibe su posición y devuelve los puntos por los que correr.
+func set_morale(loss_per_damage: float, flee_path: Callable) -> void:
+	_morale_per_damage = loss_per_damage
+	_flee_path = flee_path
 
 
 func is_dead() -> bool:
 	return _dead
 
 
-## ¿El jugador sigue dentro del radio de guardia del campamento?
-##
-## La oleada no persigue fuera de ese radio: vuelve al estandarte. Así una
-## oleada que nace alrededor del campamento avanza aunque el jugador esté lejos,
-## pero no cruza la región detrás de él.
-static func within_guard(player_position: Vector3, anchor: Vector3) -> bool:
-	var flat: float = Vector2(player_position.x - anchor.x, player_position.z - anchor.z).length()
-	return flat <= GUARD_RADIUS
+func is_fleeing() -> bool:
+	return not _dead and combatant.is_fleeing()
 
 
-## ¿La oleada debe volver al estandarte? Usa histéresis: sale a 60 m y no
-## vuelve a perseguir hasta que el jugador entra a 55 m. Así una caminata
-## alrededor del borde no hace girar a toda la oleada en cada fotograma.
-static func guard_returns(player_position: Vector3, anchor: Vector3, was_outside: bool) -> bool:
-	var flat: float = Vector2(player_position.x - anchor.x, player_position.z - anchor.z).length()
-	var limit: float = GUARD_RADIUS - (GUARD_HYSTERESIS if was_outside else 0.0)
-	return flat > limit
+## ¿Sigue en la pelea? Quien huye ya no cuenta ni se le busca.
+func is_fighting() -> bool:
+	return not _dead and not combatant.is_fleeing()
+
+
+## ¿Espera quieto a que alguien se acerque?
+func is_waiting() -> bool:
+	return march.is_waiting()
 
 
 func get_health() -> float:
@@ -167,7 +152,8 @@ func get_health() -> float:
 func take_damage(amount: float) -> void:
 	if _dead or amount <= 0.0:
 		return
-	combatant.take_damage(amount)
+	march.wake()
+	combatant.take_damage(amount, amount * _morale_per_damage)
 
 
 func _physics_process(delta: float) -> void:
@@ -180,33 +166,33 @@ func _physics_process(delta: float) -> void:
 	if player == null or not is_instance_valid(player) or combat == null:
 		move_and_slide()
 		return
-	var to_target: Vector3 = player.global_position - global_position
+	_pick_rival(delta)
+	if is_fighting() and _march():
+		move_and_slide()
+		return
+	var to_target: Vector3 = _rival_position() - global_position
 	to_target.y = 0.0
 	var distance: float = to_target.length()
 	var direction: Vector3 = to_target.normalized() if distance > 0.01 else Vector3.FORWARD
 	var intent: int = combatant.think(delta, distance, true)
-	# Fuera de la guardia la oleada vuelve al estandarte: no persigue al jugador
-	# por la región ni se queda en IDLE en el anillo. La moral manda: si está
-	# huyendo, sigue huyendo; el ancla no se ataca nunca.
-	if _has_anchor:
-		_outside_guard = guard_returns(player.global_position, _anchor, _outside_guard)
-		if _outside_guard and intent != EnemyCombatant.Intent.FLEE and not combatant.is_down():
-			_march_to_anchor()
-			_avoid_obstacles()
-			move_and_slide()
+	# Fuera de su zona vuelve a su puesto, salvo que tenga a un vecino a mano.
+	# La moral manda: quien huye, sigue huyendo.
+	if _guard != null and intent != EnemyCombatant.Intent.FLEE and not combatant.is_down():
+		if _guard.is_outside(player.global_position) and not _has_rival():
+			_return_to_post()
 			return
-		# La guardia manda sobre la visión: un chanca en el borde contrario
-		# puede estar a 120 m del jugador y `think` devolver IDLE. Si el jugador
-		# está dentro, la oleada lo busca igualmente.
-		if intent == EnemyCombatant.Intent.IDLE and not combatant.is_down():
+		# La zona manda sobre la visión: un chanca en el borde contrario puede
+		# estar a 120 m del jugador y `think` devolver IDLE.
+		if intent == EnemyCombatant.Intent.IDLE:
 			intent = EnemyCombatant.Intent.APPROACH
 			combatant.intent = EnemyCombatant.Intent.APPROACH
 	match intent:
 		EnemyCombatant.Intent.APPROACH:
 			# Se acerca, pero se detiene antes de tocar al jugador.
 			if distance > STOP_DISTANCE:
-				velocity.x = direction.x * SPEED
-				velocity.z = direction.z * SPEED
+				var heading: Vector3 = walk.heading(global_position, _rival_position(), delta)
+				velocity.x = heading.x * SPEED
+				velocity.z = heading.z * SPEED
 			else:
 				velocity.x = 0.0
 				velocity.z = 0.0
@@ -214,39 +200,85 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0.0
 			velocity.z = 0.0
 			_face(direction)
-			if _can_attack_now() and distance <= CLUB_RANGE:
-				var damage: float = combatant.try_attack(distance)
-				if damage > 0.0 and not combat.is_dead():
-					combat.take_damage(damage)
-					hit_player.emit(damage)
-				if director != null:
-					director.release_token(self)
+			_strike(distance)
 		EnemyCombatant.Intent.FLEE:
-			velocity.x = -direction.x * FLEE_SPEED
-			velocity.z = -direction.z * FLEE_SPEED
+			_flee(delta, -direction)
 		_:
 			velocity.x = 0.0
 			velocity.z = 0.0
+	_keep_apart()
 	_avoid_obstacles()
 	move_and_slide()
 
 
-## Vuelve a su puesto del estandarte sin atacar: el objetivo no es el jugador.
-func _march_to_anchor() -> void:
-	var target: Vector3 = _post if _has_post else _anchor
-	var to_anchor: Vector3 = target - global_position
-	to_anchor.y = 0.0
-	var distance: float = to_anchor.length()
-	if distance > ChancaPosts.STOP_DISTANCE:
-		var direction: Vector3 = to_anchor / distance
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = 0.0
-		velocity.z = 0.0
-	if distance > 0.01:
-		_face(to_anchor)
+## Corre por la ruta de huida; sin ruta, en contra del jugador.
+func _flee(delta: float, away: Vector3) -> void:
+	var heading: Vector3 = _run.direction(global_position, delta) if _run != null else Vector3.ZERO
+	if heading.is_zero_approx():
+		heading = away
+	velocity.x = heading.x * FLEE_SPEED
+	velocity.z = heading.z * FLEE_SPEED
+	_face(heading)
+	var distance: float = global_position.distance_to(player.global_position)
+	if _run != null and _run.is_over(distance, _on_screen()):
+		queue_free()
+
+
+func _on_screen() -> bool:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	return camera != null and camera.is_position_in_frustum(global_position + Vector3.UP)
+
+
+func _on_fled() -> void:
+	# Al huir no lo frenan ni el jugador ni las fichas de ataque.
+	collision_mask = 1
+	if director != null:
+		director.unregister(self)
+	var path: PackedVector3Array = PackedVector3Array()
+	if _flee_path.is_valid():
+		path = _flee_path.call(global_position)
+	_run = FleeRun.new(path)
+
+
+func _return_to_post() -> void:
+	var heading: Vector3 = _guard.heading(global_position)
+	velocity.x = heading.x * SPEED
+	velocity.z = heading.z * SPEED
+	_face(heading)
 	combatant.intent = EnemyCombatant.Intent.APPROACH
+	_avoid_obstacles()
+	move_and_slide()
+
+
+## Espera, baja por el camino o cae al foso. Devuelve si sigue en ello.
+func _march() -> bool:
+	march.notice(global_position.distance_to(_rival_position()))
+	if march.is_over():
+		return false
+	if march.has_fallen(global_position):
+		_fall_into_pit()
+		return true
+	var heading: Vector3 = march.heading(global_position)
+	velocity.x = heading.x * ChancaMarch.SPEED
+	velocity.z = heading.z * ChancaMarch.SPEED
+	_face(heading)
+	if not march.is_doomed():
+		_keep_apart()
+		_avoid_obstacles()
+	return true
+
+
+## Cae entre las púas y ya no se levanta.
+func _fall_into_pit() -> void:
+	velocity = Vector3.ZERO
+	take_damage(character.max_health)
+	create_tween().tween_property(self, "position:y", position.y - PIT_DEPTH, 0.3)
+
+
+## Sin esto, media docena llega a la entrada metida en el mismo sitio.
+func _keep_apart() -> void:
+	if director != null and is_fighting():
+		velocity += director.separation(self) * APART_SPEED
 
 
 ## Rodea las tiendas sin cambiar la velocidad vertical que aplica la gravedad.
@@ -258,6 +290,52 @@ func _avoid_obstacles() -> void:
 	)
 	velocity.x = adjusted.x
 	velocity.z = adjusted.z
+
+
+## El rival es quien tenga más cerca: el jugador o un vecino en pie.
+func _pick_rival(delta: float) -> void:
+	_since_rival += delta
+	if _since_rival < RIVAL_SECONDS and (_rival == null or _has_rival()):
+		return
+	_since_rival = 0.0
+	_rival = null
+	var best: float = global_position.distance_to(player.global_position)
+	for node: Node in get_tree().get_nodes_in_group(&"allied_warrior"):
+		var ally: AlliedWarrior = node as AlliedWarrior
+		var distance: float = global_position.distance_to(ally.global_position)
+		if ally.is_standing() and distance < best and _is_in_zone(ally.global_position):
+			_rival = ally
+			best = distance
+
+
+func _is_in_zone(at: Vector3) -> bool:
+	return _guard == null or ChancaGuard.within(at, _guard.anchor)
+
+
+func _has_rival() -> bool:
+	return is_instance_valid(_rival) and _rival.is_standing()
+
+
+func _rival_position() -> Vector3:
+	return _rival.global_position if _has_rival() else player.global_position
+
+
+## Contra el jugador se piden fichas; contra un vecino, cada uno a lo suyo.
+func _strike(distance: float) -> void:
+	if distance > CLUB_RANGE:
+		return
+	if _has_rival():
+		if combatant.can_attack():
+			_rival.take_damage(combatant.try_attack(distance))
+		return
+	if not _can_attack_now():
+		return
+	var damage: float = combatant.try_attack(distance)
+	if damage > 0.0 and not combat.is_dead():
+		combat.take_damage(damage)
+		hit_player.emit(damage)
+	if director != null:
+		director.release_token(self)
 
 
 ## Con director, solo dos chancas atacan a la vez.
@@ -272,8 +350,13 @@ func _can_attack_now() -> bool:
 func _apply_gravity(delta: float) -> void:
 	if is_on_floor():
 		velocity.y = 0.0
-	else:
-		velocity.y -= GRAVITY * delta
+		return
+	velocity.y -= GRAVITY * delta
+	if _ground.is_valid():
+		var floor_at: Vector3 = _ground.call(global_position)
+		if global_position.y < floor_at.y:
+			global_position.y = floor_at.y
+			velocity.y = 0.0
 
 
 func _face(direction: Vector3) -> void:
@@ -302,34 +385,7 @@ func _on_defeated() -> void:
 
 
 func _build_body() -> void:
-	_mesh = MeshInstance3D.new()
-	_mesh.name = "Body"
-	var capsule: CapsuleMesh = CapsuleMesh.new()
-	capsule.radius = BODY_RADIUS
-	capsule.height = BODY_HEIGHT
-	capsule.radial_segments = 8
-	capsule.rings = 4
-	_mesh.mesh = capsule
-	var cloth: StandardMaterial3D = StandardMaterial3D.new()
-	cloth.albedo_color = BODY_COLOR
-	cloth.roughness = 0.95
-	_mesh.material_override = cloth
-	_mesh.position = Vector3(0.0, BODY_HEIGHT * 0.5, 0.0)
-	add_child(_mesh)
-	var head: MeshInstance3D = MeshInstance3D.new()
-	head.name = "Head"
-	var cap: CylinderMesh = CylinderMesh.new()
-	cap.top_radius = 0.0
-	cap.bottom_radius = 0.24
-	cap.height = 0.26
-	cap.radial_segments = 7
-	head.mesh = cap
-	var head_cloth: StandardMaterial3D = StandardMaterial3D.new()
-	head_cloth.albedo_color = HEAD_COLOR
-	head_cloth.roughness = 0.95
-	head.material_override = head_cloth
-	head.position = Vector3(0.0, BODY_HEIGHT - 0.05, 0.0)
-	add_child(head)
+	_mesh = ChancaBody.build(self, BODY_RADIUS, BODY_HEIGHT)
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	shape.name = "Body"
 	var box: CapsuleShape3D = CapsuleShape3D.new()
@@ -339,19 +395,3 @@ func _build_body() -> void:
 	shape.position = Vector3(0.0, BODY_HEIGHT * 0.5, 0.0)
 	_body = shape
 	add_child(shape)
-
-
-func _club() -> CombatWeapon:
-	var weapon: CombatWeapon = CombatWeapon.new()
-	weapon.kind = CombatWeapon.Kind.CLUB
-	weapon.damage_min = CLUB_DAMAGE_MIN
-	weapon.damage_max = CLUB_DAMAGE_MAX
-	weapon.range_min = 0.7
-	weapon.range_max = CLUB_RANGE
-	weapon.charge_full_seconds = 0.6
-	weapon.stamina_cost = 0.0
-	weapon.cooldown_seconds = CLUB_COOLDOWN
-	weapon.windup_seconds = 0.28
-	weapon.active_seconds = 0.12
-	weapon.recovery_seconds = 0.35
-	return weapon

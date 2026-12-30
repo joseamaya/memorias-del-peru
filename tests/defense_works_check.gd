@@ -64,6 +64,7 @@ func _run() -> void:
 		quit(1)
 		return
 	steps.check("cuatro obras", works.get_work_count() == EXPECTED_WORKS)
+	await _check_routes(world, steps)
 	# Antes de decidir quedarse, el foso existe pero no se puede construir.
 	steps.check("no construible antes de quedarse", not spot.is_available())
 	steps.check("sin cambio antes", not state.has_change(FIRST))
@@ -112,8 +113,8 @@ func _run() -> void:
 	steps.check("sigue cerrado", spot2 != null and not spot2.is_available())
 
 	# Construir los tres restantes y contar.
-	for work: Dictionary in DefenseWorks.WORKS:
-		var id: StringName = work["id"]
+	for entry: DefenseEntry in DefenseWorks.ENTRIES.entries:
+		var id: StringName = entry.work_id
 		var next: ChangeInteractable = works2.get_spot(id) if works2 != null else null
 		if next != null and next.is_available():
 			next.interact(world2.get_player())
@@ -143,6 +144,52 @@ func _run() -> void:
 	var ok: bool = steps.is_ok()
 	steps.report("DEFENSE")
 	quit(0 if ok else 1)
+
+
+## Por cada entrada de la pirca se pasa junto al foso, y nunca por el muro.
+func _check_routes(world: RegionWorld, steps: CheckSteps) -> void:
+	var city: Vector3 = CampaignRegion.SECTORS[&"s1_cusco"]
+	var routes: CampaignRoutes = world.get_node("Routes") as CampaignRoutes
+	for id: StringName in [&"oeste", &"noroeste", &"noreste"]:
+		var entry: DefenseEntry = DefenseWorks.ENTRIES.find(id)
+		var center: Vector2 = entry.get_center()
+		var inward: Vector2 = (entry.side_b - entry.side_a).normalized().orthogonal()
+		if inward.dot(CuscoBlockout.ARRABAL_CENTER - center) < 0.0:
+			inward = -inward
+		var ends: Array[Vector3] = []
+		for side: Vector2 in [center - inward * 7.0, center + inward * 14.0]:
+			var at: Vector3 = city + Vector3(side.x, 0.0, side.y)
+			ends.append(Vector3(at.x, world.get_region().height_at(at.x, at.z), at.z))
+		var path: PackedVector3Array = PackedVector3Array()
+		for _frame: int in PLACE_FRAMES:
+			path = routes.get_navmesh_path(ends[0], ends[1])
+			if path.size() > 1:
+				break
+			await process_frame
+		var length: float = 0.0
+		var crosses: bool = path.size() < 2
+		for index: int in range(1, path.size()):
+			var from: Vector2 = Vector2(path[index - 1].x - city.x, path[index - 1].z - city.z)
+			var to: Vector2 = Vector2(path[index].x - city.x, path[index].z - city.z)
+			length += from.distance_to(to)
+			crosses = crosses or _crosses_wall(from, to)
+		steps.check("%s: la ruta no cruza el muro" % id, not crosses)
+		steps.check("%s: se pasa por la entrada" % id, length > 0.0 and length < 30.0)
+
+
+func _crosses_wall(from: Vector2, to: Vector2) -> bool:
+	for line: Array in CuscoBlockout.arrabal_pircas():
+		var start: Vector2 = line[0]
+		var end: Vector2 = line[1]
+		var hit: Variant = Geometry2D.segment_intersects_segment(from, to, start, end)
+		if hit == null:
+			continue
+		var crossing: Vector2 = hit
+		var reach: float = start.distance_to(crossing)
+		var gaps: Array[Vector2] = line[2]
+		if not gaps.any(func(gap: Vector2) -> bool: return reach > gap.x and reach < gap.y):
+			return true
+	return false
 
 
 func _spawn() -> RegionWorld:

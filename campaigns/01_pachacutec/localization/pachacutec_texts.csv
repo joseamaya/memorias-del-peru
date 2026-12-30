@@ -41,7 +41,7 @@ PCH_M01_E1_CUERPO,"Chanan Cury Coca reparte el trabajo de hoy. Hazlo en el orden
 PCH_M01_E2_TITULO,La partida
 PCH_M01_E2_CUERPO,El inca abandona la ciudad con los suyos. Habla con Chanan Cury Coca: quedarse también se decide.
 PCH_M01_E3_TITULO,Carmenca
-PCH_M01_E3_CUERPO,Los chancas bajan por Carmenca. Prepara el barrio y resiste hasta que se retiren.
+PCH_M01_E3_CUERPO,"Los chancas bajan por Carmenca. Abre los fosos que puedas y, cuando estés listo, sal por la entrada del oeste."
 PCH_M01_PARTIDA_AVISO,El inca abandona la ciudad
 PCH_M01_GUERRA_AVISO,La ciudad se prepara para la defensa
 PCH_S01_AGUA_TITULO,El turno del agua
@@ -74,12 +74,30 @@ PCH_S01_MIRADOR_MEM_TITULO,El mirador de Carmenca
 PCH_S01_MIRADOR_MEM_CUERPO,"Desde esta terraza se ven las tiendas de los chancas, al oeste, y el humo de sus fuegos. Abajo, la ciudad discute si es verdad."
 PCH_S01_MIRADOR_AVISO,Has descubierto el mirador de Carmenca
 PCH_S01_FOSO,Cavar y cubrir el foso
-PCH_BATALLA_ESTADO,Chancas: %d · oleada %d de 3
-PCH_BATALLA_OLEADA,Oleada %d
-PCH_BATALLA_ESTANDARTE,Los chancas se retiran al campamento. Toma el estandarte.
-PCH_BATALLA_VICTORIA,Los chancas huyen. Carmenca queda en manos del barrio.
+PCH_BATALLA_ESTADO,Chancas: %d · vecinos en pie: %d
+PCH_BATALLA_BAJADA,"¡Ya bajan! Vuelve adentro: el barrio aguanta en la entrada del oeste."
+PCH_BATALLA_BAJADA_ESTADO,Bajan por el camino de Carmenca
+PCH_PAUSA_INICIO,"Se retiran, pero volverán. Hay tiempo para dos cosas: tapar esta entrada, llevar piedras o levantar a los heridos."
+PCH_PAUSA_ESTADO,"Un respiro: tapa la entrada, lleva piedras o levanta a los heridos (%d de %d)"
+PCH_PAUSA_TAPAR,Tapar la entrada: poner la primera hilada
+PCH_PAUSA_TAPAR_HECHO,La entrada queda tapada. Nadie tiene que quedarse a guardarla.
+PCH_PAUSA_PIEDRAS_COGER,Coger piedras para las hondas
+PCH_PAUSA_PIEDRAS_DAR,Repartir las piedras entre los vecinos
+PCH_PAUSA_PIEDRAS_HECHO,Dos vecinos sacan la honda. Tú también llevas piedras.
+PCH_PAUSA_HERIDO,Ayudar a levantarse
+PCH_PAUSA_HERIDO_HECHO,Los heridos vuelven a la línea.
+PCH_BATALLA_NOROESTE,"¡Entran por el noroeste, donde se juntan las dos pircas! Sigue el muro hacia el norte."
+PCH_BATALLA_NOROESTE_ESTADO,"Ve a la esquina de las dos pircas, al noroeste"
+PCH_BATALLA_NORESTE,"¡Entran por el noreste, donde acaba la pirca del norte! Cruza el arrabal, hacia el este."
+PCH_BATALLA_NORESTE_ESTADO,"Ve al final de la pirca del norte, al noreste"
+PCH_BATALLA_CEDE,"¡No aguantan! Atrás, entre las casas."
+PCH_BATALLA_RESISTE,El arrabal resiste. Ya no entra nadie.
+PCH_BATALLA_CUESTA,"Vuelven a su campamento. ¡Tras ellos, cuesta arriba!"
+PCH_BATALLA_CUESTA_ESTADO,Sube por el camino hasta el campamento
+PCH_BATALLA_HUYEN,¡Corren! Dejan la línea y se van cuesta arriba.
+PCH_BATALLA_HERIDO,Un vecino se retira herido. La línea se queda corta.
+PCH_BATALLA_VICTORIA,No queda nadie en el campamento. Se han ido.
 PCH_BATALLA_DERROTA,Has caído. El barrio aguanta: vuelve a la línea.
-PCH_BATALLA_ALIADOS,Los del barrio salen contigo.
 PCH_BATALLA_ARMA,1: honda · 2: porra · 3: escudo
 PCH_NPC_MADRE,Tu madre
 PCH_NPC_HERMANA,Tu hermana

@@ -77,7 +77,7 @@ func _run() -> void:
 	)
 	var far: PhaseResult = await _phase(manager, state, campaign, FAR_DISTANCE, FAR_GRACE_SECONDS)
 	var far_eight: PhaseResult = await _phase(
-		manager, state, campaign, FAR_DISTANCE, FAR_GRACE_SECONDS, false, 3
+		manager, state, campaign, FAR_DISTANCE, FAR_GRACE_SECONDS, false, 8
 	)
 	steps.check("fase 50 m: batalla activa y chancas", near.ok)
 	# La comprobación de IDLE a 50 m era tautológica: el jugador está a 50 m y
@@ -177,7 +177,7 @@ func _phase(
 	distance: float,
 	grace_seconds: float,
 	opposite_enemy: bool = false,
-	wave: int = 1,
+	enemies: int = 4,
 ) -> PhaseResult:
 	_clear_campaign(manager)
 	state.clear()
@@ -206,10 +206,7 @@ func _phase(
 	await _wait_seconds(0.2)
 	state.set_flag(&"m01_queda", 1)
 	await _wait_seconds(0.2)
-	battle.force_start()
-	# Prueba: fuerza una oleada concreta para medir los ocho puestos.
-	if wave > 1:
-		battle._start_wave(wave)
+	battle.force_start(CampPlan.build([enemies]))
 	var selected: ChancaWarrior = null
 	if opposite_enemy:
 		for node: Node in get_nodes_in_group(&"chanca_warrior"):

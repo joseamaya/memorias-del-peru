@@ -20,6 +20,116 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Descartado:** bajar también el mapa de sombras del sol a 1024. Ahorra 7,6 MB, pero las sombras se ven en todo el juego.
 
+## 2026-12-28 — 4.3.6: la pausa
+
+**Decidido por el responsable:** el plan de la 4.3.6. Entre la bajada y la entrada que cede hay un respiro en la entrada del oeste: tres tareas y **tiempo para dos**. Acaba al terminar la segunda, o a los dos minutos; ese límite no se enseña en pantalla.
+
+| Tarea | Si se hace | Si no |
+|---|---|---|
+| Tapar la entrada del oeste | Todos van a la otra entrada | Dos vecinos se quedan de guardia |
+| Llevar piedras | El jugador vuelve a 12 y dos vecinos usan honda | Sigue con las que le queden |
+| Sacar a los heridos | Vuelven a la línea | Faltan en el momento 2 |
+
+**Reglas:** siempre van al menos tres vecinos. Caer en el momento 2 lo repite con lo que se hizo en la pausa y con las piedras que se tenían al empezarlo. En la cuesta vuelven a ser seis, y el muro desaparece.
+
+**Cómo está hecho:** la pausa son datos (`BattlePause`, dentro de `carmenca.tres`): sitios, tiempos, cuántos guardan y cuántos tiran. `PauseTasks` lleva las tareas; `EntryBarricade`, el muro, y `AllySling`, la honda del vecino, que necesita ver al chanca. El reparto lo decide `BattleLine`.
+
+**Lo que se aprendió**
+- **El refugio de los heridos de la bajada estaba dentro de una casa** (1064, 302) y no se podía llegar a ellos. Pasa a (1052, 300), y una prueba exige que todos los refugios queden al aire libre.
+- **La segunda entrada era demasiado para quien no levantaba a los heridos.** Con cinco y cinco chancas, el jugador simulado caía una vez con varias parejas. El segundo grupo **pasa de cinco a cuatro**, así que la cifra de la entrega anterior queda superada.
+
+**Equilibrio simulado, con cinco y cuatro** (una partida por caso, ocho peleando): se gana siempre. Cinco, sin caídas, en 71–76 s. Tres, con una caída antes de ganar: sin hacer nada y con dos heridos, en las dos entradas; y con muro y piedras pero dos heridos sin levantar, en el noreste. Quieto no se gana en ninguna de las tres probadas, aun con muro, piedras y ningún herido.
+
+**Rendimiento:** **sin verificar.** La tarjeta gráfica estaba ocupada por otros trabajos en todas las medidas. En esas condiciones, el mismo sitio dio 36,0 FPS antes de la batalla y 38,8 y 42,3 en la pausa: no se aprecia un coste propio de la pausa, pero la cifra absoluta no vale. Hay que repetirla con la máquina libre; el objetivo de 60 sigue siendo de la 4.3.12.
+
+**Límites:** el muro no borra el foso: en la pausa aún se puede cavar. Los personajes de la batalla siguen siendo de maqueta, y la duración queda por debajo de los 10–15 minutos previstos. Falta la prueba humana.
+
+## 2026-12-27 — 4.3.5, segunda parte: la entrada que cede
+
+**Qué se añade:** el momento 2, entre la bajada y la cuesta. Los chancas entran por el noroeste o el noreste: **por la que no tenga foso**; con las dos igual, por el noroeste. Se elige al empezar el momento, y caer no la cambia.
+
+**Cómo se juega:** cinco chancas y luego otros cinco. Al llegar los segundos, los vecinos retroceden hasta las casas. Si las dos entradas tienen foso, dos caen dentro.
+
+**Cómo está hecho:** un momento puede tener un gemelo en otra entrada (`twin`) y un segundo puesto (`fall_back`). Todo sigue en `carmenca.tres`.
+
+**Lo que se aprendió**
+- **Al romperse, huían hacia dentro del barrio:** la única ruta a las afueras salía por el oeste. Ahora se van por donde entraron (`flees_back`).
+- **El puesto de los vecinos tiene que llegar más lejos aquí:** con 12 m salían tarde y el jugador peleaba solo. Con 16 m, el jugador simulado gana sin caer.
+
+**Equilibrio simulado:** peleando se gana en 69–78 s, sin caídas, con foso y sin él. Quieto no se gana en ninguna de las dos entradas.
+
+**Rendimiento, por debajo del objetivo:** en Medio, 1080p, con la batalla en marcha, 58,0 FPS en el noroeste y 57,8 en el noreste; 50,6 y 48,6 en la peor dirección. 311 draw calls, 0,97 M de triángulos y 246 MB como mucho. Una pasada por entrada, con personajes de maqueta: los definitivos pesarán más. Queda para la 4.3.12, que no se cierra sin 60.
+
+**Pendiente:** Chanan Cury Coca debía aguantar entre las casas y **no aparece todavía**; el texto no la nombra para no prometerla.
+
+## 2026-12-27 — 4.3.5, primera parte: la batalla baja al arrabal
+
+**Decidido por el responsable:** el plan de la 4.3.5. La segunda entrada será la peor preparada entre noroeste y noreste, nunca el vado: allí muere el agricultor, fuera de la vista. Hasta la víspera (4.3.7), la batalla empieza al salir por la entrada del oeste. Va en dos PR: esta trae los momentos 1 y 3; la siguiente, el 2.
+
+**Qué cambia**
+- **La bajada:** cinco chancas y luego seis bajan de Carmenca hasta la entrada del oeste, donde los vecinos sostienen el paso. Se empieza con la honda.
+- **El foso actúa a la vista:** los dos primeros caen dentro y los demás pierden ánimo por verlos. Desaparecen el enemigo que restaba cada obra y el ánimo que quitaba (`loss_per_work`).
+- **La cuesta:** tres grupos esperan camino arriba y despiertan al acercarse. Acaba en el campamento vacío. El estandarte se retira (C9).
+- **Caer repite el momento.** Al romper un grupo se recobran 50 puntos de salud, y cada momento empieza con la salud entera: sin eso, el jugador torpe caía siempre en el segundo grupo.
+
+**Cómo está hecho:** la batalla son datos (`data/batalla/carmenca.tres`): momentos, grupos, caminos y sitios. `carmenca_battle.gd` pasa de 401 líneas a unas 260; los chancas los lleva `BattleHost` y los vecinos, `BattleLine`.
+
+**Lo que se aprendió**
+- **Había que rodear los muros.** Vecinos y chancas iban siempre recto. Ahora, en el arrabal, piden la ruta una vez por segundo (`BattleWalk`).
+- **Las rutas atravesaban las pircas del arrabal.** No estaban en el navmesh, y la primera versión de esta PR daba por hecho que sí. Ya están, y `defense_works_check` comprueba que ninguna ruta cruza un muro. También cambia por dónde salen los vecinos.
+- **Quien huía pegado al muro se atascaba en la esquina de la entrada.** Daba por alcanzado cada punto de la ruta a 1,5 m y cortaba la esquina; ahora, a 0,5 m. `chanca_flee_check` sale también desde el muro.
+- **Con el foso hecho, por el noroeste y el noreste no cabía nadie.** La pirca norte se acorta 5 m por un lado y 2 m por el otro, y el foso del noreste se corre 2,5 m: las tres entradas miden ahora entre 8 y 9 m. Los fosos ya construidos se conservan.
+- **El enlace entre la ciudad y las afueras atravesaba la pirca** del oeste. Su extremo pasa a estar fuera de la entrada.
+- **Los chancas llegaban metidos unos en otros:** el director del combate sabía separarlos, pero nadie se lo pedía.
+- **Lejos del jugador se usa la altura del terreno** y no solo su colisión, para que nadie lo atraviese.
+- **La línea de vecinos estaba demasiado atrás:** el jugador recibía todos los golpes y ellos, ninguno.
+
+**Equilibrio simulado:** quieto no se gana la bajada, ni con foso. Un jugador torpe que pelea gana los dos momentos sin caer o con una caída.
+
+**Rendimiento, sin dar por bueno:** medido en Medio con otro programa ocupando la máquina. En la entrada del oeste, 50,6 FPS con batalla y 54,7 sin ella; en la cuesta, 61,4. En las mismas condiciones, `measure_arrabal_battle` dio 56,1 donde el día 26 daba 60,5. Hay que repetirlo con la máquina libre; el punto (1050, 305) ya es lento sin batalla.
+
+**Pruebas:** las de movimiento entre tiendas siguen en el campamento con un plan de prueba (`CampPlan`).
+
+**Pendiente:** que los vecinos que no pelean se pongan a cubierto; y la duración, que sin la pausa (4.3.6) queda por debajo de los 10 minutos.
+
+## 2026-12-27 — 4.3.4: los vecinos caen heridos y la línea ya no gana sola
+
+**Antes:** los chancas solo atacaban al jugador y los vecinos eran invulnerables: con el jugador quieto ganaban en 44 s. **Ahora** (C3, C5) cada chanca va a por quien tenga más cerca. El vecino que recibe demasiado se retira andando, se sienta a la espalda de la línea y vuelve al cerrarse la oleada. Nadie muere.
+
+**Valores** (`vecinos_linea.tres`): aguantan 60 y pegan 4 cada 1,4 s; antes, 12 cada 1,2 s. El ánimo que quita cada foso baja de 8 a 5, porque con cuatro fosos la línea volvía a ganar sola.
+
+**Cómo se eligieron:** simulando la batalla con un jugador quieto y con otro torpe, que va al más cercano y nunca se cubre. Quieto no gana en ninguno de los 9 casos (0, 2 y 4 fosos; tres posiciones). Peleando gana en los 6 (0 y 2 fosos), con entre cero y tres caídas y en 34–108 s. Con 5 de daño ya se ganaba quieto en cinco de las seis combinaciones con fosos: hay poco margen y el equilibrio fino sigue siendo de 4.3.12.
+
+**En pantalla:** el estado dice cuántos vecinos siguen en pie, y un aviso cuando uno se retira.
+
+**Consecuencia:** `carmenca_flow_check` ya no exige que los aliados cierren las oleadas; mide su movimiento. Su margen de cruce vuelve a 0,25 s: con los chancas repartidos no hace falta el de 0,40.
+
+**Pendiente:** que alguien tenga que sacar al herido para que vuelva es de la pausa (4.3.6).
+
+## 2026-12-27 — 4.3.3: los chancas pierden el ánimo y huyen
+
+**Antes:** la moral existía, pero ningún golpe la bajaba; había que derribar a todos. **Ahora** (C4) cada herida y cada compañero caído o huido la bajan. Cuando a uno no le queda, corre, y eso arrastra a los demás.
+
+**Cómo queda:** un grupo de ocho se rompe tras caer cuatro o cinco. Cada foso construido les quita ánimo antes de empezar, sin tope: el tercero y el cuarto ya sirven de algo. Los valores están en `chancas_moral.tres`.
+
+**La huida:** siguen el camino hacia el oeste con la malla de navegación, a 4,4 m/s, y desaparecen a 60 m o fuera de la vista. Quien huye no vuelve, no cuenta para la oleada y los vecinos no lo persiguen; el jugador sí puede alcanzarlo.
+
+**Detalles:** los avisos de la batalla ya no esperan en la cola de subtítulos: decían «Oleada 2» cuando la tercera huía. `carmenca_flow_check` tolera (hasta 4.3.4) un cruce entre aliados de 0,40 s en vez de 0,25: al huir un chanca, dos vecinos buscan al mismo rival y se acercan 0,27 s sin tocarse.
+
+**Sin resolver:** con el jugador quieto la batalla se sigue ganando (44 s; antes, 41). Es 4.3.4.
+
+## 2026-12-27 — 4.3.2: cada foso cierra una entrada
+
+**Antes:** los cuatro fosos estaban juntos y no cerraban nada. **Ahora** cada uno está en un paso del arrabal: oeste, noroeste, noreste y vado del camino principal. El responsable aprobó el aspecto sobre [imagen](../campaigns/01_pachacutec/documentation/img/entradas/entradas.jpg).
+
+**Hecho:** las entradas son datos (`s1_entradas.tres`); un tramo de pirca de 20 m estrecha la del noreste; el agricultor tiene su chacra junto al vado, y sale en el mapa. Los vecinos rodean los fosos. Ficha [PCH-067](../campaigns/01_pachacutec/documentation/registro_historico.md), firmada por el responsable el mismo día.
+
+**Decisión:** la chacra y el foso del sur iban a estar en mitad del arrabal. Una vista aérea enseñó que el río lo cruza, y el paso real es el vado: allí se movieron.
+
+**Consecuencias:** los ID no cambian, así que una partida antigua conserva sus fosos, en el sitio nuevo. Los pasos de los extremos del río quedan sin foso. En la batalla siguen contando dos fosos como mucho hasta 4.3.5.
+
+**Rendimiento:** la batalla va a 60,3 FPS en la entrada y a **59,9 entre las casas**, en Medio y con el mapa: una décima bajo el objetivo. Vídeo, 249 MB de 250 ([docs/08](08_entorno_y_rendimiento.md)).
+
 ## 2026-12-27 — El jugador tiene un mapa
 
 **Encargo del responsable:** «agrega un mapa para guiarnos en el juego, de esa manera sabemos dónde vamos». Aprobó el mapa grande, pidió además uno redondo y permanente como el de una imagen que adjuntó, y lo quiso abajo a la izquierda. La primera versión, un papel con sombras y curvas de nivel, no le convenció; señaló como modelo el plano de su proyecto Memorias del Tiempo, y aprobó el rehecho con ese estilo («me convence»). Estaba previsto en 4.8 y se adelanta.
@@ -38,7 +148,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 - La barra de aliento pasa a la derecha del mapa.
 - La flecha es roja, así que los encargos son dorados.
 
-**Rendimiento en la batalla (medido con la gráfica libre, Medio, 1080p, tres pasadas con mapa y cuatro sin él):** el mapa cuesta unos 0,1 ms de GPU y entre 17 y 24 draw calls (314 de 350 en la entrada). Entre las casas, 60,6 FPS con mapa y 60,7 sin él. En la entrada, **59,9 con mapa** y 60,4 sin él: una décima por debajo del objetivo de 60. La memoria de vídeo llega a 249 MB de 250, con mapa y sin él. Propuesta, pendiente del responsable: no tocar el mapa, porque casi no hay nada que ganar en él, y sacar el margen del arrabal al construir el 4.3. Bajo no se ha medido con mapa.
+**Rendimiento en la batalla (medido con la gráfica libre, Medio, 1080p, tres pasadas con mapa y cuatro sin él):** el mapa cuesta unos 0,1 ms de GPU y entre 17 y 24 draw calls (314 de 350 en la entrada). Entre las casas, 60,6 FPS con mapa y 60,7 sin él. En la entrada, **59,9 con mapa** y 60,4 sin él: una décima por debajo del objetivo de 60. La memoria de vídeo llega a 249 MB de 250, con mapa y sin él. **Decisión del responsable (2026-12-27):** no se toca el mapa, porque casi no hay nada que ganar en él; el margen se saca del arrabal al construir el [4.3](fases/F4-3-carmenca.md). Bajo no se ha medido con mapa.
 
 **Visto y sin tocar:** POI-15, «Vado del río», está a unos 70 m del río; POI-01, «Casa de la familia», se confunde con «Tu casa».
 

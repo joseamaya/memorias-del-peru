@@ -1,11 +1,10 @@
 extends SceneTree
-## Cierra la batalla de Carmenca sin que el jugador golpee: los aliados deben
-## resolver las tres oleadas alrededor de las tiendas.
+## Movimiento de los aliados en las tres oleadas, alrededor de las tiendas.
 ##
-## `carmenca_check` mata a los chancas por código, así que no ve los atascos de
-## movimiento. Este recorrido deja al jugador quieto y con salud alta, juega la
-## batalla completa con dos obras (2, 4 y 6 chancas) y exige cerrar las tres
-## oleadas en un tiempo acotado. También comprueba que los aliados ya no se apilan.
+## El jugador está quieto y con salud alta. Los aliados pelean de verdad durante
+## [constant WAVE_SECONDS]; como desde 4.3.4 no ganan solos, la prueba derriba
+## entonces a los chancas que queden. Que la línea ceda lo mide
+## `carmenca_line_check`; aquí, que los aliados no se apilan ni se atascan.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const CAMPAIGN: StringName = &"01_pachacutec"
@@ -14,21 +13,17 @@ const CAMP: Vector3 = Vector3(787.0, 0.0, 307.0)
 const BUILT_WORKS: int = 2
 const ALLIES: int = AlliedFormation.SLOT_COUNT
 const MAX_SECONDS: float = 90.0
-## Tras la última oleada se deja asentar el grupo y se muestrea un rato: una
-## separación de un solo fotograma no vale.
+const WAVE_SECONDS: float = 12.0
+## Tras la última oleada se deja asentar el grupo y se muestrea un rato.
 const POST_BATTLE_SECONDS: float = 10.0
 const STILL_SAMPLE_SECONDS: float = 3.0
 const MAX_ALLY_DRIFT: float = 0.35
-## Un temblor en el sitio recorre mucho sin desplazarse: se mide el recorrido
-## por fotograma y los cambios de sentido, no solo la distancia al inicio.
 const MAX_ALLY_PATH: float = 0.30
 const MAX_ALLY_REVERSALS: int = 6
 const MIN_ALLY_GAP: float = 0.9
 ## Contacto de dos cápsulas de 0,38 m: por debajo hay solapamiento real.
 const MIN_ALLY_CONTACT: float = AlliedWarrior.BODY_RADIUS * 2.0
-## Un fotograma de tránsito no es una estancia: el aliado puede cambiar de
-## seguir a combatir entre su lógica y la comprobación. El defecto medido antes
-## del arreglo era de 641 fotogramas-aliado; se toleran dos.
+## Un fotograma de tránsito no es una estancia (el defecto eran 641).
 const MAX_TENT_TRANSIT_FRAMES: int = 2
 ## Un hueco bajo 0,9 m se tolera mientras sea un cruce breve.
 const COMBAT_GAP_GRACE_SECONDS: float = 0.25
@@ -131,7 +126,7 @@ func _run() -> void:
 	var point: Vector3 = CAMP_QUIET_POINT
 	player.global_position = Vector3(point.x, region.height_at(point.x, point.z) + 0.3, point.z)
 	player.rotation.y = 0.0
-	battle.force_start()
+	battle.force_start(CampPlan.build([2, 4, 6], true))
 	steps.check("batalla activa", battle.is_active())
 	steps.check("seis aliados", battle.get_ally_count() == ALLIES)
 	if not steps.is_ok():
@@ -157,8 +152,9 @@ func _run() -> void:
 	var last_gap_ms: int = Time.get_ticks_msec()
 	var deadline: float = float(Time.get_ticks_msec()) + MAX_SECONDS * 1000.0
 	while float(Time.get_ticks_msec()) < deadline:
-		var wave: int = battle.get_wave()
 		var alive: int = battle.get_enemy_count()
+		# La oleada cuenta desde que sale: puede esperar a que haya sitio.
+		var wave: int = battle.get_moment_index() + 1 if alive > 0 else 0
 		if wave > 0 and wave < seen.size() and alive > seen[wave]:
 			seen[wave] = alive
 		if wave > 0 and not wave_since.has(wave):
@@ -168,20 +164,22 @@ func _run() -> void:
 			var wave_elapsed: float = float(Time.get_ticks_msec() - since) / 1000.0
 			if wave_elapsed >= IDLE_GRACE_SECONDS and _idle_enemy_count() > 0:
 				idle_found = true
+		if (
+			wave_since.has(wave)
+			and Time.get_ticks_msec() - wave_since[wave] > WAVE_SECONDS * 1000.0
+		):
+			_fell_enemies()
 		# Solo se mide la separación mientras hay enemigos vivos: entre oleadas
 		# los aliados siguen al jugador y cruzan cerca de las tiendas, y eso no
-		# es apilamiento de combate. La quietud se mide aparte, al final. Se
-		# muestrea por fotograma de física: a 0,1 s un cruce de 0,58 m podía
-		# caer entre dos muestras.
+		# es apilamiento de combate. Se muestrea por fotograma de física.
 		var gap_now: int = Time.get_ticks_msec()
 		var gap_delta: float = float(gap_now - last_gap_ms) / 1000.0
 		last_gap_ms = gap_now
 		var in_combat: bool = (
-			battle.get_state() == CarmencaBattle.State.WAVE and battle.get_enemy_count() > 0
+			battle.get_state() == CarmencaBattle.State.FIGHT and battle.get_enemy_count() > 0
 		)
 		if in_combat:
-			# Solo cuenta aliados con objetivo: un seguidor puede estar un
-			# fotograma dentro mientras sale; la quietud exige 0 a los 10 s.
+			# Solo cuenta aliados con objetivo, no a quien sale siguiendo.
 			for node: Node in get_nodes_in_group(&"allied_warrior"):
 				var ally: AlliedWarrior = node as AlliedWarrior
 				if ally == null:
@@ -200,7 +198,7 @@ func _run() -> void:
 				combat_contact = true
 		else:
 			combat_gap_low = 0.0
-		if battle.get_state() == CarmencaBattle.State.STANDARD:
+		if battle.get_moment_index() == WAVE_SIZES.size():
 			cleared = true
 			break
 		await physics_frame
@@ -326,17 +324,23 @@ func _probe_stillness(seconds: float, tents: Array[CampLayout.Tent]) -> Stillnes
 	return report
 
 
-func _ally_positions() -> Array[Vector3]:
+func _ally_positions(standing: bool = false) -> Array[Vector3]:
 	var positions: Array[Vector3] = []
 	for node: Node in get_nodes_in_group(&"allied_warrior"):
 		var ally: AlliedWarrior = node as AlliedWarrior
-		if ally != null:
+		if ally != null and (ally.is_standing() or not standing):
 			positions.append(ally.global_position)
 	return positions
 
 
+## Solo los que siguen en la línea: los heridos se cruzan al retirarse.
 func _min_ally_gap() -> float:
-	return _min_gap(_ally_positions())
+	return _min_gap(_ally_positions(true))
+
+
+func _fell_enemies() -> void:
+	for node: Node in get_nodes_in_group(&"chanca_warrior"):
+		(node as ChancaWarrior).take_damage(500.0)
 
 
 func _min_gap(positions: Array[Vector3]) -> float:
@@ -363,13 +367,9 @@ func _flat_distance(first: Vector3, second: Vector3) -> float:
 
 
 func _spawn() -> RegionWorld:
-	var packed: PackedScene = load(SCENE_PATH) as PackedScene
-	if packed == null:
-		return null
-	var world: RegionWorld = packed.instantiate() as RegionWorld
-	if world == null:
-		return null
-	root.add_child(world)
+	var world: RegionWorld = (load(SCENE_PATH) as PackedScene).instantiate() as RegionWorld
+	if world != null:
+		root.add_child(world)
 	return world
 
 

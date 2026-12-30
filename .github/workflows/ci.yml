@@ -419,6 +419,24 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/carmenca_flow_check.gd 2>&1 | tee /tmp/carmenca_flow.log
           python3 tools/check_output.py /tmp/carmenca_flow.log
 
+      - name: Huida de los chancas
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --fixed-fps 60 --path . --script res://tests/chanca_flee_check.gd 2>&1 | tee /tmp/chanca_flee.log
+          python3 tools/check_output.py /tmp/chanca_flee.log
+
+      - name: La línea de vecinos
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --fixed-fps 60 --path . --script res://tests/carmenca_line_check.gd 2>&1 | tee /tmp/carmenca_line.log
+          python3 tools/check_output.py /tmp/carmenca_line.log
+
+      - name: La pausa de la batalla
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --fixed-fps 60 --path . --script res://tests/pause_check.gd 2>&1 | tee /tmp/pause.log
+          python3 tools/check_output.py /tmp/pause.log
+
       - name: Alerta de la oleada de Carmenca
         run: |
           set -o pipefail

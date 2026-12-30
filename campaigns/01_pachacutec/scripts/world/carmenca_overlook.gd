@@ -68,7 +68,7 @@ func get_tent_count() -> int:
 
 
 ## Centro del campamento en coordenadas de mundo y sin altura. Lo usan la
-## geometría de las tiendas y [CarmencaBattle]: el estandarte y el radio de
+## geometría de las tiendas y [CarmencaBattle]: el final de la cuesta y las
 ## activación tienen que caer en el mismo sitio que las tiendas.
 func camp_center() -> Vector3:
 	return global_position + CAMP_OFFSET

@@ -544,3 +544,17 @@ Ocho chancas y seis vecinos con modelo, animación, sombra y porra, peleando alr
 - **Los triángulos pasan de los 1,2 M generales.** El responsable admitió el 2026-12-26 hasta 1,8 M solo durante la batalla. Sin batalla ya hay 0,98 M y cada combatiente suma unos 50.000, contando su sombra. Simplificar las mallas (`lod_bias` 0,2, una pasada) gana menos de 1 FPS: no son lo que frena.
 - **Poner a cubierto a los vecinos ahorra 0,2–0,3 ms**, no lo que se esperaba.
 - Los guerreros chancas llevan modelos de vecino, porque los suyos no existen. No se han medido heridos, sonido ni HUD de batalla.
+
+### El arrabal con las cuatro entradas y la chacra (4.3.2, 2026-12-27)
+
+La misma prueba de 4.3.1, con el mapa redondo en pantalla y sin otro programa en la gráfica. Medio: mediana de cuatro pasadas. Bajo: una sola pasada.
+
+| Punto | Medio: FPS | Antes, con mapa | 1 % peor | Peor dirección | Gráfica | Bajo: FPS |
+|---|---|---|---|---|---|---|
+| Batalla, entrada del oeste | 60,3 | 59,9 | 53,3 | 53,7 | 15,8 ms | 66,1 |
+| Batalla, entre las casas | **59,9** | 60,6 | 51,5 | 53,6 | 15,8 ms | 67,8 |
+
+- **No se cumplen los 60 FPS entre las casas, por una décima**, y `measure_arrabal_battle` sale con código 1. La entrada sube 0,4 y las casas bajan 0,7 respecto a la medida anterior.
+- Peor caso en batalla: 314 draw calls de 350, 1,71 M de triángulos de 1,8 M y **249,2 MB de vídeo de 250**. Como antes de este cambio.
+- Todo el Cusco en guerra, sin batalla (`measure_cusco_around --phase=guerra`, una pasada): 67,2 FPS, 323 draw calls, 0,94 M de triángulos y 244 MB.
+- El margen se gana dentro del bloque 4.3, según la decisión del responsable del 2026-12-27.

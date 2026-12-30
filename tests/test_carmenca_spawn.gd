@@ -88,31 +88,29 @@ func test_chanca_guard_is_the_camp_not_the_player() -> bool:
 	var anchor: Vector3 = CarmencaBattle.CAMP
 	var inside: Vector3 = anchor + Vector3(50.0, 0.0, 0.0)
 	var outside: Vector3 = anchor + Vector3(120.0, 0.0, 0.0)
-	var edge_inside: Vector3 = anchor + Vector3(ChancaWarrior.GUARD_RADIUS - 0.01, 0.0, 0.0)
-	var edge_outside: Vector3 = anchor + Vector3(ChancaWarrior.GUARD_RADIUS + 0.01, 0.0, 0.0)
-	var ok: bool = ChancaWarrior.within_guard(inside, anchor)
-	ok = ok and not ChancaWarrior.within_guard(outside, anchor)
-	ok = ok and ChancaWarrior.within_guard(edge_inside, anchor)
-	return ok and not ChancaWarrior.within_guard(edge_outside, anchor)
+	var edge_inside: Vector3 = anchor + Vector3(ChancaGuard.RADIUS - 0.01, 0.0, 0.0)
+	var edge_outside: Vector3 = anchor + Vector3(ChancaGuard.RADIUS + 0.01, 0.0, 0.0)
+	var ok: bool = ChancaGuard.within(inside, anchor)
+	ok = ok and not ChancaGuard.within(outside, anchor)
+	ok = ok and ChancaGuard.within(edge_inside, anchor)
+	return ok and not ChancaGuard.within(edge_outside, anchor)
 
 
 func test_chanca_guard_has_hysteresis() -> bool:
 	# Salir a 60 m y volver a 55: un jugador que camina alrededor del borde no
 	# debe hacer alternar a la oleada entre perseguir y volver cada fotograma.
 	var anchor: Vector3 = CarmencaBattle.CAMP
-	var just_out: Vector3 = anchor + Vector3(ChancaWarrior.GUARD_RADIUS + 0.01, 0.0, 0.0)
+	var just_out: Vector3 = anchor + Vector3(ChancaGuard.RADIUS + 0.01, 0.0, 0.0)
 	var in_band: Vector3 = (
-		anchor
-		+ Vector3(ChancaWarrior.GUARD_RADIUS - ChancaWarrior.GUARD_HYSTERESIS + 1.0, 0.0, 0.0)
+		anchor + Vector3(ChancaGuard.RADIUS - ChancaGuard.HYSTERESIS + 1.0, 0.0, 0.0)
 	)
 	var back_in: Vector3 = (
-		anchor
-		+ Vector3(ChancaWarrior.GUARD_RADIUS - ChancaWarrior.GUARD_HYSTERESIS - 0.01, 0.0, 0.0)
+		anchor + Vector3(ChancaGuard.RADIUS - ChancaGuard.HYSTERESIS - 0.01, 0.0, 0.0)
 	)
-	var ok: bool = ChancaWarrior.guard_returns(just_out, anchor, false)
-	ok = ok and ChancaWarrior.guard_returns(in_band, anchor, true)
-	ok = ok and not ChancaWarrior.guard_returns(back_in, anchor, true)
-	return ok and not ChancaWarrior.guard_returns(in_band, anchor, false)
+	var ok: bool = ChancaGuard.returns(just_out, anchor, false)
+	ok = ok and ChancaGuard.returns(in_band, anchor, true)
+	ok = ok and not ChancaGuard.returns(back_in, anchor, true)
+	return ok and not ChancaGuard.returns(in_band, anchor, false)
 
 
 func test_chanca_posts_are_clear_of_tents_and_separated() -> bool:

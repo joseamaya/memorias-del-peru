@@ -139,7 +139,7 @@ El estado del mundo sigue en `guerra` hasta la segunda batalla (D8). El cambio l
 | Acontecimientos | La bajada al amanecer; la primera noche sin fuegos en Carmenca |
 | POI (3) | Entrada del oeste, campamento abandonado y chacra del agricultor. Hoy ningún POI de S1 o S2 se abre en esta fase |
 
-**La chacra del agricultor solo existe hoy en los diálogos.** Hay que darle un sitio en el terreno, cerca de la entrada que defiende; va en 4.3.2.
+La chacra del agricultor solo existía en los diálogos. Desde 4.3.2 está junto al vado del camino principal, que es la entrada que defiende ([PCH-067](../../campaigns/01_pachacutec/documentation/registro_historico.md)).
 
 ## 5. Lugares, arte y presupuesto
 
@@ -174,17 +174,19 @@ Cada una es una rama y un PR.
 | # | Tarea | Criterio de aceptación | Cómo se prueba |
 |---|---|---|---|
 | 4.3.1 | **Prueba de rendimiento:** 14 personajes con modelo peleando en la entrada del oeste | ≥ 60 FPS en Medio y ≥ 30 en Bajo. **Si no llega, se para y se decide contigo** | Medición nueva, tres pasadas. **Hecha:** cumple, con 1,8 M de triángulos admitidos en batalla |
-| 4.3.2 | Cuatro entradas y fosos separados | Cada foso cierra un paso; partida antigua sin perder obras | `defense_works_check`; rutas de vecinos |
-| 4.3.3 | Moral y huida | Un grupo se rompe y huye; nadie se queda atascado | Pruebas de moral; recorrido de huida |
-| 4.3.4 | Vecinos que caen heridos | Se retiran y vuelven; con el jugador quieto la línea no gana | `carmenca_flow_check` con su criterio invertido |
-| 4.3.5 | Batalla por momentos, descrita en datos | Los tres momentos y la derrota se juegan enteros; `carmenca_battle.gd` se reparte, porque ya tiene 400 líneas | `carmenca_check` rehecho |
-| 4.3.6 | La pausa y el oficio | Cada acción se nota en el momento siguiente | Recorrido por cada pareja de acciones |
+| 4.3.2 | Cuatro entradas y fosos separados | Cada foso cierra un paso; partida antigua sin perder obras | `defense_works_check`; rutas de vecinos. **Hecha** (2026-12-27): oeste, noroeste, noreste y vado; [imagen](../../campaigns/01_pachacutec/documentation/img/entradas/entradas.jpg) |
+| 4.3.3 | Moral y huida | Un grupo se rompe y huye; nadie se queda atascado | Pruebas de moral; recorrido de huida. **Hecha** (2026-12-27): `test_group_morale` y `chanca_flee_check` |
+| 4.3.4 | Vecinos que caen heridos | Se retiran y vuelven; con el jugador quieto la línea no gana | `carmenca_flow_check` con su criterio invertido. **Hecha** (2026-12-27): el criterio va aparte, en `carmenca_line_check` |
+| 4.3.5 | Batalla por momentos, descrita en datos | Los tres momentos y la derrota se juegan enteros; `carmenca_battle.gd` se reparte, porque ya tiene 400 líneas | `carmenca_check` rehecho. **Hecha** (2026-12-27), sin tu prueba. Cede la peor preparada entre noroeste y noreste. Falta Chanan Cury Coca en la pelea |
+| 4.3.6 | La pausa y el oficio | Cada acción se nota en el momento siguiente | `pause_check`: cada pareja de acciones, y ninguna. **Hecha** (2026-12-28), sin tu prueba |
 | 4.3.7 | M04, la víspera | Se juega sin marcador; las cuatro entradas se leen antes de dormir | Recorrido; guardar y cargar a media víspera |
 | 4.3.8 | El coste y el día siguiente | El agricultor falta en todas partes; los textos cubren los tres finales del agua | Recorrido por desenlace; carga posterior |
 | 4.3.9 | Secundarias, encargo, acontecimientos y POI | Cada desenlace deja huella visible y guardada | Recorrido por desenlace |
 | 4.3.10 | Personajes chancas, Cusi Yupanqui y campamento | Aprobados por ti en imagen | Capturas fijas; medición |
 | 4.3.11 | Memoria y fichas históricas | Todo el contenido nuevo con ID, texto y clasificación | `test_phase_content`; enlaces |
 | 4.3.12 | Equilibrio, medición y cierre | Criterio de paso de §8 | `measure_battle` en el arrabal; tu partida |
+
+**Margen de la batalla (decisión del responsable, 2026-12-27):** se gana dentro de este bloque, en el arrabal y no en el mapa. Hoy la entrada va a 59,9 FPS en Medio con el mapa y la memoria de vídeo a 249 MB de 250. Por eso hay que hacer sitio antes de añadir el arte de 4.3.10, y 4.3.12 no se cierra sin ≥ 60 FPS en Medio con el mapa en pantalla y ≤ 250 MB.
 
 **Orden:** 4.3.1 decide si C1 es viable. Después, 4.3.2 a 4.3.6 dejan la batalla jugable en maqueta y **la pruebas tú antes de seguir**: si no divierte, no se viste. Luego, historia (4.3.7 a 4.3.9) y arte (4.3.10).
 

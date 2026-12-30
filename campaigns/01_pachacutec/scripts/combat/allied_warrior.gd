@@ -3,25 +3,43 @@ extends CharacterBody3D
 ## Vecino que sale a la defensa junto al jugador.
 ##
 ## Versión mínima y legible: busca al chanca más cercano, se le acerca y golpea.
-## Si no queda ninguno, vuelve junto al jugador. No muere: los chancas van a por
-## el jugador, y una IA de aliados completa no cabe en la slice. Es bloqueo.
+## Si no queda ninguno, vuelve junto al jugador. No muere: cuando recibe
+## demasiado se retira herido y se sienta en el refugio hasta el momento
+## siguiente.
+
+signal wounded(ally: AlliedWarrior)
 
 const BODY_RADIUS: float = 0.38
 const BODY_HEIGHT: float = 1.72
 const GRAVITY: float = 24.0
 const ALLY_LAYER: int = 16
 const ATTACK_RANGE: float = 1.8
-const ATTACK_DAMAGE: float = 12.0
-const ATTACK_COOLDOWN: float = 1.2
+const WOUNDED_SPEED: float = 1.9
 const STOP_DISTANCE: float = 1.25
+## Más lejos que esto de quien sigue, va por la ruta.
+const ROUTE_DISTANCE: float = 12.0
+## A quien tiene encima le pega aunque esté fuera de su puesto.
+const OWN_REACH: float = 3.0
 const BODY_COLOR: Color = Color(0.30, 0.45, 0.55)
 const HEAD_COLOR: Color = Color(0.60, 0.52, 0.38)
 
 var player: PlayerFPS = null
+var rules: LineRules = LineRules.new()
+var walk: BattleWalk = BattleWalk.new(Callable())
+## Solo quien recibió piedras en la pausa.
+var sling: AllySling = null
 
 var _mesh: MeshInstance3D = null
+var _head: MeshInstance3D = null
 var _cooldown: float = 0.0
+var _taken: float = 0.0
+var _is_wounded: bool = false
+var _retreat_path: Callable = Callable()
+var _retreat: FleeRun = null
 var _slot: int = 0
+var _post: Vector3 = Vector3.ZERO
+var _post_forward: Vector3 = Vector3.FORWARD
+var _hold_radius: float = 0.0
 var _tents: Array[CampLayout.Tent] = []
 var _formation_forward: Vector3 = Vector3.FORWARD
 var _last_player_position: Vector3 = Vector3.ZERO
@@ -67,14 +85,81 @@ func _ignore_tent_collisions() -> void:
 			add_collision_exception_with(body)
 
 
+## Aguante de la línea y quién da la ruta al refugio: una función que recibe la
+## posición y el hueco y devuelve los puntos.
+func set_line(value: LineRules, retreat_path: Callable) -> void:
+	rules = value
+	_retreat_path = retreat_path
+
+
+## Sostiene un puesto: solo pelea con quien se acerque a él.
+func hold(at: Vector3, forward: Vector3, radius: float) -> void:
+	_post = at
+	_post_forward = forward
+	_hold_radius = radius
+
+
+## Deja el puesto y acompaña al jugador.
+func release() -> void:
+	_hold_radius = 0.0
+
+
+func is_standing() -> bool:
+	return not _is_wounded
+
+
+## ¿Ha llegado herido al refugio?
+func is_seated() -> bool:
+	return _is_wounded and _mesh.scale.y < 1.0
+
+
+func take_damage(amount: float) -> void:
+	if _is_wounded or amount <= 0.0:
+		return
+	_taken += amount
+	if _taken < rules.health:
+		return
+	var path: PackedVector3Array = PackedVector3Array()
+	if _retreat_path.is_valid():
+		path = _retreat_path.call(global_position, _slot)
+	_fall_out(path)
+	wounded.emit(self)
+
+
+## Sigue herido, ya sentado en [param at].
+func rest(at: Vector3) -> void:
+	global_position = at
+	_fall_out(PackedVector3Array())
+
+
+func _fall_out(path: PackedVector3Array) -> void:
+	_is_wounded = true
+	collision_mask = 1
+	_retreat = FleeRun.new(path)
+
+
+## Vuelve a la línea, curado.
+func recover() -> void:
+	_taken = 0.0
+	_is_wounded = false
+	_retreat = null
+	collision_mask = 3
+	_sit(false)
+
+
 func _physics_process(delta: float) -> void:
 	_apply_gravity(delta)
+	if _is_wounded:
+		_walk_to_refuge(delta)
+		return
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	if sling != null:
+		sling.advance(delta, self)
 	var target: ChancaWarrior = _nearest_enemy()
 	if target != null:
 		_engage(target, delta)
 	elif player != null and is_instance_valid(player):
-		_follow_player()
+		_follow(delta)
 	else:
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -99,7 +184,24 @@ func _avoid_obstacles() -> void:
 	velocity.z = adjusted.z
 
 
-func _engage(target: ChancaWarrior, _delta: float) -> void:
+func _walk_to_refuge(delta: float) -> void:
+	var heading: Vector3 = _retreat.direction(global_position, delta)
+	velocity.x = heading.x * WOUNDED_SPEED
+	velocity.z = heading.z * WOUNDED_SPEED
+	_face(heading)
+	_sit(heading.is_zero_approx())
+	_avoid_obstacles()
+	move_and_slide()
+
+
+## Maqueta: sentado, la cápsula baja a la mitad.
+func _sit(value: bool) -> void:
+	_mesh.scale.y = 0.55 if value else 1.0
+	_mesh.position.y = BODY_HEIGHT * 0.5 * _mesh.scale.y
+	_head.position.y = (BODY_HEIGHT - 0.04) * _mesh.scale.y
+
+
+func _engage(target: ChancaWarrior, delta: float) -> void:
 	var to_target: Vector3 = target.global_position - global_position
 	to_target.y = 0.0
 	var distance: float = to_target.length()
@@ -107,21 +209,41 @@ func _engage(target: ChancaWarrior, _delta: float) -> void:
 	if distance > STOP_DISTANCE:
 		# Cada hueco flanquea por un lado distinto: sin esto, dos aliados con la
 		# misma línea de avance se acercan en paralelo y la separación no basta.
-		var side: Vector3 = Vector3(-direction.z, 0.0, direction.x)
+		var heading: Vector3 = walk.heading(global_position, target.global_position, delta)
+		var side: Vector3 = Vector3(-heading.z, 0.0, heading.x)
 		var flank: float = float(posmod(_slot, 3) - 1) * 0.45
-		var approach: Vector3 = (direction + side * flank).normalized()
+		var approach: Vector3 = (heading + side * flank).normalized()
 		velocity.x = approach.x * AlliedFormation.SPEED
 		velocity.z = approach.z * AlliedFormation.SPEED
 	else:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		_face(direction)
-		if distance <= ATTACK_RANGE and _cooldown <= 0.0 and not target.is_dead():
-			target.take_damage(ATTACK_DAMAGE)
-			_cooldown = ATTACK_COOLDOWN
+		if distance <= ATTACK_RANGE and _cooldown <= 0.0 and target.is_fighting():
+			target.take_damage(rules.damage)
+			_cooldown = rules.cooldown
 
 
-func _follow_player() -> void:
+## En su puesto o detrás del jugador, en formación.
+func _follow(delta: float) -> void:
+	if _hold_radius > 0.0:
+		_go_to_spot(_post, _post_forward, delta)
+	else:
+		_follow_player(delta)
+
+
+## Con el hueco lejos puede haber muros en medio: se va por la ruta.
+func _go_to_spot(leader: Vector3, forward: Vector3, delta: float) -> void:
+	var desired: Vector3 = AlliedFormation.follow_velocity(
+		global_position, leader, forward, _slot, _tents
+	)
+	if CampAvoidance.flat_distance(global_position, leader) > ROUTE_DISTANCE:
+		desired = walk.heading(global_position, leader, delta) * AlliedFormation.SPEED
+	velocity.x = desired.x
+	velocity.z = desired.z
+
+
+func _follow_player(delta: float) -> void:
 	var view_forward: Vector3 = -player.global_transform.basis.z
 	# Un teletransporte (derrota, carga o prueba) reinicia el rumbo; si no, la
 	# formación se queda con el de la posición anterior.
@@ -134,11 +256,7 @@ func _follow_player() -> void:
 	_formation_forward = AlliedFormation.stable_forward(
 		view_forward, player.velocity, _formation_forward
 	)
-	var desired: Vector3 = AlliedFormation.follow_velocity(
-		global_position, player.global_position, _formation_forward, _slot, _tents
-	)
-	velocity.x = desired.x
-	velocity.z = desired.z
+	_go_to_spot(player.global_position, _formation_forward, delta)
 
 
 ## Empuja al aliado fuera de sus compañeros para que no se apilen.
@@ -220,13 +338,20 @@ func _nearest_enemy() -> ChancaWarrior:
 	var best_distance: float = 32.0
 	for node: Node in get_tree().get_nodes_in_group(&"chanca_warrior"):
 		var enemy: ChancaWarrior = node as ChancaWarrior
-		if enemy == null or enemy.is_dead() or not is_instance_valid(enemy):
+		if enemy == null or not enemy.is_fighting():
 			continue
 		var distance: float = global_position.distance_to(enemy.global_position)
-		if distance < best_distance:
+		if distance < best_distance and _is_mine(enemy.global_position, distance):
 			best = enemy
 			best_distance = distance
 	return best
+
+
+## En un puesto no se sale a por quien está lejos de él.
+func _is_mine(at: Vector3, distance: float) -> bool:
+	if _hold_radius <= 0.0 or distance <= OWN_REACH:
+		return true
+	return CampAvoidance.flat_distance(at, _post) <= _hold_radius
 
 
 func _apply_gravity(delta: float) -> void:
@@ -237,10 +362,8 @@ func _apply_gravity(delta: float) -> void:
 
 
 func _face(direction: Vector3) -> void:
-	if direction.length_squared() < 0.001:
-		return
-	var yaw: float = atan2(-direction.x, -direction.z)
-	rotation.y = lerp_angle(rotation.y, yaw, 0.2)
+	if direction.length_squared() >= 0.001:
+		rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), 0.2)
 
 
 func _build_body() -> void:
@@ -252,26 +375,20 @@ func _build_body() -> void:
 	capsule.radial_segments = 8
 	capsule.rings = 4
 	_mesh.mesh = capsule
-	var cloth: StandardMaterial3D = StandardMaterial3D.new()
-	cloth.albedo_color = BODY_COLOR
-	cloth.roughness = 0.95
-	_mesh.material_override = cloth
+	_mesh.material_override = BlockoutKit.material(BODY_COLOR)
 	_mesh.position = Vector3(0.0, BODY_HEIGHT * 0.5, 0.0)
 	add_child(_mesh)
-	var head: MeshInstance3D = MeshInstance3D.new()
-	head.name = "Head"
+	_head = MeshInstance3D.new()
+	_head.name = "Head"
 	var cap: CylinderMesh = CylinderMesh.new()
 	cap.top_radius = 0.0
 	cap.bottom_radius = 0.22
 	cap.height = 0.24
 	cap.radial_segments = 7
-	head.mesh = cap
-	var head_cloth: StandardMaterial3D = StandardMaterial3D.new()
-	head_cloth.albedo_color = HEAD_COLOR
-	head_cloth.roughness = 0.95
-	head.material_override = head_cloth
-	head.position = Vector3(0.0, BODY_HEIGHT - 0.04, 0.0)
-	add_child(head)
+	_head.mesh = cap
+	_head.material_override = BlockoutKit.material(HEAD_COLOR)
+	_head.position = Vector3(0.0, BODY_HEIGHT - 0.04, 0.0)
+	add_child(_head)
 	var shape: CollisionShape3D = CollisionShape3D.new()
 	shape.name = "Collider"
 	var box: CapsuleShape3D = CapsuleShape3D.new()

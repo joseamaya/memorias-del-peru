@@ -1,0 +1,167 @@
+[gd_resource type="Resource" script_class="BattlePlan" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_group.gd" id="1_group"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_moment.gd" id="2_moment"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_plan.gd" id="3_plan"]
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/combat/battle_pause.gd" id="4_pause"]
+
+[sub_resource type="Resource" id="bajada_1"]
+script = ExtResource("1_group")
+count = 5
+at = Vector2(845, 302)
+spread = 0.45
+anchor = Vector2(1047, 312)
+route = PackedVector2Array(1000, 290, 1024, 311.5, 1037, 314, 1046, 312)
+
+[sub_resource type="Resource" id="bajada_2"]
+script = ExtResource("1_group")
+count = 6
+at = Vector2(860, 275)
+spread = 0.45
+anchor = Vector2(1047, 312)
+route = PackedVector2Array(1000, 290, 1024, 311.5, 1037, 314, 1046, 312)
+
+[sub_resource type="Resource" id="cuesta_1"]
+script = ExtResource("1_group")
+count = 3
+at = Vector2(985, 280)
+spread = 0.3
+anchor = Vector2(985, 280)
+wake_radius = 26.0
+
+[sub_resource type="Resource" id="cuesta_2"]
+script = ExtResource("1_group")
+count = 4
+at = Vector2(905, 262)
+spread = 0.35
+anchor = Vector2(905, 262)
+wake_radius = 26.0
+early = true
+
+[sub_resource type="Resource" id="cuesta_3"]
+script = ExtResource("1_group")
+count = 4
+at = Vector2(826, 302)
+spread = 0.4
+anchor = Vector2(826, 302)
+wake_radius = 28.0
+early = true
+
+[sub_resource type="Resource" id="respiro"]
+script = ExtResource("4_pause")
+start_key = &"PCH_PAUSA_INICIO"
+status_key = &"PCH_PAUSA_ESTADO"
+wall_from = Vector2(1036, 307.4)
+wall_to = Vector2(1036, 313.4)
+course_keys = Array[StringName]([&"PCH_PAUSA_TAPAR", &"PCH_PIRCA_HILADA_2", &"PCH_PIRCA_HILADA_3"])
+wall_done_key = &"PCH_PAUSA_TAPAR_HECHO"
+guard_post = Vector2(1042, 313)
+pile = Vector2(1056, 312)
+drop = Vector2(1046, 314)
+take_key = &"PCH_PAUSA_PIEDRAS_COGER"
+give_key = &"PCH_PAUSA_PIEDRAS_DAR"
+stones_done_key = &"PCH_PAUSA_PIEDRAS_HECHO"
+help_key = &"PCH_PAUSA_HERIDO"
+help_done_key = &"PCH_PAUSA_HERIDO_HECHO"
+
+[sub_resource type="Resource" id="bajada"]
+script = ExtResource("2_moment")
+id = &"bajada"
+start_key = &"PCH_BATALLA_BAJADA"
+end_key = &"PCH_BATALLA_HUYEN"
+status_key = &"PCH_BATALLA_BAJADA_ESTADO"
+groups = Array[ExtResource("1_group")]([SubResource("bajada_1"), SubResource("bajada_2")])
+entry = &"oeste"
+line = Vector2(1042, 313)
+facing = Vector2(1020, 311)
+hold_radius = 12.0
+refuge = Vector2(1052, 300)
+respawn = Vector2(1058, 308)
+pause = SubResource("respiro")
+
+[sub_resource type="Resource" id="noroeste_1"]
+script = ExtResource("1_group")
+count = 5
+at = Vector2(985, 180)
+spread = 0.4
+anchor = Vector2(1048, 268)
+route = PackedVector2Array(1030, 238, 1044, 254, 1046, 262)
+flees_back = true
+
+[sub_resource type="Resource" id="noroeste_2"]
+script = ExtResource("1_group")
+count = 4
+at = Vector2(985, 180)
+spread = 0.4
+anchor = Vector2(1051, 280)
+route = PackedVector2Array(1030, 238, 1044, 254, 1046, 262, 1051, 278)
+flees_back = true
+
+[sub_resource type="Resource" id="noreste_1"]
+script = ExtResource("1_group")
+count = 5
+at = Vector2(1165, 160)
+spread = 0.4
+anchor = Vector2(1135, 268)
+route = PackedVector2Array(1146, 238, 1140.5, 254, 1138, 264)
+flees_back = true
+
+[sub_resource type="Resource" id="noreste_2"]
+script = ExtResource("1_group")
+count = 4
+at = Vector2(1165, 160)
+spread = 0.4
+anchor = Vector2(1127, 282)
+route = PackedVector2Array(1146, 238, 1140.5, 254, 1138, 264, 1129, 278)
+flees_back = true
+
+[sub_resource type="Resource" id="cede_noreste"]
+script = ExtResource("2_moment")
+id = &"cede_noreste"
+start_key = &"PCH_BATALLA_NORESTE"
+end_key = &"PCH_BATALLA_RESISTE"
+status_key = &"PCH_BATALLA_NORESTE_ESTADO"
+groups = Array[ExtResource("1_group")]([SubResource("noreste_1"), SubResource("noreste_2")])
+entry = &"noreste"
+line = Vector2(1135, 268)
+facing = Vector2(1140, 252)
+hold_radius = 16.0
+fall_back = Vector2(1126, 284)
+fall_back_key = &"PCH_BATALLA_CEDE"
+refuge = Vector2(1100, 288)
+respawn = Vector2(1132, 274)
+
+[sub_resource type="Resource" id="cede_noroeste"]
+script = ExtResource("2_moment")
+id = &"cede_noroeste"
+start_key = &"PCH_BATALLA_NOROESTE"
+end_key = &"PCH_BATALLA_RESISTE"
+status_key = &"PCH_BATALLA_NOROESTE_ESTADO"
+groups = Array[ExtResource("1_group")]([SubResource("noroeste_1"), SubResource("noroeste_2")])
+entry = &"noroeste"
+twin = SubResource("cede_noreste")
+line = Vector2(1048, 268)
+facing = Vector2(1042, 252)
+hold_radius = 16.0
+fall_back = Vector2(1052, 283)
+fall_back_key = &"PCH_BATALLA_CEDE"
+refuge = Vector2(1076, 290)
+respawn = Vector2(1052, 274)
+
+[sub_resource type="Resource" id="cuesta"]
+script = ExtResource("2_moment")
+id = &"cuesta"
+start_key = &"PCH_BATALLA_CUESTA"
+end_key = &"PCH_BATALLA_VICTORIA"
+status_key = &"PCH_BATALLA_CUESTA_ESTADO"
+groups = Array[ExtResource("1_group")]([SubResource("cuesta_1"), SubResource("cuesta_2"), SubResource("cuesta_3")])
+facing = Vector2(985, 280)
+respawn = Vector2(1020, 306)
+goal = Vector2(787, 307)
+goal_radius = 14.0
+
+[resource]
+script = ExtResource("3_plan")
+start = Vector2(1020, 311)
+start_radius = 14.0
+moments = Array[ExtResource("2_moment")]([SubResource("bajada"), SubResource("cede_noroeste"), SubResource("cuesta")])
