@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_calle_c.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_7jjbx"]
+[ext_resource type="Script" path="res://core/npc/npc_talk.gd" id="talk"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_sw4q7"]
 
 [sub_resource type="Resource" id="Resource_8oqk0"]
@@ -94,6 +95,42 @@ conditions = Dictionary[StringName, int]({
 &"vispera": 2
 })
 
+[sub_resource type="Resource" id="vado_hoy"]
+script = ExtResource("1_7jjbx")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"chacra_vado"
+activity = &"guard"
+spot_id = &"vado_vecino"
+conditions = Dictionary[StringName, int]({
+&"despues": 1
+})
+
+[sub_resource type="Resource" id="vado_despues"]
+script = ExtResource("1_7jjbx")
+start_minute = 360
+end_minute = 720
+anchor_id = &"chacra_vado"
+activity = &"guard"
+spot_id = &"vado_vecino"
+conditions = Dictionary[StringName, int]({
+&"despues": 2
+})
+
+[sub_resource type="Resource" id="charla_vado"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 1
+})
+dialogue_ids = Array[StringName]([&"m05_vado"])
+
+[sub_resource type="Resource" id="charla_vado_despues"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2
+})
+dialogue_ids = Array[StringName]([&"m05_vado_despues"])
+
 [resource]
 script = ExtResource("2_sw4q7")
 id = &"npc_vecino_06"
@@ -101,4 +138,5 @@ tier = 2
 look = ExtResource("look")
 home_anchor = &"taller"
 work_anchor = &"mercado"
-schedule = Array[ExtResource("1_7jjbx")]([SubResource("anochecer"), SubResource("m02_0"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_8oqk0"), SubResource("Resource_lwy3u"), SubResource("Resource_0g3xq"), SubResource("Resource_ojn8b")])
+schedule = Array[ExtResource("1_7jjbx")]([SubResource("vado_hoy"), SubResource("vado_despues"), SubResource("anochecer"), SubResource("m02_0"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_8oqk0"), SubResource("Resource_lwy3u"), SubResource("Resource_0g3xq"), SubResource("Resource_ojn8b")])
+talks = Array[ExtResource("talk")]([SubResource("charla_vado"), SubResource("charla_vado_despues")])

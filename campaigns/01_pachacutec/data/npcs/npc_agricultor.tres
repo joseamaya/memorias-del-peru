@@ -75,3 +75,4 @@ work_anchor = &"puerta_sur"
 schedule = Array[ExtResource("1_ruyc1")]([SubResource("discurso"), SubResource("chacra_tarde"), SubResource("chacra_batalla"), SubResource("Resource_w5bxv"), SubResource("Resource_u25yg"), SubResource("Resource_vs1vt"), SubResource("Resource_b650o")])
 dialogue_id = &"m01_agricultor"
 stays_out = true
+gone_key = &"despues"

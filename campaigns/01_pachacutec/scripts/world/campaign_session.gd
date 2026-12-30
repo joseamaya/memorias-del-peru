@@ -67,6 +67,9 @@ func begin() -> void:
 	_build_discovery_notes()
 	_build_defense_works()
 	_build_battle()
+	var after: Aftermath = Aftermath.new()
+	_adopt(after, "Aftermath")
+	after.setup(_world, self)
 	_phases.arm_autosave()
 
 

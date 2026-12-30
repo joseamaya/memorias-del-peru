@@ -437,6 +437,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/vispera_check.gd 2>&1 | tee /tmp/vispera.log
           python3 tools/check_output.py /tmp/vispera.log
 
+      - name: Día siguiente a Carmenca
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/dia_siguiente_check.gd 2>&1 | tee /tmp/dia-siguiente.log
+          python3 tools/check_output.py /tmp/dia-siguiente.log
+
       - name: La pausa de la batalla
         run: |
           set -o pipefail

@@ -92,6 +92,27 @@ PCH_M04_SIN_LUZ,"Ya no se ve lo que cavo. Lo que está, está."
 PCH_M04_DORMIR,Mañana bajan. Usa el lecho otra vez para dormir.
 PCH_M05_CUERPO,"Los chancas bajan por Carmenca. Cuando estés listo, sal por la entrada del oeste."
 PCH_M05_AVISO,Hoy bajan los chancas
+PCH_M05_E2_TITULO,La vuelta
+PCH_M05_E2_CUERPO,"Los chancas han dejado Carmenca. Vuelve al arrabal: Chanan Cury Coca está contando a los suyos en la entrada del oeste."
+PCH_M05_CUENTA_1,Se han ido. Estoy contando a los nuestros.
+PCH_M05_CUENTA_2,En el vado falta uno. El agricultor.
+PCH_M05_CUENTA_3,"Quiso quedarse en su chacra y allí se quedó. Eso no lo decidiste tú, ni yo."
+PCH_M05_CUENTA_R,Voy al vado.
+PCH_M05_CURACA_DESPUES,Hemos ganado un día. No sé cuántos más. Hay heridos que cuidar y una chacra sin nadie.
+PCH_M05_VADO,Aguantamos los dos hasta que dejaron de venir. Me volví para decírselo y ya no contestaba.
+PCH_M05_VADO_DESPUES,Lo llevamos con los suyos. La herramienta la dejé donde estaba. No es mía.
+PCH_M05_HERRAMIENTA,Mirar la chaquitaclla del agricultor
+PCH_M05_HERRAMIENTA_0,No llegué a hablar con él la víspera.
+PCH_M05_HERRAMIENTA_1,Le dije que se quedara en la suya. Él ya lo tenía decidido.
+PCH_M05_HERRAMIENTA_2,Quise llevármelo al oeste. Habría estado mirando hacia aquí.
+PCH_M05_HERRAMIENTA_3,No supe qué decirle. Me pidió que le ayudara con una piedra.
+PCH_M05_MOLENDERA_MOLIENDA,Me diste el agua a mí. Él nunca me lo echó en cara. Ojalá lo hubiera hecho.
+PCH_M05_MOLENDERA_CHACRA,"Le diste el agua a él, y protesté. Hoy se la habría llevado yo misma, en cántaros."
+PCH_M05_MOLENDERA_TURNOS,Hoy le tocaba a él. He dejado correr el agua igual.
+PCH_M05_MOLENDERA_SIN,Nunca decidimos lo del agua. Ya no hay con quién discutirla.
+PCH_M05_MOLENDERA_DESPUES,"Muelo, y cada poco miro la acequia. Espero que venga a reñirme."
+PCH_M05_MEM_TITULO,Lo que costó Carmenca
+PCH_M05_MEM_CUERPO,El arrabal ha resistido y los chancas han dejado Carmenca. En el vado murió el agricultor. Quiso defender su chacra.
 PCH_M01_PARTIDA_AVISO,El inca abandona la ciudad
 PCH_M01_GUERRA_AVISO,La ciudad se prepara para la defensa
 PCH_S01_AGUA_TITULO,El turno del agua
@@ -584,3 +605,9 @@ PCH_M02_T_SANTUARIO_HECHO,Del santuario sacaron bultos de noche.
 PCH_M02_T_MIRADOR,Carmenca: sube por el camino del oeste hasta el montón de piedras y mira.
 PCH_M02_T_MIRADOR_HECHO,Desde Carmenca se ven las tiendas.
 PCH_MAPA_TU_CASA,Tu casa
+PCH_M05_CURACA_DESPUES_DIA_2,"Esta noche han dormido casi todos. Algo es algo."
+PCH_M05_CURACA_DESPUES_DIA_3,"Cada mañana miro hacia Carmenca. Por costumbre, digo yo."
+PCH_M05_VADO_DESPUES_DIA_2,Vengo por las mañanas. No sé bien a qué.
+PCH_M05_VADO_DESPUES_DIA_3,Por aquí ya solo cruza gente de casa.
+PCH_M05_MOLENDERA_DESPUES_DIA_2,Hoy aparté agua para su chacra. Luego me acordé.
+PCH_M05_MOLENDERA_DESPUES_DIA_3,El agua pasa y nadie pregunta de quién es.

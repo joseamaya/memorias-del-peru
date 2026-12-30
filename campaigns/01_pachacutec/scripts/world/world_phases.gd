@@ -46,6 +46,15 @@ const DAY_TURNS: int = 3
 ## entrada se mandó a los honderos.
 const EVE_KEY: StringName = &"vispera"
 const SLINGERS_KEY: StringName = &"honderos"
+## Qué pasó con el agua (S01): 0 sin decidir, 1 molienda, 2 chacra, 3 turnos.
+const WATER_KEY: StringName = &"agua"
+const WATER_FLAGS: Array[StringName] = [
+	&"s01_agua_molienda", &"s01_agua_chacra", &"s01_agua_turnos"
+]
+## Cuánto hace de Carmenca ([method Aftermath.moment]) y si Chanan ya contó a los
+## suyos.
+const AFTER_KEY: StringName = &"despues"
+const COUNT_KEY: StringName = &"cuenta"
 ## Decisiones que cambian la calle o lo que se cuenta en ella.
 const DECISION_FLAGS: Array[StringName] = [
 	NEWS_FLAG,
@@ -56,6 +65,7 @@ const DECISION_FLAGS: Array[StringName] = [
 	EveNight.SLINGERS_FLAG,
 	EveNight.DONE_FLAG,
 	CarmencaBattle.VICTORY_FLAG,
+	Aftermath.COUNT_FLAG,
 ]
 
 
@@ -77,7 +87,17 @@ static func conditions_for(index: int, state: WorldStateService) -> Dictionary[S
 		STORE_KEY: state.get_flag(STORE_FLAG),
 		EVE_KEY: EveNight.moment(state),
 		SLINGERS_KEY: state.get_flag(EveNight.SLINGERS_FLAG),
+		WATER_KEY: water_choice(state),
+		AFTER_KEY: Aftermath.moment(state),
+		COUNT_KEY: state.get_flag(Aftermath.COUNT_FLAG),
 	}
+
+
+static func water_choice(state: WorldStateService) -> int:
+	for index: int in WATER_FLAGS.size():
+		if state.has_flag(WATER_FLAGS[index]):
+			return index + 1
+	return 0
 
 
 ## Jornada que corresponde al día [param day] (el primero es 1).

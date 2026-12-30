@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_chanan.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_nvrfl"]
+[ext_resource type="Script" path="res://core/npc/npc_talk.gd" id="talk"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_dhybm"]
 
 [sub_resource type="Resource" id="Resource_pqann"]
@@ -52,6 +53,47 @@ conditions = Dictionary[StringName, int]({
 &"vispera": 2
 })
 
+[sub_resource type="Resource" id="cuenta"]
+script = ExtResource("1_nvrfl")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"entrada_oeste"
+activity = &"idle"
+spot_id = &"entrada_oeste_vecino_2"
+conditions = Dictionary[StringName, int]({
+&"despues": 1
+})
+
+[sub_resource type="Resource" id="charla_cuenta_hoy"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 1,
+&"cuenta": 0
+})
+dialogue_ids = Array[StringName]([&"m05_cuenta"])
+
+[sub_resource type="Resource" id="charla_cuenta_tarde"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"cuenta": 0
+})
+dialogue_ids = Array[StringName]([&"m05_cuenta"])
+
+[sub_resource type="Resource" id="charla_hoy"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 1
+})
+dialogue_ids = Array[StringName]([&"m05_curaca_hoy"])
+
+[sub_resource type="Resource" id="charla_despues"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2
+})
+dialogue_ids = Array[StringName]([&"m05_curaca_despues"])
+
 [resource]
 script = ExtResource("2_dhybm")
 id = &"npc_curaca"
@@ -60,5 +102,6 @@ tier = 0
 look = ExtResource("look")
 home_anchor = &"arrabal"
 work_anchor = &"arrabal"
-schedule = Array[ExtResource("1_nvrfl")]([SubResource("discurso"), SubResource("recuento"), SubResource("Resource_pqann"), SubResource("Resource_0ttgf"), SubResource("Resource_qeajw"), SubResource("Resource_tlxh0")])
+schedule = Array[ExtResource("1_nvrfl")]([SubResource("cuenta"), SubResource("discurso"), SubResource("recuento"), SubResource("Resource_pqann"), SubResource("Resource_0ttgf"), SubResource("Resource_qeajw"), SubResource("Resource_tlxh0")])
 dialogue_id = &"m01_curaca"
+talks = Array[ExtResource("talk")]([SubResource("charla_cuenta_hoy"), SubResource("charla_cuenta_tarde"), SubResource("charla_hoy"), SubResource("charla_despues")])

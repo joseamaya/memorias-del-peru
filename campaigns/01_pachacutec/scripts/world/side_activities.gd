@@ -131,6 +131,10 @@ func _on_flag_changed(key: StringName, value: int) -> void:
 			_offer_agua()
 		AGUA_DECIDIDA:
 			_resolve_agua()
+		CarmencaBattle.VICTORY_FLAG:
+			var flags: WorldStateService = WorldStateService.instance()
+			if flags.has_flag(AGUA_PEDIDO) and WorldPhases.water_choice(flags) == 0:
+				_offer_agua()
 		LANA_PEDIDO:
 			_offer_manta()
 		MANTA_HECHA:
@@ -143,9 +147,15 @@ func _on_flag_changed(key: StringName, value: int) -> void:
 				_switch(AGRICULTOR_ID, AGUA_ECO_AGRICULTOR)
 
 
-## La molendera plantea el reparto cuando ya tiene su agua.
+## La molendera plantea el reparto cuando ya tiene su agua. Tras Carmenca ya no hay
+## con quién discutirlo: el encargo se cierra sin decisión.
 func _offer_agua() -> void:
 	var state: WorldStateService = WorldStateService.instance()
+	if Aftermath.has_begun():
+		_add_quest(AGUA_QUEST, AGUA_TITLE, AGUA_BODY)
+		if _journal() != null:
+			_journal().complete_quest(AGUA_QUEST)
+		return
 	if state != null and state.has_flag(AGUA_DECIDIDA):
 		return
 	_switch(MOLENDERA_ID, AGUA_GRAPH)
@@ -170,7 +180,8 @@ func _resolve_agua() -> void:
 			var title: StringName = decision["title"]
 			var body: StringName = decision["body"]
 			journal.add_memory(memory, title, body, MEMORY_BADGE, MEMORY_SOURCE)
-	_switch(MOLENDERA_ID, AGUA_ECO)
+	if not Aftermath.has_begun():
+		_switch(MOLENDERA_ID, AGUA_ECO)
 	# Si el agricultor todavía no había dado el pedido del maíz, se queda con su
 	# conversación normal. El cambio al eco se hace cuando lo da.
 	if state.has_flag(MAIZ_PEDIDO):

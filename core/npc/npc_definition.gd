@@ -28,6 +28,9 @@ enum Tier {
 @export var talks: Array[NpcTalk] = []
 ## No entra en casa cuando los demás se encierran ([member NpcPosts.sheltered]).
 @export var stays_out: bool = false
+## Condición del mundo que se lo lleva: mientras no sea cero, no está en ninguna
+## parte, diga lo que diga su horario. Vacío = nunca.
+@export var gone_key: StringName = &""
 
 
 ## Entrada activa para el minuto y las condiciones del mundo, o `null`.
@@ -62,6 +65,11 @@ func get_talk(day: int, world_conditions: Dictionary[StringName, int]) -> String
 		if talk != null and talk.matches(world_conditions):
 			return talk.pick(day)
 	return dialogue_id
+
+
+## Ya no está, sea cual sea la hora o la fase.
+func is_gone(world_conditions: Dictionary[StringName, int]) -> bool:
+	return gone_key != &"" and world_conditions.get(gone_key, 0) != 0
 
 
 ## Indica si la definición es utilizable y todas sus franjas son válidas.

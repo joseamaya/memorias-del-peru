@@ -67,6 +67,11 @@ func refresh() -> void:
 	_apply(WorldPhases.ORDER[_index])
 
 
+## Pide aplicarlas en cuanto nadie converse ni esté en una sala.
+func request_refresh() -> void:
+	_refresh_pending = true
+
+
 ## El cambio suele llegar en mitad de una conversación. Se guarda cuando termina,
 ## con la misma regla que el guardado manual.
 func _process(_delta: float) -> void:
@@ -107,7 +112,7 @@ func _apply(phase: StringName) -> void:
 	if state != null:
 		_conditions = WorldPhases.conditions_for(index, state)
 	_refresh_pending = false
-	var absent: Array[StringName] = []
+	var absent: Array[StringName] = CityPopulation.get_gone(_conditions)
 	for phase_set: SectorPhaseSet in _sets:
 		var entry: SectorPhaseEntry = phase_set.get_entry(phase)
 		if entry != null:

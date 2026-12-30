@@ -99,6 +99,16 @@ func set_dialogue(id: StringName, dialogue_id: StringName) -> void:
 		return
 
 
+## Quién falta para siempre con [param conditions]. Sale de los datos: vale también
+## antes de construir la población.
+static func get_gone(conditions: Dictionary[StringName, int]) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for definition: NpcDefinition in (load(POPULATION_PATH) as PopulationDefinition).npcs:
+		if definition.is_gone(conditions):
+			result.append(definition.id)
+	return result
+
+
 func get_definition_count() -> int:
 	return _definitions.size()
 

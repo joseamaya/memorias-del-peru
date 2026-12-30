@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_molendera.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_8nkw3"]
+[ext_resource type="Script" path="res://core/npc/npc_talk.gd" id="talk"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_m7t6k"]
 
 [sub_resource type="Resource" id="Resource_567nu"]
@@ -43,6 +44,45 @@ conditions = Dictionary[StringName, int]({
 &"vispera": 1
 })
 
+[sub_resource type="Resource" id="agua_sin"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 1,
+&"agua": 0
+})
+dialogue_ids = Array[StringName]([&"m05_molendera_sin"])
+
+[sub_resource type="Resource" id="agua_molienda"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 1,
+&"agua": 1
+})
+dialogue_ids = Array[StringName]([&"m05_molendera_molienda"])
+
+[sub_resource type="Resource" id="agua_chacra"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 1,
+&"agua": 2
+})
+dialogue_ids = Array[StringName]([&"m05_molendera_chacra"])
+
+[sub_resource type="Resource" id="agua_turnos"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 1,
+&"agua": 3
+})
+dialogue_ids = Array[StringName]([&"m05_molendera_turnos"])
+
+[sub_resource type="Resource" id="agua_despues"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2
+})
+dialogue_ids = Array[StringName]([&"m05_molendera_despues"])
+
 [resource]
 script = ExtResource("2_m7t6k")
 id = &"npc_molendera"
@@ -52,3 +92,4 @@ home_anchor = &"ayllu_oeste"
 work_anchor = &"mercado"
 schedule = Array[ExtResource("1_8nkw3")]([SubResource("discurso"), SubResource("Resource_567nu"), SubResource("Resource_ts47t"), SubResource("Resource_ryld2"), SubResource("Resource_78gob")])
 dialogue_id = &"m01_molendera"
+talks = Array[ExtResource("talk")]([SubResource("agua_sin"), SubResource("agua_molienda"), SubResource("agua_chacra"), SubResource("agua_turnos"), SubResource("agua_despues")])

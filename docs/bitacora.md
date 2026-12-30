@@ -6,6 +6,23 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.8a: falta el agricultor
+
+**Qué cambia:** al ganar Carmenca, el agricultor deja de estar. Chanan cuenta a los suyos en la entrada del oeste y con eso acaba M05. En su chacra quedan el vecino que peleó a su lado y la chaquitaclla clavada en el surco ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/la_ausencia.jpg)).
+
+- **La ausencia es del vecino, no de su horario.** `NpcDefinition.gone_key` nombra una condición del mundo; mientras no sea cero, no está en ninguna hora, fase ni partida cargada.
+- **La molendera** lo recuerda según cómo acabó el agua, y **Yauri**, ante la herramienta, según lo que le dijo la víspera.
+- **El turno del agua sin decidir** se cierra en el diario, sin decisión.
+- **La Memoria** guarda lo que costó la batalla.
+
+**Partidas ganadas antes de este cambio:** M05 sigue cerrada, el agricultor falta desde que se carga y Chanan hace la cuenta la próxima vez que se le hable. No cambia la versión del guardado.
+
+**Lo que se corrigió por el camino**
+- Chanan recitaba los fosos después de ganar.
+- Una misión terminada con menos etapas de las que tiene hoy se retomaba en la primera. Ahora cuenta como acabada entera.
+
+**Pendiente:** la madre y los vecinos siguen hablando como antes de la batalla hasta 4.3.8b.
+
 ## 2026-12-30 — 4.3.8: guion del día siguiente
 
 **Encargo del responsable:** redactar el guion de la 4.3.8. La prueba humana de la batalla **sigue pendiente**.
