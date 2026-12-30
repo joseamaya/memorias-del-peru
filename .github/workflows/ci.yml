@@ -431,6 +431,12 @@ jobs:
           ~/godot/godot --headless --fixed-fps 60 --path . --script res://tests/carmenca_line_check.gd 2>&1 | tee /tmp/carmenca_line.log
           python3 tools/check_output.py /tmp/carmenca_line.log
 
+      - name: La víspera
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/vispera_check.gd 2>&1 | tee /tmp/vispera.log
+          python3 tools/check_output.py /tmp/vispera.log
+
       - name: La pausa de la batalla
         run: |
           set -o pipefail

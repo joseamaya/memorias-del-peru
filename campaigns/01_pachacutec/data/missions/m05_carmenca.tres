@@ -8,13 +8,12 @@ script = ExtResource("2_stage")
 id = &"carmenca"
 place = Vector2(-170, -88)
 title_key = &"PCH_M01_E3_TITULO"
-body_key = &"PCH_M01_E3_CUERPO"
+body_key = &"PCH_M05_CUERPO"
 required_flags = Array[StringName]([&"m01_victoria"])
-phase = &"guerra"
-notice_key = &"PCH_M01_GUERRA_AVISO"
+notice_key = &"PCH_M05_AVISO"
 
 [resource]
 script = ExtResource("1_mission")
-id = &"m04"
+id = &"m05"
 title_key = &"PCH_M01_E3_TITULO"
 stages = Array[ExtResource("2_stage")]([SubResource("etapa_carmenca")])

@@ -6,6 +6,22 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.7a: las reglas de la víspera
+
+**Qué cambia:** la noche antes de la batalla es una misión aparte. `m04` pasa a ser la víspera y la batalla, `m05`.
+
+- **Luz para tres fosos.** Cada uno adelanta el reloj hora y media, sin pasar de las 20:00. El cuarto no se cava y dice por qué.
+- **Dormir empieza la batalla.** El lecho avisa la primera vez y duerme la segunda. Antes de dormir, salir por el oeste no la empieza.
+- **El mapa** señala los fosos por cavar mientras haya luz y, siempre, la casa.
+- **En la batalla ya no se cava.** Durante la pausa se podía abrir un foso y cambiar la entrada que cede.
+
+**Guardado, versión 3:** quien estaba en Carmenca sin ganar vuelve al comienzo de la víspera con sus fosos, también si tenía los cuatro. Quien ya ganó no la juega ni la ve en el diario. Se prueba con partidas auténticas generadas antes del cambio (`tests/fixtures/saves_v2`).
+
+**Decisiones de detalle**
+- El tope sale de los fosos hechos y no de una bandera nueva. Una partida con tres o cuatro ya no puede cavar más.
+- Pasadas las 20:00 aún se puede cavar si no se llegó a tres: el límite es el número, no la hora.
+- Chanan pierde «Esta noche no se duerme»; la frase que anuncia el discurso llega con 4.3.7b.
+
 ## 2026-12-30 — 4.3.7: guion de la víspera
 
 **Encargo del responsable:** seguir con el 4.3. La ficha del bloque pedía su prueba de la batalla antes de la historia; esa prueba **sigue pendiente** y se deja escrito.

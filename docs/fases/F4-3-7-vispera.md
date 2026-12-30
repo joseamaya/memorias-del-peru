@@ -102,12 +102,11 @@ Son canon y los decides tú, sobre todo los de Cusi Yupanqui y el agricultor. **
 | ID | Tipo | Se fija en | Se lee en | Efecto |
 |---|---|---|---|---|
 | `m04_discurso` | Bandera | Discurso | Fosos, lecho, conversaciones | Empieza la tarde |
-| `m04_obras` | Bandera, 0–3 | Cada foso de la tarde | Fosos | Sin luz al llegar a 3 |
 | `m04_agricultor` | Bandera, 1–3; 0 = no se habló | Conversación | 4.3.8 | Cómo se le recuerda |
 | `m04_honderos` | Bandera: 1 noroeste, 2 noreste, 3 oeste; 0 = sin decidir, cuenta como 3 | Conversación | M05 | Dónde tiran |
 | `m04_despedida` | Bandera | En casa | 4.3.8 | Una línea de la madre |
 | `m04_dormir` | Bandera | Lecho | M05 | Cierra M04 |
-| `defensa_1` a `defensa_4` | Cambio | Fosos | M05 | Sin cambios |
+| `defensa_1` a `defensa_4` | Cambio | Fosos | Fosos, M05 | Con tres hechos no queda luz. El tope sale de aquí, sin bandera propia |
 
 **Migración, versión 3 del guardado.** Hoy `m04` es la batalla; pasa a `m05` y `m04` es la víspera.
 
@@ -121,8 +120,10 @@ Son canon y los decides tú, sobre todo los de Cusi Yupanqui y el agricultor. **
 
 | PR | Contenido | Criterio | Prueba |
 |---|---|---|---|
-| **4.3.7a** Las reglas | M04 y M05 separadas, migración, tope de tres fosos, dormir con aviso, amanecer de la batalla | Una partida de cada tipo de §4 carga donde debe; el cuarto foso no se abre; sin discurso no hay batalla | `mission_migration_check` y `defense_works_check` ampliados; `vispera_check` nuevo |
+| **4.3.7a** Las reglas. **Hecha** (2026-12-30) | M04 y M05 separadas, migración, tope de tres fosos, dormir con aviso, amanecer de la batalla | Una partida de cada tipo de §4 carga donde debe; el cuarto foso no se abre; sin discurso no hay batalla | `mission_migration_check` y `defense_works_check` ampliados; `vispera_check` nuevo |
 | **4.3.7b** La gente | Discurso, agricultor, honderos, recuento, despedida y puestos al anochecer | Se juega sin marcador; las cuatro entradas se leen antes de dormir; se guarda y se carga a media víspera | `vispera_check` por cada reparto y sin hacer nada; `carmenca_line_check` por cada sitio de los honderos; capturas y medición de la plaza con el discurso |
+
+**Mientras no llegue 4.3.7b,** la víspera empieza al decir «Me quedo», a la hora que sea y sin discurso; `m04_discurso` y las conversaciones aún no existen. La migración no tendrá que repetirse: la etapa del discurso irá delante de la tarde.
 
 **Archivos principales:** `data/missions/` (`m04_vispera.tres` y `m05_carmenca.tres`), `mission_save_migration.gd`, `defense_works.gd`, `campaign_session.gd`, `carmenca_battle.gd`, `battle_line.gd`, diálogos y textos. En `core/`, el lecho necesita poder pedir confirmación sin conocer la campaña.
 

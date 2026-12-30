@@ -14,6 +14,8 @@ const SIZE: Vector3 = Vector3(2.2, 0.5, 2.0)
 const TEXT_KEY: StringName = &"UI_SLEEP"
 const SESSION_GROUP: StringName = &"campaign_session"
 const SESSION_METHOD: StringName = &"rest_until_morning"
+## Opcional: la sesión puede pedir que se confirme antes de dormir.
+const CONFIRM_METHOD: StringName = &"confirm_rest"
 
 
 func _ready() -> void:
@@ -31,8 +33,11 @@ func is_available() -> bool:
 
 func interact(_interactor: Node3D) -> void:
 	var session: Node = _session()
-	if session != null and session.has_method(SESSION_METHOD):
-		session.call(SESSION_METHOD)
+	if session == null or not session.has_method(SESSION_METHOD):
+		return
+	if session.has_method(CONFIRM_METHOD) and not session.call(CONFIRM_METHOD):
+		return
+	session.call(SESSION_METHOD)
 
 
 func get_interaction_text() -> String:

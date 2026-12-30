@@ -11,6 +11,8 @@ extends Resource
 @export var side_a: Vector2 = Vector2.ZERO
 @export var side_b: Vector2 = Vector2.ZERO
 @export var pit: Vector2 = Vector2.ZERO
+## Cómo lo llama el mapa la víspera.
+@export var goal_key: StringName = &""
 
 
 ## Foso en coordenadas de mundo, sin altura.

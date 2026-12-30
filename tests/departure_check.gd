@@ -55,7 +55,7 @@ func _play(label: String, choice: int, told: int, closed: int) -> void:
 	_talk(world, &"npc_curaca", 0)
 	await _settle()
 	_steps.check("%s: se abre la guerra" % label, _state().get_phase() == WorldPhases.GUERRA)
-	_steps.check("%s: empieza Carmenca" % label, _mission(world).get_mission_id() == &"m04")
+	_steps.check("%s: empieza la víspera" % label, _mission(world).get_mission_id() == &"m04")
 	await _check_after("%s en la guerra" % label, world, choice, closed)
 	world = await _reload(label, world)
 	if world == null:

@@ -16,6 +16,7 @@ func test_catalog_is_valid_and_ordered() -> bool:
 	var ok: bool = problems.is_empty() and catalog.index_of(&"m01") == 0
 	ok = ok and catalog.index_of(&"m02") == 1
 	ok = ok and catalog.index_of(&"m03") < catalog.index_of(&"m04")
+	ok = ok and catalog.index_of(&"m04") < catalog.index_of(&"m05")
 	return ok and catalog.index_of(&"m99") == -1
 
 
@@ -95,15 +96,28 @@ func test_migration_splits_the_old_mission() -> bool:
 	return ok and won.get("m04_fin", 0) == 1
 
 
+## La batalla deja de ser `m04`: sin ganar se vuelve a la víspera; ganada, están
+## las dos hechas y la víspera no deja diario.
+func test_migration_splits_the_battle() -> bool:
+	var before: Dictionary = _migrated({"m03_etapa": 1.0}, 3)
+	var ok: bool = before == {"m03_etapa": 1.0}
+	var waiting: Dictionary = _migrated({"m04_etapa": 1.0}, 3)
+	ok = ok and waiting == {"m04_etapa": 1.0}
+	var won: Dictionary = _migrated({"m04_etapa": 1.0, "m04_fin": 1.0}, 3)
+	ok = ok and won == {"m04_fin": 1.0, "m05_etapa": 1, "m05_fin": 1}
+	var oldest: Dictionary = _migrated({"m01_etapa": 3.0, "m01_victoria": 1.0})
+	return ok and _migrated(oldest, 3).get("m05_fin", 0) == 1
+
+
 ## Un archivo dañado no debe romper la carga.
 func test_migration_tolerates_broken_data() -> bool:
 	var ok: bool = MissionSaveMigration.migrate({}, 2) == {}
 	return ok and MissionSaveMigration.migrate({"world": []}, 2) == {"world": []}
 
 
-func _migrated(flags: Dictionary) -> Dictionary:
+func _migrated(flags: Dictionary, version: int = 2) -> Dictionary:
 	var world: Dictionary = {"flags": flags}
-	MissionSaveMigration.migrate({"world": world}, 2)
+	MissionSaveMigration.migrate({"world": world}, version)
 	return flags
 
 

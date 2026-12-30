@@ -30,7 +30,8 @@ MISSIONS: tuple[tuple[str, str], ...] = (
     ("m01", "La mañana del arrabal"),
     ("m02", "Lo que trae el camino"),
     ("m03", "La partida"),
-    ("m04", "Carmenca"),
+    ("m04", "La víspera"),
+    ("m05", "Carmenca"),
 )
 # La fase 1 del mundo termina con M03.
 PHASE_ONE = ("m01", "m03")

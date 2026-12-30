@@ -1,7 +1,8 @@
 extends SceneTree
 ## Partidas auténticas de 4.1 en el juego de ahora (F4 4.2.3): una por etapa de
 ## la antigua `m01` y otra tras la victoria. Cada una se retoma en su misión, con
-## su diario, su fase y sus conversaciones, y se vuelve a guardar.
+## su diario, su fase y sus conversaciones, y se vuelve a guardar. Las de la
+## versión 2 (F4 4.3.7) se guardaron cuando `m04` era la batalla.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const CAMPAIGN: StringName = &"01_pachacutec"
@@ -17,15 +18,26 @@ const EXPECTED: Dictionary[String, Dictionary] = {
 		"id": &"m04",
 		"phase": &"guerra",
 		"done": [&"m01_arrabal", &"m03_hermana", &"m03_partida"],
-		"open": &"m04_carmenca",
+		"open": &"m04_vispera",
 	},
 	"victoria":
 	{
-		"id": &"m04",
+		"id": &"m05",
 		"phase": &"guerra",
-		"done": [&"m01_arrabal", &"m03_hermana", &"m03_partida", &"m04_carmenca"],
+		"done": [&"m01_arrabal", &"m03_hermana", &"m03_partida", &"m05_carmenca"],
 		"open": &"",
 	},
+}
+## Fosos que conserva cada partida de la versión 2, y si aún queda luz para otro.
+const V2_EXPECTED: Dictionary[String, Dictionary] = {
+	"la_partida":
+	{"id": &"m03", "phase": &"noticia", "done": [], "open": &"m03_hermana", "pits": 0},
+	"carmenca_2_fosos":
+	{"id": &"m04", "phase": &"guerra", "done": [], "open": &"m04_vispera", "pits": 2},
+	"carmenca_4_fosos":
+	{"id": &"m04", "phase": &"guerra", "done": [], "open": &"m04_vispera", "pits": 4},
+	"victoria":
+	{"id": &"m05", "phase": &"guerra", "done": [&"m05_carmenca"], "open": &"", "pits": 1},
 }
 
 var _steps: CheckSteps = CheckSteps.new()
@@ -39,6 +51,8 @@ func _run() -> void:
 	SaveSandbox.use("mission_migration_check")
 	for name: String in OldSaves.V1_NAMES:
 		await _check_old_save(name)
+	for name: String in OldSaves.V2_NAMES:
+		await _check_old_save(name, true)
 	await _check_mission_added_later()
 	WorldStateService.instance().clear()
 	CampaignStateService.instance().clear()
@@ -47,16 +61,18 @@ func _run() -> void:
 	quit(0 if ok else 1)
 
 
-func _check_old_save(name: String) -> void:
+func _check_old_save(source: String, is_v2: bool = false) -> void:
+	var name: String = "v2 %s" % source if is_v2 else source
+	var dir: String = OldSaves.V2_DIR if is_v2 else OldSaves.V1_DIR
 	WorldStateService.instance().clear()
 	CampaignStateService.instance().clear()
 	var manager: SaveManagerService = SaveManagerService.instance()
-	_steps.check("%s: copiada" % name, OldSaves.install(name, CAMPAIGN, AUTO) == OK)
+	_steps.check("%s: copiada" % name, OldSaves.install(source, CAMPAIGN, AUTO, dir) == OK)
 	_steps.check("%s: carga pedida" % name, manager.request_load(CAMPAIGN, AUTO))
 	var world: RegionWorld = await _spawn()
 	if world == null:
 		return
-	var expected: Dictionary = EXPECTED[name]
+	var expected: Dictionary = V2_EXPECTED[source] if is_v2 else EXPECTED[source]
 	var journal: Journal = world.get_journal()
 	var id: StringName = expected["id"]
 	var phase: StringName = expected["phase"]
@@ -72,7 +88,10 @@ func _check_old_save(name: String) -> void:
 			"%s: %s abierta" % [name, open], journal.has(open) and not journal.is_done(open)
 		)
 	var talks: Dictionary[StringName, StringName] = {
-		&"m01": &"m01_curaca", &"m03": &"m03_curaca_casa", &"m04": &"m01_curaca_partida"
+		&"m01": &"m01_curaca",
+		&"m03": &"m03_curaca_casa",
+		&"m04": &"m01_curaca_partida",
+		&"m05": &"m01_curaca_partida",
 	}
 	var talk: StringName = talks[id]
 	_steps.check(
@@ -81,13 +100,22 @@ func _check_old_save(name: String) -> void:
 	_steps.check(
 		"%s: columna no se repite" % name, not world.get_session().get_mission().has_departure()
 	)
+	if is_v2:
+		var pits: int = expected["pits"]
+		_steps.check("%s: fosos" % name, DefenseWorks.count_built() == pits)
+	if id == &"m05":
+		_steps.check("%s: sin víspera en el diario" % name, not journal.has(&"m04_vispera"))
+		_steps.check(
+			"%s: no hay otra batalla" % name, world.get_session().get_battle().is_finished()
+		)
 	if name == "etapa_1":
 		await _check_continues(world)
 	_steps.check("%s: se vuelve a guardar" % name, world.get_session().save_auto())
 	await _close(world)
-	# Recién guardada ya es de la versión 2: no debe convertirse otra vez.
+	# Recién guardada ya es de la versión actual: no debe convertirse otra vez.
 	var again: Dictionary = manager.load_slot(CAMPAIGN, AUTO)
-	_steps.check("%s: versión 2" % name, JsonValue.to_int(again.get("version", 0)) == 2)
+	var version: int = JsonValue.to_int(again.get("version", 0))
+	_steps.check("%s: versión actual" % name, version == SaveManagerService.SCHEMA_VERSION)
 
 
 ## La partida que se quedó a medias de los encargos sigue hasta La partida.

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Comprueba las obras de defensa (F3.8): fosos construibles y persistentes.
 ##
-## Antes de decidir quedarse no se pueden construir; al construirlos, el foso
+## Antes de la víspera no se pueden construir; al construirlos, el foso
 ## abierto se cubre, el cambio queda en `WorldState.changes` y la carga lo
 ## conserva. La batalla de Carmenca leerá esos cambios.
 ## Cada paso lleva etiqueta para que un fallo diga qué se rompió.
@@ -11,6 +11,7 @@ const CAMPAIGN: StringName = &"01_pachacutec"
 const SETTLE_FRAMES: int = 600
 const PLACE_FRAMES: int = 300
 const EXPECTED_WORKS: int = 4
+const WITH_LIGHT: int = EveNight.PITS_WITH_LIGHT
 const FIRST: StringName = &"defensa_1"
 
 
@@ -65,14 +66,14 @@ func _run() -> void:
 		return
 	steps.check("cuatro obras", works.get_work_count() == EXPECTED_WORKS)
 	await _check_routes(world, steps)
-	# Antes de decidir quedarse, el foso existe pero no se puede construir.
-	steps.check("no construible antes de quedarse", not spot.is_available())
+	# Antes de la víspera, el foso existe pero no se puede construir.
+	steps.check("no construible antes de la víspera", not spot.is_available())
 	steps.check("sin cambio antes", not state.has_change(FIRST))
 	steps.check("sin construir antes", not works.is_built(FIRST))
 
-	state.set_flag(&"m01_queda", 1)
+	state.set_flag(EveNight.STAGE_FLAG, 1)
 	await process_frame
-	steps.check("construible tras quedarse", spot.is_available())
+	steps.check("construible en la víspera", spot.is_available())
 	steps.check("texto del foso", spot.get_interaction_text() == tr("PCH_S01_FOSO"))
 
 	# Construir el primero: cambio persistente, geometría cubierta y punto cerrado.
@@ -112,21 +113,15 @@ func _run() -> void:
 	steps.check("conteo conservado", works2 != null and works2.get_built_count() == 1)
 	steps.check("sigue cerrado", spot2 != null and not spot2.is_available())
 
-	# Construir los tres restantes y contar.
+	# Se intentan los tres restantes: solo hay luz para dos.
 	for entry: DefenseEntry in DefenseWorks.ENTRIES.entries:
 		var id: StringName = entry.work_id
 		var next: ChangeInteractable = works2.get_spot(id) if works2 != null else null
 		if next != null and next.is_available():
 			next.interact(world2.get_player())
 			await process_frame
-	steps.check(
-		"cuatro obras construidas", works2 != null and works2.get_built_count() == EXPECTED_WORKS
-	)
-	steps.check("defensa_4 construida", works2 != null and works2.is_built(&"defensa_4"))
-	steps.check(
-		"cuatro cambios", WorldStateService.instance().get_changes().size() == EXPECTED_WORKS
-	)
-
+	steps.check("tres obras construidas", works2 != null and works2.get_built_count() == WITH_LIGHT)
+	steps.check("la última queda abierta", works2 != null and not works2.is_built(&"defensa_4"))
 	print(
 		"DEFENSE obras=",
 		works2.get_work_count(),
