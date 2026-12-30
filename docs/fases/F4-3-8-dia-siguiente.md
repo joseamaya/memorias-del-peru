@@ -148,9 +148,9 @@ Mi propuesta es que la chacra se seque igual sea cual fuera el reparto del agua:
 
 Son canon y los decides tú, sobre todo la cuenta de Chanan y lo que piensa Yauri ante la herramienta.
 
-**Añadidos en 4.3.8a, como propuesta:** el encargo «La vuelta» del diario, el rótulo «Mirar la chaquitaclla del agricultor» y el título de la Memoria, «Lo que costó Carmenca». Si se habla con Chanan otra vez el mismo día, dice ya la frase de los días siguientes.
+**Añadidos en 4.3.8a y aprobados por el responsable el 2026-12-30:** el encargo «La vuelta» del diario, el rótulo «Mirar la chaquitaclla del agricultor» y el título de la Memoria, «Lo que costó Carmenca». Si se habla con Chanan otra vez el mismo día, dice ya la frase de los días siguientes.
 
-Las tres conversaciones que duran cambian cada día, como el resto del barrio. Estas seis frases también son **propuesta**:
+Las tres conversaciones que duran cambian cada día, como el resto del barrio. Estas seis frases también están aprobadas:
 
 | Quién | Segunda jornada | Tercera jornada |
 |---|---|---|
