@@ -158,7 +158,7 @@ Las tres conversaciones que duran cambian cada día, como el resto del barrio. E
 | El vecino del vado | Vengo por las mañanas. No sé bien a qué. | Por aquí ya solo cruza gente de casa. |
 | La molendera | Hoy aparté agua para su chacra. Luego me acordé. | El agua pasa y nadie pregunta de quién es. |
 
-**Añadidos en 4.3.8b, como propuesta.** La madre y la hermana también cambian cada día, y el guion solo traía la primera frase:
+**Añadidos en 4.3.8b.** El responsable aprobó el 2026-12-30 estas frases y el aspecto de los heridos, el foso hundido y la chacra seca. La madre y la hermana también cambian cada día, y el guion solo traía la primera frase:
 
 | Quién | Segunda jornada | Tercera jornada |
 |---|---|---|
