@@ -16,11 +16,12 @@ const CITY: StringName = &"s1_cusco"
 const HOME: Vector2 = Vector2(-88.0, -120.0)
 const HOME_KEY: String = "PCH_MAPA_TU_CASA"
 const WALL_WIDTH: float = 1.0
-## Trazados que no son de la ciudad.
+## Trazados que no son barrios de la ciudad.
 const OUTER_LAYOUTS: Array[String] = [
 	"res://campaigns/01_pachacutec/data/barrios/s4_quebrada.tres",
 	"res://campaigns/01_pachacutec/data/barrios/s5_paso.tres",
 	NeighborhoodLayout.HAMLET_PATH,
+	NeighborhoodLayout.FARM_PATH,
 ]
 
 

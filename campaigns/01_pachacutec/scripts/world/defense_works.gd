@@ -2,19 +2,16 @@ class_name DefenseWorks
 extends Node
 ## Obras de defensa del arrabal: fosos con piedra, ramas y púas de palma.
 ##
-## Cuatro puntos en los accesos del oeste y del sur. Antes de construir se ve el
-## foso abierto; al construirlo se cubre con ramas y púas y el cambio queda en
+## Un foso en cada una de las cuatro entradas ([DefenseEntry]). Antes de construir
+## se ve abierto; al construirlo se cubre con ramas y púas y el cambio queda en
 ## `WorldState.changes`, así que sobrevive al guardado. La batalla de Carmenca
-## (3.9) leerá esos cambios para desgastar la oleada de su acceso.
+## lee esos cambios para desgastar la oleada.
 ##
 ## PCH-039, clasificación H (tradición narrada) / R (puesta en escena).
 
-const WORKS: Array[Dictionary] = [
-	{"id": &"defensa_1", "position": Vector2(-130.0, -106.0)},
-	{"id": &"defensa_2", "position": Vector2(-128.0, -96.0)},
-	{"id": &"defensa_3", "position": Vector2(-128.0, -116.0)},
-	{"id": &"defensa_4", "position": Vector2(-100.0, -126.0)},
-]
+const ENTRIES: DefenseEntrySet = preload(
+	"res://campaigns/01_pachacutec/data/defensa/s1_entradas.tres"
+)
 
 const REQUIRED_FLAG: StringName = &"m01_queda"
 const TEXT_KEY: StringName = &"PCH_S01_FOSO"
@@ -52,9 +49,8 @@ func setup(world: RegionWorld) -> void:
 
 ## Si [param point] (local de S1) cae en la tierra removida de un foso.
 static func is_pit(point: Vector2, margin: float = 0.0) -> bool:
-	for work: Dictionary in WORKS:
-		var at: Vector2 = work["position"]
-		if point.distance_to(at) < MOUND_RADIUS + margin:
+	for entry: DefenseEntry in ENTRIES.entries:
+		if point.distance_to(entry.pit) < MOUND_RADIUS + margin:
 			return true
 	return false
 
@@ -68,9 +64,8 @@ func get_built_count() -> int:
 	if state == null:
 		return 0
 	var count: int = 0
-	for work: Dictionary in WORKS:
-		var id: StringName = work["id"]
-		if state.has_change(id):
+	for entry: DefenseEntry in ENTRIES.entries:
+		if state.has_change(entry.work_id):
 			count += 1
 	return count
 
@@ -106,13 +101,13 @@ func _place() -> void:
 	if blockout == null:
 		return
 	var region: CampaignRegion = _world.get_region()
-	for work: Dictionary in WORKS:
-		_add_site(work, blockout, region)
+	for entry: DefenseEntry in ENTRIES.entries:
+		_add_site(entry, blockout, region)
 
 
-func _add_site(work: Dictionary, blockout: CuscoBlockout, region: CampaignRegion) -> void:
-	var local: Vector2 = work["position"]
-	var id: StringName = work["id"]
+func _add_site(entry: DefenseEntry, blockout: CuscoBlockout, region: CampaignRegion) -> void:
+	var local: Vector2 = entry.pit
+	var id: StringName = entry.work_id
 	var center: Vector3 = blockout.to_global(Vector3(local.x, 0.0, local.y))
 	var root: Node3D = Node3D.new()
 	root.name = "Work_%s" % String(id)

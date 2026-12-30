@@ -139,7 +139,7 @@ El estado del mundo sigue en `guerra` hasta la segunda batalla (D8). El cambio l
 | Acontecimientos | La bajada al amanecer; la primera noche sin fuegos en Carmenca |
 | POI (3) | Entrada del oeste, campamento abandonado y chacra del agricultor. Hoy ningún POI de S1 o S2 se abre en esta fase |
 
-**La chacra del agricultor solo existe hoy en los diálogos.** Hay que darle un sitio en el terreno, cerca de la entrada que defiende; va en 4.3.2.
+La chacra del agricultor solo existía en los diálogos. Desde 4.3.2 está junto al vado del camino principal, que es la entrada que defiende ([PCH-067](../../campaigns/01_pachacutec/documentation/registro_historico.md)).
 
 ## 5. Lugares, arte y presupuesto
 
@@ -174,7 +174,7 @@ Cada una es una rama y un PR.
 | # | Tarea | Criterio de aceptación | Cómo se prueba |
 |---|---|---|---|
 | 4.3.1 | **Prueba de rendimiento:** 14 personajes con modelo peleando en la entrada del oeste | ≥ 60 FPS en Medio y ≥ 30 en Bajo. **Si no llega, se para y se decide contigo** | Medición nueva, tres pasadas. **Hecha:** cumple, con 1,8 M de triángulos admitidos en batalla |
-| 4.3.2 | Cuatro entradas y fosos separados | Cada foso cierra un paso; partida antigua sin perder obras | `defense_works_check`; rutas de vecinos |
+| 4.3.2 | Cuatro entradas y fosos separados | Cada foso cierra un paso; partida antigua sin perder obras | `defense_works_check`; rutas de vecinos. **Hecha** (2026-12-27): oeste, noroeste, noreste y vado; [imagen](../../campaigns/01_pachacutec/documentation/img/entradas/entradas.jpg) |
 | 4.3.3 | Moral y huida | Un grupo se rompe y huye; nadie se queda atascado | Pruebas de moral; recorrido de huida |
 | 4.3.4 | Vecinos que caen heridos | Se retiran y vuelven; con el jugador quieto la línea no gana | `carmenca_flow_check` con su criterio invertido |
 | 4.3.5 | Batalla por momentos, descrita en datos | Los tres momentos y la derrota se juegan enteros; `carmenca_battle.gd` se reparte, porque ya tiene 400 líneas | `carmenca_check` rehecho |

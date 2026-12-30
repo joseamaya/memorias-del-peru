@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NeighborhoodLayout" format=3]
+
+[ext_resource type="Script" path="res://campaigns/01_pachacutec/scripts/world/neighborhood_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+id = &"chacra_sur"
+sector = &"s1_cusco"
+area = Rect2(-135, -54, 15, 14)
+walls = Array[PackedVector2Array]([PackedVector2Array(-121, -47.5, -121, -53.5, -134.5, -53.5, -134.5, -41, -121, -41, -121, -44.5)])
+gardens = Array[Rect2]([Rect2(-133.2, -52.2, 11, 5), Rect2(-133.2, -46.6, 11, 4.4)])
