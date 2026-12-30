@@ -19,8 +19,7 @@ const MAX_SECONDS: float = 90.0
 const POST_BATTLE_SECONDS: float = 10.0
 const STILL_SAMPLE_SECONDS: float = 3.0
 const MAX_ALLY_DRIFT: float = 0.35
-## Un temblor en el sitio recorre mucho sin desplazarse: se mide el recorrido
-## por fotograma y los cambios de sentido, no solo la distancia al inicio.
+## Un temblor recorre mucho sin desplazarse: cuentan recorrido y reversos.
 const MAX_ALLY_PATH: float = 0.30
 const MAX_ALLY_REVERSALS: int = 6
 const MIN_ALLY_GAP: float = 0.9
@@ -30,8 +29,9 @@ const MIN_ALLY_CONTACT: float = AlliedWarrior.BODY_RADIUS * 2.0
 ## seguir a combatir entre su lógica y la comprobación. El defecto medido antes
 ## del arreglo era de 641 fotogramas-aliado; se toleran dos.
 const MAX_TENT_TRANSIT_FRAMES: int = 2
-## Un hueco bajo 0,9 m se tolera mientras sea un cruce breve.
-const COMBAT_GAP_GRACE_SECONDS: float = 0.25
+## Un hueco bajo 0,9 m se tolera mientras sea un cruce breve. Al huir un chanca,
+## dos aliados buscan a la vez al mismo rival y se cruzan 0,27 s sin tocarse.
+const COMBAT_GAP_GRACE_SECONDS: float = 0.4
 ## Posición original del fallo: jugador quieto a 8 m del campamento.
 const CAMP_QUIET_POINT: Vector3 = CAMP + Vector3(8.0, 0.0, 0.0)
 const TENT_MARGIN: float = 0.1

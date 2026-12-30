@@ -419,6 +419,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/carmenca_flow_check.gd 2>&1 | tee /tmp/carmenca_flow.log
           python3 tools/check_output.py /tmp/carmenca_flow.log
 
+      - name: Huida de los chancas
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --fixed-fps 60 --path . --script res://tests/chanca_flee_check.gd 2>&1 | tee /tmp/chanca_flee.log
+          python3 tools/check_output.py /tmp/chanca_flee.log
+
       - name: Alerta de la oleada de Carmenca
         run: |
           set -o pipefail

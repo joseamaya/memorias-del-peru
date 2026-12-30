@@ -169,9 +169,9 @@ func _run() -> void:
 			if first != null:
 				first.take_damage(500.0)
 				await _wait_seconds(2.0)
-				steps.check(
-					"el chanca caído se libera", battle.get_enemy_count() == WAVE_SIZES[0] - 1
-				)
+				steps.check("el chanca caído se libera", not is_instance_valid(first))
+				# Con dos fosos y sin su compañero, el que queda huye (4.3.3).
+				steps.check("el que queda solo huye", battle.get_enemy_count() == 0)
 		_kill_enemies()
 		await process_frame
 		if wave == 1:
