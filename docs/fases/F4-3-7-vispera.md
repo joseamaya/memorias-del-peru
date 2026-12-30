@@ -1,8 +1,8 @@
 # F4 · 4.3.7 — M04, la víspera
 
-**Estado:** **propuesta, pendiente del responsable** · **Fecha:** 2026-12-30.
+**Estado:** **aprobado por el responsable el 2026-12-30** («apruebo las seis»: V1–V6); en curso · **Fecha:** 2026-12-30.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §3 (M04) y §7 (persistencia). Lo aprobado allí no se vuelve a preguntar.
-**Qué es:** el guion de la misión y el plan de la entrega. Las decisiones que faltan están en §3.
+**Qué es:** el guion de la misión y el plan de la entrega. Las decisiones están en §3 y sus veredictos en §7.
 
 **Orden:** la ficha del bloque pide que el responsable pruebe la batalla en maqueta antes de seguir con la historia. El 2026-12-30 encargó seguir con el 4.3 sin haber comentado esa prueba. **Sigue pendiente**: si cambia la batalla, cambian el reparto (V3) y lo que hace cada foso.
 
@@ -146,11 +146,11 @@ Son canon y los decides tú, sobre todo los de Cusi Yupanqui y el agricultor. **
 
 | # | Recomendación del agente | Veredicto |
 |---|---|---|
-| V1 | Luz para tres fosos de cuatro | Pendiente |
-| V2 | Dormir empieza la batalla, con aviso | Pendiente |
-| V3 | Se reparte solo a los dos honderos | Pendiente |
-| V4 | Los textos de §2 | Pendiente |
-| V5 | Cusi Yupanqui y sus capitanes, con aspecto provisional | Pendiente |
-| V6 | Sin pirca en la víspera | Pendiente |
+| V1 | Luz para tres fosos de cuatro | Aceptada |
+| V2 | Dormir empieza la batalla, con aviso | Aceptada |
+| V3 | Se reparte solo a los dos honderos | Aceptada |
+| V4 | Los textos de §2 | Aceptada |
+| V5 | Cusi Yupanqui y sus capitanes, con aspecto provisional | Aceptada |
+| V6 | Sin pirca en la víspera | Aceptada |
 
 **Clasificación:** la defensa por entradas, los fosos y que Cusi Yupanqui la dirigiera se apoyan en PCH-001 y PCH-039. El discurso, la tarde, los honderos y la conversación del agricultor son ficción (N) y tendrán ficha propia en el [registro](../../campaigns/01_pachacutec/documentation/registro_historico.md) con 4.3.7b. No se ha buscado ninguna fuente nueva.
