@@ -126,6 +126,13 @@ Son canon y los decides tú, sobre todo los de Cusi Yupanqui y el agricultor. **
 
 **Archivos principales:** `data/missions/` (`m04_vispera.tres` y `m05_carmenca.tres`), `mission_save_migration.gd`, `defense_works.gd`, `campaign_session.gd`, `carmenca_battle.gd`, `battle_line.gd`, diálogos y textos. En `core/`, el lecho necesita poder pedir confirmación sin conocer la campaña.
 
+**Lo que la batalla dejó a la espera de la víspera:**
+
+- **El comienzo.** Hoy la batalla empieza al salir por el oeste con la misión activa. Pasa a exigir además haber dormido la víspera (`m04_dormir`); `carmenca_check` cambia a la vez. Va en 4.3.7a.
+- **Cavar en plena batalla.** Durante la pausa aún se puede abrir un foso y cambiar así la entrada que cede. Se cierra en 4.3.7a: los fosos son de la víspera.
+- **Los vecinos que no pelean** siguen hoy su rutina durante la batalla. En 4.3.7b se quedan en sus casas mientras dura.
+- **Chanan Cury Coca** no aparece todavía en la pelea. En la víspera no promete estar en ninguna entrada.
+
 ## 6. Riesgos
 
 | Riesgo | Qué se hace |
