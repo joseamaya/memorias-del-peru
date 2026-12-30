@@ -38,7 +38,8 @@ const WALL_MARGIN: float = 0.7
 ## Límite de serie de una búsqueda de ruta en Godot.
 const DEFAULT_SEARCH_POLYGONS: int = 4096
 const LINK_POINTS: Array[Vector3] = [
-	Vector3(1040.0, 0.0, 320.0),
+	# Fuera del paso del oeste: desde dentro, el enlace atravesaba la pirca.
+	Vector3(1027.0, 0.0, 311.6),
 	Vector3(940.0, 0.0, 250.0),
 	Vector3(440.0, 0.0, 80.0),
 	Vector3(570.0, 0.0, 130.0),
@@ -258,6 +259,7 @@ func _sector_obstacles(id: StringName) -> Array[PackedVector3Array]:
 		var city: Array[PackedVector3Array] = CuscoBlockout.house_footprints(
 			origin, OBSTACLE_MARGIN
 		)
+		city.append_array(CuscoBlockout.pirca_footprints(origin, WALL_MARGIN))
 		city.append(CuscoSanctuary.footprint(origin, OBSTACLE_MARGIN))
 		city.append_array(CuscoCanal.footprints(origin))
 		city.append_array(CuscoRiver.footprints(origin))

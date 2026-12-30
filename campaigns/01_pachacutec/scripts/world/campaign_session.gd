@@ -215,7 +215,7 @@ func _build_battle() -> void:
 	_battle = CarmencaBattle.new()
 	_battle.name = "Battle"
 	add_child(_battle)
-	_battle.setup(_world, _defense)
+	_battle.setup(_world)
 
 
 func _build_defense_works() -> void:

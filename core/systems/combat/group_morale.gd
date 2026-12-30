@@ -22,8 +22,8 @@ func _physics_process(delta: float) -> void:
 	advance(delta)
 
 
-## Empieza un grupo nuevo. [param works] son las obras que ya lo han castigado.
-func begin(combatants: Array[EnemyCombatant], works: int = 0) -> void:
+## Empieza un grupo nuevo.
+func begin(combatants: Array[EnemyCombatant]) -> void:
 	clear()
 	_size = combatants.size()
 	for member: EnemyCombatant in combatants:
@@ -31,7 +31,6 @@ func begin(combatants: Array[EnemyCombatant], works: int = 0) -> void:
 		member.defeated.connect(_on_lost.bind(member))
 		member.fled.connect(_on_fled.bind(member))
 		member.tree_exiting.connect(_forget.bind(member))
-		member.character.change_morale(-rules.loss_per_work * float(works))
 
 
 func clear() -> void:

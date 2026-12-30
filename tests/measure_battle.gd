@@ -15,7 +15,6 @@ const WARMUP_FRAMES: int = 60
 const SAMPLE_FRAMES: int = 300
 const SETTLE_FRAMES: int = 600
 const CAMP: Vector3 = Vector3(787.0, 0.0, 307.0)
-const FINAL_WAVE: int = 3
 
 var _world: RegionWorld = null
 
@@ -50,9 +49,7 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	_place_player(player)
-	battle.force_start()
-	# La oleada de ocho es el peor caso; se arranca directa tras montar aliados.
-	battle.call(&"_start_wave", FINAL_WAVE)
+	battle.force_start(CampPlan.build([BattleHost.MAX_CHANCAS]))
 	var enemies_at_start: int = battle.get_enemy_count()
 	for _i: int in range(WARMUP_FRAMES):
 		combat.revive()

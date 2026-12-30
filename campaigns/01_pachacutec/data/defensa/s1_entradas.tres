@@ -24,16 +24,16 @@ script = ExtResource("1_entry")
 id = &"noroeste"
 work_id = &"defensa_3"
 side_a = Vector2(-163.7, -142)
-side_b = Vector2(-160, -142)
+side_b = Vector2(-155, -142)
 pit = Vector2(-160.6, -138.6)
 
 [sub_resource type="Resource" id="noreste"]
 script = ExtResource("1_entry")
 id = &"noreste"
 work_id = &"defensa_4"
-side_a = Vector2(-64, -142)
+side_a = Vector2(-66, -142)
 side_b = Vector2(-57.3, -142)
-pit = Vector2(-60.6, -140.8)
+pit = Vector2(-63.1, -140.8)
 
 [resource]
 script = ExtResource("2_set")

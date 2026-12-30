@@ -29,6 +29,9 @@ const WORKSHOP_HOUSES: Array[Vector2] = [Vector2(60.0, -55.0), Vector2(75.0, -55
 const ARRABAL_PIRCA_SIZE: Vector2 = Vector2(0.6, 1.2)
 const ARRABAL_PIRCA_WEST_X: float = -164.0
 const ARRABAL_PIRCA_NORTH_Z: float = -142.0
+## Principio y fin de la pirca norte: a cada lado queda una entrada donde caben
+## el foso y una persona a su lado.
+const ARRABAL_PIRCA_NORTH_X: Vector2 = Vector2(-155.0, -66.0)
 ## Tramo caído de la pirca norte, detrás de la casa de Yauri (inicio y fin en X).
 ## Lo levanta el jugador: `data/pircas/s1_cusco.tres`.
 const ARRABAL_PIRCA_BREACH: Vector2 = Vector2(-90.0, -86.4)
@@ -165,14 +168,43 @@ static func arrabal_pircas() -> Array[Array]:
 	var west: Vector2 = Vector2(ARRABAL_PIRCA_WEST_X, ARRABAL_CENTER.y - 42.0)
 	var gate: float = ARRABAL_GATE.y - west.y
 	var gates: Array[Vector2] = [Vector2(gate, gate) + Vector2(-0.5, 0.5) * ARRABAL_GATE_WIDTH]
-	var north: Vector2 = Vector2(ARRABAL_CENTER.x - 48.0, ARRABAL_PIRCA_NORTH_Z)
+	var north: Vector2 = Vector2(ARRABAL_PIRCA_NORTH_X.x, ARRABAL_PIRCA_NORTH_Z)
 	var breach: Array[Vector2] = [ARRABAL_PIRCA_BREACH - Vector2(north.x, north.x)]
 	var none: Array[Vector2] = []
 	return [
 		[west, west + Vector2(0.0, 84.0), gates],
-		[north, north + Vector2(96.0, 0.0), breach],
+		[north, Vector2(ARRABAL_PIRCA_NORTH_X.y, north.y), breach],
 		[ARRABAL_PIRCA_EAST[0], ARRABAL_PIRCA_EAST[1], none],
 	]
+
+
+## Huellas de las pircas en el mundo, para el navmesh. Las entradas quedan
+## libres; el tramo caído no, porque el jugador puede levantarlo.
+static func pirca_footprints(origin: Vector3, margin: float) -> Array[PackedVector3Array]:
+	var result: Array[PackedVector3Array] = []
+	var half: float = ARRABAL_PIRCA_SIZE.x * 0.5 + margin
+	for line: Array in arrabal_pircas():
+		var from: Vector2 = line[0]
+		var to: Vector2 = line[1]
+		var gaps: Array[Vector2] = line[2]
+		var along: Vector2 = from.direction_to(to)
+		var side: Vector2 = along.orthogonal() * half
+		var starts: Array[float] = [-margin]
+		var ends: Array[float] = []
+		for gap: Vector2 in gaps:
+			if gap.y - gap.x < ARRABAL_GATE_WIDTH:
+				continue
+			ends.append(gap.x + margin)
+			starts.append(gap.y - margin)
+		ends.append(from.distance_to(to) + margin)
+		for index: int in starts.size():
+			var footprint: PackedVector3Array = PackedVector3Array()
+			var near: Vector2 = from + along * starts[index]
+			var far: Vector2 = from + along * ends[index]
+			for corner: Vector2 in [near - side, far - side, far + side, near + side]:
+				footprint.append(origin + Vector3(corner.x, 0.0, corner.y))
+			result.append(footprint)
+	return result
 
 
 ## Siguen el terreno por tramos: como caja recta quedaban enterradas en un

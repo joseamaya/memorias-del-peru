@@ -64,6 +64,9 @@ func _check_routes(world: RegionWorld) -> void:
 	var entries: Dictionary[String, Vector3] = {}
 	for entry: DefenseEntry in DefenseWorks.ENTRIES.entries:
 		entries["entrada %s" % entry.id] = city + Vector3(entry.pit.x + 2.5, 0.0, entry.pit.y + 2.5)
+	# Pegados al muro del oeste: la esquina de la entrada no se puede cortar.
+	for z: float in [-126.0, -112.0, -102.0, -60.0, -72.0]:
+		entries["muro oeste %d" % z] = city + Vector3(-162.4, 0.0, z)
 	await _check_group(world, city + Vector3(-110.0, 0.0, -100.0), entries)
 
 
@@ -112,7 +115,8 @@ func _spawn_runner(world: RegionWorld, flat: Vector3) -> ChancaWarrior:
 	world.add_child(warrior)
 	var at: Vector3 = Vector3(flat.x, world.get_region().height_at(flat.x, flat.z) + 0.1, flat.z)
 	warrior.setup(world.get_player(), world.get_player_combat(), at)
-	warrior.set_obstacles(CampLayout.tents(CAMP))
+	warrior.set_obstacles(BattleHost.all_obstacles())
+	warrior.set_ground(_paths.on_ground)
 	warrior.set_morale(0.0, _paths.flee)
 	warrior.combatant.flee()
 	warrior.character.change_morale(-100.0)
@@ -125,10 +129,10 @@ func _check_wave(world: RegionWorld) -> void:
 	combat.character.max_health = 100000.0
 	combat.character.health = 100000.0
 	_place(world, CAMP + Vector3(8.0, 0.0, 0.0))
-	battle.force_start()
+	battle.force_start(CampPlan.build([4, 6]))
 	await process_frame
 	var warriors: Array[Node] = get_nodes_in_group(&"chanca_warrior")
-	_steps.check("cuatro chancas", warriors.size() == CarmencaBattle.WAVES[0])
+	_steps.check("cuatro chancas", warriors.size() == 4)
 	# Se derriba a dos y se hiere a los otros: basta para que corran.
 	for index: int in warriors.size():
 		(warriors[index] as ChancaWarrior).take_damage(500.0 if index < 2 else 20.0)
@@ -144,12 +148,14 @@ func _check_wave(world: RegionWorld) -> void:
 	_steps.check("pasa a la pausa", battle.get_state() == CarmencaBattle.State.BETWEEN)
 	var limit: int = 20 * Engine.physics_ticks_per_second
 	for _frame: int in limit:
-		if battle.get_wave() == 2:
+		if battle.get_moment_index() == 1 and battle.get_enemy_count() > 0:
 			break
 		await physics_frame
-	_steps.check("llega la oleada 2", battle.get_wave() == 2)
+	_steps.check(
+		"llega la oleada 2", battle.get_moment_index() == 1 and battle.get_enemy_count() > 0
+	)
 	var total: int = get_nodes_in_group(&"chanca_warrior").size()
-	_steps.check("nunca más de ocho", total <= CarmencaBattle.MAX_CHANCAS)
+	_steps.check("nunca más de ocho", total <= BattleHost.MAX_CHANCAS)
 
 
 func _place(world: RegionWorld, flat: Vector3) -> void:

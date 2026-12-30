@@ -1,9 +1,9 @@
 class_name ChancaPosts
 extends RefCounted
-## Puestos de la oleada chanca alrededor del estandarte.
+## Puestos de la oleada chanca alrededor del centro del campamento.
 ##
 ## El anillo base de 1,6–2,3 m cae dentro de la tienda del jefe, cuyo borde
-## está a 1,62 m del estandarte: sin resolver los puestos contra las tiendas,
+## está a 1,62 m: sin resolver los puestos contra las tiendas,
 ## media oleada apunta dentro del cono. La búsqueda conserva el ángulo de cada
 ## hueco y prueba radios y giros hasta encontrar un punto libre y separado.
 
@@ -103,7 +103,7 @@ static func _fallback_post(
 	return _post_at(anchor, base_angle, radius + float(used.size()) * GAP)
 
 
-## Punto a `radius` del estandarte en el ángulo dado.
+## Punto a `radius` del centro del campamento en el ángulo dado.
 static func _post_at(anchor: Vector3, angle: float, radius: float) -> Vector3:
 	return anchor + Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
 

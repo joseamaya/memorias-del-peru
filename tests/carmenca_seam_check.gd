@@ -62,7 +62,7 @@ func _run() -> void:
 	state.set_flag(&"m01_queda", 1)
 	await create_timer(0.2).timeout
 	_place_player(CAMP + Vector3(8, 0, 0), 0.0)
-	battle.force_start()
+	battle.force_start(CampPlan.build([4]))
 	battle.set_process(false)
 	for node: Node in get_nodes_in_group(&"chanca_warrior"):
 		node.queue_free()

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="etapa_carmenca"]
 script = ExtResource("2_stage")
 id = &"carmenca"
-place = Vector2(-112, -106)
+place = Vector2(-170, -88)
 title_key = &"PCH_M01_E3_TITULO"
 body_key = &"PCH_M01_E3_CUERPO"
 required_flags = Array[StringName]([&"m01_victoria"])
