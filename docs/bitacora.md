@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.8: guion del día siguiente
+
+**Encargo del responsable:** redactar el guion de la 4.3.8. La prueba humana de la batalla **sigue pendiente**.
+
+**Qué se propone:** el [guion](fases/F4-3-8-dia-siguiente.md), sin código todavía. Chanan cuenta a los suyos, el vado sin el agricultor, los heridos y lo que cada uno recuerda. Seis decisiones (A1–A6), **aceptadas todas** por el responsable ese mismo día.
+
+**Lo que se encontró al prepararlo**
+- Tras ganar, el agricultor recupera su rutina y Chanan sigue recitando los fosos de la víspera.
+- El turno del agua puede llegar a la batalla sin decidir: los finales son cuatro, no tres.
+- La decisión de la cuesta (perseguir o volver) no se llegó a hacer. Se quita.
+- El registro no tiene fuentes sobre cómo se velaba o enterraba a un vecino. El guion no muestra ningún rito.
+
 ## 2026-12-30 — 4.3.7b: la gente de la víspera
 
 **Qué cambia:** Cusi Yupanqui habla en la plaza del arrabal, de 10:00 a 15:00, ante un corro de trece vecinos y con tres capitanes. Al acabar son al menos las dos y empieza la tarde. Sin oírlo no se cava ni llega la batalla; si se pierde, vuelve al día siguiente.
