@@ -86,6 +86,17 @@ conditions = Dictionary[StringName, int]({
 })
 dialogue_ids = Array[StringName]([&"s01_pirca_vecina"])
 
+[sub_resource type="Resource" id="discurso"]
+script = ExtResource("1_entry")
+start_minute = 600
+end_minute = 900
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"corro_vecina_pirca"
+conditions = Dictionary[StringName, int]({
+&"vispera": 1
+})
+
 [resource]
 script = ExtResource("3_npc")
 id = &"npc_vecina_pirca"
@@ -93,6 +104,6 @@ name_key = &"PCH_NPC_VECINA_PIRCA"
 look = ExtResource("look")
 home_anchor = &"casa_ayllu"
 work_anchor = &"patio_oeste"
-schedule = Array[ExtResource("1_entry")]([SubResource("franja_0"), SubResource("franja_1"), SubResource("franja_2"), SubResource("franja_3")])
+schedule = Array[ExtResource("1_entry")]([SubResource("discurso"), SubResource("franja_0"), SubResource("franja_1"), SubResource("franja_2"), SubResource("franja_3")])
 dialogue_id = &"s01_pirca_vecina_paz"
 talks = Array[ExtResource("2_talk")]([SubResource("charla_0"), SubResource("charla_1"), SubResource("charla_2"), SubResource("charla_3"), SubResource("charla_4"), SubResource("charla_5"), SubResource("charla_6")])

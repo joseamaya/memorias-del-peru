@@ -32,6 +32,39 @@ start_minute = 1020
 anchor_id = &"ayllu_oeste"
 activity = &"rest"
 
+[sub_resource type="Resource" id="discurso"]
+script = ExtResource("1_ruyc1")
+start_minute = 600
+end_minute = 900
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"corro_agricultor"
+conditions = Dictionary[StringName, int]({
+&"vispera": 1
+})
+
+[sub_resource type="Resource" id="chacra_tarde"]
+script = ExtResource("1_ruyc1")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"chacra_vado"
+activity = &"idle"
+spot_id = &"chacra_vado"
+conditions = Dictionary[StringName, int]({
+&"vispera": 2
+})
+
+[sub_resource type="Resource" id="chacra_batalla"]
+script = ExtResource("1_ruyc1")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"chacra_vado"
+activity = &"idle"
+spot_id = &"chacra_vado"
+conditions = Dictionary[StringName, int]({
+&"vispera": 3
+})
+
 [resource]
 script = ExtResource("2_s6m8l")
 id = &"npc_agricultor"
@@ -39,5 +72,6 @@ name_key = &"PCH_NPC_AGRICULTOR"
 look = ExtResource("look")
 home_anchor = &"ayllu_oeste"
 work_anchor = &"puerta_sur"
-schedule = Array[ExtResource("1_ruyc1")]([SubResource("Resource_w5bxv"), SubResource("Resource_u25yg"), SubResource("Resource_vs1vt"), SubResource("Resource_b650o")])
+schedule = Array[ExtResource("1_ruyc1")]([SubResource("discurso"), SubResource("chacra_tarde"), SubResource("chacra_batalla"), SubResource("Resource_w5bxv"), SubResource("Resource_u25yg"), SubResource("Resource_vs1vt"), SubResource("Resource_b650o")])
 dialogue_id = &"m01_agricultor"
+stays_out = true

@@ -71,6 +71,17 @@ conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })
 
+[sub_resource type="Resource" id="discurso"]
+script = ExtResource("1_g3fuu")
+start_minute = 600
+end_minute = 900
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"corro_anciano"
+conditions = Dictionary[StringName, int]({
+&"vispera": 1
+})
+
 [resource]
 script = ExtResource("2_uyoai")
 id = &"npc_anciano"
@@ -78,4 +89,4 @@ name_key = &"PCH_NPC_ANCIANO"
 look = ExtResource("look")
 home_anchor = &"ayllu_este"
 work_anchor = &"plaza"
-schedule = Array[ExtResource("1_g3fuu")]([SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_7t07y"), SubResource("Resource_f5uqq"), SubResource("Resource_cv8ea"), SubResource("Resource_p7318")])
+schedule = Array[ExtResource("1_g3fuu")]([SubResource("discurso"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_7t07y"), SubResource("Resource_f5uqq"), SubResource("Resource_cv8ea"), SubResource("Resource_p7318")])

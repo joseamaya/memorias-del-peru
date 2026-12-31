@@ -10,6 +10,11 @@ place = Vector2(-170, -88)
 title_key = &"PCH_M01_E3_TITULO"
 body_key = &"PCH_M05_CUERPO"
 required_flags = Array[StringName]([&"m01_victoria"])
+dialogues = Dictionary[StringName, StringName]({
+&"npc_curaca": &"m04_recuento",
+&"npc_vecino_03": &"",
+&"npc_vecino_13": &""
+})
 notice_key = &"PCH_M05_AVISO"
 
 [resource]

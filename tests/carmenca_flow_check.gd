@@ -102,6 +102,7 @@ func _run() -> void:
 	state.set_flag(&"m01_queda", 1)
 	await _wait_seconds(0.2)
 	steps.check("misión de Carmenca", state.get_flag(&"m04_etapa") == 1)
+	MissionSkip.hear_speech()
 	for id: StringName in [&"defensa_1", &"defensa_2"]:
 		var spot: ChangeInteractable = works.get_spot(id)
 		if spot != null and spot.is_available():
@@ -119,9 +120,8 @@ func _run() -> void:
 	if combat.character != null:
 		combat.character.max_health = 100000.0
 		combat.character.health = 100000.0
-	# A 8 m del campamento: la posición original del fallo. El jugador queda
-	# quieto en terreno abierto y la formación de espera cae detrás de él. Sigue
-	# fuera del radio de victoria (3,5 m).
+	# A 8 m del campamento, donde se vio el fallo: quieto, en terreno abierto, con
+	# la formación de espera detrás y fuera del radio de victoria (3,5 m).
 	var tents: Array[CampLayout.Tent] = CampLayout.tents(CAMP)
 	var point: Vector3 = CAMP_QUIET_POINT
 	player.global_position = Vector3(point.x, region.height_at(point.x, point.z) + 0.3, point.z)

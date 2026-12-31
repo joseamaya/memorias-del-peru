@@ -6,6 +6,25 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.7b: la gente de la víspera
+
+**Qué cambia:** Cusi Yupanqui habla en la plaza del arrabal, de 10:00 a 15:00, ante un corro de trece vecinos y con tres capitanes. Al acabar son al menos las dos y empieza la tarde. Sin oírlo no se cava ni llega la batalla; si se pierde, vuelve al día siguiente.
+
+- **El agricultor** está en su chacra, junto al vado. Se guarda cuál de las tres respuestas le dio Yauri, para 4.3.8.
+- **Los dos honderos** van a donde se les diga y tiran allí desde el principio. Se puede cambiar hasta dormir.
+- **Chanan** hace el recuento de las cuatro entradas, una línea por cada una.
+- **La despedida** con la madre y la hermana es opcional. No estaba escrita en el guion; el responsable aprobó sus textos ese mismo día.
+- **Las entradas** tienen un capitán toda la tarde y más vecinos desde las 17:00. A las 18:00 ya es de noche y no se verían.
+- **En la batalla, quien no pelea se mete en la casa más cercana.** El agricultor no.
+
+**Decisiones de detalle**
+- Fuera de sus horas, Cusi Yupanqui y los capitanes se alojan en una casa del arrabal: entran y salen andando, sin aparecer de golpe.
+- Los horarios preguntan por el momento de la víspera (`vispera`) y por el sitio de los honderos (`honderos`). No hay código por vecino.
+- Los honderos se suman a los dos que consiguen piedras en la pausa. Con los cuatro tirando y foso, el jugador quieto sigue perdiendo.
+- Ganar la batalla y despertar el día de la batalla guardan ahora la partida.
+
+**Rendimiento:** los vecinos se simplifican antes con la distancia (`lod_bias` 0,35). El discurso baja de 1,32 a 1,08 M de triángulos, pero **no llega a 60 FPS**, sino a unos 50: [medición](08_entorno_y_rendimiento.md). El responsable lo aceptó, solo para el discurso; la alternativa era reducir el corro.
+
 ## 2026-12-30 — 4.3.7a: las reglas de la víspera
 
 **Qué cambia:** la noche antes de la batalla es una misión aparte. `m04` pasa a ser la víspera y la batalla, `m05`.

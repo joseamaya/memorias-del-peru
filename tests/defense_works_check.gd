@@ -72,6 +72,8 @@ func _run() -> void:
 	steps.check("sin construir antes", not works.is_built(FIRST))
 
 	state.set_flag(EveNight.STAGE_FLAG, 1)
+	steps.check("ni antes del discurso", not spot.is_available())
+	state.set_flag(EveNight.SPEECH_FLAG, 1)
 	await process_frame
 	steps.check("construible en la víspera", spot.is_available())
 	steps.check("texto del foso", spot.get_interaction_text() == tr("PCH_S01_FOSO"))

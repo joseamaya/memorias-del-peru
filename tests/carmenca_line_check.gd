@@ -3,7 +3,11 @@ extends SceneTree
 ## vecinos caen heridos y no se gana; con alguien que pelea, sí. La entrada que
 ## cede se juega con y sin foso.
 ##
-##   -- quieto | pelea | cede | cede_foso     juega solo uno de los casos
+## Los honderos de la víspera tiran donde se los puso. Por defecto, en el oeste; los
+## dos últimos casos los llevan a la entrada que cede y les suman las piedras de la
+## pausa, que es lo más favorable a la línea.
+##
+##   -- quieto | pelea | cede | cede_foso | honda | honda_quieto     solo un caso
 ##
 ## Se ejecuta con `--fixed-fps 60`: son varios minutos de batalla.
 
@@ -23,6 +27,8 @@ var _steps: CheckSteps = CheckSteps.new()
 var _walk: BattleWalk = null
 var _paths: BattlePaths = null
 var _moment: int = 0
+## Con los honderos en la entrada que cede y piedras para dos más.
+var _with_slings: bool = false
 
 
 ## Lo que pasó en el momento.
@@ -62,6 +68,13 @@ func _run() -> void:
 		var ready: Result = await _play(true, [&"defensa_3", &"defensa_4"])
 		_steps.check("cede con foso: se gana", ready.won and ready.falls <= MAX_FALLS)
 		_steps.check("cede con foso: dos caen", ready.pit_victims == BattleHost.PIT_VICTIMS)
+	_with_slings = true
+	if cases.is_empty() or cases.has("honda"):
+		var helped: Result = await _play(true, [&"defensa_3"])
+		_steps.check("honda: se gana", helped.won and helped.falls <= MAX_FALLS)
+	if cases.is_empty() or cases.has("honda_quieto"):
+		var spared: Result = await _play(false, [&"defensa_3", &"defensa_4"])
+		_steps.check("honda, quieto: no se gana", not spared.won and spared.falls > 0)
 	var ok: bool = _steps.is_ok()
 	_steps.report("CARMENCA_LINE")
 	quit(0 if ok else 1)
@@ -73,6 +86,10 @@ func _play(fights: bool, works: Array[StringName] = [&"defensa_1"]) -> Result:
 	CampaignStateService.instance().clear()
 	for work: StringName in works:
 		WorldStateService.instance().set_change(work, 1)
+	if _with_slings:
+		# Con los dos fosos hechos cede la del noroeste.
+		var post: int = 1 if works.size() > 1 else 2
+		WorldStateService.instance().set_flag(EveNight.SLINGERS_FLAG, post)
 	var world: RegionWorld = (load(SCENE_PATH) as PackedScene).instantiate() as RegionWorld
 	root.add_child(world)
 	_paths = BattlePaths.new(world)
@@ -95,6 +112,11 @@ func _fight(world: RegionWorld, fights: bool, result: Result) -> void:
 	var battle: CarmencaBattle = world.get_session().get_battle()
 	combat.died.connect(func() -> void: result.falls += 1)
 	battle.force_start(CarmencaBattle.PLAN, _moment)
+	if _with_slings:
+		var pause: BattlePause = CarmencaBattle.PLAN.moments[0].pause
+		battle.get_line().call_after_pause(pause, true, true)
+		battle.get_line().take_post(battle.get_moment())
+		_steps.check("cuatro con honda", battle.get_line().count_slingers() == 4)
 	world.place_player(_post(battle) + Vector3.UP * 0.3, PI * 0.5)
 	combat.select_weapon(1)
 	var step: float = 1.0 / float(Engine.physics_ticks_per_second)

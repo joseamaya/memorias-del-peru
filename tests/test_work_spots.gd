@@ -33,18 +33,27 @@ func test_outdoor_work_has_a_spot() -> bool:
 ## En ninguna jornada, fase ni hora ocupan dos el mismo puesto.
 func test_nobody_shares_a_spot() -> bool:
 	var population: PopulationDefinition = load(POPULATION) as PopulationDefinition
+	var moments: Array[Dictionary] = []
 	for phase: int in 3:
 		for turn: int in 3:
-			var now: Dictionary[StringName, int] = {&"fase": phase, &"jornada": turn}
-			for minute: int in range(0, 1440, 30):
-				var taken: Dictionary[StringName, bool] = {}
-				for npc: NpcDefinition in population.npcs:
-					var entry: ScheduleEntry = npc.get_entry(minute, now)
-					if entry == null or entry.spot_id == &"":
-						continue
-					if taken.has(entry.spot_id):
-						return false
-					taken[entry.spot_id] = true
+			moments.append({&"fase": phase, &"jornada": turn})
+			for eve: int in range(1, EveNight.BATTLE_DAY + 1):
+				for post: int in EveNight.SLINGER_POSTS.size():
+					moments.append(
+						{&"fase": 2, &"jornada": turn, &"vispera": eve, &"honderos": post}
+					)
+	for moment: Dictionary in moments:
+		var now: Dictionary[StringName, int] = {}
+		now.assign(moment)
+		for minute: int in range(0, 1440, 30):
+			var taken: Dictionary[StringName, bool] = {}
+			for npc: NpcDefinition in population.npcs:
+				var entry: ScheduleEntry = npc.get_entry(minute, now)
+				if entry == null or entry.spot_id == &"":
+					continue
+				if taken.has(entry.spot_id):
+					return false
+				taken[entry.spot_id] = true
 	return true
 
 

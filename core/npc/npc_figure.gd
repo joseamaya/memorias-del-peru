@@ -5,6 +5,9 @@ extends Node3D
 const BLEND: float = 0.35
 ## Grosor de la suela por debajo del pie del modelo.
 const SOLE: float = 0.02
+## Se simplifican antes con la distancia: a tres metros no se nota, y en un corro
+## de dieciocho ahorra una quinta parte de los triángulos.
+const LOD_BIAS: float = 0.35
 
 ## Hueso que lleva el objeto de cada gesto y su sitio en el espacio del modelo
 ## al empezar el gesto: con la mano derecha se mece la piedra, y el torso lleva la carga.
@@ -32,6 +35,7 @@ func setup(look: NpcLook, drop: float) -> void:
 	for node: Node in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh: MeshInstance3D = node as MeshInstance3D
 		mesh.material_override = _material_for(look)
+		mesh.lod_bias = LOD_BIAS
 		_meshes.append(mesh)
 	_skeleton = model.find_child("Skeleton3D", true, false) as Skeleton3D
 	_player = AnimationPlayer.new()

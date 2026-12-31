@@ -9,7 +9,7 @@ extends RefCounted
 
 const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
 const POI_DIR: String = "res://campaigns/01_pachacutec/data/pois"
-const DIALOGUE_COUNT: int = 56
+const DIALOGUE_COUNT: int = 63
 const POI_COUNT: int = 33
 
 

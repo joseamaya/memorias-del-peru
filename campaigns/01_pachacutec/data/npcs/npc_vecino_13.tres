@@ -84,6 +84,65 @@ conditions = Dictionary[StringName, int]({
 &"jornada": 2
 })
 
+[sub_resource type="Resource" id="discurso"]
+script = ExtResource("1_6mypc")
+start_minute = 600
+end_minute = 900
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"corro_vecino_13"
+conditions = Dictionary[StringName, int]({
+&"vispera": 1
+})
+
+[sub_resource type="Resource" id="honda_0"]
+script = ExtResource("1_6mypc")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"espera_hondero_2"
+conditions = Dictionary[StringName, int]({
+&"vispera": 2,
+&"honderos": 0
+})
+
+[sub_resource type="Resource" id="honda_1"]
+script = ExtResource("1_6mypc")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"entrada_noroeste"
+activity = &"guard"
+spot_id = &"entrada_noroeste_hondero_2"
+conditions = Dictionary[StringName, int]({
+&"vispera": 2,
+&"honderos": 1
+})
+
+[sub_resource type="Resource" id="honda_2"]
+script = ExtResource("1_6mypc")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"entrada_noreste"
+activity = &"guard"
+spot_id = &"entrada_noreste_hondero_2"
+conditions = Dictionary[StringName, int]({
+&"vispera": 2,
+&"honderos": 2
+})
+
+[sub_resource type="Resource" id="honda_3"]
+script = ExtResource("1_6mypc")
+start_minute = 0
+end_minute = 1440
+anchor_id = &"entrada_oeste"
+activity = &"guard"
+spot_id = &"entrada_oeste_hondero_2"
+conditions = Dictionary[StringName, int]({
+&"vispera": 2,
+&"honderos": 3
+})
+
 [resource]
 script = ExtResource("2_150rg")
 id = &"npc_vecino_13"
@@ -91,4 +150,4 @@ tier = 2
 look = ExtResource("look")
 home_anchor = &"puerta_sur"
 work_anchor = &"camino_oeste"
-schedule = Array[ExtResource("1_6mypc")]([SubResource("m02_0"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_grisl"), SubResource("Resource_q7vp7"), SubResource("Resource_mwt5a"), SubResource("Resource_rmwqm")])
+schedule = Array[ExtResource("1_6mypc")]([SubResource("discurso"), SubResource("honda_0"), SubResource("honda_1"), SubResource("honda_2"), SubResource("honda_3"), SubResource("m02_0"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_grisl"), SubResource("Resource_q7vp7"), SubResource("Resource_mwt5a"), SubResource("Resource_rmwqm")])

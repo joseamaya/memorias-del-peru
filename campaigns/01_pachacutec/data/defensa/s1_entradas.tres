@@ -11,6 +11,8 @@ side_a = Vector2(-164, -92.4)
 side_b = Vector2(-164, -84.4)
 pit = Vector2(-159.8, -90.5)
 goal_key = &"PCH_M04_FOSO_OESTE"
+ready_key = &"PCH_M04_OESTE_TAPADO"
+open_key = &"PCH_M04_OESTE_ABIERTO"
 
 [sub_resource type="Resource" id="sur"]
 script = ExtResource("1_entry")
@@ -20,6 +22,8 @@ side_a = Vector2(-121.27, -58.05)
 side_b = Vector2(-116.65, -59.35)
 pit = Vector2(-116.3, -54.7)
 goal_key = &"PCH_M04_FOSO_SUR"
+ready_key = &"PCH_M04_SUR_TAPADO"
+open_key = &"PCH_M04_SUR_ABIERTO"
 
 [sub_resource type="Resource" id="noroeste"]
 script = ExtResource("1_entry")
@@ -29,6 +33,8 @@ side_a = Vector2(-163.7, -142)
 side_b = Vector2(-155, -142)
 pit = Vector2(-160.6, -138.6)
 goal_key = &"PCH_M04_FOSO_NOROESTE"
+ready_key = &"PCH_M04_NOROESTE_TAPADO"
+open_key = &"PCH_M04_NOROESTE_ABIERTO"
 
 [sub_resource type="Resource" id="noreste"]
 script = ExtResource("1_entry")
@@ -38,6 +44,8 @@ side_a = Vector2(-66, -142)
 side_b = Vector2(-57.3, -142)
 pit = Vector2(-63.1, -140.8)
 goal_key = &"PCH_M04_FOSO_NORESTE"
+ready_key = &"PCH_M04_NORESTE_TAPADO"
+open_key = &"PCH_M04_NORESTE_ABIERTO"
 
 [resource]
 script = ExtResource("2_set")

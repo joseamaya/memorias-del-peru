@@ -32,7 +32,8 @@ func test_texts_and_dialogues_exist() -> bool:
 				if task.asked_key != &"":
 					keys.append(task.asked_key)
 			for npc: StringName in stage.dialogues:
-				if stage.dialogues[npc] == &"":
+				# El recuento de la víspera no es un archivo: sale de las entradas.
+				if stage.dialogues[npc] in [&"", EveRecount.GRAPH]:
 					continue
 				if not ResourceLoader.exists("%s/%s.tres" % [DIALOGUE_DIR, stage.dialogues[npc]]):
 					printerr("MISIONES diálogo inexistente: ", stage.dialogues[npc])

@@ -32,6 +32,17 @@ start_minute = 1020
 anchor_id = &"ayllu_este"
 activity = &"rest"
 
+[sub_resource type="Resource" id="discurso"]
+script = ExtResource("1_br3bq")
+start_minute = 600
+end_minute = 900
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"corro_tejedora"
+conditions = Dictionary[StringName, int]({
+&"vispera": 1
+})
+
 [resource]
 script = ExtResource("2_8hp4n")
 id = &"npc_tejedora"
@@ -39,5 +50,5 @@ name_key = &"PCH_NPC_TEJEDORA"
 look = ExtResource("look")
 home_anchor = &"ayllu_este"
 work_anchor = &"taller"
-schedule = Array[ExtResource("1_br3bq")]([SubResource("Resource_wi8ja"), SubResource("Resource_bhdsb"), SubResource("Resource_2og25"), SubResource("Resource_jmu2o")])
+schedule = Array[ExtResource("1_br3bq")]([SubResource("discurso"), SubResource("Resource_wi8ja"), SubResource("Resource_bhdsb"), SubResource("Resource_2og25"), SubResource("Resource_jmu2o")])
 dialogue_id = &"m01_tejedora"

@@ -5,6 +5,8 @@ extends RefCounted
 const DIALOGUES: String = "res://campaigns/01_pachacutec/data/dialogues"
 ## La familia ya cambia de conversación entera cada día.
 const FAMILY: String = "casa_"
+## La víspera dura una tarde: no se repite otro día.
+const EVE: String = "m04_"
 
 
 func test_line_follows_the_day_turn() -> bool:
@@ -19,7 +21,7 @@ func test_line_follows_the_day_turn() -> bool:
 func test_every_lasting_dialogue_changes_with_the_day() -> bool:
 	var count: int = 0
 	for file: String in ResourceLoader.list_directory(DIALOGUES):
-		if not file.ends_with(".tres") or file.begins_with(FAMILY):
+		if not file.ends_with(".tres") or file.begins_with(FAMILY) or file.begins_with(EVE):
 			continue
 		var graph: DialogueGraph = load(DIALOGUES.path_join(file)) as DialogueGraph
 		var node: DialogueNode = graph.find_node(graph.entry_id)

@@ -13,6 +13,9 @@ extends Resource
 @export var pit: Vector2 = Vector2.ZERO
 ## Cómo lo llama el mapa la víspera.
 @export var goal_key: StringName = &""
+## Lo que dice Chanan de ella en el recuento: con foso y sin él.
+@export var ready_key: StringName = &""
+@export var open_key: StringName = &""
 
 
 ## Foso en coordenadas de mundo, sin altura.

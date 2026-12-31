@@ -121,9 +121,9 @@ Son canon y los decides tú, sobre todo los de Cusi Yupanqui y el agricultor. **
 | PR | Contenido | Criterio | Prueba |
 |---|---|---|---|
 | **4.3.7a** Las reglas. **Hecha** (2026-12-30) | M04 y M05 separadas, migración, tope de tres fosos, dormir con aviso, amanecer de la batalla | Una partida de cada tipo de §4 carga donde debe; el cuarto foso no se abre; sin discurso no hay batalla | `mission_migration_check` y `defense_works_check` ampliados; `vispera_check` nuevo |
-| **4.3.7b** La gente | Discurso, agricultor, honderos, recuento, despedida y puestos al anochecer | Se juega sin marcador; las cuatro entradas se leen antes de dormir; se guarda y se carga a media víspera | `vispera_check` por cada reparto y sin hacer nada; `carmenca_line_check` por cada sitio de los honderos; capturas y medición de la plaza con el discurso |
+| **4.3.7b** La gente. **Hecha** (2026-12-30), con unos 50 FPS aceptados en el discurso (§8) | Discurso, agricultor, honderos, recuento, despedida y puestos al anochecer | Se juega sin marcador; las cuatro entradas se leen antes de dormir; se guarda y se carga a media víspera | `vispera_check` por cada reparto y sin hacer nada; `carmenca_line_check` por cada sitio de los honderos; capturas y medición de la plaza con el discurso |
 
-**Mientras no llegue 4.3.7b,** la víspera empieza al decir «Me quedo», a la hora que sea y sin discurso; `m04_discurso` y las conversaciones aún no existen. La migración no tendrá que repetirse: la etapa del discurso irá delante de la tarde.
+**Partidas guardadas entre 4.3.7a y 4.3.7b:** vuelven al discurso, con los fosos que tuvieran.
 
 **Archivos principales:** `data/missions/` (`m04_vispera.tres` y `m05_carmenca.tres`), `mission_save_migration.gd`, `defense_works.gd`, `campaign_session.gd`, `carmenca_battle.gd`, `battle_line.gd`, diálogos y textos. En `core/`, el lecho necesita poder pedir confirmación sin conocer la campaña.
 
@@ -131,7 +131,7 @@ Son canon y los decides tú, sobre todo los de Cusi Yupanqui y el agricultor. **
 
 - **El comienzo.** Hoy la batalla empieza al salir por el oeste con la misión activa. Pasa a exigir además haber dormido la víspera (`m04_dormir`); `carmenca_check` cambia a la vez. Va en 4.3.7a.
 - **Cavar en plena batalla.** Durante la pausa aún se puede abrir un foso y cambiar así la entrada que cede. Se cierra en 4.3.7a: los fosos son de la víspera.
-- **Los vecinos que no pelean** siguen hoy su rutina durante la batalla. En 4.3.7b se quedan en sus casas mientras dura.
+- **Los vecinos que no pelean** se quedan en sus casas mientras dura la batalla. **Hecho** en 4.3.7b; solo el agricultor sigue fuera, en su chacra.
 - **Chanan Cury Coca** no aparece todavía en la pelea. En la víspera no promete estar en ninguna entrada.
 
 ## 6. Riesgos
@@ -155,3 +155,17 @@ Son canon y los decides tú, sobre todo los de Cusi Yupanqui y el agricultor. **
 | V6 | Sin pirca en la víspera | Aceptada |
 
 **Clasificación:** la defensa por entradas, los fosos y que Cusi Yupanqui la dirigiera se apoyan en PCH-001 y PCH-039. El discurso, la tarde, los honderos y la conversación del agricultor son ficción (N) y tendrán ficha propia en el [registro](../../campaigns/01_pachacutec/documentation/registro_historico.md) con 4.3.7b. No se ha buscado ninguna fuente nueva.
+
+## 8. Lo que queda por decidir tras 4.3.7b
+
+**Los textos de la despedida.** §2 no los traía. El responsable los **aprobó** el 2026-12-30:
+
+| Quién | Dice |
+|---|---|
+| La madre | «Tienes tierra hasta en los codos. Siéntate un momento.» — «Mañana salgo temprano.» — «Ya lo sé. Dejo la olla puesta para cuando vuelvas.» |
+| La madre, si la hermana se fue | «Hoy he sacado dos cuencos. Siéntate un momento.» — y sigue igual |
+| La hermana, si se quedó | «¿Puedo ir mañana?» — «No. Quédate con ella.» — «Entonces llévate mis piedras. Son las redondas.» |
+
+Siguen como propuesta, porque tampoco estaban en §2: la frase del recuento para el noroeste y el noreste («está tapado» / «sigue abierto», como la del oeste), el cartel «El barrio se reparte el trabajo» y las líneas del diario y del mapa.
+
+**Los 60 FPS durante el discurso.** No se llega: unos 50 en Medio ([medición](../08_entorno_y_rendimiento.md)). Quitar a los capitanes, que era lo previsto en §6, no ahorra nada medible. Lo que cuesta es el corro entero visto de cerca. El responsable **aceptó los 50 FPS** el 2026-12-30, solo para el discurso: son unos minutos casi sin moverse. La alternativa era reducir el corro.
