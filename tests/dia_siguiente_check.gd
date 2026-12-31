@@ -90,8 +90,12 @@ func _check_return() -> void:
 	_steps.check("al cargar sigue faltando", _is_gone())
 	_steps.check("con lo contado", _said(CURACA) == &"m05_curaca_hoy")
 	_look_at_tool(2)
+	_steps.check("se duerme", _session().rest_until_morning())
+	await _seconds(0.3)
+	_steps.check("Chanan pregunta por la chacra", _said(CURACA) == &"s02_turno")
 	await _check_every_hour()
 	_steps.check("al día siguiente, otra cosa", _said(WITNESS) == &"m05_vado_despues")
+	# Al oírlos a todos se ha elegido la primera opción: la tierra descansa.
 	_steps.check("Chanan también", _said(CURACA) == &"m05_curaca_despues")
 	_steps.check("la molendera también", _said(MILLER) == &"m05_molendera_despues")
 	await _close()

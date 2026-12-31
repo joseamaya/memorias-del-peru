@@ -49,6 +49,31 @@ func test_fought_pits_sink() -> bool:
 	return ok
 
 
+## Regada, la chacra revive en dos días desde lo seca que estaba; en descanso, no.
+func test_watered_farm_recovers() -> bool:
+	var state: WorldStateService = WorldStateService.instance()
+	state.clear()
+	state.set_flag(CarmencaBattle.VICTORY_FLAG, 1)
+	state.set_flag(Aftermath.DAY_FLAG, WON_ON)
+	var ok: bool = is_equal_approx(_dryness_on(1), 0.45) and is_equal_approx(_dryness_on(5), 1.0)
+	state.set_flag(FarmTurn.DAY_FLAG, WON_ON + 1)
+	for picked: int in [FarmTurn.MILLER, FarmTurn.WITNESS]:
+		state.set_flag(FarmTurn.CHOICE_FLAG, picked)
+		ok = ok and is_equal_approx(_dryness_on(1), 0.45)
+		ok = ok and is_equal_approx(_dryness_on(2), 0.225)
+		ok = ok and is_zero_approx(_dryness_on(3)) and is_zero_approx(_dryness_on(30))
+	state.set_flag(FarmTurn.CHOICE_FLAG, FarmTurn.FALLOW)
+	ok = ok and is_equal_approx(_dryness_on(5), 1.0)
+	state.clear()
+	WorldClockService.instance().set_time(1, 600.0)
+	return ok
+
+
+func _dryness_on(passed: int) -> float:
+	WorldClockService.instance().set_time(WON_ON + passed, 600.0)
+	return FarmTurn.dryness(WorldStateService.instance())
+
+
 ## Heridos con los fosos [param pits] hechos y peleando en el oeste y el noreste.
 func _count(pits: Array[StringName], left: bool) -> int:
 	var state: WorldStateService = WorldStateService.instance()

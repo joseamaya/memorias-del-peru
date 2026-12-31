@@ -9,6 +9,8 @@ const FAMILY: String = "casa_"
 const EVE: String = "m04_"
 ## Lo del día de la batalla tampoco; lo de los días siguientes, sí.
 const BATTLE: String = "m05_"
+## Lo que se contesta a una pregunta se oye una sola vez.
+const ANSWER: String = "s02_pregunta_"
 const AFTER: String = "_despues.tres"
 
 
@@ -25,6 +27,8 @@ func test_every_lasting_dialogue_changes_with_the_day() -> bool:
 	var count: int = 0
 	for file: String in ResourceLoader.list_directory(DIALOGUES):
 		if not file.ends_with(".tres") or file.begins_with(FAMILY) or file.begins_with(EVE):
+			continue
+		if file.begins_with(ANSWER):
 			continue
 		if file.begins_with(BATTLE) and not file.ends_with(AFTER):
 			continue

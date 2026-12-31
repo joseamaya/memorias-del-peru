@@ -10,6 +10,7 @@ extends Node
 ## PCH-039, clasificación H (tradición narrada) / R (puesta en escena).
 
 signal dug
+signal repaired
 signal refused
 
 const ENTRIES: DefenseEntrySet = preload(
@@ -25,6 +26,8 @@ const COVERED_MODEL: String = "pch_pit_covered"
 const SUNK_MODEL: String = "pch_pit_sunk"
 ## Valor del cambio de un foso sobre el que ya se peleó: la tapa cedió.
 const SUNK: int = 2
+## Y el de uno hundido que se volvió a tapar.
+const REPAIRED: int = 3
 
 
 ## Piezas de un punto construible.
@@ -101,7 +104,7 @@ func is_built(id: StringName) -> bool:
 
 func is_sunk(id: StringName) -> bool:
 	var site: Site = _sites.get(id)
-	return site != null and site.sunk != null
+	return site != null and site.sunk != null and site.sunk.visible
 
 
 func _on_sector_loaded(id: StringName, _node: Node3D) -> void:
@@ -148,6 +151,7 @@ func _add_site(entry: DefenseEntry, blockout: CuscoBlockout, region: CampaignReg
 	spot.highlight_target = open
 	spot.built.connect(func(_id: StringName) -> void: dug.emit())
 	spot.refused.connect(refused.emit)
+	spot.repaired.connect(repaired.emit)
 	root.add_child(spot)
 	var site: Site = Site.new()
 	site.root = root
@@ -175,9 +179,11 @@ func _show_built(id: StringName) -> void:
 	var is_broken: bool = WorldStateService.instance().get_change(id) == SUNK
 	site.open.visible = false
 	site.built.visible = not is_broken
-	site.spot.highlight_target = site.built
 	if is_broken and site.sunk == null:
 		site.sunk = _build(site.root, SUNK_MODEL, "Sunk")
+	if site.sunk != null:
+		site.sunk.visible = is_broken
+	site.spot.highlight_target = site.sunk if is_broken else site.built
 
 
 ## Sitio de la obra, inclinado como el terreno: en llano quedaría un pedestal.

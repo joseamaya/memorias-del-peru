@@ -131,6 +131,34 @@ conditions = Dictionary[StringName, int]({
 })
 dialogue_ids = Array[StringName]([&"m05_vado_despues"])
 
+[sub_resource type="Resource" id="riego"]
+script = ExtResource("1_7jjbx")
+start_minute = 360
+end_minute = 1020
+anchor_id = &"chacra_vado"
+activity = &"work"
+spot_id = &"vado_riego"
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno": 2
+})
+
+[sub_resource type="Resource" id="pregunta"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno_vecino": 1
+})
+dialogue_ids = Array[StringName]([&"s02_pregunta_vecino"])
+
+[sub_resource type="Resource" id="riega"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno": 2
+})
+dialogue_ids = Array[StringName]([&"s02_vecino_riega"])
+
 [resource]
 script = ExtResource("2_sw4q7")
 id = &"npc_vecino_06"
@@ -138,5 +166,5 @@ tier = 2
 look = ExtResource("look")
 home_anchor = &"taller"
 work_anchor = &"mercado"
-schedule = Array[ExtResource("1_7jjbx")]([SubResource("vado_hoy"), SubResource("vado_despues"), SubResource("anochecer"), SubResource("m02_0"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_8oqk0"), SubResource("Resource_lwy3u"), SubResource("Resource_0g3xq"), SubResource("Resource_ojn8b")])
-talks = Array[ExtResource("talk")]([SubResource("charla_vado"), SubResource("charla_vado_despues")])
+schedule = Array[ExtResource("1_7jjbx")]([SubResource("riego"), SubResource("vado_hoy"), SubResource("vado_despues"), SubResource("anochecer"), SubResource("m02_0"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_8oqk0"), SubResource("Resource_lwy3u"), SubResource("Resource_0g3xq"), SubResource("Resource_ojn8b")])
+talks = Array[ExtResource("talk")]([SubResource("charla_vado"), SubResource("pregunta"), SubResource("riega"), SubResource("charla_vado_despues")])

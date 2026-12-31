@@ -345,6 +345,17 @@ conditions = Dictionary[StringName, int]({
 })
 lines = Array[StringName]([&"PCH_FRASE_TRABAJO_NOTICIA_6", &"PCH_FRASE_TRABAJO_NOTICIA_7", &"PCH_FRASE_TRABAJO_NOTICIA_8"])
 
+[sub_resource type="Resource" id="despues_0_charla_sitio"]
+script = ExtResource("1_set")
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno": 0,
+&"jornada": 0
+})
+lines = Array[StringName]([&"PCH_FRASE_DESPUES_SITIO", &"PCH_FRASE_CHARLA_PAZ_2", &"PCH_FRASE_CHARLA_PAZ_3"])
+replies = Array[StringName]([&"PCH_FRASE_DESPUES_SITIO_R", &"PCH_FRASE_CHARLA_PAZ_2_R", &"PCH_FRASE_CHARLA_PAZ_3_R"])
+
 [sub_resource type="Resource" id="despues_0_charla"]
 script = ExtResource("1_set")
 activity = &"converse"
@@ -352,8 +363,8 @@ conditions = Dictionary[StringName, int]({
 &"despues": 2,
 &"jornada": 0
 })
-lines = Array[StringName]([&"PCH_FRASE_DESPUES_SITIO", &"PCH_FRASE_CHARLA_PAZ_2", &"PCH_FRASE_CHARLA_PAZ_3"])
-replies = Array[StringName]([&"PCH_FRASE_DESPUES_SITIO_R", &"PCH_FRASE_CHARLA_PAZ_2_R", &"PCH_FRASE_CHARLA_PAZ_3_R"])
+lines = Array[StringName]([&"PCH_FRASE_CHARLA_PAZ_2", &"PCH_FRASE_CHARLA_PAZ_3", &"PCH_FRASE_CHARLA_PAZ_4"])
+replies = Array[StringName]([&"PCH_FRASE_CHARLA_PAZ_2_R", &"PCH_FRASE_CHARLA_PAZ_3_R", &"PCH_FRASE_CHARLA_PAZ_4_R"])
 
 [sub_resource type="Resource" id="despues_1_charla"]
 script = ExtResource("1_set")
@@ -404,4 +415,4 @@ lines = Array[StringName]([&"PCH_FRASE_TRABAJO_PAZ_10", &"PCH_FRASE_TRABAJO_PAZ_
 
 [resource]
 script = ExtResource("2_catalog")
-sets = Array[ExtResource("1_set")]([SubResource("despues_hoy_charla"), SubResource("despues_hoy_trabajo"), SubResource("despues_0_charla"), SubResource("despues_1_charla"), SubResource("despues_2_charla"), SubResource("despues_0_trabajo"), SubResource("despues_1_trabajo"), SubResource("despues_2_trabajo"), SubResource("jornada1_fase2_avisados"), SubResource("jornada1_fase2_callados"), SubResource("jornada1_fase1_avisados"), SubResource("jornada1_fase1_callados"), SubResource("jornada1_pirca"), SubResource("jornada1_fase0_trabajo"), SubResource("jornada1_fase0_charla"), SubResource("jornada1_fase1_trabajo"), SubResource("jornada1_fase1_charla"), SubResource("jornada1_fase2_trabajo"), SubResource("jornada1_fase2_charla"), SubResource("jornada2_fase2_avisados"), SubResource("jornada2_fase2_callados"), SubResource("jornada2_fase1_avisados"), SubResource("jornada2_fase1_callados"), SubResource("jornada2_pirca"), SubResource("jornada2_fase0_trabajo"), SubResource("jornada2_fase0_charla"), SubResource("jornada2_fase1_trabajo"), SubResource("jornada2_fase1_charla"), SubResource("jornada2_fase2_trabajo"), SubResource("jornada2_fase2_charla"), SubResource("guerra_avisados"), SubResource("guerra_callados"), SubResource("converse_avisados"), SubResource("converse_callados"), SubResource("converse_pirca"), SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])
+sets = Array[ExtResource("1_set")]([SubResource("despues_hoy_charla"), SubResource("despues_hoy_trabajo"), SubResource("despues_0_charla_sitio"), SubResource("despues_0_charla"), SubResource("despues_1_charla"), SubResource("despues_2_charla"), SubResource("despues_0_trabajo"), SubResource("despues_1_trabajo"), SubResource("despues_2_trabajo"), SubResource("jornada1_fase2_avisados"), SubResource("jornada1_fase2_callados"), SubResource("jornada1_fase1_avisados"), SubResource("jornada1_fase1_callados"), SubResource("jornada1_pirca"), SubResource("jornada1_fase0_trabajo"), SubResource("jornada1_fase0_charla"), SubResource("jornada1_fase1_trabajo"), SubResource("jornada1_fase1_charla"), SubResource("jornada1_fase2_trabajo"), SubResource("jornada1_fase2_charla"), SubResource("jornada2_fase2_avisados"), SubResource("jornada2_fase2_callados"), SubResource("jornada2_fase1_avisados"), SubResource("jornada2_fase1_callados"), SubResource("jornada2_pirca"), SubResource("jornada2_fase0_trabajo"), SubResource("jornada2_fase0_charla"), SubResource("jornada2_fase1_trabajo"), SubResource("jornada2_fase1_charla"), SubResource("jornada2_fase2_trabajo"), SubResource("jornada2_fase2_charla"), SubResource("guerra_avisados"), SubResource("guerra_callados"), SubResource("converse_avisados"), SubResource("converse_callados"), SubResource("converse_pirca"), SubResource("work_paz"), SubResource("converse_paz"), SubResource("work_noticia"), SubResource("converse_noticia"), SubResource("work_guerra"), SubResource("converse_guerra")])

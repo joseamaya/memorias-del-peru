@@ -83,6 +83,62 @@ conditions = Dictionary[StringName, int]({
 })
 dialogue_ids = Array[StringName]([&"m05_molendera_despues"])
 
+[sub_resource type="Resource" id="riego"]
+script = ExtResource("1_8nkw3")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"chacra_vado"
+activity = &"work"
+spot_id = &"vado_riego"
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno": 1
+})
+
+[sub_resource type="Resource" id="pregunta_sin"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno_molendera": 1,
+&"agua": 0
+})
+dialogue_ids = Array[StringName]([&"s02_pregunta_molendera_sin"])
+
+[sub_resource type="Resource" id="pregunta_molienda"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno_molendera": 1,
+&"agua": 1
+})
+dialogue_ids = Array[StringName]([&"s02_pregunta_molendera_molienda"])
+
+[sub_resource type="Resource" id="pregunta_chacra"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno_molendera": 1,
+&"agua": 2
+})
+dialogue_ids = Array[StringName]([&"s02_pregunta_molendera_chacra"])
+
+[sub_resource type="Resource" id="pregunta_turnos"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno_molendera": 1,
+&"agua": 3
+})
+dialogue_ids = Array[StringName]([&"s02_pregunta_molendera_turnos"])
+
+[sub_resource type="Resource" id="riega"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"despues": 2,
+&"turno": 1
+})
+dialogue_ids = Array[StringName]([&"s02_molendera_riega"])
+
 [resource]
 script = ExtResource("2_m7t6k")
 id = &"npc_molendera"
@@ -90,6 +146,6 @@ name_key = &"PCH_NPC_MOLENDERA"
 look = ExtResource("look")
 home_anchor = &"ayllu_oeste"
 work_anchor = &"mercado"
-schedule = Array[ExtResource("1_8nkw3")]([SubResource("discurso"), SubResource("Resource_567nu"), SubResource("Resource_ts47t"), SubResource("Resource_ryld2"), SubResource("Resource_78gob")])
+schedule = Array[ExtResource("1_8nkw3")]([SubResource("riego"), SubResource("discurso"), SubResource("Resource_567nu"), SubResource("Resource_ts47t"), SubResource("Resource_ryld2"), SubResource("Resource_78gob")])
 dialogue_id = &"m01_molendera"
-talks = Array[ExtResource("talk")]([SubResource("agua_sin"), SubResource("agua_molienda"), SubResource("agua_chacra"), SubResource("agua_turnos"), SubResource("agua_despues")])
+talks = Array[ExtResource("talk")]([SubResource("agua_sin"), SubResource("agua_molienda"), SubResource("agua_chacra"), SubResource("agua_turnos"), SubResource("pregunta_sin"), SubResource("pregunta_molienda"), SubResource("pregunta_chacra"), SubResource("pregunta_turnos"), SubResource("riega"), SubResource("agua_despues")])

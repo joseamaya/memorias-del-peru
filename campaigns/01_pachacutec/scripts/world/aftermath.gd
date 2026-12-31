@@ -12,7 +12,7 @@ const WOUNDED_FLAG: StringName = &"m05_heridos"
 const MAX_WOUNDED: int = 4
 ## Días que los heridos pasan junto a las casas, contando el de la batalla.
 const WOUNDED_DAYS: int = 3
-## Cuánto se ha secado la chacra según los días pasados; el último, para siempre.
+## Cuánto se ha secado la chacra según los días pasados; el último, mientras no se riegue.
 const DRYNESS: Array[float] = [0.0, 0.45, 0.45, 1.0]
 const GARDENS: NodePath = ^"Chacra/Gardens"
 ## Cuánto hace de la batalla, para los datos.
@@ -37,6 +37,10 @@ func setup(world: RegionWorld, session: CampaignSession) -> void:
 	_day = WorldClockService.instance().get_day()
 	WorldStateService.instance().flag_changed.connect(_on_flag_changed)
 	world.get_streamer().sector_loaded.connect(_on_sector_loaded)
+	var turn: FarmTurn = FarmTurn.new()
+	turn.name = "FarmTurn"
+	add_child(turn)
+	turn.setup(world.get_journal())
 	_refresh()
 
 
@@ -94,6 +98,8 @@ func _process(_delta: float) -> void:
 func _on_flag_changed(key: StringName, value: int) -> void:
 	if value != 0 and (key == CarmencaBattle.VICTORY_FLAG or key == COUNT_FLAG):
 		_refresh()
+	elif value != 0 and key == FarmTurn.DAY_FLAG:
+		_dry_farm()
 
 
 func _on_sector_loaded(id: StringName, _node: Node3D) -> void:
@@ -124,8 +130,7 @@ func _dry_farm() -> void:
 		return
 	var gardens: NeighborhoodGardens = city.get_node_or_null(GARDENS) as NeighborhoodGardens
 	if gardens != null:
-		var days: int = days_since(WorldStateService.instance())
-		gardens.set_dryness(DRYNESS[mini(days, DRYNESS.size() - 1)])
+		gardens.set_dryness(FarmTurn.dryness(WorldStateService.instance()))
 
 
 func _place_tool() -> void:
