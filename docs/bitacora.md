@@ -17,6 +17,8 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 **Por qué se riega en la entrada y no en los surcos:** un acarreo va en línea recta y el cerco se abre por un solo lado. Meterlo dentro pedía otro sistema de rutas para dos vecinos.
 
+**Medido** en el vado a 1920×1080, en Medio, el peor de ocho ángulos, **con la máquina ocupada por otros programas**: 44 FPS sin decidir, 44 si riega ella y 46 si riega él; 241 dibujos y 1,02 M de triángulos. Añadir el acarreo no cambia nada apreciable, pero sigue por debajo de los 60 FPS, como antes de esta tarea.
+
 **Partidas ganadas antes de este cambio:** Chanan lo pide igual, aunque ya hayan pasado días.
 
 **Pendiente:** al empezar la fase 3, el turno sin decidir contará como descanso. Lo aplica 4.4.
