@@ -187,6 +187,7 @@ func _check_slope() -> void:
 	_place(CAMP + Vector3(9.0, 0.0, 4.0))
 	_steps.check("acaba en el campamento", await _until(_battle.is_finished, 4.0))
 	_steps.check("bandera de victoria", WorldStateService.instance().has_flag(&"m01_victoria"))
+	_check_marks()
 	_steps.check("diario cerrado", _world.get_journal().is_done(&"m05_carmenca"))
 	_steps.check("desarmado", not combat.is_armed())
 	_steps.check("curado", is_equal_approx(combat.get_health(), 120.0))
@@ -195,6 +196,15 @@ func _check_slope() -> void:
 	)
 	var center: Vector3 = (overlook as CarmencaOverlook).camp_center()
 	_steps.check("el final es el campamento", CampAvoidance.flat_distance(center, CAMP) < 0.5)
+
+
+## Se peleó en el oeste y en el noreste: esos fosos ceden. En el sur no había.
+func _check_marks() -> void:
+	var state: WorldStateService = WorldStateService.instance()
+	_steps.check("foso del oeste, hundido", state.get_change(PIT_WORK) == DefenseWorks.SUNK)
+	_steps.check("el del noreste, también", state.get_change(&"defensa_4") == DefenseWorks.SUNK)
+	_steps.check("el del noroeste, entero", state.get_change(&"defensa_3") == 1)
+	_steps.check("heridos contados", state.get_flag(Aftermath.WOUNDED_FLAG) in [2, 3])
 
 
 func _check_reload() -> void:

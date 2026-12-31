@@ -62,6 +62,34 @@ func test_every_day_turn_has_its_own_lines() -> bool:
 	return true
 
 
+## Después de Carmenca nadie prepara la batalla: tres jornadas distintas.
+func test_nobody_prepares_a_battle_already_won() -> bool:
+	var catalog: BarkCatalog = load(CATALOG_PATH) as BarkCatalog
+	for activity: StringName in [&"work", &"converse"]:
+		var heard: Array[StringName] = []
+		for turn: int in WorldPhases.DAY_TURNS:
+			for after: int in [Aftermath.SAME_DAY, Aftermath.LATER]:
+				var conditions: Dictionary[StringName, int] = {
+					WorldPhases.CONDITION_KEY: WorldPhases.index_of(WorldPhases.GUERRA),
+					WorldPhases.NEWS_KEY: WorldPhases.NEWS_EVERYONE,
+					WorldPhases.DAY_KEY: turn,
+					WorldPhases.AFTER_KEY: after,
+				}
+				var found: BarkSet = catalog.find_set(activity, conditions)
+				if (
+					found.conditions.get(WorldPhases.AFTER_KEY, 0) != after
+					or found.lines.size() < 3
+				):
+					return false
+				if after == Aftermath.SAME_DAY:
+					continue
+				for line: StringName in found.lines:
+					if heard.has(line):
+						return false
+					heard.append(line)
+	return true
+
+
 func test_lines_are_translated() -> bool:
 	var catalog: BarkCatalog = load(CATALOG_PATH) as BarkCatalog
 	for bark_set: BarkSet in catalog.sets:

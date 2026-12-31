@@ -4,7 +4,10 @@ extends SceneTree
 ## herramienta. Los cuatro finales del agua y las cuatro respuestas de la víspera
 ## tienen lo suyo, y todo se conserva al guardar.
 ##
-##   -- vuelta | agua | callado     juega solo uno de los casos
+## Los heridos esperan junto a las casas tres días, los fosos donde se peleó quedan
+## hundidos y la chacra se seca.
+##
+##   -- vuelta | agua | callado | barrio     juega solo uno de los casos
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 const CAMPAIGN: StringName = &"01_pachacutec"
@@ -20,6 +23,14 @@ const WATER_TALKS: Array[StringName] = [
 	&"m05_molendera_turnos"
 ]
 const ANSWERS: int = 4
+const MOTHER: StringName = &"npc_madre"
+const SISTER: StringName = &"npc_hermana"
+## El herido número uno, el dos…
+const HURT: Array[StringName] = [
+	&"npc_vecino_15", &"npc_vecino_02", &"npc_vecino_13", &"npc_vecino_03"
+]
+const WEST_PIT: StringName = &"defensa_1"
+const SOUTH_PIT: StringName = &"defensa_2"
 
 var _steps: CheckSteps = CheckSteps.new()
 var _world: RegionWorld = null
@@ -35,6 +46,7 @@ func _run() -> void:
 		"vuelta": _check_return,
 		"agua": _check_water,
 		"callado": _check_silent,
+		"barrio": _check_neighbourhood,
 	}
 	var wanted: PackedStringArray = OS.get_cmdline_user_args()
 	for case: String in cases:
@@ -128,6 +140,72 @@ func _check_silent() -> void:
 	await _seconds(0.3)
 	_steps.check("y se cierra igual", WorldStateService.instance().has_flag(&"m05_fin"))
 	await _close()
+
+
+## Cada cuenta de heridos, tres días; los fosos, la chacra y lo que dicen en casa.
+func _check_neighbourhood() -> void:
+	await _open_battle_day()
+	var state: WorldStateService = WorldStateService.instance()
+	var clock: WorldClockService = WorldClockService.instance()
+	state.set_change(WEST_PIT, 1)
+	state.set_change(SOUTH_PIT, 1)
+	_steps.check("antes no hay heridos", _count_hurt() == 0)
+	Aftermath.leave_marks([&"oeste", &"noreste"], false)
+	await _win()
+	_steps.check("dos heridos", state.get_flag(Aftermath.WOUNDED_FLAG) == 2 and _count_hurt() == 2)
+	var works: DefenseWorks = _session().get_defense_works()
+	_steps.check("el foso del oeste, hundido", works.is_sunk(WEST_PIT))
+	_steps.check("ya no está tapado", not works.is_built(WEST_PIT))
+	_steps.check("el del vado, entero", works.is_built(SOUTH_PIT) and not works.is_sunk(SOUTH_PIT))
+	_steps.check("la chacra, verde", is_zero_approx(_dryness()))
+	_steps.check("la madre, hoy", _say(MOTHER).has(&"PCH_M05_MADRE"))
+	if state.get_flag(WorldPhases.SISTER_FLAG) != WorldPhases.SISTER_GONE:
+		_steps.check("la hermana, hoy", _said(SISTER) == &"m05_hermana")
+	for count: int in range(1, Aftermath.MAX_WOUNDED + 1):
+		state.set_flag(Aftermath.WOUNDED_FLAG, count)
+		_session().get_phases().refresh()
+		_world.get_population().settle(clock)
+		_steps.check("heridos: %d" % count, _count_hurt() == count)
+	for sister: int in [WorldPhases.SISTER_GONE, WorldPhases.SISTER_STAYS]:
+		state.set_flag(WorldPhases.SISTER_FLAG, sister)
+		clock.set_time(4, float(NOON))
+		await _seconds(0.3)
+		var gone: bool = sister == WorldPhases.SISTER_GONE
+		var line: StringName = &"m05_madre_sola_despues" if gone else &"m05_madre_despues"
+		_steps.check("la madre, después (%d)" % sister, _said(MOTHER) == line)
+	_steps.check("la hermana, después", _said(SISTER) == &"m05_hermana_despues")
+	_steps.check("la chacra empieza a secarse", _dryness() > 0.0 and _dryness() < 1.0)
+	_steps.check("guardado", _session().save_auto())
+	await _reload()
+	_steps.check("al cargar, los cuatro", _count_hurt() == Aftermath.MAX_WOUNDED)
+	works = _session().get_defense_works()
+	_steps.check("al cargar, hundido", works.is_sunk(WEST_PIT) and not works.is_built(WEST_PIT))
+	_steps.check("al cargar, a medio secar", _dryness() > 0.0 and _dryness() < 1.0)
+	clock.set_time(5, float(NOON))
+	await _seconds(0.3)
+	_steps.check("el tercer día siguen", _count_hurt() == Aftermath.MAX_WOUNDED)
+	clock.set_time(6, float(NOON))
+	await _seconds(0.3)
+	_world.get_population().settle(clock)
+	_steps.check("al cuarto, a lo suyo", _count_hurt() == 0)
+	_steps.check("la chacra, seca", is_equal_approx(_dryness(), 1.0))
+	await _close()
+
+
+## Heridos en su sitio junto a las casas, de rodillas y en orden.
+func _count_hurt() -> int:
+	var count: int = 0
+	for index: int in HURT.size():
+		var spot: WorkSpot = _director().posts.get_spot(HURT[index])
+		if spot != null and spot.id == StringName("herido_%d" % (index + 1)):
+			count += 1 if _director().posts.get_activity(HURT[index]) == &"rest" else 0
+	return count
+
+
+func _dryness() -> float:
+	var city: Node3D = _world.get_streamer().get_loaded_node(RegionMap.CITY)
+	var gardens: NeighborhoodGardens = city.get_node_or_null(Aftermath.GARDENS)
+	return gardens.get_dryness() if gardens != null else -1.0
 
 
 ## Las tres jornadas, cada media hora: ni en la calle, ni en casa, ni en boca de

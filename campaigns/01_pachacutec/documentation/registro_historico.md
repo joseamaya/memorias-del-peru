@@ -798,7 +798,7 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 ### PCH-070 — Lo que costó Carmenca: la muerte del agricultor
 - Tipo: acontecimiento / personaje
 - Clasificación: N (el agricultor, su muerte en el vado, el vecino que lo acompañó, la herramienta en el surco, la cuenta de Chanan y todas las conversaciones) / R (que la defensa costara vidas de vecinos)
-- Uso en el juego: `data/missions/m05_carmenca.tres`, `data/dialogues/m05_*.tres`, `scripts/world/aftermath.gd` y `scripts/world/farm_tool.gd`.
+- Uso en el juego: `data/missions/m05_carmenca.tres`, `data/dialogues/m05_*.tres`, `scripts/world/aftermath.gd` y `scripts/world/farm_tool.gd`; los vecinos heridos y el foso hundido (`pch_pit_sunk`), también ficción sobre PCH-039.
 - Fuentes: ninguna nueva. Se apoya en PCH-039 (la batalla) y en PCH-067 (la chacra del vado), con sus fuentes y sus límites.
 - Notas de representación: no se ve el cuerpo ni se muestra o nombra un rito funerario, porque el registro no tiene fuentes sobre cómo se velaba o enterraba a un vecino. «Lo llevamos con los suyos» no pretende describir ninguno.
 - Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó los textos del guion el 2026-12-30 (A1 y A6).

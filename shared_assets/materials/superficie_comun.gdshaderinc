@@ -58,6 +58,8 @@ uniform vec2 steep_height_range = vec2(1.0, 4.0);
 // Viento: flexión por metro² de altura, dirección en planta y ráfaga (0–1)
 // que el juego actualiza cada fotograma.
 uniform float wind_bend = 0.0;
+// Mata sin agua: de 0, verde, a 1, pajiza. Guarda lo claro y lo oscuro.
+uniform float wither = 0.0;
 uniform vec2 wind_direction = vec2(0.8, -0.6);
 uniform float wind_gust = 0.0;
 // Hojas finas: la normal se inclina hacia arriba para que la mata reciba la luz
@@ -140,6 +142,10 @@ void fragment() {
 	NORMAL = FRONT_FACING ? NORMAL : -NORMAL;
 #endif
 	vec3 base_color = use_vertex_color ? COLOR.rgb * tint.rgb : tint.rgb;
+	if (wither > 0.0) {
+		float light = dot(base_color, vec3(0.3, 0.6, 0.1));
+		base_color = mix(base_color, vec3(1.15, 0.86, 0.5) * light, wither);
+	}
 	if (base_layer >= 0) {
 		vec4 grade = layer_tint[base_layer];
 		base_color = mix(base_color, grade.rgb, grade.a);

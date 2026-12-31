@@ -6,6 +6,31 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.8b: el barrio después de Carmenca
+
+**Qué cambia:** la batalla deja marcas que se ven sin abrir el diario ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/el_barrio.jpg)).
+
+- **Heridos:** de uno a cuatro vecinos, tres días de rodillas junto a las casas. Uno siempre, uno por cada otra entrada sin foso y uno si la pausa acabó con alguien sin levantar.
+- **Fosos hundidos:** los que estaban hechos en las dos entradas donde se peleó. Se guarda como otro valor del mismo cambio (2), así que el guardado no cambia de versión.
+- **La chacra** se apaga el segundo día y queda pajiza el cuarto. El color sale del sombreador común (`wither`), sin otro modelo.
+- **La madre, la hermana y la calle** hablan de lo que ha pasado. Nadie prepara ya la batalla.
+
+**Por qué los heridos son esos cuatro vecinos:** ninguno tiene encargos ni monta guardia, y los cuatro estaban en la plaza la víspera.
+
+**Partidas ganadas antes de este cambio:** hay un herido y los fosos quedan como estaban, porque no consta dónde se peleó.
+
+**Medido** a 1920×1080 en la GPU de referencia, peor de ocho direcciones, antes y después de ganar:
+
+| Sitio | FPS antes | FPS después | Dibujos después | Triángulos después |
+|---|---|---|---|---|
+| Plaza del arrabal | 44 | 47 | 251 | 0,87 M |
+| Entrada del oeste | 46 | 46 | 277 | 0,94 M |
+| Vado | 42 | 44 | 233 | 0,99 M |
+
+El cambio no empeora nada, pero **el arrabal no llega a los 60 FPS** en esta medición, tampoco antes de la batalla. No se ha buscado la causa.
+
+**Descartado:** teñir la chacra multiplicando el color. El verde pasaba a naranja vivo.
+
 ## 2026-12-30 — 4.3.8a: falta el agricultor
 
 **Qué cambia:** al ganar Carmenca, el agricultor deja de estar. Chanan cuenta a los suyos en la entrada del oeste y con eso acaba M05. En su chacra quedan el vecino que peleó a su lado y la chaquitaclla clavada en el surco ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/la_ausencia.jpg)).
@@ -20,8 +45,6 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 **Lo que se corrigió por el camino**
 - Chanan recitaba los fosos después de ganar.
 - Una misión terminada con menos etapas de las que tiene hoy se retomaba en la primera. Ahora cuenta como acabada entera.
-
-**Pendiente:** la madre y los vecinos siguen hablando como antes de la batalla hasta 4.3.8b.
 
 ## 2026-12-30 — 4.3.8: guion del día siguiente
 

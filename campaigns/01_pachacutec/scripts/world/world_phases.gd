@@ -55,6 +55,8 @@ const WATER_FLAGS: Array[StringName] = [
 ## suyos.
 const AFTER_KEY: StringName = &"despues"
 const COUNT_KEY: StringName = &"cuenta"
+## Vecinos heridos que se ven hoy, de 0 a 4 ([method Aftermath.wounded]).
+const WOUNDED_KEY: StringName = &"heridos"
 ## Decisiones que cambian la calle o lo que se cuenta en ella.
 const DECISION_FLAGS: Array[StringName] = [
 	NEWS_FLAG,
@@ -90,6 +92,7 @@ static func conditions_for(index: int, state: WorldStateService) -> Dictionary[S
 		WATER_KEY: water_choice(state),
 		AFTER_KEY: Aftermath.moment(state),
 		COUNT_KEY: state.get_flag(Aftermath.COUNT_FLAG),
+		WOUNDED_KEY: Aftermath.wounded(state),
 	}
 
 

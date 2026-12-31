@@ -81,6 +81,8 @@ func test_schedules_ask_for_existing_phases() -> bool:
 					limit = EveNight.SLINGER_POSTS.size()
 				elif key == WorldPhases.AFTER_KEY:
 					limit = Aftermath.LATER + 1
+				elif key == WorldPhases.WOUNDED_KEY:
+					limit = Aftermath.MAX_WOUNDED + 1
 				elif key == WorldPhases.DAY_KEY:
 					limit = WorldPhases.DAY_TURNS
 				elif key != WorldPhases.CONDITION_KEY:
