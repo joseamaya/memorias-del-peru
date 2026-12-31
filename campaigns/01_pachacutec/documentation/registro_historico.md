@@ -809,4 +809,4 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Uso en el juego: `data/dialogues/s02_*.tres`, `scripts/world/farm_turn.gd` y `scripts/world/pit_interactable.gd`.
 - Fuentes: ninguna nueva. Se apoya en PCH-067 (la chacra del vado), PCH-059 (los vados) y PCH-052 (acarrear agua y ayudar sin moneda), con sus fuentes y sus límites.
 - Notas de representación: el registro no tiene fuentes sobre cómo repartía un ayllu la tierra de quien moría. Por eso nadie la hereda ni la reparte en pantalla: solo se decide quién la riega, y Chanan dice «todavía no».
-- Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó el guion el 2026-12-30 (T1, T2 y T7).
+- Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó el guion el 2026-12-30 (T1, T2 y T7), y después los textos añadidos y el aspecto.

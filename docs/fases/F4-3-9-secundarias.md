@@ -217,7 +217,7 @@ La ficha del bloque dice que «Chanan Cury Coca aguanta» allí, y sigue sin est
 
 ### Lo que se añadió al programar 4.3.9a
 
-El guion no daba texto para lo que se dice en los días siguientes. **Pendiente de tu visto bueno:**
+El guion no daba texto para lo que se dice en los días siguientes. **Aprobado por el responsable el 2026-12-30**, con el aspecto:
 
 | Quién | Día 1 | Día 2 | Día 3 |
 |---|---|---|---|
