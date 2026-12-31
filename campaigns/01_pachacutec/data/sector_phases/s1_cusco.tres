@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://core/world/conditional_absence.gd" id="4_absence"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_sacks.glb" id="5_sacks"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_bundle.glb" id="m_bundle"]
+[ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_jar.glb" id="m_jar"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_rubble_long.glb" id="m_rubble_long"]
 [ext_resource type="PackedScene" path="res://campaigns/01_pachacutec/assets/models/pch_prop_sealed.glb" id="m_sealed"]
 
@@ -352,10 +353,32 @@ phase = &"noticia"
 conditional_absences = Array[ExtResource("4_absence")]([SubResource("se_van_avisados"), SubResource("se_van_todos_modos"), SubResource("se_va_la_hermana")])
 props = Array[ExtResource("1_prop")]([SubResource("atado_norte"), SubResource("atado_este"), SubResource("atado_oeste"), SubResource("atado_sur"), SubResource("casa_norte_piedra"), SubResource("casa_norte_tapia"), SubResource("casa_oeste_piedra"), SubResource("casa_oeste_tapia"), SubResource("casa_camino_piedra"), SubResource("casa_camino_tapia"), SubResource("casa_este_piedra"), SubResource("casa_este_tapia"), SubResource("casa_sur_piedra"), SubResource("casa_sur_tapia"), SubResource("casa_ayllu_piedra"), SubResource("casa_ayllu_tapia"), SubResource("costal_a"), SubResource("costal_b"), SubResource("costal_c"), SubResource("costal_d"), SubResource("costal_a_queda_2"), SubResource("costal_a_queda_3"), SubResource("costal_b_queda_2"), SubResource("costal_b_queda_3"), SubResource("costal_c_queda_3"), SubResource("costal_d_queda_3")])
 
+[sub_resource type="Resource" id="cantaro_vado_1"]
+script = ExtResource("1_prop")
+id = &"cantaro_vado_1"
+position = Vector2(-120.1, -46.6)
+size = Vector3(0.5, 0.75, 0.5)
+yaw_degrees = 25.0
+scene = ExtResource("m_jar")
+conditions = Dictionary[StringName, int]({
+&"turno": 1
+})
+
+[sub_resource type="Resource" id="cantaro_vado_2"]
+script = ExtResource("1_prop")
+id = &"cantaro_vado_2"
+position = Vector2(-120.1, -46.6)
+size = Vector3(0.5, 0.75, 0.5)
+yaw_degrees = 25.0
+scene = ExtResource("m_jar")
+conditions = Dictionary[StringName, int]({
+&"turno": 2
+})
+
 [sub_resource type="Resource" id="fase_guerra"]
 script = ExtResource("2_entry")
 phase = &"guerra"
-props = Array[ExtResource("1_prop")]([SubResource("casa_norte_piedra"), SubResource("casa_norte_tapia"), SubResource("casa_oeste_piedra"), SubResource("casa_oeste_tapia"), SubResource("casa_camino_piedra"), SubResource("casa_camino_tapia"), SubResource("casa_este_piedra"), SubResource("casa_este_tapia"), SubResource("casa_sur_piedra"), SubResource("casa_sur_tapia"), SubResource("casa_ayllu_piedra"), SubResource("casa_ayllu_tapia"), SubResource("costal_a_queda_2"), SubResource("costal_a_queda_3"), SubResource("costal_b_queda_2"), SubResource("costal_b_queda_3"), SubResource("costal_c_queda_3"), SubResource("costal_d_queda_3")])
+props = Array[ExtResource("1_prop")]([SubResource("casa_norte_piedra"), SubResource("casa_norte_tapia"), SubResource("casa_oeste_piedra"), SubResource("casa_oeste_tapia"), SubResource("casa_camino_piedra"), SubResource("casa_camino_tapia"), SubResource("casa_este_piedra"), SubResource("casa_este_tapia"), SubResource("casa_sur_piedra"), SubResource("casa_sur_tapia"), SubResource("casa_ayllu_piedra"), SubResource("casa_ayllu_tapia"), SubResource("costal_a_queda_2"), SubResource("costal_a_queda_3"), SubResource("costal_b_queda_2"), SubResource("costal_b_queda_3"), SubResource("costal_c_queda_3"), SubResource("costal_d_queda_3"), SubResource("cantaro_vado_1"), SubResource("cantaro_vado_2")])
 conditional_absences = Array[ExtResource("4_absence")]([SubResource("se_van_avisados"), SubResource("se_van_todos_modos"), SubResource("se_va_la_hermana")])
 
 [sub_resource type="Resource" id="fase_posguerra"]

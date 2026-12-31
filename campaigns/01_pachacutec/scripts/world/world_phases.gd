@@ -57,6 +57,11 @@ const AFTER_KEY: StringName = &"despues"
 const COUNT_KEY: StringName = &"cuenta"
 ## Vecinos heridos que se ven hoy, de 0 a 4 ([method Aftermath.wounded]).
 const WOUNDED_KEY: StringName = &"heridos"
+## Quién riega la chacra del agricultor ([method FarmTurn.choice]), y si Chanan ya
+## mandó preguntar a cada vecino y todavía no se le ha oído.
+const TURN_KEY: StringName = &"turno"
+const ASK_MILLER_KEY: StringName = &"turno_molendera"
+const ASK_WITNESS_KEY: StringName = &"turno_vecino"
 ## Decisiones que cambian la calle o lo que se cuenta en ella.
 const DECISION_FLAGS: Array[StringName] = [
 	NEWS_FLAG,
@@ -68,6 +73,10 @@ const DECISION_FLAGS: Array[StringName] = [
 	EveNight.DONE_FLAG,
 	CarmencaBattle.VICTORY_FLAG,
 	Aftermath.COUNT_FLAG,
+	FarmTurn.ASKED_FLAG,
+	FarmTurn.MILLER_FLAG,
+	FarmTurn.WITNESS_FLAG,
+	FarmTurn.CHOICE_FLAG,
 ]
 
 
@@ -93,6 +102,9 @@ static func conditions_for(index: int, state: WorldStateService) -> Dictionary[S
 		AFTER_KEY: Aftermath.moment(state),
 		COUNT_KEY: state.get_flag(Aftermath.COUNT_FLAG),
 		WOUNDED_KEY: Aftermath.wounded(state),
+		TURN_KEY: FarmTurn.choice(state),
+		ASK_MILLER_KEY: 1 if FarmTurn.is_waiting(state, FarmTurn.MILLER_FLAG) else 0,
+		ASK_WITNESS_KEY: 1 if FarmTurn.is_waiting(state, FarmTurn.WITNESS_FLAG) else 0,
 	}
 
 

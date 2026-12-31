@@ -6,6 +6,23 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.9a: quién riega la chacra
+
+**Qué cambia:** Chanan pide desde el día siguiente que se pregunte quién regaría la chacra del agricultor. Decide el jugador: la molendera, el vecino del vado o nadie ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/el_turno.jpg)).
+
+- **Se nota** en la chacra, que revive en dos días o sigue seca; en quién acarrea agua del río con un cántaro; en el batán vacío por las tardes si va ella, y en lo que dicen.
+- **Las opciones** con el nombre de un vecino solo aparecen si se ha hablado con esa persona.
+- **Los fosos hundidos** se vuelven a tapar de día, por hora y media. Se guarda como otro valor del mismo cambio (3): el guardado no cambia de versión.
+- **Por datos:** tres condiciones nuevas del mundo, `turno`, `turno_molendera` y `turno_vecino`. El código solo lleva el diario, el día de la decisión y cuánto revive la chacra (`FarmTurn`).
+
+**Por qué se riega en la entrada y no en los surcos:** un acarreo va en línea recta y el cerco se abre por un solo lado. Meterlo dentro pedía otro sistema de rutas para dos vecinos.
+
+**Medido** en el vado a 1920×1080, en Medio, el peor de ocho ángulos, **con la máquina ocupada por otros programas**: 44 FPS sin decidir, 44 si riega ella y 46 si riega él; 241 dibujos y 1,02 M de triángulos. Añadir el acarreo no cambia nada apreciable, pero sigue por debajo de los 60 FPS, como antes de esta tarea.
+
+**Partidas ganadas antes de este cambio:** Chanan lo pide igual, aunque ya hayan pasado días.
+
+**Pendiente:** al empezar la fase 3, el turno sin decidir contará como descanso. Lo aplica 4.4.
+
 ## 2026-12-30 — 4.3.9: guion aprobado de lo que queda por decidir
 
 **Qué es:** el [guion](fases/F4-3-9-secundarias.md) de las dos secundarias, el encargo, los dos acontecimientos y los tres lugares que el bloque 4.3 ya tenía aprobados. Ocho decisiones, T1 a T8, **aprobadas por el responsable** el mismo día. No hay código.

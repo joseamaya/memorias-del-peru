@@ -41,6 +41,10 @@ func test_nobody_shares_a_spot() -> bool:
 				var after: Dictionary = {&"fase": 2, &"jornada": turn, &"heridos": hurt}
 				after[&"despues"] = Aftermath.SAME_DAY if phase == 0 else Aftermath.LATER
 				moments.append(after)
+			for choice: int in range(1, FarmTurn.FALLOW + 1):
+				moments.append(
+					{&"fase": 2, &"jornada": turn, &"despues": Aftermath.LATER, &"turno": choice}
+				)
 			for eve: int in range(1, EveNight.BATTLE_DAY + 1):
 				for post: int in EveNight.SLINGER_POSTS.size():
 					moments.append(

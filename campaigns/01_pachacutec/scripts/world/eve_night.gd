@@ -40,6 +40,7 @@ func setup(world: RegionWorld, session: CampaignSession) -> void:
 	_world = world
 	_session = session
 	session.get_defense_works().dug.connect(_on_dug)
+	session.get_defense_works().repaired.connect(_spend_on_pit.bind("PCH_S02_FOSO_HECHO"))
 	session.get_defense_works().refused.connect(_hint.bind(&"PCH_M04_SIN_LUZ"))
 	var state: WorldStateService = WorldStateService.instance()
 	state.flag_changed.connect(_on_flag_changed)
@@ -134,12 +135,16 @@ func _offer_farmer() -> void:
 
 
 func _on_dug() -> void:
+	_spend_on_pit("PCH_M04_FOSO_HECHO" if has_light() else "PCH_M04_FOSO_ULTIMO")
+
+
+## Tapar un foso lleva lo mismo la víspera que después de la batalla.
+func _spend_on_pit(key: String) -> void:
 	var clock: WorldClockService = WorldClockService.instance()
 	var now: int = clock.get_minute_of_day()
 	if now < DUSK_MINUTE:
 		clock.set_time(clock.get_day(), float(mini(now + PIT_MINUTES, DUSK_MINUTE)))
 		_world.get_population().settle(clock)
-	var key: String = "PCH_M04_FOSO_HECHO" if has_light() else "PCH_M04_FOSO_ULTIMO"
 	_session.get_overlay().show_passage(tr(key), clock.get_day(), clock.get_minute_of_day())
 
 

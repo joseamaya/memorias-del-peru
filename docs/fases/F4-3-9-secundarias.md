@@ -1,6 +1,6 @@
 # F4 · 4.3.9 — Lo que queda por decidir en el arrabal
 
-**Estado:** **aprobado por el responsable el 2026-12-30** (T1–T8) · **Fecha:** 2026-12-30.
+**Estado:** **aprobado por el responsable el 2026-12-30** (T1–T8); **4.3.9a hecha** el 2026-12-30, sin prueba humana; faltan 4.3.9b y 4.3.9c · **Fecha:** 2026-12-30.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §4 y [docs/11](../11_diseno_de_mundo.md) §8.4: dos secundarias, un encargo, dos acontecimientos y tres lugares. Eso ya está aprobado y no se vuelve a preguntar.
 **Qué es:** el guion de esas piezas y el plan de entrega. Las decisiones están en §7 y sus veredictos en §11.
 
@@ -214,6 +214,22 @@ La ficha del bloque dice que «Chanan Cury Coca aguanta» allí, y sigue sin est
 | **4.3.9c** Lo demás | Encargo, dos acontecimientos y tres lugares | Ningún lugar se abre antes de ganar; el encargo se va con los heridos; los avisos salen una vez | Encargos y lugares ampliados; capturas; medición |
 
 **Si no cabe,** se recorta en este orden: reparar fosos, `s02_reproche` (ya estaba en la lista de recortes del bloque) y la bajada.
+
+### Lo que se añadió al programar 4.3.9a
+
+El guion no daba texto para lo que se dice en los días siguientes. **Aprobado por el responsable el 2026-12-30**, con el aspecto:
+
+| Quién | Día 1 | Día 2 | Día 3 |
+|---|---|---|---|
+| Chanan, si no se decide | (el del guion) | La chacra del vado sigue ahí. ¿Has hablado con alguien? | Esta mañana he pasado por el vado. Alguien tendrá que decidirlo. |
+| La molendera, si riega | Por la mañana muelo y por la tarde riego. La harina que falte, que me la pidan a mí. | El río pesa más que el grano. Ya me voy haciendo. | Tenía los surcos muy derechos. Eso nunca se lo dije. |
+| El vecino, si riega | Empecé por el surco donde él lo dejó. La herramienta no la toco. | Del río aquí, y otra vez al río. No hay que pensar mucho. Mejor. | Si alguien pregunta, yo solo traigo el agua. |
+
+- **Chanan, después de decidir:** «Hemos ganado un día. No sé cuántos más.» Se le quita «y una chacra sin nadie», que ya no sería verdad.
+- **Títulos en la Memoria:** «El agua de la molendera», «El que sigue yendo al vado» y «La chacra que descansa».
+- **Al tapar un foso:** «El foso vuelve a estar cubierto».
+
+**Diferencias con el guion:** se riega desde el vado, a la entrada del cerco, y no dentro de los surcos; quien acarrea va en línea recta y el cerco solo se abre por un lado. Un foso solo se repara de seis de la mañana a ocho de la tarde. En la calle deja de oírse «Nadie se ha puesto en su sitio» en cuanto se decide el turno.
 
 ## 10. Riesgos
 

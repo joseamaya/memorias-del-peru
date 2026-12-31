@@ -802,3 +802,11 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna nueva. Se apoya en PCH-039 (la batalla) y en PCH-067 (la chacra del vado), con sus fuentes y sus límites.
 - Notas de representación: no se ve el cuerpo ni se muestra o nombra un rito funerario, porque el registro no tiene fuentes sobre cómo se velaba o enterraba a un vecino. «Lo llevamos con los suyos» no pretende describir ninguno.
 - Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó los textos del guion el 2026-12-30 (A1 y A6).
+
+### PCH-071 — El turno del agua de un vecino muerto
+- Tipo: actividad / personaje
+- Clasificación: N (que se pregunte quién riega la chacra, quién se ofrece, la decisión y todas las conversaciones; volver a tapar un foso) / R (regar con agua del río llevada en cántaros)
+- Uso en el juego: `data/dialogues/s02_*.tres`, `scripts/world/farm_turn.gd` y `scripts/world/pit_interactable.gd`.
+- Fuentes: ninguna nueva. Se apoya en PCH-067 (la chacra del vado), PCH-059 (los vados) y PCH-052 (acarrear agua y ayudar sin moneda), con sus fuentes y sus límites.
+- Notas de representación: el registro no tiene fuentes sobre cómo repartía un ayllu la tierra de quien moría. Por eso nadie la hereda ni la reparte en pantalla: solo se decide quién la riega, y Chanan dice «todavía no».
+- Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó el guion el 2026-12-30 (T1, T2 y T7), y después los textos añadidos y el aspecto.

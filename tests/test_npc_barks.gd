@@ -65,7 +65,8 @@ func test_every_day_turn_has_its_own_lines() -> bool:
 ## Después de Carmenca nadie prepara la batalla: tres jornadas distintas.
 func test_nobody_prepares_a_battle_already_won() -> bool:
 	var catalog: BarkCatalog = load(CATALOG_PATH) as BarkCatalog
-	for activity: StringName in [&"work", &"converse"]:
+	for case: int in 2 * (FarmTurn.FALLOW + 1):
+		var activity: StringName = &"work" if case % 2 == 0 else &"converse"
 		var heard: Array[StringName] = []
 		for turn: int in WorldPhases.DAY_TURNS:
 			for after: int in [Aftermath.SAME_DAY, Aftermath.LATER]:
@@ -74,6 +75,7 @@ func test_nobody_prepares_a_battle_already_won() -> bool:
 					WorldPhases.NEWS_KEY: WorldPhases.NEWS_EVERYONE,
 					WorldPhases.DAY_KEY: turn,
 					WorldPhases.AFTER_KEY: after,
+					WorldPhases.TURN_KEY: floori(case * 0.5),
 				}
 				var found: BarkSet = catalog.find_set(activity, conditions)
 				if (

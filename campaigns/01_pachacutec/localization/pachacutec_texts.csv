@@ -630,3 +630,36 @@ PCH_FRASE_DESPUES_FUEGOS,Anoche no había fuegos arriba.
 PCH_FRASE_DESPUES_FUEGOS_R,Los conté igual.
 PCH_FRASE_DESPUES_DUELE,¿Te duele?
 PCH_FRASE_DESPUES_DUELE_R,Solo si me preguntan.
+PCH_M05_CURACA_DESPUES_DIA_1,Hemos ganado un día. No sé cuántos más.
+PCH_S02_TURNO_TITULO,El turno que queda libre
+PCH_S02_TURNO_CUERPO,"La chacra del agricultor se está secando. Chanan quiere que pregunte quién la regaría: la molendera, junto a los puestos, y el vecino que peleó en el vado, que va por las mañanas."
+PCH_S02_TURNO_1,"Hay una chacra sin nadie. Si pregunto yo, me dirán lo que quiero oír. Pregunta tú."
+PCH_S02_TURNO_1_DIA_2,La chacra del vado sigue ahí. ¿Has hablado con alguien?
+PCH_S02_TURNO_1_DIA_3,Esta mañana he pasado por el vado. Alguien tendrá que decidirlo.
+PCH_S02_TURNO_MOLENDERA_OPCION,Que la riegue la molendera.
+PCH_S02_TURNO_MOLENDERA_R,Molerá menos. Que lo sepan los que esperan harina.
+PCH_S02_TURNO_VECINO_OPCION,Que la riegue el vecino del vado.
+PCH_S02_TURNO_VECINO_R,Bien. Pero que nadie diga que es suya. Todavía no.
+PCH_S02_TURNO_DESCANSO_OPCION,Que descanse este año.
+PCH_S02_TURNO_DESCANSO_R,Entonces la veremos secarse. También es una manera de acordarse.
+PCH_S02_TURNO_PENSAR_OPCION,Aún no lo sé.
+PCH_S02_TURNO_PENSAR_R,No tardes. La tierra no espera a que nos pongamos de acuerdo.
+PCH_S02_TURNO_MOLENDERA_MOLIENDA,Me diste el agua cuando él vivía. Ahora me toca devolverla. La riego yo.
+PCH_S02_TURNO_MOLENDERA_CHACRA,"Si ahora se seca, ¿para qué me quedé sin harina? La riego yo."
+PCH_S02_TURNO_MOLENDERA_TURNOS,Su turno sigue ahí. Lo riego yo y no le debo nada a nadie.
+PCH_S02_TURNO_MOLENDERA_SIN,"No llegamos a arreglarlo. Déjame regarla. Es tarde, pero la tierra no lo sabe."
+PCH_S02_TURNO_VECINO,"Sé en qué surco se quedó. Si hay que regarla, que no sea alguien que la mire de lejos. Pero no es mía, y no quiero que lo parezca."
+PCH_S02_MOLENDERA_RIEGA,"Por la mañana muelo y por la tarde riego. La harina que falte, que me la pidan a mí."
+PCH_S02_MOLENDERA_RIEGA_DIA_2,El río pesa más que el grano. Ya me voy haciendo.
+PCH_S02_MOLENDERA_RIEGA_DIA_3,Tenía los surcos muy derechos. Eso nunca se lo dije.
+PCH_S02_VECINO_RIEGA,Empecé por el surco donde él lo dejó. La herramienta no la toco.
+PCH_S02_VECINO_RIEGA_DIA_2,"Del río aquí, y otra vez al río. No hay que pensar mucho. Mejor."
+PCH_S02_VECINO_RIEGA_DIA_3,"Si alguien pregunta, yo solo traigo el agua."
+PCH_S02_TURNO_MEM_MOLENDERA_TITULO,El agua de la molendera
+PCH_S02_TURNO_MEM_MOLENDERA_CUERPO,La molendera riega la chacra del agricultor con agua del río. Muele menos y no se queja.
+PCH_S02_TURNO_MEM_VECINO_TITULO,El que sigue yendo al vado
+PCH_S02_TURNO_MEM_VECINO_CUERPO,El vecino que estuvo con él riega la chacra. Dice que no es suya.
+PCH_S02_TURNO_MEM_DESCANSO_TITULO,La chacra que descansa
+PCH_S02_TURNO_MEM_DESCANSO_CUERPO,Este año no se riega la chacra del vado.
+PCH_S02_FOSO_TAPAR,Volver a tapar el foso
+PCH_S02_FOSO_HECHO,El foso vuelve a estar cubierto
