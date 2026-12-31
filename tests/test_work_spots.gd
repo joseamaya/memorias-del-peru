@@ -50,6 +50,10 @@ func test_nobody_shares_a_spot() -> bool:
 					moments.append(
 						{&"fase": 2, &"jornada": turn, &"vispera": eve, &"honderos": post}
 					)
+			for place: int in ElderReproach.AWAY + 1:
+				moments.append(
+					{&"fase": 2, &"jornada": turn, &"despues": Aftermath.LATER, &"abuelo": place}
+				)
 	for moment: Dictionary in moments:
 		var now: Dictionary[StringName, int] = {}
 		now.assign(moment)

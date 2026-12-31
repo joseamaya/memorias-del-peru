@@ -810,3 +810,11 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna nueva. Se apoya en PCH-067 (la chacra del vado), PCH-059 (los vados) y PCH-052 (acarrear agua y ayudar sin moneda), con sus fuentes y sus límites.
 - Notas de representación: el registro no tiene fuentes sobre cómo repartía un ayllu la tierra de quien moría. Por eso nadie la hereda ni la reparte en pantalla: solo se decide quién la riega, y Chanan dice «todavía no».
 - Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó el guion el 2026-12-30 (T1, T2 y T7), y después los textos añadidos y el aspecto.
+
+### PCH-072 — El reproche del anciano
+- Tipo: personaje / diálogo
+- Clasificación: N (que el anciano y el muchacho sean abuelo y nieto, el hijo que se marcha, la pregunta, las respuestas y todas las conversaciones) / R (que hubiera vecinos que se marcharan al salir Viracocha de la ciudad)
+- Uso en el juego: `data/dialogues/s02_pregunta_reproche_*.tres`, `data/dialogues/s02_anciano_*.tres`, `data/dialogues/s02_nino_*.tres` y `scripts/world/elder_reproach.gd`.
+- Fuentes: ninguna nueva. Se apoya en PCH-047 (la noticia) y PCH-048 (los que se van del arrabal), con sus fuentes y sus límites.
+- Notas de representación: ninguna crónica del registro habla de estas personas. La Memoria lo guarda como ficción.
+- Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó el guion el 2026-12-30 (T3, T4 y T7), y después la escena y los textos añadidos.

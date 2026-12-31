@@ -85,6 +85,8 @@ func test_schedules_ask_for_existing_phases() -> bool:
 					limit = Aftermath.MAX_WOUNDED + 1
 				elif key == WorldPhases.TURN_KEY:
 					limit = FarmTurn.FALLOW + 1
+				elif key == WorldPhases.ELDER_KEY:
+					limit = ElderReproach.AWAY + 1
 				elif key == WorldPhases.DAY_KEY:
 					limit = WorldPhases.DAY_TURNS
 				elif key != WorldPhases.CONDITION_KEY:
