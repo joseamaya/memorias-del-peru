@@ -122,7 +122,7 @@ Comprobar los blockouts de S4, S5 y S6 y sus rutas:
 godot --headless --path . --script res://tests/frontier_sectors_check.gd
 ```
 
-Comprobar los 33 POI, el diario, el mapa y su persistencia:
+Comprobar los 36 POI, el diario, el mapa y su persistencia:
 
 ```bash
 godot --headless --path . --script res://tests/poi_discovery_check.gd
@@ -327,7 +327,7 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `departure_check.gd` | M03 (F4 4.2.8), una vez por decisión: la pregunta espera de un día a otro, los parientes salen al dejar la casa, quién queda dentro, casas cerradas, y todo igual al cargar en la noticia y en la guerra |
 | `wall_dispute_check.gd` | S01, la pirca entre dos casas (F4 4.2.9): una vez de cada lado y otra cuando el vecino ya se fue; el primer trazo descarta el otro, y el muro, las conversaciones y la casa cerrada siguen igual al cargar y en la guerra |
 | `store_account_check.gd` | S01, la cuenta del almacén (F4 4.2.9): plantarse, callar, avisar a Chanan o no decir nada; costales, conversaciones y recuerdo de cada final, al cargar y en la guerra |
-| `daily_errands_check.gd` | Los seis encargos (F4 4.2.10): se abren con M01 hecha, se alcanzan los doce puntos, una carga a la vez, uno de cada por día, vuelven al dormir, se conservan al cargar y no mueven las misiones |
+| `daily_errands_check.gd` | Los seis encargos de siempre (F4 4.2.10): se abren con M01 hecha, se alcanzan los doce puntos, una carga a la vez, uno de cada por día, vuelven al dormir, se conservan al cargar y no mueven las misiones |
 | `region_map_check.gd` | El mapa del jugador: M lo abre y cierra y se turna con el diario; ampliado, te deja en el centro con lo que miras arriba y la región cabe entera; el redondo está abajo a la izquierda sin tapar el HUD, gira con la vista y deja lo lejano en el borde; no nombra lo desconocido ni dibuja la ruta oculta; los encargos apuntan a su sitio |
 | `journal_notes_check.gd` | La «Memoria» de la fase 1 (F4 4.2.11): los ocho lugares escriben su nota al llegar, cada decisión escribe la de su final y no la otra, y al cargar vuelven todas sin repetirse |
 | `session_marks_check.gd` | Partida cronometrada (F4 4.2.12): el registro anota la primera misión, su final, la fase, los lugares y las pausas, en orden |
@@ -381,11 +381,12 @@ Un ejecutor propio mínimo en `tests/run_tests.gd` (`extends SceneTree`) carga c
 | `dia_siguiente_check.gd` | Después de Carmenca (F4 4.3.8): el agricultor no está a ninguna media hora de las tres jornadas, ni al cargar, y nadie lo nombra con textos de antes; Chanan cuenta a los suyos y cierra M05, también si se duerme sin hablarle; los cuatro finales del agua y las cuatro respuestas de la víspera dicen lo suyo; cada cuenta de heridos, sus tres días, los fosos hundidos, la chacra que se seca y lo que dicen en casa. Casos sueltos: `-- vuelta`, `agua`, `callado` o `barrio` |
 | `turno_check.gd` | El turno que queda libre (F4 4.3.9a): Chanan lo pide, la molendera contesta según cómo acabó el agua y el vecino del vado también; los tres finales, y no decidir, cambian la chacra, los puestos, el cántaro, las conversaciones y el diario, y se conservan al cargar; un foso hundido se vuelve a tapar, de día y una sola vez. Casos sueltos: `-- molendera`, `vecino`, `descanso`, `nadie` o `foso` |
 | `reproche_check.gd` | Lo que no dijiste (F4 4.3.9b): el anciano espera en el arrabal con Chanan y su nieto delante; las seis respuestas cambian dónde están los dos y lo que dicen durante tres jornadas, y se conservan al cargar; una partida sin decisión en M02 no tiene reproche. Casos sueltos: `-- 1` a `6`, la respuesta, o `antigua` |
+| `despues_check.gd` | Lo demás de después de Carmenca (F4 4.3.9c): el agua para los heridos está solo mientras los hay, una vez al día, y deja las manos libres al irse; el polvo de la bajada y la noche sin fuegos se avisan una vez y solo en el arrabal; tres vecinos salen a mirar esa noche; quien duerme se lo pierde. Casos sueltos: `-- encargo`, `carga`, `bajada`, `noche` o `tarde` |
 | `pause_check.gd` | La pausa (F4 4.3.6): cada pareja de tareas y no hacer nada. Los puntos se enfocan y se usan; nadie se cura solo; al acabar dos, o el tiempo, llaman; guardias, vecinos, hondas y piedras cambian como dice el dato, y caer los repite igual. Cada caso se puede lanzar solo: `-- 0` a `-- 3` |
 | `carmenca_alert_check.gd` | Guardia de la oleada en 13 pasos: 50 m (la oleada avanza, se tolera un chanca bloqueado en la ventana corta); **54/40 m** (el jugador está dentro, pero el chanca queda a 94 m, fuera del radio de visión de 90: la guardia debe forzar la persecución); 120 m con 4 chancas (vuelven a su puesto, no se acercan, no se amontonan y la rama de guardia los devuelve a `APPROACH`); 120 m con 8 chancas (los ocho puestos, `min_gap ≥ 0,9 m`) |
 | `carmenca_seam_check.gd` | Regresión del aliado atascado en la costura de Terrain3D: ejecuta la salida anterior y la mala con `safe_margin = 0,001` y con `0,02`; con 0,001 reproduce **951 fotogramas / 1,51 m** y con 0,02 queda en **0 / 0,04 m** |
 | `frontier_sectors_check.gd` | S4 quebrada, S5 paso y S6 frontera con POI, colisiones y rutas al oeste |
-| `poi_discovery_check.gd` | 33 POI, inicio y proximidad, diario/mapa, fases y persistencia |
+| `poi_discovery_check.gd` | 36 POI, inicio y proximidad, diario/mapa, fases, los tres que esperan a ganar la batalla y persistencia |
 | `region_walkthrough_check.gd` | Recorrido Cusco–frontera de 2.758 m y 23 min a pie; siete sectores sin fallos y descubierto todo POI a cuyo radio llega la ruta; la ruta termina en la frontera, no en el punto alcanzable más cercano |
 | `region_review_check.gd` | Cámara cercana, etiquetas de POI ocultas por defecto, tecla H con una etiqueta y vista cenital con T (las de interacción siempre visibles) |
 | `region_player_check.gd` | Jugador en primera persona sobre el terreno, 9 m andados, plaza, streaming, rescate y marcador de S2 oculto |

@@ -818,3 +818,11 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna nueva. Se apoya en PCH-047 (la noticia) y PCH-048 (los que se van del arrabal), con sus fuentes y sus límites.
 - Notas de representación: ninguna crónica del registro habla de estas personas. La Memoria lo guarda como ficción.
 - Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó el guion el 2026-12-30 (T3, T4 y T7), y después la escena y los textos añadidos.
+
+### PCH-073 — Lo que se ve de Carmenca antes y después
+- Tipo: evento / lugar / actividad
+- Clasificación: N (el aviso del polvo, los tres vecinos que salen a mirar, el agua para los heridos y los nombres y textos de los tres lugares) / R (el polvo de quienes bajan la cuesta y el campamento abandonado)
+- Uso en el juego: `scripts/world/carmenca_signs.gd`, `scripts/world/slope_dust.gd`, `data/pois/poi_34.tres` a `poi_36.tres` y el encargo `encargo_heridos` de `data/encargos/s1_cusco.tres`.
+- Fuentes: ninguna nueva. Se apoya en PCH-039 (el campamento junto a Carmenca y la bajada), PCH-052 (acarrear agua) y PCH-067 (la chacra del vado), con sus fuentes y sus límites.
+- Notas de representación: el campamento se queda como estaba. Lo que Cieza cuenta de los cuerpos no se muestra aquí; su sitio es la Memoria (4.3.11).
+- Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó el guion y sus textos el 2026-12-30 (T5 y T7).

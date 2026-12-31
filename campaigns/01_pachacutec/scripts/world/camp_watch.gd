@@ -54,7 +54,21 @@ func setup(world: RegionWorld) -> void:
 	# Una partida de antes de M02 pudo descubrir el mirador durante la mañana.
 	if state.is_discovered(LOOKOUT_POI):
 		state.set_flag(LOOKOUT_FLAG, 1)
+	var signs: CarmencaSigns = CarmencaSigns.new()
+	signs.name = "Signs"
+	add_child(signs)
+	signs.setup(world)
 	_refresh()
+
+
+## El jugador está en el arrabal, al aire libre y sin conversar.
+static func is_in_arrabal(world: RegionWorld) -> bool:
+	var city: Node3D = world.get_streamer().get_loaded_node(&"s1_cusco")
+	if city == null or world.get_dialogue().is_active() or world.get_interiors().is_inside():
+		return false
+	var offset: Vector3 = world.get_player().global_position - city.global_position
+	var flat: Vector2 = Vector2(offset.x, offset.z)
+	return flat.distance_to(CuscoBlockout.ARRABAL_CENTER) <= ARRABAL_RADIUS
 
 
 func is_burning() -> bool:
@@ -114,14 +128,7 @@ func _notice_first_night() -> void:
 	var state: WorldStateService = WorldStateService.instance()
 	if not is_burning() or state.has_flag(SEEN_FLAG):
 		return
-	if state.get_phase() != WorldPhases.NOTICIA or _world.get_interiors().is_inside():
-		return
-	var city: Node3D = _world.get_streamer().get_loaded_node(&"s1_cusco")
-	if city == null or _world.get_dialogue().is_active():
-		return
-	var center: Vector2 = CuscoBlockout.ARRABAL_CENTER
-	var offset: Vector3 = _world.get_player().global_position - city.global_position
-	if Vector2(offset.x, offset.z).distance_to(center) > ARRABAL_RADIUS:
+	if state.get_phase() != WorldPhases.NOTICIA or not is_in_arrabal(_world):
 		return
 	state.set_flag(SEEN_FLAG, 1)
 	_world.get_player_hud().show_subtitle(tr(String(SEEN_KEY)), SEEN_SECONDS)

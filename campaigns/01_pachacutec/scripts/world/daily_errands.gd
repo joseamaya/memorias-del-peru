@@ -1,6 +1,7 @@
 class_name DailyErrands
 extends Node3D
-## Encargos del barrio (F4 4.2.10): seis, cada uno una vez al día y sin prisa.
+## Encargos del barrio (F4 4.2.10), cada uno una vez al día y sin prisa. Alguno solo
+## está mientras hace falta ([member DailyErrand.needs]).
 ##
 ## Se abren al terminar M01 y nunca forman parte de una misión. Solo cabe una
 ## carga en las manos; se puede devolver a su sitio, y dormir no la quita. Lo que
@@ -51,6 +52,14 @@ func get_errands() -> Array[DailyErrand]:
 ## Extremo de un encargo, o `null` si todavía no se han abierto.
 func get_point(id: StringName, delivery: bool) -> ErrandPoint:
 	return _targets.get(id) if delivery else _sources.get(id)
+
+
+func is_open(errand: DailyErrand) -> bool:
+	if errand.needs == &"":
+		return true
+	var state: WorldStateService = WorldStateService.instance()
+	var phase: int = maxi(WorldPhases.index_of(state.get_phase()), 0)
+	return WorldPhases.conditions_for(phase, state).get(errand.needs, 0) > 0
 
 
 func is_carrying(errand: DailyErrand) -> bool:
@@ -107,28 +116,45 @@ func _on_sector_loaded(id: StringName, _node: Node3D) -> void:
 
 
 func _on_flag_changed(key: StringName, _value: int) -> void:
-	if key == OPENS_WITH:
+	if key == OPENS_WITH or key == Aftermath.DAY_FLAG:
 		_place()
 	_show_loads()
 
 
 func _on_day_changed(_day: int) -> void:
+	_place()
 	_show_loads()
 
 
 func _place() -> void:
-	if not _sources.is_empty() or not WorldStateService.instance().has_flag(OPENS_WITH):
+	if not WorldStateService.instance().has_flag(OPENS_WITH):
 		return
 	var city: Node3D = _world.get_streamer().get_loaded_node(SECTOR)
 	if city == null:
 		return
 	for errand: DailyErrand in _set.errands:
+		if _sources.has(errand.id) == is_open(errand):
+			continue
+		if _sources.has(errand.id):
+			_remove(errand)
+			continue
 		_sources[errand.id] = _add_point(errand, false, city)
 		_targets[errand.id] = _add_point(errand, true, city)
 	var journal: Journal = _world.get_journal()
 	if journal != null:
 		journal.add_memory(MEMORY, MEMORY_TITLE, MEMORY_BODY, BADGE, SOURCE)
 	_show_loads()
+
+
+## El encargo se acaba. Si se llevaba encima, las manos quedan libres.
+func _remove(errand: DailyErrand) -> void:
+	_sources[errand.id].queue_free()
+	_targets[errand.id].queue_free()
+	_sources.erase(errand.id)
+	_targets.erase(errand.id)
+	_loads.erase(errand.id)
+	if is_carrying(errand):
+		put_back(errand)
 
 
 func _add_point(errand: DailyErrand, delivery: bool, city: Node3D) -> ErrandPoint:

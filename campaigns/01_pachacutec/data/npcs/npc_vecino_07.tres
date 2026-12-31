@@ -102,6 +102,17 @@ conditions = Dictionary[StringName, int]({
 &"jornada": 1
 })
 
+[sub_resource type="Resource" id="sin_fuegos"]
+script = ExtResource("1_6t3w3")
+start_minute = 1050
+end_minute = 1440
+anchor_id = &"entrada_oeste"
+activity = &"guard"
+spot_id = &"entrada_oeste_hondero_1"
+conditions = Dictionary[StringName, int]({
+&"despues": 1
+})
+
 [resource]
 script = ExtResource("2_6ijis")
 id = &"npc_vecino_07"
@@ -109,4 +120,4 @@ tier = 2
 look = ExtResource("look")
 home_anchor = &"arrabal"
 work_anchor = &"arrabal"
-schedule = Array[ExtResource("1_6t3w3")]([SubResource("relevo_fase1"), SubResource("relevo_fase2"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_86e5c"), SubResource("Resource_c7xne"), SubResource("Resource_lrkb7"), SubResource("tarde_charla"), SubResource("Resource_pl0oh")])
+schedule = Array[ExtResource("1_6t3w3")]([SubResource("sin_fuegos"), SubResource("relevo_fase1"), SubResource("relevo_fase2"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_86e5c"), SubResource("Resource_c7xne"), SubResource("Resource_lrkb7"), SubResource("tarde_charla"), SubResource("Resource_pl0oh")])

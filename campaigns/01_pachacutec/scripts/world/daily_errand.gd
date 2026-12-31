@@ -19,6 +19,9 @@ extends Resource
 @export var model: PackedScene = null
 ## Se entrega en casa de Yauri: ese día hay comida en el fuego.
 @export var is_for_home: bool = false
+## Condición del mundo ([method WorldPhases.conditions_for]) que tiene que valer más
+## de cero. Vacía, el encargo está siempre.
+@export var needs: StringName = &""
 
 
 ## Bandera que está puesta mientras se lleva encima.
