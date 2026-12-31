@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="DialogueGraph" format=3]
+
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_node.gd" id="1_node"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_effect.gd" id="4_effect"]
+[ext_resource type="Script" path="res://core/systems/dialogue/dialogue_graph.gd" id="5_graph"]
+
+[sub_resource type="Resource" id="start"]
+script = ExtResource("1_node")
+id = &"start"
+speaker_key = &"PCH_NPC_CURACA"
+text_key = &"PCH_M05_CUENTA_1"
+next_id = &"linea_2"
+
+[sub_resource type="Resource" id="linea_2"]
+script = ExtResource("1_node")
+id = &"linea_2"
+speaker_key = &"PCH_NPC_CURACA"
+text_key = &"PCH_M05_CUENTA_2"
+next_id = &"linea_3"
+
+[sub_resource type="Resource" id="respuesta"]
+script = ExtResource("2_choice")
+text_key = &"PCH_M05_CUENTA_R"
+next_id = &"end"
+
+[sub_resource type="Resource" id="efecto"]
+script = ExtResource("4_effect")
+key = &"m05_cuenta"
+
+[sub_resource type="Resource" id="linea_3"]
+script = ExtResource("1_node")
+id = &"linea_3"
+speaker_key = &"PCH_NPC_CURACA"
+text_key = &"PCH_M05_CUENTA_3"
+choices = Array[ExtResource("2_choice")]([SubResource("respuesta")])
+effects = Array[ExtResource("4_effect")]([SubResource("efecto")])
+
+[resource]
+script = ExtResource("5_graph")
+nodes = Array[ExtResource("1_node")]([SubResource("start"), SubResource("linea_2"), SubResource("linea_3")])

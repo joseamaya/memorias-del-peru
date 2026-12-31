@@ -148,6 +148,16 @@ Mi propuesta es que la chacra se seque igual sea cual fuera el reparto del agua:
 
 Son canon y los decides tú, sobre todo la cuenta de Chanan y lo que piensa Yauri ante la herramienta.
 
+**Añadidos en 4.3.8a y aprobados por el responsable el 2026-12-30:** el encargo «La vuelta» del diario, el rótulo «Mirar la chaquitaclla del agricultor» y el título de la Memoria, «Lo que costó Carmenca». Si se habla con Chanan otra vez el mismo día, dice ya la frase de los días siguientes.
+
+Las tres conversaciones que duran cambian cada día, como el resto del barrio. Estas seis frases también están aprobadas:
+
+| Quién | Segunda jornada | Tercera jornada |
+|---|---|---|
+| Chanan | Esta noche han dormido casi todos. Algo es algo. | Cada mañana miro hacia Carmenca. Por costumbre, digo yo. |
+| El vecino del vado | Vengo por las mañanas. No sé bien a qué. | Por aquí ya solo cruza gente de casa. |
+| La molendera | Hoy aparté agua para su chacra. Luego me acordé. | El agua pasa y nadie pregunta de quién es. |
+
 ## 5. Estado y persistencia
 
 | ID | Tipo | Se fija en | Efecto |
@@ -176,7 +186,7 @@ Son canon y los decides tú, sobre todo la cuenta de Chanan y lo que piensa Yaur
 
 | PR | Contenido | Criterio | Prueba |
 |---|---|---|---|
-| **4.3.8a** La ausencia | El agricultor deja de estar; la cuenta de Chanan y el cierre de M05; la chacra y el vado; el agua sin decidir; el diario y el mapa | No aparece en ningún lugar, hora ni jornada; una partida ganada con la versión anterior también lo cumple; ninguna conversación queda sin salida | `dia_siguiente_check` nuevo, por cada final del agua y cada respuesta de la víspera; `mission_migration_check` ampliado |
+| **4.3.8a** La ausencia. **Hecha** (2026-12-30), sin tu prueba | El agricultor deja de estar; la cuenta de Chanan y el cierre de M05; la chacra y el vado; el agua sin decidir; el diario y el mapa | No aparece en ningún lugar, hora ni jornada; una partida ganada con la versión anterior también lo cumple; ninguna conversación queda sin salida | `dia_siguiente_check` nuevo, por cada final del agua y cada respuesta de la víspera; `mission_migration_check` ampliado |
 | **4.3.8b** El barrio | Heridos, conversaciones de los días siguientes, frases de calle, fosos hundidos y chacra seca | La ausencia se nota sin abrir el diario; los heridos cuadran con A3 y se van al tercer día; se guarda y se carga entre medias | `dia_siguiente_check` con cada cuenta de heridos; capturas; medición del arrabal |
 
 **Archivos principales:** `core/npc/npc_definition.gd` y `npc_director.gd` (la ausencia, sin conocer la campaña), `world_phases.gd`, `carmenca_battle.gd`, `side_activities.gd`, `store_account.gd`, `data/missions/m05_carmenca.tres`, los datos de los vecinos, los diálogos y los textos. `npc_director.gd` está a dos líneas del límite: habrá que sacar algo de él.

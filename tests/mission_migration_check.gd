@@ -26,7 +26,7 @@ const EXPECTED: Dictionary[String, Dictionary] = {
 	{
 		"id": &"m05",
 		"phase": &"guerra",
-		"done": [&"m01_arrabal", &"m03_hermana", &"m03_partida", &"m05_carmenca"],
+		"done": [&"m01_arrabal", &"m03_hermana", &"m03_partida", &"m05_carmenca", &"m05_vuelta"],
 		"open": &"",
 	},
 }
@@ -97,7 +97,7 @@ func _check_old_save(source: String, is_v2: bool = false) -> void:
 		&"m01": &"m01_curaca",
 		&"m03": &"m03_curaca_casa",
 		&"m04": &"m04_curaca_anuncio",
-		&"m05": EveRecount.GRAPH,
+		&"m05": &"m05_cuenta",
 	}
 	var talk: StringName = talks[id]
 	_steps.check(
@@ -111,6 +111,7 @@ func _check_old_save(source: String, is_v2: bool = false) -> void:
 		_steps.check("%s: fosos" % name, DefenseWorks.count_built() == pits)
 	if id == &"m05":
 		_steps.check("%s: sin víspera en el diario" % name, not journal.has(&"m04_vispera"))
+		_steps.check("%s: sin el agricultor" % name, _is_farmer_gone(world))
 		_steps.check(
 			"%s: no hay otra batalla" % name, world.get_session().get_battle().is_finished()
 		)
@@ -122,6 +123,11 @@ func _check_old_save(source: String, is_v2: bool = false) -> void:
 	var again: Dictionary = manager.load_slot(CAMPAIGN, AUTO)
 	var version: int = JsonValue.to_int(again.get("version", 0))
 	_steps.check("%s: versión actual" % name, version == SaveManagerService.SCHEMA_VERSION)
+
+
+func _is_farmer_gone(world: RegionWorld) -> bool:
+	var director: NpcDirector = world.get_population().get_director()
+	return director.get_lod(EveNight.FARMER) == NpcSimActor.Lod.DORMANT
 
 
 ## La partida que se quedó a medias de los encargos sigue hasta La partida.

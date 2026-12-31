@@ -17,8 +17,21 @@ dialogues = Dictionary[StringName, StringName]({
 })
 notice_key = &"PCH_M05_AVISO"
 
+[sub_resource type="Resource" id="etapa_vuelta"]
+script = ExtResource("2_stage")
+id = &"vuelta"
+title_key = &"PCH_M05_E2_TITULO"
+body_key = &"PCH_M05_E2_CUERPO"
+required_flags = Array[StringName]([&"m05_cuenta"])
+dialogues = Dictionary[StringName, StringName]({
+&"npc_curaca": &"",
+&"npc_molendera": &""
+})
+npc = &"npc_curaca"
+place = Vector2(-154.6, -90.2)
+
 [resource]
 script = ExtResource("1_mission")
 id = &"m05"
 title_key = &"PCH_M01_E3_TITULO"
-stages = Array[ExtResource("2_stage")]([SubResource("etapa_carmenca")])
+stages = Array[ExtResource("2_stage")]([SubResource("etapa_carmenca"), SubResource("etapa_vuelta")])

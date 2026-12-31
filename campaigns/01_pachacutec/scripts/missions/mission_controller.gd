@@ -87,6 +87,9 @@ func _restore(state: WorldStateService) -> void:
 			_restore_journal(past, past.get_stage_count(), state)
 	_mission = _catalog.missions[current]
 	_stage = mini(state.get_flag(_mission.stage_flag()), _mission.get_stage_count())
+	if state.has_flag(_mission.done_flag()):
+		# Terminada antes de tener las etapas de ahora: está en la última.
+		_stage = _mission.get_stage_count()
 	if _stage < 1:
 		_enter_stage(1, false)
 		return
