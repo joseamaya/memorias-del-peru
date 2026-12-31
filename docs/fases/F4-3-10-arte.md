@@ -1,6 +1,6 @@
 # F4 · 4.3.10 — Las personas y el campamento de Carmenca
 
-**Estado:** **propuesta, sin aprobar** · **Fecha:** 2026-12-31.
+**Estado:** **aprobada por el responsable el 2026-12-31** (M1–M8); la muestra (4.3.10a), en curso · **Fecha:** 2026-12-31.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §5 y §6 y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md). El criterio ya está fijado: aprobado por ti en imagen, con capturas fijas y medición.
 **Qué es:** qué se modela, con qué fuentes, cuánto puede pesar y en qué orden. No hay nada modelado. Las decisiones están en §6.
 
@@ -168,11 +168,13 @@ En cada PR: ficha histórica nueva para lo que se modele, y `LICENSE.md` al día
 
 | # | Recomendación del agente | Veredicto |
 |---|---|---|
-| M1 | Vestir también a los vecinos que pelean | |
-| M2 | Reconocer a los chancas por el pelo que describe Cieza | |
-| M3 | Dos cuerpos y tres colores | |
-| M4 | Quien cae se queda unos 10 segundos | |
-| M5 | Cusi Yupanqui, joven, sin insignias | |
-| M6 | Tiendas de tela sobre palos | |
-| M7 | La gente de M03, al final de esta entrega | |
-| M8 | La muestra ya; el resto, después de tu partida | |
+| M1 | Vestir también a los vecinos que pelean | Aceptada |
+| M2 | Reconocer a los chancas por el pelo que describe Cieza | Aceptada |
+| M3 | Dos cuerpos y tres colores | Aceptada |
+| M4 | Quien cae se queda unos 10 segundos | Aceptada |
+| M5 | Cusi Yupanqui, joven, sin insignias | Aceptada |
+| M6 | Tiendas de tela sobre palos | Aceptada |
+| M7 | La gente de M03, al final de esta entrega | Aceptada |
+| M8 | La muestra ya; el resto, después de tu partida | Aceptada |
+
+Respondida el 2026-12-31.

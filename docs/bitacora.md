@@ -8,7 +8,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 ## 2026-12-31 — 4.3.10: propuesta para el arte de Carmenca
 
-**Qué es:** un [plan](fases/F4-3-10-arte.md) para vestir a los chancas, a Cusi Yupanqui y el campamento, con ocho decisiones (M1–M8) **sin responder**. No se ha modelado nada.
+**Qué es:** un [plan](fases/F4-3-10-arte.md) para vestir a los chancas, a Cusi Yupanqui y el campamento, con ocho decisiones (M1–M8), **aprobadas por el responsable** ese mismo día. La muestra se hace ya; el resto espera a su partida de la batalla.
 
 **Encontrado al prepararlo:**
 

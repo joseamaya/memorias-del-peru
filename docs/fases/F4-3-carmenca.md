@@ -182,7 +182,7 @@ Cada una es una rama y un PR.
 | 4.3.7 | M04, la víspera | Se juega sin marcador; las cuatro entradas se leen antes de dormir | Recorrido; guardar y cargar a media víspera. **Reglas** (4.3.7a) **y gente** (4.3.7b) **hechas** el 2026-12-30; faltan la prueba humana; el discurso va a unos 50 FPS en Medio, **aceptado** por el responsable: [detalle](F4-3-7-vispera.md) |
 | 4.3.8 | El coste y el día siguiente | El agricultor falta en todas partes; los textos cubren los tres finales del agua | Recorrido por desenlace; carga posterior. **Guion aprobado** (A1–A6) y **hecha** en dos partes, la ausencia (4.3.8a) y el barrio (4.3.8b), el 2026-12-30, sin prueba humana: [detalle](F4-3-8-dia-siguiente.md) |
 | 4.3.9 | Secundarias, encargo, acontecimientos y POI | Cada desenlace deja huella visible y guardada | Recorrido por desenlace. **Guion aprobado** (T1–T8) y **hecha en tres partes**, el turno y los fosos (4.3.9a), el reproche (4.3.9b) y el encargo, los avisos y los lugares (4.3.9c), el 2026-12-30, sin prueba humana: [detalle](F4-3-9-secundarias.md) |
-| 4.3.10 | Personajes chancas, Cusi Yupanqui y campamento | Aprobados por ti en imagen | Capturas fijas; medición. [Propuesta](F4-3-10-arte.md) del 2026-12-31, **sin aprobar** |
+| 4.3.10 | Personajes chancas, Cusi Yupanqui y campamento | Aprobados por ti en imagen | Capturas fijas; medición. [Propuesta](F4-3-10-arte.md) **aprobada** (M1–M8) el 2026-12-31 |
 | 4.3.11 | Memoria y fichas históricas | Todo el contenido nuevo con ID, texto y clasificación | `test_phase_content`; enlaces |
 | 4.3.12 | Equilibrio, medición y cierre | Criterio de paso de §8 | `measure_battle` en el arrabal; tu partida |
 
