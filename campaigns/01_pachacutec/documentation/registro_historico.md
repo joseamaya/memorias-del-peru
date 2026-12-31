@@ -826,3 +826,14 @@ Fichas del mobiliario doméstico que la tarea 3.2 dejó sin documento. Cierran e
 - Fuentes: ninguna nueva. Se apoya en PCH-039 (el campamento junto a Carmenca y la bajada), PCH-052 (acarrear agua) y PCH-067 (la chacra del vado), con sus fuentes y sus límites.
 - Notas de representación: el campamento se queda como estaba. Lo que Cieza cuenta de los cuerpos no se muestra aquí; su sitio es la Memoria (4.3.11).
 - Estado de verificación: **pendiente** de la firma del responsable del proyecto. Aprobó el guion y sus textos el 2026-12-30 (T5 y T7).
+
+### PCH-074 — El aspecto de los chancas, de Cusi Yupanqui y del campamento
+- Tipo: personaje / vestimenta / lugar
+- Clasificación: H (que los chancas llevaban manta y camiseta de lana, pelo largo en trenzas menudas y cordones de lana, según Cieza en el siglo XVI) / R (llevarlo a 1438; rostros, colores, número y largo de las trenzas, la manta cruzada, la vincha, la porra, el escudo y las tiendas)
+- Uso en el juego: **ninguno todavía.** Es la muestra de 4.3.10a: `pch_chanca`, `pch_cusi`, `pch_tent`, `pch_prop_club` y `pch_prop_shield`, que solo monta `tests/scenes/capture_carmenca_arte.tscn`.
+- Fuentes:
+  - H: Pedro de Cieza de León, *La crónica del Perú*, cap. XC, «De la provincia de Andabailas…», ed. Calpe, Madrid, 1922, pp. 289–290 (https://archive.org/stream/lacrnicadelper00ciez/lacrnicadelper00ciez_djvu.txt), consultado el 2026-12-31. No se ha cotejado con la edición de 1553.
+  - Armas: PCH-024. Cusi Yupanqui: PCH-001. Prendas: PCH-018.
+- Discrepancias entre fuentes: Cieza describe a los chancas que conoció, un siglo después de la batalla. Bauer, Kellett y Aráoz Silva (2013), caps. 6 y 8, no hablan de ropa ni de peinado.
+- Notas de representación: sin caricatura de «bárbaros» y sin insignias incas (PCH-030). Cusi Yupanqui no es un retrato y no lleva corona ni oro. **No se ha encontrado ninguna fuente sobre las tiendas de los chancas:** ningún texto del juego debe decir que eran así.
+- Estado de verificación: **pendiente** de la firma del responsable del proyecto.

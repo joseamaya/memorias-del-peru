@@ -1,4 +1,4 @@
-"""Quién es quién en el arrabal y el Cusco: datos que lee `pch_vecinos.py`.
+"""Quién es quién en el arrabal, el Cusco y el campamento chanca: datos que lee `pch_vecinos.py`.
 
 Los rasgos, colores y prendas son reconstrucción (R, PCH-018): dan variedad, no
 retratan a nadie ni reproducen una pieza concreta.
@@ -15,6 +15,7 @@ def woman(**changes):
 		dress="brown", dress_bands=("cream", "red"), belt=("red", "cream"),
 		shawl="cream", shawl_bands=("red", "brown"), hem=0.13, mantle=0.93,
 		braids="back", cloth=None, band=None, bag=None, bundle=None,
+		plaits=0, cross=None, frown=0.0, even_spine=False,
 	)
 	base.update(changes)
 	return base
@@ -27,6 +28,7 @@ def man(**changes):
 		dress="cream", dress_bands=("brown", "red"), belt=None,
 		shawl=None, shawl_bands=("brown", "red"), hem=0.52, mantle=0.80,
 		braids=None, cloth=None, band="red", bag=None, bundle=None,
+		plaits=0, cross=None, frown=0.0, even_spine=False,
 	)
 	base.update(changes)
 	return base
@@ -82,6 +84,18 @@ SPECS = {
 	"muchacho": man(
 		skin=(0.76, 0.73, 0.70), jaw=0.88, long=0.90, cheek=1.04, nose=0.86, brow=0.7,
 		width=0.80, head=1.20, dress="cream", dress_bands=("ochre", "brown"), band=None,
+	),
+	# PCH-074: guerrero chanca. Trenzas y cordones según Cieza; lana sin apenas tinte.
+	"chanca": man(
+		skin=(0.68, 0.65, 0.62), age=0.35, jaw=1.07, cheek=1.06, nose=1.10, brow=1.15,
+		width=0.93, dress="brown", dress_bands=("cream", "dark"), hem=0.56, belt=("cream", "dark"),
+		shawl_bands=("dark", "cream"), band="red", plaits=22, cross="grey", frown=9.0, even_spine=True,
+	),
+	# PCH-001: Cusi Yupanqui, joven y sin insignias de inca. No es un retrato.
+	"cusi": man(
+		skin=(0.74, 0.71, 0.68), age=0.1, jaw=1.03, long=1.02, cheek=1.03, nose=1.08, brow=1.05,
+		width=0.90, dress="cream", dress_bands=("red", "ochre"), hem=0.46,
+		shawl="red", shawl_bands=("dark", "ochre"), band="ochre", frown=5.0, even_spine=True,
 	),
 }
 

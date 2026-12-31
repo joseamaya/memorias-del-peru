@@ -96,6 +96,9 @@ PALETTE = {
 	"wool_brown": ((0.43, 0.30, 0.20), 0.9),
 	"wool_blue": ((0.20, 0.24, 0.36), 0.9),
 	"wool_grey": ((0.52, 0.48, 0.42), 0.9),
+	"tent_raw": ((0.47, 0.39, 0.29), 0.95),
+	"tent_grey": ((0.41, 0.37, 0.31), 0.95),
+	"tent_brown": ((0.35, 0.26, 0.19), 0.95),
 }
 
 
@@ -110,6 +113,7 @@ SURFACE_CLASS = {
 	"wood": 4, "wood_light": 4, "quenua_bark": 4, "quenua_peel": 4,
 	"wool_red": 5, "wool_ochre": 5, "wool_dark": 5, "wool_cream": 5, "wool_green": 5,
 	"wool_warp": 5, "wool_brown": 5, "wool_blue": 5, "wool_grey": 5, "rope": 5,
+	"tent_raw": 5, "tent_grey": 5, "tent_brown": 5,
 }
 
 
@@ -1762,6 +1766,108 @@ def build_loom(rng):
 
 # --- Vegetación (PCH-013) -------------------------------------------------
 
+def build_tent(rng):
+	"""Tienda de campaña (PCH-074): paños cosidos sobre dos horquetas y una cumbrera.
+	Ninguna fuente describe las de los chancas: la forma es reconstrucción (R)."""
+	scene = bpy.context.scene.collection
+	half, ridge, segments, tiers, pegs = 0.62, 1.92, 60, 11, 12
+	panels = ["tent_raw", "tent_grey", "tent_raw", "tent_brown", "tent_raw", "tent_grey",
+		"tent_raw", "tent_raw", "tent_brown", "tent_grey", "tent_raw", "tent_grey"]
+
+	def cloth(s, r, inset):
+		"""Punto de la tela: `s` recorre el borde desde la entrada y `r` baja."""
+		t = r / tiers
+		# La entrada se abre hacia abajo; arriba los dos paños se juntan.
+		door = 0.50 * max(0.0, t - 0.12) ** 0.8
+		angle = door + (2.0 * math.pi - 2.0 * door) * s / segments
+		away = Vector((math.sin(angle), math.cos(angle)))
+		top = Vector((away.x * 0.04, max(-1.0, min(1.0, away.y * 2.2)) * half))
+		foot = Vector((away.x * 1.52, away.y * 1.68))
+		slack = abs(math.sin(angle * pegs / 2.0))
+		flat = top.lerp(foot, t) * (1.0 - 0.055 * slack * t - 0.11 * math.sin(math.pi * t))
+		z = ridge * (1.0 - t) - 0.10 * math.sin(math.pi * t) + 0.035 * slack * t**3
+		z -= 0.05 * max(0.0, 1.0 - abs(top.y) / half) * (1.0 - t)
+		dent = 0.018 * math.sin(s * 1.7 + r * 0.9) * math.sin(math.pi * t)
+		flat -= away * (inset - dent)
+		return Vector((flat.x, flat.y, z - inset * 0.5))
+
+	for inset in (0.0, 0.014):
+		b = MeshBuilder()
+		for r in range(tiers):
+			for s in range(segments):
+				corners = [cloth(s, r, inset), cloth(s, r + 1, inset), cloth(s + 1, r + 1, inset), cloth(s + 1, r, inset)]
+				mat = panels[int(s * pegs / segments)]
+				b.face(list(reversed(corners)) if inset == 0.0 else corners, mat if inset == 0.0 else "tent_brown")
+		b.to_object("pch_tent_cloth", scene, smooth=True)
+
+	b = MeshBuilder()
+	for y in (-half, half):
+		for side in (-1.0, 1.0):
+			foot = Vector((side * 0.62, y * 1.28, -0.25))
+			tip = Vector((-side * 0.13, y * 0.97, ridge + 0.24 + rng.uniform(-0.05, 0.05)))
+			b.tube([foot, foot.lerp(tip, 0.5) + Vector((rng.uniform(-0.02, 0.02), 0.0, 0.0)), tip], [0.036, 0.032, 0.024], 7, lambda r: "quenua_bark")
+		b.lathe([(0.055, -0.05), (0.062, 0.0), (0.055, 0.05)], 8, lambda s_, r: "rope",
+			axis_frame=Matrix.Translation((0.0, y * 0.98, ridge + 0.02)) @ Matrix.Rotation(math.pi / 2, 4, "X"), cap_top=True)
+	b.tube([Vector((0.0, -half - 0.22, ridge + 0.03)), Vector((0.0, 0.0, ridge)), Vector((0.0, half + 0.22, ridge + 0.03))], [0.028, 0.030, 0.026], 7, lambda r: "wood")
+	# Vientos de cuerda, del remate de las horquetas al suelo.
+	for y, x in ((-1.0, 0.0), (1.0, 0.95), (1.0, -0.95)):
+		tie = Vector((0.0, y * half, ridge + 0.03))
+		peg = Vector((x, y * (2.02 if x == 0.0 else 1.72), 0.02))
+		sag = tie.lerp(peg, 0.5) - Vector((0.0, 0.0, 0.05))
+		b.tube([tie, sag, peg], [0.010, 0.010, 0.010], 5, lambda r: "rope")
+		b.tube([peg - Vector((0.0, 0.0, 0.2)), peg + Vector((0.0, 0.0, 0.10))], [0.018, 0.022], 6, lambda r: "wood")
+	# Remiendos cosidos por fuera.
+	for s, r, wide, mat in ((17, 6, 3, "tent_brown"), (40, 4, 4, "tent_grey"), (50, 7, 3, "wool_brown")):
+		for k in range(wide):
+			for down in range(2):
+				b.face([cloth(s + k + 1, r + down, -0.008), cloth(s + k + 1, r + down + 1, -0.008), cloth(s + k, r + down + 1, -0.008), cloth(s + k, r + down, -0.008)], mat)
+	# Dentro: estera, manta y un atado, para que la entrada no dé a un hueco.
+	b.box((0.0, -0.15, 0.02), (1.5, 1.9, 0.04), "thatch_b")
+	cloth_slab(b, rng, (-0.32, -0.25, 0.04), (0.62, 1.4, 0.07), ["wool_brown", "wool_grey", "wool_brown"], 1)
+	b.to_object("pch_tent_frame", scene)
+
+	b = MeshBuilder()
+	for k in range(26):
+		angle = 2.0 * math.pi * (k + rng.uniform(-0.3, 0.3)) / 26
+		if abs((angle + math.pi) % (2.0 * math.pi) - math.pi) < 0.52:
+			continue
+		size = rng.uniform(0.09, 0.17)
+		at = Vector((math.sin(angle) * 1.52, math.cos(angle) * 1.68, size * 0.25))
+		b.blob(at, (size, size * rng.uniform(0.75, 1.1), size * 0.7), rng.choice(["stone_a", "stone_b", "stone_warm"]), rng, rows=4, segments=7)
+	b.blob(Vector((0.42, -0.75, 0.22)), (0.26, 0.22, 0.2), "wool_red", rng, rows=6, segments=10)
+	b.to_object("pch_tent_stones", scene, smooth=True)
+
+
+def build_club(rng):
+	"""Porra (PCH-024): mango de madera y cabeza de piedra en estrella. El origen
+	queda donde la agarra la mano."""
+	b = MeshBuilder()
+	b.lathe([(0.015, -0.13), (0.019, -0.12), (0.016, 0.0), (0.017, 0.25), (0.020, 0.47), (0.014, 0.52)], 9, lambda s_, r: "wood", cap_top=True)
+	b.lathe([(0.020, -0.075), (0.020, 0.06)], 9, lambda s_, r: "rope", cap_top=True)
+	head = [(0.024, 0.385), (0.050, 0.392), (0.060, 0.42), (0.050, 0.448), (0.024, 0.455)]
+	b.lathe(head, 24, lambda s_, r: "stone_b", radial_fn=lambda s_, r: 1.0 + (0.42 * max(0.0, math.cos(s_ * math.pi / 2.0)) if 0 < r < 4 else 0.0))
+	b.to_object("pch_prop_club", bpy.context.scene.collection, smooth=True)
+
+
+def build_shield(rng):
+	"""Escudo (PCH-024): tablillas forradas de tejido, sin metal. El origen queda en
+	el asa y la cara mira a +Y."""
+	b = MeshBuilder()
+	wide, high, slats = 0.44, 0.56, 9
+	for k in range(slats):
+		x = (k + 0.5) / slats - 0.5
+		curve = 0.045 * (1.0 - (2.0 * x) ** 2)
+		b.box((x * wide, curve, 0.0), (wide / slats + 0.002, 0.014, high - 0.03 * abs(2.0 * x) ** 3), "wood" if k % 2 else "wood_light")
+		for z0, z1, mat in ((-0.19, -0.08, "wool_brown"), (-0.05, 0.05, "wool_warp" if k % 2 else "wool_dark"), (0.08, 0.19, "wool_brown")):
+			b.box((x * wide, curve + 0.010, (z0 + z1) * 0.5), (wide / slats + 0.003, 0.010, z1 - z0), mat)
+	for z in (-high * 0.5 + 0.012, high * 0.5 - 0.012):
+		b.tube([Vector((((k / 8.0) - 0.5) * wide, 0.045 * (1.0 - (k / 4.0 - 1.0) ** 2), z)) for k in range(9)], [0.013] * 9, 6, lambda r: "rope")
+	for x in (-0.5, 0.5):
+		b.tube([Vector((x * wide, 0.0, -high * 0.5 + 0.01)), Vector((x * wide, 0.0, high * 0.5 - 0.01))], [0.012, 0.012], 6, lambda r: "rope")
+	b.tube([Vector((-0.09, 0.03, 0.0)), Vector((-0.05, -0.03, 0.0)), Vector((0.05, -0.03, 0.0)), Vector((0.09, 0.03, 0.0))], [0.011] * 4, 6, lambda r: "rope")
+	b.to_object("pch_prop_shield", bpy.context.scene.collection)
+
+
 def build_ichu(rng, blades, height):
 	"""Mata de ichu: hojas finas que nacen juntas y se arquean hacia fuera.
 	Material de doble cara (sin descarte de caras traseras)."""
@@ -2057,6 +2163,9 @@ MODELS = {
 	"pch_prop_jar": build_jar,
 	"pch_prop_firewood": build_firewood,
 	"pch_prop_chaquitaclla": build_chaquitaclla,
+	"pch_tent": build_tent,
+	"pch_prop_club": build_club,
+	"pch_prop_shield": build_shield,
 	"pch_prop_batan": build_batan,
 	"pch_prop_tunawa": build_tunawa,
 	"pch_ichu_a": build_ichu_a,

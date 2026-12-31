@@ -92,6 +92,12 @@ atlas `pch_calle_*.webp` (`pch_madre`, `pch_hermana`, `pch_vecino`…) los gener
 `campaigns/01_pachacutec/assets/blender/pch_vecinos.py`. Sustituyen a los elencos
 descritos arriba, que ya no están en el repositorio.
 
+`pch_chanca` y `pch_cusi` (2026-12-31) salen del mismo generador, con las piezas de
+`pch_chancas.py` (trenzas menudas, cordones y manta cruzada, de autoría propia). La
+tienda (`pch_tent.glb`), la porra (`pch_prop_club.glb`) y el escudo
+(`pch_prop_shield.glb`), del mismo día, son de `pch_models.py` y de autoría propia.
+Es una muestra: el juego aún no los usa.
+
 | Parte | Origen | Licencia |
 |---|---|---|
 | Cuerpo, cara, ojos y pelo | Universal Base Characters (Standard gratuito), Quaternius | CC0 1.0 |

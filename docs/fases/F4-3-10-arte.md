@@ -1,6 +1,6 @@
 # F4 · 4.3.10 — Las personas y el campamento de Carmenca
 
-**Estado:** **aprobada por el responsable el 2026-12-31** (M1–M8); la muestra (4.3.10a), en curso · **Fecha:** 2026-12-31.
+**Estado:** **aprobada por el responsable el 2026-12-31** (M1–M8); la muestra (4.3.10a) está hecha y **espera tu visto bueno en imagen** (§10) · **Fecha:** 2026-12-31.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §5 y §6 y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md). El criterio ya está fijado: aprobado por ti en imagen, con capturas fijas y medición.
 **Qué es:** qué se modela, con qué fuentes, cuánto puede pesar y en qué orden. No hay nada modelado. Las decisiones están en §6.
 
@@ -178,3 +178,21 @@ En cada PR: ficha histórica nueva para lo que se modele, y `LICENSE.md` al día
 | M8 | La muestra ya; el resto, después de tu partida | Aceptada |
 
 Respondida el 2026-12-31.
+
+## 10. La muestra (4.3.10a)
+
+**Estado:** hecha el 2026-12-31, **sin aprobar**. [Imagen](../../campaigns/01_pachacutec/documentation/img/carmenca_arte/muestra.jpg). El juego no la usa todavía.
+
+| Pieza | Triángulos | Memoria |
+|---|---|---|
+| Chanca | 24.788 | 2,0 MB |
+| Cusi Yupanqui | 21.786 | 1,9 MB |
+| Tienda | 4.236 | sin textura propia |
+| Porra y escudo | 350 y 704 | sin textura propia |
+
+- **Memoria:** como se preveía en §3.
+- **Triángulos:** el chanca tiene unos 3.000 más que un vecino, por las trenzas. Ocho, con su sombra, sumarían como mucho 0,05 M a los 1,71 M de la batalla. El tope es 1,8 M. Se mide en 4.3.10b.
+- **Sin medir:** FPS con ellos peleando. Las posturas de la imagen son fotos fijas de clips del proyecto; aún no hay animación de combate.
+- **Conocido:** las trenzas son rígidas; el chanca, Cusi Yupanqui y los vecinos comparten cabeza base y se nota el parecido; las manos quedan abiertas cuando no pelean, aunque lleven porra.
+
+**Un fallo antiguo, encontrado al hacerla:** la ropa de los doce vecinos se reparte mal entre los huesos de la espalda y hace un pequeño escalón en el pecho. En ropa lisa no se nota. Los dos modelos nuevos ya no lo tienen; los vecinos aprobados no se han tocado.

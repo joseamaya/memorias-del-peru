@@ -6,6 +6,17 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-31 — 4.3.10a: la muestra del arte de Carmenca
+
+**Qué hay:** un guerrero chanca, Cusi Yupanqui, una tienda, una porra y un escudo ([imagen](../campaigns/01_pachacutec/documentation/img/carmenca_arte/muestra.jpg)). Están en el repositorio, pero **el juego no los usa** hasta que el responsable los apruebe.
+
+- **El chanca** se reconoce por las trenzas y los cordones que describe Cieza, la manta cruzada y el escudo. Se ve distinto de un vecino a 15 m.
+- **Todo sale de los generadores del proyecto,** sin descargas. Las piezas nuevas están en `pch_chancas.py`.
+
+**Fallo antiguo encontrado:** `torso_weights` reparte mal la ropa entre los huesos de la espalda y deja un escalón en el pecho. Se corrige solo en los modelos nuevos (`even_spine`). Rehacer a los doce vecinos cambiaría algo ya aprobado, así que lo decide el responsable.
+
+**Herramienta:** se generó con Blender 5.3.1, no con la 5.3.0 que fija AGENTS. Un vecino regenerado sale con la misma geometría y el mismo color.
+
 ## 2026-12-31 — 4.3.10: propuesta para el arte de Carmenca
 
 **Qué es:** un [plan](fases/F4-3-10-arte.md) para vestir a los chancas, a Cusi Yupanqui y el campamento, con ocho decisiones (M1–M8), **aprobadas por el responsable** ese mismo día. La muestra se hace ya; el resto espera a su partida de la batalla.
