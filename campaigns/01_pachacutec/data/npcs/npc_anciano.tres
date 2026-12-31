@@ -2,6 +2,7 @@
 
 [ext_resource type="Resource" path="res://campaigns/01_pachacutec/data/looks/look_anciano.tres" id="look"]
 [ext_resource type="Script" path="res://core/npc/schedule_entry.gd" id="1_g3fuu"]
+[ext_resource type="Script" path="res://core/npc/npc_talk.gd" id="talk"]
 [ext_resource type="Script" path="res://core/npc/npc_definition.gd" id="2_uyoai"]
 
 [sub_resource type="Resource" id="Resource_7t07y"]
@@ -82,6 +83,168 @@ conditions = Dictionary[StringName, int]({
 &"vispera": 1
 })
 
+[sub_resource type="Resource" id="pregunta_dia"]
+script = ExtResource("1_g3fuu")
+start_minute = 360
+end_minute = 1020
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"reproche_anciano"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 1
+})
+
+[sub_resource type="Resource" id="pregunta_noche"]
+script = ExtResource("1_g3fuu")
+start_minute = 1020
+end_minute = 360
+anchor_id = &"arrabal_calle"
+activity = &"rest"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 1
+})
+
+[sub_resource type="Resource" id="calle_manana_1"]
+script = ExtResource("1_g3fuu")
+start_minute = 360
+end_minute = 720
+anchor_id = &"arrabal_calle"
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 2,
+&"jornada": 1
+})
+
+[sub_resource type="Resource" id="calle_tarde_1"]
+script = ExtResource("1_g3fuu")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"arrabal"
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 2,
+&"jornada": 1
+})
+
+[sub_resource type="Resource" id="calle_tarde"]
+script = ExtResource("1_g3fuu")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"arrabal_calle"
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 2
+})
+
+[sub_resource type="Resource" id="calle_manana"]
+script = ExtResource("1_g3fuu")
+start_minute = 360
+end_minute = 720
+anchor_id = &"arrabal"
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 2
+})
+
+[sub_resource type="Resource" id="calle_noche"]
+script = ExtResource("1_g3fuu")
+start_minute = 1020
+end_minute = 360
+anchor_id = &"arrabal_calle"
+activity = &"rest"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 2
+})
+
+[sub_resource type="Resource" id="camino_tarde"]
+script = ExtResource("1_g3fuu")
+start_minute = 720
+end_minute = 1020
+anchor_id = &"camino_oeste"
+activity = &"idle"
+spot_id = &"espera_hijo"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 3
+})
+
+[sub_resource type="Resource" id="camino_manana"]
+script = ExtResource("1_g3fuu")
+start_minute = 360
+end_minute = 720
+anchor_id = &"arrabal"
+activity = &"converse"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 3
+})
+
+[sub_resource type="Resource" id="camino_noche"]
+script = ExtResource("1_g3fuu")
+start_minute = 1020
+end_minute = 360
+anchor_id = &"arrabal_calle"
+activity = &"rest"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 3
+})
+
+[sub_resource type="Resource" id="pregunta_callado"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"abuelo": 1,
+&"aviso": 2
+})
+dialogue_ids = Array[StringName]([&"s02_pregunta_reproche_callado"])
+
+[sub_resource type="Resource" id="pregunta_contado"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"abuelo": 1,
+&"aviso": 1
+})
+dialogue_ids = Array[StringName]([&"s02_pregunta_reproche_contado"])
+
+[sub_resource type="Resource" id="tras_1"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"reproche": 1
+})
+dialogue_ids = Array[StringName]([&"s02_anciano_calle"])
+
+[sub_resource type="Resource" id="tras_2_calla"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"reproche": 2
+})
+dialogue_ids = Array[StringName]([&""])
+
+[sub_resource type="Resource" id="tras_3"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"reproche": 3
+})
+dialogue_ids = Array[StringName]([&"s02_anciano_ayllu"])
+
+[sub_resource type="Resource" id="tras_4"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"reproche": 4
+})
+dialogue_ids = Array[StringName]([&"s02_anciano_hijo"])
+
+[sub_resource type="Resource" id="tras_5"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"reproche": 5
+})
+dialogue_ids = Array[StringName]([&"s02_anciano_hijo"])
+
+[sub_resource type="Resource" id="tras_6"]
+script = ExtResource("talk")
+conditions = Dictionary[StringName, int]({
+&"reproche": 6
+})
+dialogue_ids = Array[StringName]([&"s02_anciano_camino"])
+
 [resource]
 script = ExtResource("2_uyoai")
 id = &"npc_anciano"
@@ -89,4 +252,5 @@ name_key = &"PCH_NPC_ANCIANO"
 look = ExtResource("look")
 home_anchor = &"ayllu_este"
 work_anchor = &"plaza"
-schedule = Array[ExtResource("1_g3fuu")]([SubResource("discurso"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_7t07y"), SubResource("Resource_f5uqq"), SubResource("Resource_cv8ea"), SubResource("Resource_p7318")])
+schedule = Array[ExtResource("1_g3fuu")]([SubResource("pregunta_dia"), SubResource("pregunta_noche"), SubResource("calle_manana_1"), SubResource("calle_tarde_1"), SubResource("calle_tarde"), SubResource("calle_manana"), SubResource("calle_noche"), SubResource("camino_tarde"), SubResource("camino_manana"), SubResource("camino_noche"), SubResource("discurso"), SubResource("jornada1_m"), SubResource("jornada1_t"), SubResource("jornada2_m"), SubResource("jornada2_t"), SubResource("Resource_7t07y"), SubResource("Resource_f5uqq"), SubResource("Resource_cv8ea"), SubResource("Resource_p7318")])
+talks = Array[ExtResource("talk")]([SubResource("pregunta_callado"), SubResource("pregunta_contado"), SubResource("tras_1"), SubResource("tras_2_calla"), SubResource("tras_3"), SubResource("tras_4"), SubResource("tras_5"), SubResource("tras_6")])

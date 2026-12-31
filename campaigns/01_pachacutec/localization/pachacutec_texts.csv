@@ -663,3 +663,46 @@ PCH_S02_TURNO_MEM_DESCANSO_TITULO,La chacra que descansa
 PCH_S02_TURNO_MEM_DESCANSO_CUERPO,Este año no se riega la chacra del vado.
 PCH_S02_FOSO_TAPAR,Volver a tapar el foso
 PCH_S02_FOSO_HECHO,El foso vuelve a estar cubierto
+PCH_S02_REPROCHE_CALLADO,"Chanan lo sabía. Tú también. Yo no tenía adónde ir, pero el muchacho sí. ¿Por qué no me lo dijiste?"
+PCH_S02_REPROCHE_CALLADO_1,Tendría que habértelo dicho.
+PCH_S02_REPROCHE_CALLADO_1_R,Sí. Con eso no se arregla. Pero ya no tengo que preguntarlo otra vez.
+PCH_S02_REPROCHE_CALLADO_2,No quise dar miedo a nadie.
+PCH_S02_REPROCHE_CALLADO_2_R,El miedo era mío. No tenías que guardármelo.
+PCH_S02_REPROCHE_CALLADO_3,Fue Chanan quien decidió callar.
+PCH_S02_REPROCHE_CALLADO_3_R,Ella me lo ha dicho a la cara. Tú me lo dices señalándola.
+PCH_S02_REPROCHE_CHANAN,Lo callamos los dos. Dilo así la próxima vez.
+PCH_S02_REPROCHE_CONTADO,"Lo dijiste, y mi hijo se fue esa misma noche. El muchacho no quiso ir con él. ¿Volverías a decirlo?"
+PCH_S02_REPROCHE_CONTADO_1,Sí. Teníais que saberlo.
+PCH_S02_REPROCHE_CONTADO_1_R,Eso le dije yo a mi hijo. Luego cerré la puerta.
+PCH_S02_REPROCHE_CONTADO_2,No lo sé.
+PCH_S02_REPROCHE_CONTADO_2_R,Bien. Los que lo saben todo me cansan.
+PCH_S02_REPROCHE_CONTADO_3,Ojalá se hubiera quedado.
+PCH_S02_REPROCHE_CONTADO_3_R,¿Para qué? ¿Para contarlo también?
+PCH_S02_REPROCHE_MEM_CALLADO_TITULO,Lo que no dije
+PCH_S02_REPROCHE_MEM_CALLADO_CUERPO,El anciano del ayllu me preguntó por qué no le dije lo que vi en Carmenca. Chanan estaba delante.
+PCH_S02_REPROCHE_MEM_CONTADO_TITULO,El que se fue esa noche
+PCH_S02_REPROCHE_MEM_CONTADO_CUERPO,El hijo del anciano se marchó la noche en que conté lo de Carmenca. El muchacho se quedó.
+PCH_S02_ANCIANO_CALLE,"Siéntate, si quieres. Hoy no te pregunto nada."
+PCH_S02_ANCIANO_CALLE_DIA_2,"El muchacho duerme mejor. Yo también, un poco."
+PCH_S02_ANCIANO_CALLE_DIA_3,Paso más tiempo en esta calle que en la mía. Aquí me saludan.
+PCH_S02_ANCIANO_AYLLU,Aquí estamos bien. Los dos.
+PCH_S02_ANCIANO_AYLLU_DIA_2,El muchacho ya conoce a los de este lado.
+PCH_S02_ANCIANO_AYLLU_DIA_3,No tengo nada más que decirte. Ni tú a mí.
+PCH_S02_ANCIANO_HIJO,Mi hijo ya sabrá que ganamos. Las noticias andan más que él.
+PCH_S02_ANCIANO_HIJO_DIA_2,De noche el muchacho pregunta por su padre. De día se le olvida.
+PCH_S02_ANCIANO_HIJO_DIA_3,Le guardo su sitio junto al fuego. No estorba.
+PCH_S02_ANCIANO_CAMINO,Por este camino se fue. Por alguno tendrá que volver.
+PCH_S02_ANCIANO_CAMINO_DIA_2,Ha pasado gente. No era él.
+PCH_S02_ANCIANO_CAMINO_DIA_3,No espero. Miro el camino.
+PCH_S02_NINO_CALLE,Mi abuelo dice que ya está hablado.
+PCH_S02_NINO_CALLE_DIA_2,Se ha quedado conmigo. Ronca.
+PCH_S02_NINO_CALLE_DIA_3,Yo no me habría ido. Pero quería saberlo.
+PCH_S02_NINO_CALLADO,"Conmigo sí habla. De ti, no."
+PCH_S02_NINO_CALLADO_DIA_2,Le he dicho que te conteste. Hace como que no oye.
+PCH_S02_NINO_CALLADO_DIA_3,Se le pasará. O no. Es viejo.
+PCH_S02_NINO_AYLLU,Aquí todavía no conozco a casi nadie.
+PCH_S02_NINO_AYLLU_DIA_2,Mi abuelo no quiere que vuelva a tu calle.
+PCH_S02_NINO_AYLLU_DIA_3,"Desde aquí no se ve Carmenca. Mejor, dice él."
+PCH_S02_NINO_HIJO,Mi padre quería que me fuera con él. Le dije que no.
+PCH_S02_NINO_HIJO_DIA_2,"Cuando vuelva, me va a encontrar más alto."
+PCH_S02_NINO_HIJO_DIA_3,"Mi abuelo no lo dice, pero mira hacia el oeste."

@@ -62,6 +62,10 @@ const WOUNDED_KEY: StringName = &"heridos"
 const TURN_KEY: StringName = &"turno"
 const ASK_MILLER_KEY: StringName = &"turno_molendera"
 const ASK_WITNESS_KEY: StringName = &"turno_vecino"
+## Qué se le contestó al anciano ([method ElderReproach.answer]) y dónde están él y
+## su nieto ([method ElderReproach.whereabouts]).
+const REPROACH_KEY: StringName = &"reproche"
+const ELDER_KEY: StringName = &"abuelo"
 ## Decisiones que cambian la calle o lo que se cuenta en ella.
 const DECISION_FLAGS: Array[StringName] = [
 	NEWS_FLAG,
@@ -77,6 +81,7 @@ const DECISION_FLAGS: Array[StringName] = [
 	FarmTurn.MILLER_FLAG,
 	FarmTurn.WITNESS_FLAG,
 	FarmTurn.CHOICE_FLAG,
+	ElderReproach.ANSWER_FLAG,
 ]
 
 
@@ -103,6 +108,8 @@ static func conditions_for(index: int, state: WorldStateService) -> Dictionary[S
 		COUNT_KEY: state.get_flag(Aftermath.COUNT_FLAG),
 		WOUNDED_KEY: Aftermath.wounded(state),
 		TURN_KEY: FarmTurn.choice(state),
+		REPROACH_KEY: ElderReproach.answer(state),
+		ELDER_KEY: ElderReproach.whereabouts(state),
 		ASK_MILLER_KEY: 1 if FarmTurn.is_waiting(state, FarmTurn.MILLER_FLAG) else 0,
 		ASK_WITNESS_KEY: 1 if FarmTurn.is_waiting(state, FarmTurn.WITNESS_FLAG) else 0,
 	}

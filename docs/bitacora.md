@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.9b: el anciano pide cuentas
+
+**Qué cambia:** desde el día siguiente a la batalla, y una vez oída la cuenta de Chanan, el anciano del ayllu espera a Yauri en el arrabal, con ella y su nieto delante ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/el_reproche.jpg)). Pregunta por qué se calló la noticia o, si se contó, si se volvería a contar.
+
+- **Seis respuestas,** tres por cada caso. Cambian dónde están los dos y lo que dicen: se quedan en el arrabal, el anciano deja de contestar, se lleva al muchacho a su ayllu o espera a su hijo por las tardes en el camino del oeste.
+- **Por datos:** dos condiciones nuevas del mundo, `reproche` (la respuesta) y `abuelo` (dónde están). El código solo escribe la Memoria (`ElderReproach`).
+- **Partidas sin decisión en M02:** no hay reproche.
+
+**Medido** en la plaza del arrabal a 1920×1080, en Medio, el peor de ocho ángulos: 52 FPS con los tres esperando y 54 después; 245 dibujos y 0,80 M de triángulos. Sigue por debajo de los 60 FPS, como antes.
+
+**Visto y sin tocar:** la gente que abandona la ciudad al final de M03 sigue siendo de figuras lisas, sin modelo (`DepartureColumn`). No tiene tarea asignada.
+
 ## 2026-12-30 — 4.3.9a: quién riega la chacra
 
 **Qué cambia:** Chanan pide desde el día siguiente que se pregunte quién regaría la chacra del agricultor. Decide el jugador: la molendera, el vecino del vado o nadie ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/el_turno.jpg)).

@@ -1,6 +1,6 @@
 # F4 · 4.3.9 — Lo que queda por decidir en el arrabal
 
-**Estado:** **aprobado por el responsable el 2026-12-30** (T1–T8); **4.3.9a hecha** el 2026-12-30, sin prueba humana; faltan 4.3.9b y 4.3.9c · **Fecha:** 2026-12-30.
+**Estado:** **aprobado por el responsable el 2026-12-30** (T1–T8); **4.3.9a y 4.3.9b hechas** el 2026-12-30, sin prueba humana; falta 4.3.9c · **Fecha:** 2026-12-30.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §4 y [docs/11](../11_diseno_de_mundo.md) §8.4: dos secundarias, un encargo, dos acontecimientos y tres lugares. Eso ya está aprobado y no se vuelve a preguntar.
 **Qué es:** el guion de esas piezas y el plan de entrega. Las decisiones están en §7 y sus veredictos en §11.
 
@@ -230,6 +230,26 @@ El guion no daba texto para lo que se dice en los días siguientes. **Aprobado p
 - **Al tapar un foso:** «El foso vuelve a estar cubierto».
 
 **Diferencias con el guion:** se riega desde el vado, a la entrada del cerco, y no dentro de los surcos; quien acarrea va en línea recta y el cerco solo se abre por un lado. Un foso solo se repara de seis de la mañana a ocho de la tarde. En la calle deja de oírse «Nadie se ha puesto en su sitio» en cuanto se decide el turno.
+
+### Lo que se añadió al programar 4.3.9b
+
+El guion decía «saludan» y no daba las palabras. **Pendiente de tu visto bueno:**
+
+| Quién | Cuándo | Día 1 | Día 2 | Día 3 |
+|---|---|---|---|---|
+| Anciano | «Tendría que habértelo dicho» | Siéntate, si quieres. Hoy no te pregunto nada. | El muchacho duerme mejor. Yo también, un poco. | Paso más tiempo en esta calle que en la mía. Aquí me saludan. |
+| Anciano | Se culpó a Chanan | Aquí estamos bien. Los dos. | El muchacho ya conoce a los de este lado. | No tengo nada más que decirte. Ni tú a mí. |
+| Anciano | «Sí» o «No lo sé» | Mi hijo ya sabrá que ganamos. Las noticias andan más que él. | De noche el muchacho pregunta por su padre. De día se le olvida. | Le guardo su sitio junto al fuego. No estorba. |
+| Anciano | «Ojalá se hubiera quedado» | Por este camino se fue. Por alguno tendrá que volver. | Ha pasado gente. No era él. | No espero. Miro el camino. |
+| Muchacho | «Tendría que habértelo dicho» | Mi abuelo dice que ya está hablado. | Se ha quedado conmigo. Ronca. | Yo no me habría ido. Pero quería saberlo. |
+| Muchacho | «No quise dar miedo» | Conmigo sí habla. De ti, no. | Le he dicho que te conteste. Hace como que no oye. | Se le pasará. O no. Es viejo. |
+| Muchacho | Se culpó a Chanan | Aquí todavía no conozco a casi nadie. | Mi abuelo no quiere que vuelva a tu calle. | Desde aquí no se ve Carmenca. Mejor, dice él. |
+| Muchacho | Se contó a todos | Mi padre quería que me fuera con él. Le dije que no. | Cuando vuelva, me va a encontrar más alto. | Mi abuelo no lo dice, pero mira hacia el oeste. |
+
+- **Títulos en la Memoria:** «Lo que no dije» y «El que se fue esa noche».
+- **Chanan contesta en la misma conversación,** no después: ya está delante.
+- **El anciano se muda** a la calle del muchacho desde que espera a Yauri, salvo si se lo lleva a su ayllu.
+- **Chanan pasa el día entero en el arrabal** hasta que Yauri contesta al anciano.
 
 ## 10. Riesgos
 

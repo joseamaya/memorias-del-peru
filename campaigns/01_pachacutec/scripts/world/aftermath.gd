@@ -41,6 +41,10 @@ func setup(world: RegionWorld, session: CampaignSession) -> void:
 	turn.name = "FarmTurn"
 	add_child(turn)
 	turn.setup(world.get_journal())
+	var reproach: ElderReproach = ElderReproach.new()
+	reproach.name = "ElderReproach"
+	add_child(reproach)
+	reproach.setup(world.get_journal())
 	_refresh()
 
 

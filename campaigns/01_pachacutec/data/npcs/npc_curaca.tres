@@ -103,6 +103,17 @@ conditions = Dictionary[StringName, int]({
 })
 dialogue_ids = Array[StringName]([&"s02_turno"])
 
+[sub_resource type="Resource" id="reproche"]
+script = ExtResource("1_nvrfl")
+start_minute = 360
+end_minute = 1020
+anchor_id = &"arrabal"
+activity = &"idle"
+spot_id = &"plaza_chanan"
+conditions = Dictionary[StringName, int]({
+&"abuelo": 1
+})
+
 [resource]
 script = ExtResource("2_dhybm")
 id = &"npc_curaca"
@@ -111,6 +122,6 @@ tier = 0
 look = ExtResource("look")
 home_anchor = &"arrabal"
 work_anchor = &"arrabal"
-schedule = Array[ExtResource("1_nvrfl")]([SubResource("cuenta"), SubResource("discurso"), SubResource("recuento"), SubResource("Resource_pqann"), SubResource("Resource_0ttgf"), SubResource("Resource_qeajw"), SubResource("Resource_tlxh0")])
+schedule = Array[ExtResource("1_nvrfl")]([SubResource("cuenta"), SubResource("reproche"), SubResource("discurso"), SubResource("recuento"), SubResource("Resource_pqann"), SubResource("Resource_0ttgf"), SubResource("Resource_qeajw"), SubResource("Resource_tlxh0")])
 dialogue_id = &"m01_curaca"
 talks = Array[ExtResource("talk")]([SubResource("charla_cuenta_hoy"), SubResource("charla_cuenta_tarde"), SubResource("charla_hoy"), SubResource("charla_turno"), SubResource("charla_despues")])
