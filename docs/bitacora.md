@@ -6,6 +6,18 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-31 — 4.3.10: propuesta para el arte de Carmenca
+
+**Qué es:** un [plan](fases/F4-3-10-arte.md) para vestir a los chancas, a Cusi Yupanqui y el campamento, con ocho decisiones (M1–M8) **sin responder**. No se ha modelado nada.
+
+**Encontrado al prepararlo:**
+
+- Los seis vecinos que pelean junto al jugador también son cápsulas. La ficha del bloque solo hablaba de los chancas; se propone incluirlos.
+- Cieza de León, cap. XC, describe la ropa y el peinado de los chancas: es la primera descripción de su aspecto que tiene el proyecto. Es de un siglo después, así que usarla en 1438 es reconstrucción.
+- No se ha encontrado ninguna fuente sobre sus tiendas.
+
+**Medido:** 235 MB de vídeo en el peor punto de la batalla, igual que el 30. Quedan 15 y la propuesta usa unos 11. Los FPS de ese día no valen, porque el equipo estaba ocupado.
+
 ## 2026-12-30 — 4.3.9c: agua, polvo y una noche sin fuegos
 
 **Qué cambia:** se completa la 4.3.9 ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/lo_demas.jpg)).
