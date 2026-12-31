@@ -29,6 +29,7 @@ from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import pch_chancas  # noqa: E402
 from pch_elenco import SPECS, VARIANTS  # noqa: E402
 
 REPO = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -72,6 +73,8 @@ SEG = 64
 # Corrección de la postura de espera, igual que en `NpcClips`: piernas juntas y
 # dedos sueltos en vez de la planta de combate del clip.
 STANCE, RELAXED = math.radians(8.0), 0.35
+# Lo pone `build` según la persona; ver `torso_weights`.
+EVEN_SPINE = {"on": False}
 
 
 class Part:
@@ -236,7 +239,7 @@ def narrow_eyes(points, gender, amount=0.87):
 		points[:, 2] -= z * share * (1.0 - amount)
 
 
-def soften_face(points, gender, age, is_brow=False, thick=1.0):
+def soften_face(points, gender, age, is_brow=False, thick=1.0, frown=0.0):
 	"""Cejas más finas y abiertas, comisuras relajadas y, con la edad, mejillas."""
 	mouth, half = (1.580, 0.022) if gender == "Female" else (1.622, 0.026)
 	x, y, z = points[:, 0], points[:, 1], points[:, 2]
@@ -245,7 +248,7 @@ def soften_face(points, gender, age, is_brow=False, thick=1.0):
 			mask = x * side > 0.0
 			center = points[mask].mean(axis=0)
 			dx, dz = (x[mask] - center[0]) * side, z[mask] - center[2]
-			angle = math.radians(3.0 if gender == "Female" else 1.5)
+			angle = math.radians((3.0 if gender == "Female" else 1.5) - frown)
 			dz *= (0.55 if gender == "Female" else 0.68) * thick
 			# El extremo interior sube y el exterior baja: se va el ceño.
 			z[mask] = center[2] + 0.001 + dz - math.sin(angle) * dx
@@ -336,7 +339,10 @@ def torso_weights(point, short=False):
 	if z >= keys[-1][1]:
 		return {"spine_03": 1.0}
 	for (low, a), (high, b) in zip(keys, keys[1:]):
-		if z >= a:
+		# Los vecinos de 2026-12-22 se hicieron sin mirar el final del tramo: sobre
+		# 1,08 m el peso se sale de 0 a 1 y la tela hace un escalón en el pecho. Con
+		# ropa lisa no se nota; `even_spine` lo corrige sin rehacer a los aprobados.
+		if z >= a and (z < b or not EVEN_SPINE["on"]):
 			t = (z - a) / (b - a)
 			return {low: 1.0 - t, high: t}
 	drop = min(1.0, (0.98 - z) / (0.16 if short else 0.42))
@@ -554,8 +560,8 @@ def build_headcloth(part, points, top, draped):
 	part.uvs[start:] = slot_uvs(part.uvs[start:], "belt", 3, 6.0, 2.0)
 
 
-def build_strap(part, drape, side, offset):
-	"""Banda de tela: del hombro de un lado, junto al cuello, a la cadera del otro."""
+def strap_rows(drape, side, offset, shifts, ease=3):
+	"""Filas de una banda del hombro de un lado, junto al cuello, a la cadera del otro."""
 	levels = np.linspace(0.85, 1.46, 14)
 	table = np.array([drape.hull(z) for z in levels])
 	along = np.array([side * 0.24, 0.0, 0.50])
@@ -565,7 +571,7 @@ def build_strap(part, drape, side, offset):
 	turns = np.linspace(0.0, 2.0 * math.pi, SEG, endpoint=False)
 	reach = np.linspace(0.04, 0.45, 206)
 	rows = []
-	for shift, extra in ((-0.026, -0.008), (-0.022, 0.003), (0.022, 0.003), (0.026, -0.008)):
+	for shift, extra in shifts:
 		ring, radii = [], []
 		for turn in turns:
 			ray = math.sin(turn) * along - math.cos(turn) * np.array([0.0, 1.0, 0.0])
@@ -580,12 +586,24 @@ def build_strap(part, drape, side, offset):
 			radii.append(reach[int(np.argmax(out))] if out.any() else reach[-1])
 			ring.append(ray)
 		radii = np.array(radii)
-		for _ in range(3):
+		for _ in range(ease):
 			radii = np.maximum(radii, (np.roll(radii, 1) + 2.0 * radii + np.roll(radii, -1)) / 4.0)
 		rows.append(center + normal * shift + np.array(ring) * (radii + extra)[:, None])
+	return rows
+
+
+def build_strap(part, drape, side, offset):
+	"""Banda de tela estrecha, para la chuspa o el atado."""
+	shifts = ((-0.026, -0.008), (-0.022, 0.003), (0.022, 0.003), (0.026, -0.008))
+	rows = strap_rows(drape, side, offset, shifts)
 	start = len(part.uvs)
 	part.grid(rows, "belt", torso_weights)
 	part.uvs[start:] = slot_uvs(part.uvs[start:], "belt", 4, 24.0, 1.0)
+
+
+def build_cross(part, drape, seed):
+	"""Manta de lana doblada y cruzada al pecho: deja los brazos libres."""
+	part.grid(strap_rows(drape, 1.0, 0.012, pch_chancas.wide_fold(seed), 14), "shawl", torso_weights)
 
 
 def build_sack(part, at, size, hold, power):
@@ -956,11 +974,11 @@ def paint_atlas(spec, path, seed, spots, skin_map, with_relief=True):
 		(0.113, 0.130, first, 0),
 	]
 	paint_cloth(atlas, normal, rng, "dress", spec["dress"], bands, True, 0.85)
-	if spec["shawl"]:
+	if spec["shawl"] or spec["cross"]:
 		first, second = spec["shawl_bands"]
-		bands = [(0.02, 0.05, second, 0), (0.09, 0.20, first, 0), (0.10, 0.19, spec["shawl"], 26),
+		bands = [(0.02, 0.05, second, 0), (0.09, 0.20, first, 0), (0.10, 0.19, spec["shawl"] or spec["cross"], 26),
 			(0.24, 0.26, second, 0), (0.60, 0.62, second, 0), (0.64, 0.70, first, 0), (0.72, 0.74, second, 0)]
-		paint_cloth(atlas, normal, rng, "shawl", spec["shawl"], bands, False, 0.6)
+		paint_cloth(atlas, normal, rng, "shawl", spec["shawl"] or spec["cross"], bands, False, 0.6)
 	if spec["belt"]:
 		first, second = spec["belt"]
 		bands = [(0.0, 0.14, second, 0), (0.24, 0.76, second, 22), (0.86, 1.0, second, 0)]
@@ -1057,6 +1075,7 @@ def scale_bones(armature, width):
 
 def build(name, out_dir, preview):
 	spec = SPECS[name]
+	EVEN_SPINE["on"] = spec["even_spine"]
 	seed = sum(map(ord, name))
 	bpy.ops.wm.read_factory_settings(use_empty=True)
 	objects = import_gltf(os.path.join(UBC, "base", "Superhero_%s_FullBody.gltf" % spec["gender"]))
@@ -1073,7 +1092,7 @@ def build(name, out_dir, preview):
 	points, weights, uv, faces = next(v for k, v in meshes.items() if k.startswith("superhero"))
 	brows, eyes = meshes["eyebrows"], meshes["eyes"]
 	soften_face(points, spec["gender"], spec["age"])
-	soften_face(brows[0], spec["gender"], spec["age"], True, spec["brow"])
+	soften_face(brows[0], spec["gender"], spec["age"], True, spec["brow"], spec["frown"])
 	skin_map = (uv, faces)
 	in_face = face_piece(points, faces)
 	brow_spots = brow_uv(points, uv, brows[0])
@@ -1113,6 +1132,7 @@ def build(name, out_dir, preview):
 	build_dress(cloth, Drape(trunk, axis_y), Drape(caped, axis_y), spec, seed, collar)
 	if spec["belt"]:
 		build_belt(cloth, Drape(trunk, axis_y))
+	worn = np.array(cloth.points)
 	if spec["shawl"]:
 		surface = build_shawl(cloth, Drape(draped, axis_y), spec, seed, collar)
 		front = max((row for row in surface), key=lambda r: -abs(r[0][2] - 1.27))
@@ -1143,7 +1163,7 @@ def build(name, out_dir, preview):
 	head_only = np.zeros((1, len(names)))
 	head_only[0, names["Head"]] = 1.0
 	rigid = lambda pts: np.repeat(head_only, len(pts), axis=0)  # noqa: E731
-	if spec["braids"]:
+	if spec["braids"] or spec["plaits"]:
 		# Pelo recogido hacia atrás: las trenzas salen de la nuca.
 		low = np.clip((1.640 - hair_points[:, 2]) / 0.10, 0.0, 1.0)
 		hair_points[:, 0] *= 1.0 - 0.42 * low
@@ -1164,11 +1184,29 @@ def build(name, out_dir, preview):
 	top = float(crown[:, 2].max())
 	if spec["cloth"]:
 		build_headcloth(cloth, crown, top, female)
-	if spec["band"]:
+	if spec["band"] and not spec["plaits"]:
 		build_headband(cloth, crown, top - 0.095 * spec["head"], 2)
 	if spec["bag"]:
 		build_strap(cloth, Drape(trunk, axis_y), 1.0, 0.052)
 		build_bag(cloth, Drape(trunk, axis_y))
+	if spec["cross"]:
+		build_cross(cloth, Drape(np.vstack([trunk, worn]), axis_y), seed)
+	if spec["plaits"]:
+		skull = Drape(crown, float(crown[np.abs(crown[:, 2] - top + 0.10) < 0.02][:, 1].mean()))
+		resting = np.vstack([body[head_share < 0.3], np.array(cloth.points)])
+		rng = np.random.default_rng(seed)
+		loose = len(cloth.points)
+		pch_chancas.build_plaits(cloth, skull, top, resting, joints["Head"], spec["plaits"], rng)
+		# La cinta va por encima de las trenzas.
+		crown = np.vstack([crown, np.array(cloth.points[loose:])])
+		# La barba: lo más bajo de la cara, sin contar la garganta.
+		face = body[(head_share > 0.6) & (body[:, 1] < body[head_share > 0.9][:, 1].min() + 0.045)]
+		jaw = Drape(np.vstack([hair_posed, body[head_share > 0.5]]), skull.axis_y)
+		pch_chancas.build_cords(
+			cloth, jaw, top, float(face[:, 2].min()), lambda uvs: slot_uvs(uvs, "belt", 2, 12.0, 1.0)
+		)
+	if spec["plaits"] and spec["band"]:
+		build_headband(cloth, crown, top - 0.095 * spec["head"], 2)
 	if spec["bundle"]:
 		build_bundle(cloth, Drape(draped if spec["shawl"] else trunk, axis_y), spec)
 
@@ -1354,7 +1392,7 @@ def paint_variant(name, out_dir):
 	meshes = {o.name.split(".")[0].lower(): mesh_arrays(o, names) for o in objects if o.type == "MESH"}
 	points, _, uv, faces = next(v for k, v in meshes.items() if k.startswith("superhero"))
 	brows = meshes["eyebrows"][0]
-	soften_face(brows, spec["gender"], spec["age"], True, spec["brow"])
+	soften_face(brows, spec["gender"], spec["age"], True, spec["brow"], spec["frown"])
 	path = os.path.join(out_dir, "pch_" + name + ".webp")
 	paint_atlas(spec, path, sum(map(ord, name)), brow_uv(points, uv, brows), (uv, faces), False)
 	print("VECINO_OK", name, "malla de", base)

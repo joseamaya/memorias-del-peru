@@ -443,6 +443,7 @@ Se exige cuando una tarea cambia escenarios, personajes, iluminación, materiale
 | `tests/scenes/capture_cusco_blockout.tscn` | S1 Cusco preimperial |
 | `tests/scenes/capture_oficios.tscn` | Tejer, moler y acarrear en su puesto del Cusco; con `--todos`, una foto de cada puesto; con `--seguido`, fotogramas para vídeo |
 | `tests/scenes/capture_vecinos.tscn` | Vecinos con modelo: retrato, cuerpo entero, espalda, grupos y cinco gestos del elenco en el arrabal |
+| `tests/scenes/capture_carmenca_arte.tscn` | Muestra de 4.3.10a: un chanca, Cusi Yupanqui y una tienda, de cerca, a 5 y a 15 m y junto a dos vecinos |
 | `tests/scenes/capture_arrabal.tscn` | Arrabal a la altura de los ojos: cinco sitios y tres horas, para comparar antes y después |
 | `tests/scenes/capture_ayllu.tscn` | Barrios del Cusco a la altura de los ojos, a tres horas; `--solo=` y `--hora=` eligen vistas |
 | `tests/scenes/capture_avance.tscn` | Planos del [avance corto](avance_corto.md), fotograma a fotograma; `--tam=`, `--solo=` y `--prueba` |
