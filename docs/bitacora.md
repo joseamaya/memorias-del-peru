@@ -6,6 +6,16 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.9: guion aprobado de lo que queda por decidir
+
+**Qué es:** el [guion](fases/F4-3-9-secundarias.md) de las dos secundarias, el encargo, los dos acontecimientos y los tres lugares que el bloque 4.3 ya tenía aprobados. Ocho decisiones, T1 a T8, **aprobadas por el responsable** el mismo día. No hay código.
+
+**Encontrado al contrastarlo**
+- La acequia pasa a unos 75 m de la chacra del vado; el río, a unos 10. Se regará a cántaros.
+- Un lugar solo sabe de fases del mundo, así que no puede abrirse «después de la batalla», y un encargo no puede caducar. Hacen falta dos campos nuevos en los datos.
+- La batalla no rompe ninguna pirca. Queda por reparar solo lo que sí se rompe, los fosos.
+- Que Chanan Cury Coca pelee en la segunda entrada seguía sin tarea. Se propone para 4.3.12.
+
 ## 2026-12-30 — 4.3.8b: el barrio después de Carmenca
 
 **Qué cambia:** la batalla deja marcas que se ven sin abrir el diario ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/el_barrio.jpg)).
