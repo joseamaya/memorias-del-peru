@@ -1,5 +1,5 @@
 extends SceneTree
-## Comprueba los 33 POI: inicio, proximidad, diario, mapa, fases y guardado.
+## Comprueba los 36 POI: inicio, proximidad, diario, mapa, fases y guardado.
 
 const SCENE_PATH: String = "res://campaigns/01_pachacutec/scenes/world/region_world.tscn"
 
@@ -26,7 +26,7 @@ func _run() -> void:
 	for _i: int in 5:
 		await process_frame
 	var discovery: DiscoveryService = world.get_discovery()
-	var ok: bool = discovery != null and discovery.get_count() == 33
+	var ok: bool = discovery != null and discovery.get_count() == 36
 	ok = ok and discovery.is_discovered(&"poi_01") and discovery.is_discovered(&"poi_02")
 	ok = ok and discovery.get_journal().size() >= 2
 	ok = ok and discovery.get_map_points().size() == discovery.get_discovered_count()
@@ -64,13 +64,25 @@ func _run() -> void:
 	discovery.discover(&"poi_28")
 	ok = ok and discovery.is_discovered(&"poi_28")
 	ok = ok and discovery.get_map_points().size() == discovery.get_discovered_count()
+	# Los tres de Carmenca esperan a que se gane.
+	for id: StringName in [&"poi_34", &"poi_35", &"poi_36"]:
+		var place: PoiDefinition = discovery.get_definition(id)
+		ok = ok and not discovery.discover(id)
+		ok = ok and discovery.get_nearest(place.position).id != id
+		state.set_flag(CarmencaBattle.VICTORY_FLAG, 1)
+		ok = ok and discovery.get_nearest(place.position).id == id
+		world.set_target_position(place.position)
+		for _i: int in 6:
+			await process_frame
+		ok = ok and discovery.is_discovered(id)
+		state.set_flag(CarmencaBattle.VICTORY_FLAG, 0)
 	ok = ok and _journal_has(discovery, "Casa de la familia")
 	ok = ok and _check_save()
 	var discovered: int = discovery.get_discovered_count()
 	world.queue_free()
 	await process_frame
 	if ok:
-		print("POI_OK total=33 discovered=", discovered, " start=2")
+		print("POI_OK total=36 discovered=", discovered, " start=2")
 	else:
 		printerr("POI_FAIL")
 	quit(0 if ok else 1)

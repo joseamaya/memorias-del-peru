@@ -9,6 +9,7 @@ const AUTO: StringName = SaveManagerService.AUTO_SLOT
 const SETTLE_FRAMES: int = 600
 const CITY: StringName = &"s1_cusco"
 const MORNING: int = 540
+## Los de siempre; el de los heridos se prueba en `despues_check`.
 const TOTAL: int = 6
 const ERRANDS_OF_M01: Array[StringName] = [&"m01_agua", &"m01_lana", &"m01_maiz", &"m01_pirca"]
 
@@ -41,7 +42,7 @@ func _run() -> void:
 
 
 func _check_opening(world: RegionWorld) -> void:
-	_steps.check("son seis", _errands(world).get_errands().size() == TOTAL)
+	_steps.check("son seis", _always(world).size() == TOTAL)
 	_steps.check("cerrados en M01", _errands(world).get_point(&"encargo_agua", false) == null)
 	for flag: StringName in ERRANDS_OF_M01:
 		_state().set_flag(flag, 1)
@@ -59,7 +60,7 @@ func _check_opening(world: RegionWorld) -> void:
 ## Los doce puntos se alcanzan: nada los tapa y el jugador los enfoca antes que
 ## el punto de misión con el que comparten sitio.
 func _check_places(world: RegionWorld) -> void:
-	for errand: DailyErrand in _errands(world).get_errands():
+	for errand: DailyErrand in _always(world):
 		_state().set_flag(errand.carry_flag(), 1)
 		for delivery: bool in [false, true]:
 			var point: ErrandPoint = _errands(world).get_point(errand.id, delivery)
@@ -107,7 +108,7 @@ func _check_hands(world: RegionWorld) -> void:
 
 
 func _check_first_day(world: RegionWorld) -> void:
-	for errand: DailyErrand in _errands(world).get_errands():
+	for errand: DailyErrand in _always(world):
 		_do(world, errand.id)
 		_steps.check("%s: hecho" % errand.id, _errands(world).is_done_today(errand))
 		_steps.check(
@@ -123,7 +124,7 @@ func _check_next_day(world: RegionWorld) -> void:
 	_steps.check("se duerme", world.get_session().rest_until_morning())
 	await _settle()
 	_steps.check("día 2", WorldClockService.instance().get_day() == 2)
-	for errand: DailyErrand in _errands(world).get_errands():
+	for errand: DailyErrand in _always(world):
 		var source: ErrandPoint = _errands(world).get_point(errand.id, false)
 		_steps.check("%s: vuelve" % errand.id, source.is_available())
 		_steps.check("%s: se ve" % errand.id, source.highlight_target.visible)
@@ -179,9 +180,16 @@ func _do(world: RegionWorld, id: StringName) -> void:
 
 func _total(world: RegionWorld) -> int:
 	var sum: int = 0
-	for errand: DailyErrand in _errands(world).get_errands():
+	for errand: DailyErrand in _always(world):
 		sum += _state().get_change(errand.id)
 	return sum
+
+
+## Los encargos que no dependen de cómo esté el mundo.
+func _always(world: RegionWorld) -> Array[DailyErrand]:
+	return _errands(world).get_errands().filter(
+		func(errand: DailyErrand) -> bool: return errand.needs == &""
+	)
 
 
 func _errands(world: RegionWorld) -> DailyErrands:

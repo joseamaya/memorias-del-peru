@@ -1,7 +1,7 @@
 # Rutas y puntos de interés — campaña 01
 
 - **Versión:** 1.0 — 2026-11-19
-- **Ámbito:** catálogo de rutas y 33 POI de la región.
+- **Ámbito:** catálogo de rutas y 36 POI de la región.
 - **Clasificación:** GD documentado, GR reconstrucción aproximada, GN ficción necesaria.
 
 ## 1. Red de rutas
@@ -80,6 +80,9 @@
 | POI-28 | Campamento chanca | S6 | GN | Misión | Observar, infiltrar | 2–3 |
 | POI-29 | Campo de batalla | S6 | GN | Evento | Consecuencia, duelo | 3–4 |
 | POI-30 | Altar de altura | S5 | GN | Explorar | Ofrenda, memoria | 0–4 |
+| POI-34 | La entrada del oeste | S1 | GN | Explorar, tras ganar en Carmenca | Observar | 2–4 |
+| POI-35 | El campamento vacío | S2 | GN | Explorar, tras ganar en Carmenca | Observar | 2–4 |
+| POI-36 | La chacra del vado | S1 | GN | Explorar, tras ganar en Carmenca | Regar, por otra mano | 2–4 |
 
 ## 3. POI y fases
 

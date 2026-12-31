@@ -48,7 +48,7 @@ La ciudad se queda sola: el inca se marcha, unos pocos se quedan y los chancas b
 ### 2.4. Región
 
 - Cusco preimperial como hub; Carmenca y las afueras al oeste; la llacta vecina; quebrada, paso y frontera en la aproximación occidental.
-- Siete sectores; 33 POI; 60–100 NPC persistentes.
+- Siete sectores; 36 POI; 60–100 NPC persistentes.
 - El detalle vive en `campaigns/01_pachacutec/documentation/mundo/`.
 
 ### 2.5. Estado

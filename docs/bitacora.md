@@ -6,6 +6,19 @@ La bitácora **no es una fuente de verdad**: no crea reglas ni prevalece sobre `
 
 Una decisión relevante se anota con su motivación, las alternativas consideradas y sus consecuencias. Los ADR se retiraron el 2026-11-14; su registro histórico vive aquí.
 
+## 2026-12-30 — 4.3.9c: agua, polvo y una noche sin fuegos
+
+**Qué cambia:** se completa la 4.3.9 ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/lo_demas.jpg)).
+
+- **Agua para los heridos:** un encargo más, que solo está mientras hay heridos. No los cura antes.
+- **La bajada:** la mañana de la batalla hay polvo sobre la loma de Carmenca hasta que empieza la pelea.
+- **La noche sin fuegos:** tres vecinos salen a la entrada del oeste, con Chanan. Solo la primera noche.
+- **Tres lugares** que se descubren después de ganar: la entrada del oeste, el campamento vacío y la chacra del vado.
+
+**Dos campos nuevos en los datos:** `required_flag` en los lugares y `needs` en los encargos. Vacíos, todo sigue como antes. Un lugar que espera su bandera tampoco da nombre a la partida guardada: si no, «El campamento vacío» se leería antes de la batalla.
+
+**Medido** a 1920×1080, en Medio, el peor de ocho ángulos: 64 FPS sin el polvo y 63 con él; 60 la tarde de los heridos y 59 en la entrada del oeste de noche. Como mucho, 297 dibujos y 0,95 M de triángulos. Se midió sin sincronía vertical y con la máquina libre, así que no se compara con las cifras de 4.3.9a y 4.3.9b.
+
 ## 2026-12-30 — 4.3.9b: el anciano pide cuentas
 
 **Qué cambia:** desde el día siguiente a la batalla, y una vez oída la cuenta de Chanan, el anciano del ayllu espera a Yauri en el arrabal, con ella y su nieto delante ([imagen](../campaigns/01_pachacutec/documentation/img/dia_siguiente/el_reproche.jpg)). Pregunta por qué se calló la noticia o, si se contó, si se volvería a contar.

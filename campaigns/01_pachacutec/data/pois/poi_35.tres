@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PoiDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/world/poi_definition.gd" id="1_poi"]
+
+[resource]
+script = ExtResource("1_poi")
+id = &"poi_35"
+display_name = "El campamento vacío"
+description = "Las tiendas siguen en pie y no hay nadie. Se fueron con lo que llevaban."
+sector = &"s2_afueras"
+classification = "GN"
+trigger = 1
+radius = 22
+position = Vector3(787, 0, 307)
+phase_min = 2
+phase_max = 4
+required_flag = &"m01_victoria"

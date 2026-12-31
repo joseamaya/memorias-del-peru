@@ -10,7 +10,7 @@ extends RefCounted
 const DIALOGUE_DIR: String = "res://campaigns/01_pachacutec/data/dialogues"
 const POI_DIR: String = "res://campaigns/01_pachacutec/data/pois"
 const DIALOGUE_COUNT: int = 96
-const POI_COUNT: int = 33
+const POI_COUNT: int = 36
 
 
 func test_dialogue_catalog_loads_all_graphs() -> bool:

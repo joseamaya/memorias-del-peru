@@ -706,3 +706,9 @@ PCH_S02_NINO_AYLLU_DIA_3,"Desde aquí no se ve Carmenca. Mejor, dice él."
 PCH_S02_NINO_HIJO,Mi padre quería que me fuera con él. Le dije que no.
 PCH_S02_NINO_HIJO_DIA_2,"Cuando vuelva, me va a encontrar más alto."
 PCH_S02_NINO_HIJO_DIA_3,"Mi abuelo no lo dice, pero mira hacia el oeste."
+PCH_ENCARGO_HERIDOS_COGER,Llenar un cántaro para los heridos
+PCH_ENCARGO_HERIDOS_DEJAR,Dejar el agua
+PCH_ENCARGO_HERIDOS_LLEVA,Llevas agua para los heridos. Están junto a las casas del arrabal.
+PCH_ENCARGO_HERIDOS_GRACIAS,Beben todos. El último guarda un poco para luego.
+PCH_M05_BAJADA_AVISO,Hay polvo en la cuesta. Ya bajan.
+PCH_M05_NOCHE_AVISO,En Carmenca no hay ningún fuego.

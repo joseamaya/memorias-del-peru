@@ -89,6 +89,20 @@ color = Color(0.82, 0.72, 0.45, 1)
 model = ExtResource("m_grain")
 is_for_home = true
 
+[sub_resource type="Resource" id="heridos"]
+script = ExtResource("1_errand")
+id = &"encargo_heridos"
+take_key = &"PCH_ENCARGO_HERIDOS_COGER"
+give_key = &"PCH_ENCARGO_HERIDOS_DEJAR"
+carry_key = &"PCH_ENCARGO_HERIDOS_LLEVA"
+thanks_key = &"PCH_ENCARGO_HERIDOS_GRACIAS"
+from = Vector2(-115.6, -102.6)
+to = Vector2(-88, -113)
+size = Vector3(0.5, 0.75, 0.5)
+color = Color(0.55, 0.36, 0.26, 1)
+model = ExtResource("m_jar")
+needs = &"heridos"
+
 [resource]
 script = ExtResource("2_set")
-errands = Array[ExtResource("1_errand")]([SubResource("agua"), SubResource("lana"), SubResource("maiz"), SubResource("lena"), SubResource("piedra"), SubResource("grano")])
+errands = Array[ExtResource("1_errand")]([SubResource("agua"), SubResource("lana"), SubResource("maiz"), SubResource("lena"), SubResource("piedra"), SubResource("grano"), SubResource("heridos")])

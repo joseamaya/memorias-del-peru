@@ -455,6 +455,12 @@ jobs:
           ~/godot/godot --headless --path . --script res://tests/reproche_check.gd 2>&1 | tee /tmp/reproche.log
           python3 tools/check_output.py /tmp/reproche.log
 
+      - name: Lo demás de después de Carmenca
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . --script res://tests/despues_check.gd 2>&1 | tee /tmp/despues.log
+          python3 tools/check_output.py /tmp/despues.log
+
       - name: La pausa de la batalla
         run: |
           set -o pipefail

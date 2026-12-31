@@ -1,6 +1,6 @@
 # F4 · 4.3.9 — Lo que queda por decidir en el arrabal
 
-**Estado:** **aprobado por el responsable el 2026-12-30** (T1–T8); **4.3.9a y 4.3.9b hechas** el 2026-12-30, sin prueba humana; falta 4.3.9c · **Fecha:** 2026-12-30.
+**Estado:** **aprobado por el responsable el 2026-12-30** (T1–T8); **4.3.9a, 4.3.9b y 4.3.9c hechas** el 2026-12-30, sin prueba humana · **Fecha:** 2026-12-30.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §4 y [docs/11](../11_diseno_de_mundo.md) §8.4: dos secundarias, un encargo, dos acontecimientos y tres lugares. Eso ya está aprobado y no se vuelve a preguntar.
 **Qué es:** el guion de esas piezas y el plan de entrega. Las decisiones están en §7 y sus veredictos en §11.
 
@@ -250,6 +250,14 @@ El guion decía «saludan» y no daba las palabras. **Aprobado por el responsabl
 - **Chanan contesta en la misma conversación,** no después: ya está delante.
 - **El anciano se muda** a la calle del muchacho desde que espera a Yauri, salvo si se lo lleva a su ayllu.
 - **Chanan pasa el día entero en el arrabal** hasta que Yauri contesta al anciano.
+
+### Lo que se decidió al programar 4.3.9c
+
+No hay textos nuevos: son los de §5 y §6. Tres detalles que el guion no concretaba:
+
+- **Si los heridos se levantan mientras Yauri lleva su cántaro,** se le quita de las manos y no cuenta. Si no, no podría coger ningún otro encargo.
+- **Los avisos esperan** a que no haya otro texto en pantalla, para no salir tarde.
+- **Los tres vecinos salen con Chanan,** que esa noche ya estaba en la entrada del oeste.
 
 ## 10. Riesgos
 

@@ -130,8 +130,8 @@ Si un sector supera el presupuesto, se recorta antes de subir el límite.
 
 | Sector | POI principales | Experiencias | Interiores | NPC |
 |---|---|---|---|---|
-| S1 Cusco | POI-17 a POI-22 | E24, E25 | 5–8 | 30–40 |
-| S2 Afueras | POI-09, POI-15, POI-16 | E05, E13 | 2–3 | 8–12 |
+| S1 Cusco | POI-17 a POI-22, POI-34, POI-36 | E24, E25 | 5–8 | 30–40 |
+| S2 Afueras | POI-09, POI-15, POI-16, POI-35 | E05, E13 | 2–3 | 8–12 |
 | S3 Llacta | POI-01 a POI-08 | E01–E08 | 3–5 | 20–30 |
 | S4 Quebrada | POI-10 a POI-14, POI-25, POI-32 | E09–E12, E14 | 1–2 | 3–6 |
 | S5 Paso | POI-23, POI-24, POI-30 | E14–E16 | 1 | 2–5 |

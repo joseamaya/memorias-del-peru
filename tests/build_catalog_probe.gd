@@ -22,13 +22,13 @@ const MISSIONS_PATH: String = "res://campaigns/01_pachacutec/data/missions/catal
 const BARKS_PATH: String = "res://campaigns/01_pachacutec/data/barks/s1_cusco.tres"
 const WALLS_PATH: String = "res://campaigns/01_pachacutec/data/pircas/s1_cusco.tres"
 const DIALOGUE_COUNT: int = 96
-const POI_COUNT: int = 33
+const POI_COUNT: int = 36
 const NPC_COUNT: int = 32
 const MISSION_COUNT: int = 5
 const BARK_SET_COUNT: int = 42
 const WALL_COUNT: int = 3
 const ERRANDS_PATH: String = "res://campaigns/01_pachacutec/data/encargos/s1_cusco.tres"
-const ERRAND_COUNT: int = 6
+const ERRAND_COUNT: int = 7
 const NOTES_PATH: String = "res://campaigns/01_pachacutec/data/memoria/fase_1.tres"
 const NOTE_COUNT: int = 13
 
