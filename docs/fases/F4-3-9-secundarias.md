@@ -1,8 +1,8 @@
 # F4 · 4.3.9 — Lo que queda por decidir en el arrabal
 
-**Estado:** **propuesta**, pendiente del responsable · **Fecha:** 2026-12-30.
+**Estado:** **aprobado por el responsable el 2026-12-30** (T1–T8) · **Fecha:** 2026-12-30.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §4 y [docs/11](../11_diseno_de_mundo.md) §8.4: dos secundarias, un encargo, dos acontecimientos y tres lugares. Eso ya está aprobado y no se vuelve a preguntar.
-**Qué es:** el guion de esas piezas y el plan de entrega. Las decisiones están en §7 y se responden en §11.
+**Qué es:** el guion de esas piezas y el plan de entrega. Las decisiones están en §7 y sus veredictos en §11.
 
 **Orden:** la prueba humana de la batalla **sigue pendiente**. Este guion se puede aprobar sin ella, pero conviene jugarla antes de programarlo: si cambia la batalla, cambian los fosos y los heridos.
 
@@ -233,11 +233,13 @@ La ficha del bloque dice que «Chanan Cury Coca aguanta» allí, y sigue sin est
 
 | # | Recomendación del agente | Veredicto |
 |---|---|---|
-| T1 | Yauri no la riega | Pendiente |
-| T2 | Sin respuesta buena, y sin cosecha en la fase 4 | Pendiente |
-| T3 | El anciano y el muchacho, abuelo y nieto | Pendiente |
-| T4 | El muchacho puede marcharse a otro barrio | Pendiente |
-| T5 | El agua no cura antes | Pendiente |
-| T6 | Reparar un foso solo lo repara | Pendiente |
-| T7 | Los textos de §3 a §6 | Pendiente |
-| T8 | Chanan pelea en 4.3.12 | Pendiente |
+| T1 | Yauri no la riega | Aceptada |
+| T2 | Sin respuesta buena, y sin cosecha en la fase 4 | Aceptada |
+| T3 | El anciano y el muchacho, abuelo y nieto | Aceptada |
+| T4 | El muchacho puede marcharse a otro barrio | Aceptada |
+| T5 | El agua no cura antes | Aceptada |
+| T6 | Reparar un foso solo lo repara | Aceptada |
+| T7 | Los textos de §3 a §6 | Aceptada |
+| T8 | Chanan pelea en 4.3.12 | Aceptada |
+
+Respondida el 2026-12-30.
