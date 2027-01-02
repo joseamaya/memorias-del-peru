@@ -8,7 +8,7 @@ Una decisión relevante se anota con su motivación, las alternativas considerad
 
 ## 2026-12-31 — 4.3.10a: la muestra del arte de Carmenca
 
-**Qué hay:** un guerrero chanca, Cusi Yupanqui, una tienda, una porra y un escudo ([imagen](../campaigns/01_pachacutec/documentation/img/carmenca_arte/muestra.jpg)). Están en el repositorio, pero **el juego no los usa** hasta que el responsable los apruebe.
+**Qué hay:** un guerrero chanca, Cusi Yupanqui, una tienda, una porra y un escudo ([imagen](../campaigns/01_pachacutec/documentation/img/carmenca_arte/muestra.jpg)). Están en el repositorio, pero **el juego no los usa** todavía. El responsable **aprobó su aspecto** ese mismo día; entran en 4.3.10b y 4.3.10c, después de su partida de la batalla (M8).
 
 - **El chanca** se reconoce por las trenzas y los cordones que describe Cieza, la manta cruzada y el escudo. Se ve distinto de un vecino a 15 m.
 - **Todo sale de los generadores del proyecto,** sin descargas. Las piezas nuevas están en `pch_chancas.py`.

@@ -1,6 +1,6 @@
 # F4 · 4.3.10 — Las personas y el campamento de Carmenca
 
-**Estado:** **aprobada por el responsable el 2026-12-31** (M1–M8); la muestra (4.3.10a) está hecha y **espera tu visto bueno en imagen** (§10) · **Fecha:** 2026-12-31.
+**Estado:** **aprobada por el responsable el 2026-12-31** (M1–M8); la muestra (4.3.10a) está hecha y **aprobada en imagen** ese mismo día (§10); 4.3.10b y 4.3.10c esperan a la partida de la batalla (M8) · **Fecha:** 2026-12-31.
 **Manda:** la [ficha del bloque 4.3](F4-3-carmenca.md) §5 y §6 y la [guía visual](../../campaigns/01_pachacutec/documentation/guia_visual.md). El criterio ya está fijado: aprobado por ti en imagen, con capturas fijas y medición.
 **Qué es:** qué se modela, con qué fuentes, cuánto puede pesar y en qué orden. No hay nada modelado. Las decisiones están en §6.
 
@@ -181,7 +181,7 @@ Respondida el 2026-12-31.
 
 ## 10. La muestra (4.3.10a)
 
-**Estado:** hecha el 2026-12-31, **sin aprobar**. [Imagen](../../campaigns/01_pachacutec/documentation/img/carmenca_arte/muestra.jpg). El juego no la usa todavía.
+**Estado:** hecha y **aprobada por el responsable el 2026-12-31**, en imagen. [Imagen](../../campaigns/01_pachacutec/documentation/img/carmenca_arte/muestra.jpg). El juego no la usa todavía.
 
 | Pieza | Triángulos | Memoria |
 |---|---|---|
